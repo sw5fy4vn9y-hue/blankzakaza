@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бланк заказа 2026 — Perfecto Porte / Океан (v95 hybrid)</title>
+<style>
+
+:root {
+  --pp:#1a365d; --pp2:#2b4c7e; --ok:#0d7377; --ok2:#14919b;
+  --green:#276749; --green-bg:#f0fff4; --beige:#975a16; --beige-bg:#fffff0;
+  --peach:#c05621; --yellow:#d69e2e; --blue:#2b6cb0; --orange:#c05621;
+  --gray:#4a5568; --border:#e8e5de; --bg:#f4f2ed; --card:#fff; --text:#25241f;
+  --muted:#77766f; --danger:#c53030; --radius:10px;
+  --shadow:0 2px 8px #25241f08;
+  --accent:#9b6848;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;font-size:13px;font-synthesis:none}
+.topbar{height:56px;padding:0 max(20px,calc((100vw - 1480px)/2));display:flex;align-items:center;gap:18px;background:#fff;border-bottom:1px solid var(--border);color:var(--muted);font-size:13px;position:sticky;top:0;z-index:50}
+.brand{font-weight:700;color:#292821;font-size:15px;margin-right:auto}
+.brand-switch{display:flex;gap:4px;background:#f4f2ed;padding:4px;border-radius:8px}
+.brand-switch button{border:0;background:transparent;padding:6px 14px;border-radius:6px;font:inherit;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.brand-switch button.active{background:#fff;color:#292821;box-shadow:0 1px 3px #25241f18}
+.topbar .btn{padding:7px 12px;border-radius:6px;font-weight:600;cursor:pointer;font-size:.8rem;border:1px solid transparent}
+.btn-print{background:#fff;border-color:var(--border);color:#5b574f}
+.btn-print:hover{background:#f8f7f4}
+.btn-recalc{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-recalc:hover{background:#87583d}
+.layout{max-width:1480px;margin:20px auto;padding:0 20px 40px;display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.main-col{min-width:0}
+.side-col{position:sticky;top:72px}
+.header-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.header-card h1{font-size:1.35rem;letter-spacing:-.03em;margin:0 0 4px}
+.header-card .ver{font-size:.78rem;color:var(--muted)}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;background:var(--card);padding:14px;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;border:1px solid var(--border)}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:.68rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.field input,.field select,.field textarea{padding:8px 10px;border:1px solid #e1ded7;border-radius:6px;font-size:.9rem;background:#fff;color:#292821;font:inherit}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px #9b684825}
+.brand-sel{font-weight:700;font-size:1rem}
+.status{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:14px;font-size:.8rem;font-weight:600}
+.st-ok{background:#e8f5e9;color:#2e7d32}.st-warn{background:#fff3e0;color:#e65100}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.75rem;margin-bottom:10px;padding:8px 12px;background:#f8f7f4;border-radius:8px;border:1px solid var(--border)}
+.leg{display:flex;align-items:center;gap:5px}
+.dot{width:11px;height:11px;border-radius:2px}
+.d-auto{background:#c6f6d5;border:1px solid #68d391}.d-man{background:#fefcbf;border:1px solid #ecc94b}
+.d-price{background:#feebc8;border:1px solid #ed8936}.d-sum{background:#fbd38d;border:1px solid #dd6b20}
+.sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;border:1px solid var(--border)}
+.sec-h{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;cursor:pointer;user-select:none;background:#faf9f7;border-bottom:1px solid var(--border)}
+.sec-h h2{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+.badge{font-size:.65rem;padding:2px 8px;border-radius:12px;font-weight:600}
+.b-auto{background:#e8f5e9;color:#2e7d32}.b-man{background:#fff8e1;color:#f57f17}.b-info{background:#e3f2fd;color:#1565c0}
+.tog{font-size:1.05rem;color:var(--muted);transition:transform .2s}
+.sec.col .tog{transform:rotate(-90deg)}.sec.col .sec-b{display:none}
+.sec-b{padding:10px 12px 14px}
+.tbl-w{overflow-x:auto;margin:0 -2px}
+table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:1100px}
+th{background:#f4f2ed;padding:7px 5px;text-align:left;font-weight:600;color:#67665f;border-bottom:2px solid var(--border);white-space:nowrap;position:sticky;top:0;z-index:1}
+td{padding:4px 3px;border-bottom:1px solid #efede8;vertical-align:middle}
+tr:hover td{background:#faf9f7}
+.r-auto{background:var(--green-bg)}.r-auto:hover td{background:#c6f6d5!important}
+.r-man{background:var(--beige-bg)}.r-man:hover td{background:#fefcbf!important}
+input.cl,select.cl{width:100%;padding:5px 6px;border:1px solid #e1ded7;border-radius:4px;font-size:.8rem;background:#fff;font:inherit}
+input.cl:focus,select.cl:focus{outline:none;border-color:var(--accent)}
+.cl-n{width:62px;text-align:right}.cl-p{width:78px;text-align:right}
+.cl-s{font-weight:700;color:var(--orange);text-align:right;min-width:80px;white-space:nowrap}
+.cl-chk{font-size:.72rem;color:var(--danger);max-width:130px;line-height:1.2}
+.cl-kit{font-size:.72rem;color:#2b6cb0;max-width:120px}
+.cl-hin{font-size:.75rem;color:var(--gray);text-align:center}
+.add-r{margin-top:8px;display:flex;gap:8px}
+.btn-a{background:#fff;color:var(--accent);border:1.5px dashed #c9a38a;padding:7px 14px;border-radius:6px;font-weight:600;cursor:pointer;font-size:.8rem}
+.btn-a:hover{background:#f4eee8;border-color:var(--accent)}
+.btn-x{background:none;border:none;color:var(--danger);cursor:pointer;font-size:1rem;padding:2px 6px;border-radius:3px}
+.btn-x:hover{background:#fed7d7}
+.quote{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.quote-title{margin-bottom:12px}
+.quote-title h2{font-size:15px;margin:0 0 4px;letter-spacing:-.02em}
+.quote-title p{font-size:11px;color:var(--muted);margin:0}
+.totals-lines{display:grid;gap:6px;font-size:12px}
+.totals-lines .row{display:flex;justify-content:space-between;gap:8px;color:#6e6c65}
+.totals-lines .row strong{color:#2d2b25;font-weight:600;white-space:nowrap}
+.totals-lines .total-row{border-top:1px solid var(--border);margin-top:10px;padding-top:12px;font-size:14px;color:var(--text)}
+.totals-lines .total-row strong{font-size:22px;letter-spacing:-.03em;color:var(--pp)}
+body.ocean .totals-lines .total-row strong{color:var(--ok)}
+.rec-h{background:#f0f7f7;border:1px solid #b2dfdb;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:.78rem;display:flex;flex-wrap:wrap;gap:6px 14px;line-height:1.5}
+.rec-h strong{color:var(--ok)}
+.manual{background:#f8f7f4;border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:12px;font-size:.82rem}
+.manual h3{margin-bottom:6px;color:#5b574f;font-size:.9rem}
+.manual ol{padding-left:18px;margin-bottom:6px}.manual li{margin-bottom:2px}
+.tip{background:#fff;border-left:3px solid var(--accent);padding:6px 10px;margin-top:6px;border-radius:0 4px 4px 0}
+.disclaimer{color:#929087;font-size:10px;line-height:1.5;margin-top:14px}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+  body{padding:0;background:#fff;font-size:9px;max-width:none;width:100%}
+  .topbar,.btn-a,.btn-x,.manual,.tog,.add-r,.legend,.rec-h,.side-col,.btn-print,.btn-recalc,.brand-switch{display:none!important}
+  .layout{display:block;margin:0;padding:0;max-width:none}
+  .header-card{padding:8px 12px;margin-bottom:6px;box-shadow:none;border:1px solid #ccc}
+  .header-card h1{font-size:1rem}
+  .sec{box-shadow:none;border:1px solid #bbb;break-inside:avoid;margin-bottom:6px}
+  .sec-h{padding:5px 8px;background:#f0f0f0}
+  .sec-h h2{font-size:.8rem}
+  .sec-b{display:block!important;padding:4px 6px}.sec.col .sec-b{display:block!important}
+  .top{box-shadow:none;border:1px solid #ccc;padding:8px;margin-bottom:6px;gap:6px}
+  .field label{font-size:.6rem}
+  .field input,.field select{padding:3px 5px;font-size:.75rem}
+  table{min-width:0!important;width:100%!important;font-size:.58rem;table-layout:fixed}
+  th,td{padding:2px 1px!important;word-wrap:break-word;overflow:hidden;text-overflow:ellipsis}
+  th{font-size:.55rem;white-space:normal;line-height:1.15}
+  input.cl,select.cl{padding:1px 2px;font-size:.58rem;border:1px solid #ccc}
+  .cl-n{width:36px!important}.cl-p{width:48px!important}
+  .cl-s{min-width:0;font-size:.6rem}
+  .cl-chk,.cl-kit,.cl-hin{max-width:none;font-size:.52rem}
+  .print-hide{display:none!important}
+  .sec.col{display:none!important}
+}
+@media(max-width:1100px){
+  .layout{grid-template-columns:1fr}
+  .side-col{position:static}
+}
+@media(max-width:900px){body{padding:0}table{font-size:.75rem}.top{grid-template-columns:1fr 1fr}.topbar{padding:0 12px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand">Бланк заказа 2026</span>
+  <div class="brand-switch" id="brand-switch">
+    <button type="button" data-brand="PP" class="active" id="btn-pp">Perfecto Porte</button>
+    <button type="button" data-brand="OK" id="btn-ok">Океан</button>
+  </div>
+  <button class="btn btn-print" onclick="window.print()">🖨 Печать</button>
+  <button class="btn btn-recalc" onclick="calcAll()">↻ Пересчитать</button>
+</header>
+
+<div class="layout">
+<div class="main-col">
+
+<div class="header-card">
+  <h1>Бланк заказа РР и ОКЕАН</h1>
+  <div class="ver">v95.2 · ZERO=врезной · ZERO TOP отдельно · UNIO верх/комплект · прайсы 01.11.2026 · инф.письма нояб.2026</div>
+</div>
+
+<div class="manual">
+  <h3>📋 Мануал (кратко)</h3>
+  <ol>
+    <li>Выберите <b>бренд</b> → автоматически обновятся коллекции и списки.</li>
+    <li>Полотна: Коллекция → Модель → размеры → цены. Смотрите «Проверку» и «Комплект».</li>
+    <li>Короб → затем Наличник → Добор. При ZERO — наличник и добор не ставятся.</li>
+    <li>Нестандарт — бежевые строки, размеры и наценку % вводите вручную.</li>
+    <li>Цены базы — в жёлтые поля. Суммы и скидка считаются автоматически.</li>
+  </ol>
+  <div class="tip"><b>Важно:</b> Hide 22 — обязательно сторона R/L. Высота 1-го полотна влияет на рекомендуемые высоты погонажа.</div>
+</div>
+
+<div class="top">
+  <div class="field">
+    <label>Бренд</label>
+    <select class="brand-sel" id="brand" onchange="onBrand()">
+      <option value="PP">PERFECTO PORTE</option>
+      <option value="OK">Океан</option>
+    </select>
+  </div>
+  <div class="field"><label>Заказчик</label><input type="text" id="customer" placeholder="ФИО / компания"></div>
+  <div class="field"><label>Дата</label><input type="date" id="orderDate"></div>
+  <div class="field"><label>Скидка % на весь бланк</label><input type="number" id="discount" value="0" min="0" max="100" onchange="calcAll()"></div>
+  <div class="field"><label>Статус</label><div class="status st-warn" id="stBadge">⚠ укажите высоту 1-го полотна</div></div>
+</div>
+
+<div class="rec-h" id="recHeights">
+  <strong>Реком. высоты ← 1-е полотно:</strong>
+  <span>Короб: —</span>
+  <span>Наличник: —</span>
+  <span>Добор: —</span>
+  <span>Реком. комплект: —</span>
+</div>
+
+<div class="legend">
+  <div class="leg"><span class="dot d-auto"></span> АВТО (стандарт)</div>
+  <div class="leg"><span class="dot d-man"></span> Инд. нестандарт</div>
+  <div class="leg"><span class="dot d-price"></span> Цена базы</div>
+  <div class="leg"><span class="dot d-sum"></span> Сумма строки</div>
+  <div class="leg">Комплект / Проверка / Петли — служебные</div>
+</div>
+
+<!-- 1. ПОЛОТНА АВТО -->
+<div class="sec" id="s-pol">
+  <div class="sec-h" onclick="tog(this)"><h2>1. Дверное полотно — АВТО <span class="badge b-auto">стандарт, наценки авто</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-pol"><thead><tr>
+      <th>N</th><th>Коллекция</th><th>Модель</th><th>Цвет</th><th>Ширина</th><th>Высота</th><th>Стекло</th><th>Открывание</th><th>Сторона</th><th>Кол-во</th>
+      <th>Врезка</th><th>AL-кромка</th><th>RAL</th><th>Наценка (состав)</th><th>Наценка %</th>
+      <th class="print-hide">Комплект</th><th class="print-hide">Проверка</th><th class="print-hide">Петли</th>
+      <th>Цена полотна</th><th>Цена AL</th><th>Сумма</th><th class="print-hide"></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addPol()">+ Добавить полотно</button></div>
+  </div>
+</div>
+
+<!-- 1а. НЕСТАНДАРТ -->
+<div class="sec col" id="s-pol-ns">
+  <div class="sec-h" onclick="tog(this)"><h2>1а. Полотна — Индивидуальный нестандарт <span class="badge b-man">ручной ввод</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-pol-ns"><thead><tr>
+      <th>N</th><th>Коллекция / Модель</th><th>Цвет</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addPolNs()">+ Добавить нестандарт</button></div>
+  </div>
+</div>
+
+<!-- 2. КОРОБ -->
+<div class="sec" id="s-box">
+  <div class="sec-h" onclick="tog(this)"><h2>2. Короб — АВТО <span class="badge b-auto">стандарт</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-box"><thead><tr>
+      <th>N</th><th>Тип короба</th><th>Примечание</th><th>Высота</th><th>Цвет</th><th>RAL</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addBox()">+ Добавить короб</button></div>
+  </div>
+</div>
+
+<!-- 2а -->
+<div class="sec col" id="s-box-ns">
+  <div class="sec-h" onclick="tog(this)"><h2>2а. Короб — Индивидуальный нестандарт <span class="badge b-man">ручной</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-box-ns"><thead><tr>
+      <th>N</th><th>Тип / описание</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addBoxNs()">+ Добавить</button></div>
+  </div>
+</div>
+
+<!-- 3. НАЛИЧНИК -->
+<div class="sec" id="s-nal">
+  <div class="sec-h" onclick="tog(this)"><h2>3. Наличник — АВТО <span class="badge b-auto">стандарт</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-nal"><thead><tr>
+      <th>N</th><th>Тип (ширина)</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addNal()">+ Добавить наличник</button></div>
+  </div>
+</div>
+
+<!-- 3а -->
+<div class="sec col">
+  <div class="sec-h" onclick="tog(this)"><h2>3а. Наличник — Индивидуальный нестандарт <span class="badge b-man">ручной</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-nal-ns"><thead><tr>
+      <th>N</th><th>Тип</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addNalNs()">+ Добавить</button></div>
+  </div>
+</div>
+
+<!-- 4. ДОБОР -->
+<div class="sec" id="s-dob">
+  <div class="sec-h" onclick="tog(this)"><h2>4. Добор — АВТО <span class="badge b-auto">стандарт</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-dob"><thead><tr>
+      <th>N</th><th>Тип</th><th>Ширина</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addDob()">+ Добавить добор</button></div>
+  </div>
+</div>
+
+<!-- 4а -->
+<div class="sec col">
+  <div class="sec-h" onclick="tog(this)"><h2>4а. Добор — Индивидуальный нестандарт <span class="badge b-man">ручной</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-dob-ns"><thead><tr>
+      <th>N</th><th>Тип</th><th>Ширина</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addDobNs()">+ Добавить</button></div>
+  </div>
+</div>
+
+<!-- 5. ФУРНИТУРА -->
+<div class="sec col">
+  <div class="sec-h" onclick="tog(this)"><h2>5. Фурнитура <span class="badge b-info">ручной ввод</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-hw"><thead><tr>
+      <th>N</th><th>Наименование</th><th>Цвет</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addHw()">+ Добавить</button></div>
+  </div>
+</div>
+
+<!-- 6. ДЕКОР -->
+<div class="sec col">
+  <div class="sec-h" onclick="tog(this)"><h2>6. Декор — АВТО <span class="badge b-auto">стандарт</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-dec"><thead><tr>
+      <th>N</th><th>Тип</th><th>Наименование</th><th>Размер</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена</th><th>Сумма</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addDec()">+ Добавить</button></div>
+  </div>
+</div>
+
+<!-- 6а -->
+<div class="sec col">
+  <div class="sec-h" onclick="tog(this)"><h2>6а. Декор — Индивидуальный нестандарт <span class="badge b-man">ручной</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-dec-ns"><thead><tr>
+      <th>N</th><th>Тип / наименование</th><th>Размер</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена</th><th>Сумма</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addDecNs()">+ Добавить</button></div>
+  </div>
+</div>
+
+<!-- 7. СИСТЕМЫ -->
+<div class="sec col">
+  <div class="sec-h" onclick="tog(this)"><h2>7. Системы <span class="badge b-info">ручной ввод</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-sys"><thead><tr>
+      <th>N</th><th>Система</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addSys()">+ Добавить</button></div>
+  </div>
+</div>
+
+<!-- 1б. НАКЛАДКА МД -->
+<div class="sec col">
+  <div class="sec-h" onclick="tog(this)"><h2>1б. Накладка на металлическую дверь (МД) <span class="badge b-info">−15%</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-md"><thead><tr>
+      <th>N</th><th>Коллекция / Модель</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th>Цена базы</th><th>Сумма (−15%)</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addMd()">+ Добавить</button></div>
+  </div>
+</div>
+
+<!-- 8. ПАНЕЛИ -->
+<div class="sec col">
+  <div class="sec-h" onclick="tog(this)"><h2>8. Стеновые панели <span class="badge b-info">ручной ввод · площадь ≥ 0,5 м²</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-pan"><thead><tr>
+      <th>N</th><th>Модель</th><th>Цвет</th><th>Высота</th><th>Ширина</th><th>Площадь м²</th><th>Кол-во</th><th>Наценка %</th><th>Цена/м²</th><th>Сумма</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addPan()">+ Добавить</button></div>
+  </div>
+</div>
+
+<!-- 9. ПРИМЕЧАНИЕ -->
+<div class="sec">
+  <div class="sec-h" onclick="tog(this)"><h2>9. Примечание</h2><span class="tog">▼</span></div>
+  <div class="sec-b"><textarea id="notes" style="width:100%;min-height:70px;padding:8px;border:1.5px solid var(--border);border-radius:6px" placeholder="Доп. пожелания..."></textarea></div>
+</div>
+
+
+</div><!-- /main-col -->
+
+<aside class="side-col">
+  <div class="quote" id="sticky-totals">
+    <div class="quote-title">
+      <h2>Итоги заказа</h2>
+      <p>Скидка уже учтена. После правок — «Пересчитать»</p>
+    </div>
+    <div class="totals-lines" id="tot">
+      <div class="row"><span>1. Полотна</span><strong id="s-pol-sum">0 ₽</strong></div>
+      <div class="row"><span>1б. Накладка на МД</span><strong id="s-md-sum">0 ₽</strong></div>
+      <div class="row"><span>2. Короб</span><strong id="s-box-sum">0 ₽</strong></div>
+      <div class="row"><span>3. Наличник</span><strong id="s-nal-sum">0 ₽</strong></div>
+      <div class="row"><span>4. Добор</span><strong id="s-dob-sum">0 ₽</strong></div>
+      <div class="row"><span>5. Фурнитура</span><strong id="s-hw-sum">0 ₽</strong></div>
+      <div class="row"><span>6. Декор</span><strong id="s-dec-sum">0 ₽</strong></div>
+      <div class="row"><span>7. Системы</span><strong id="s-sys-sum">0 ₽</strong></div>
+      <div class="row"><span>8. Стеновые панели</span><strong id="s-pan-sum">0 ₽</strong></div>
+      <div class="row total-row"><span>ИТОГО</span><strong id="s-total">0 ₽</strong></div>
+    </div>
+    <p class="disclaimer">Цены базы — вручную по прайсу 01.11.2026. Наценки % на зелёных строках считаются автоматически.</p>
+  </div>
+</aside>
+
+</div><!-- /layout -->
+
+
+<script>
+/* ========== REFERENCE DATA (из Refs Excel) ========== */
+const REFS = {
+  Coll_PP: ["SEGMENTI","DIAMANTE","STILISTA","PUNTO","KU-KU","LINEA","MODULA","STRATO","VISTA","SOLO","LIBERTY","VERONA","SIENA","TOSCANA","DINASTIA","SPAZIO","PLANA","TESLA","STATUS","ETERNA"],
+  Coll_OK: ["NEBULA","MIRAX","NORMA","VEGA","ATLAS","ORION","VIRGO","NAVA","UNICA","PANGEA","SELENA","ASTORIA","CARINA"],
+  Models_PP: {
+    "SEGMENTI":["SG1","SG2","SG3","SG4","SG5","SG6"],
+    "DIAMANTE":["DM01","DM02","DM03"],
+    "STILISTA":["STL01","STL01V","STL02","STL02V","STL03","STL03V","STL04","STL04V","STL05"],
+    "PUNTO":["PN1","PN2","PN3","PN4","PN5","PN6","PN7"],
+    "KU-KU":["KU1","KU2","KU3","KU4","KU5"],
+    "LINEA":["LN3","LN4","LN6","LN8","LN13","LN14","LN15","LN16","LN17"],
+    "MODULA":["MD3","MD4","MD5","MD7","MD12"],
+    "STRATO":["STR1","STR3","STR7","STR8","STR11","STR12","STR21","STR22","STR23"],
+    "VISTA":["VS1","VS3","VS4","VS5","VS6"],
+    "SOLO":["SL01","SL01V","SL02","SL02V","SL032","SL032V","SLG"],
+    "LIBERTY":["LB01","LB01V","LB02","LB02V","LB032","LB032V"],
+    "VERONA":["VR01","VR01V","VR02","VR02V","VR021","VR021V"],
+    "SIENA":["SN01","SN01V","SN02","SN02V","SN023","SN023V","SN033","SN033V","SNG"],
+    "TOSCANA":["TS01","TS01V","TS01G","TS02","TS02V","TS02G","TS012G","TS032","TS032V","TS033","TS034","TS034V"],
+    "DINASTIA":["DN01","DN01V","DN02","DN02V","DN032","DN032V"],
+    "SPAZIO":["UNO","DUE","TRE"],
+    "PLANA":["PL1","PL2","PL3","PL5","PL9","PL1P","PLS"],
+    "TESLA":["TS1","TS3","TS6","TS11","TS12","TS13"],
+    "STATUS":["ST01","ST01V","ST02","ST02V","ST032","ST032V"],
+    "ETERNA":["ET01","ET01V","ET02","ET02V","ET032","ET032V"]
+  },
+  Models_OK: {
+    "NEBULA":["NB01","NB02","NB11","NB12","NB01V","NB12V"],
+    "MIRAX":["MR1","MR2","MR4","MR6","MR7","MR9"],
+    "NORMA":["NR2","NR3","NR4","NR7"],
+    "VEGA":["VG1","VG2","VG3","VG4"],
+    "ATLAS":["ATL3","ATL4","ATL5","ATL6","ATL7","ATL9","ATL10","ATL11"],
+    "ORION":["OR1","OR1M","OR1P","OR2","OR3","OR9","OR11","OR12"],
+    "VIRGO":["VRG1","VRG2","VRG3"],
+    "NAVA":["NV01","NV01V","NV01G","NV02","NV02V","NV02G","NV032","NV032V"],
+    "UNICA":["UN01","UN01V","UN02","UN02V","UN032","UN032V","UN033"],
+    "PANGEA":["PN01","PN02","PN01S","PN02S","PN021S"],
+    "SELENA":["SLN01","SLN01V","SLN02","SLN02V","SLN032","SLN032V"],
+    "ASTORIA":["AST01","AST01V","AST02","AST02V","AST03","AST03V","ASTG01","ASTG02","ASTG02V","ASTG03","ASTG03V"],
+    "CARINA":["CAR01","CAR01V","CAR02","CAR02V","CAR032","CAR032V","CAR033","CAR033V"]
+  },
+  // Openings per collection (from Excel Refs o_*)
+  Open_PP: {
+    "SEGMENTI":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
+    "DIAMANTE":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
+    "STILISTA":["Распашное","Twice","Hide 22","Hide 34","Раздвижная"],
+    "PUNTO":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
+    "KU-KU":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
+    "LINEA":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
+    "MODULA":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
+    "STRATO":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
+    "VISTA":["Распашное","Twice","Hide 22","Hide 34","Раздвижная"],
+    "SOLO":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
+    "LIBERTY":["Распашное","Twice","Hide 22","Hide 34","Раздвижная"],
+    "VERONA":["Распашное","Twice","Hide 22","Hide 34","Раздвижная"],
+    "SIENA":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
+    "TOSCANA":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
+    "DINASTIA":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
+    "SPAZIO":["Распашное","Twice","Hide 22","Hide 34","Раздвижная"],
+    "PLANA":["Распашное","Обратное открывание (четверть)"],
+    "TESLA":["Распашное","Twice","Hide 22","Hide 34","Раздвижная"],
+    "STATUS":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
+    "ETERNA":["Распашное","Twice","Hide 22","Hide 34","Раздвижная"]
+  },
+  Open_OK: {
+    "NEBULA":["Распашное","Обратное открывание (четверть)","Раздвижная","Hide 34"],
+    "MIRAX":["Распашное","Обратное открывание (четверть)","Раздвижная","Hide 34"],
+    "NORMA":["Распашное","Обратное открывание (четверть)","Раздвижная","Hide 34"],
+    "VEGA":["Распашное","Раздвижная"],
+    "ATLAS":["Распашное","Обратное открывание (четверть)","Раздвижная","Hide 34"],
+    "ORION":["Распашное","Обратное открывание (четверть)","Раздвижная","Hide 34"],
+    "VIRGO":["Распашное","Обратное открывание (четверть)","Раздвижная","Hide 34"],
+    "NAVA":["Распашное","Обратное открывание (четверть)","Раздвижная","Hide 34"],
+    "UNICA":["Распашное","Обратное открывание (четверть)","Раздвижная","Hide 34"],
+    "PANGEA":["Распашное","Раздвижная"],
+    "SELENA":["Распашное","Раздвижная"],
+    "ASTORIA":["Распашное","Обратное открывание (четверть)","Раздвижная","Hide 34"],
+    "CARINA":["Распашное","Обратное открывание (четверть)","Раздвижная","Hide 34"]
+  },
+  // Glass per collection (simplified but closer)
+  Glass_PP: {
+    "default":["—","Transparente","Fume","Bronzo","Satinato","Fume Satinato","Bronzo Satinato","Specchio","Facet Satinato","Facet Transparente"],
+    "PLANA":["— (стекло не применяется)"],
+    "VISTA":["—","Transparente Tr","Fume Tr","Bronzo Tr","Satinato Tr","Fume Satinato Tr","Bronzo Satinato Tr","Specchio Tr"]
+  },
+  Glass_OK: {
+    "default":["—","Clear","Satinato","Bronzo","Fume","Bronzo Satinato","Fume Satinato"],
+    "MIRAX":["— (стекло не применяется)"],
+    "VEGA":["—","Clear Tem","Satinato Tem","Bronzo Tem","Fume Tem","Bronzo Satinato Tem","Fume Satinato Tem"]
+  },
+  Widths: [400,450,500,550,600,650,700,750,800,850,900,950,1000],
+  Heights: [1900,1950,2000,2050,2100,2150,2200,2250,2300,2350,2400,2450,2500,2550,2600,2650,2700,2750,2800,2850,2900,2950,3000],
+  Sides: ["","Правая","Левая"],
+  Inserts: ["","А (прямое)","H (четверть)","Z (зеркало)","D (Segmenti)","B (Plana)","S (раздвиж)","-"],
+  AL: ["","-","Хром (анод)","Чёрный (анод)","Бронза","Золото","RAL","Порошок"],
+  Box: [
+    /* —— Стойка без врезки / верх —— */
+    "Стойка Complanar незарезная",
+    "Стойка Complanar IN",
+    "Стойка NEO",
+    "Стойка NEO 75",
+    "Короб Complanar UNIO верх",
+    "Короб Complanar IN UNIO верх",
+    "Короб Piano",
+    /* —— Комплект врезной —— */
+    "Комплект врезной NEO",
+    "Комплект врезной NEO 75",
+    "Комплект врезной Complanar",
+    "Комплект врезной Complanar IN",
+    "Комплект врезной Complanar UNIO",
+    "Комплект врезной Complanar IN UNIO",
+    "Комплект ZERO",
+    "Комплект ZERO IN",
+    "Комплект ZERO TOP",
+    "Комплект ZERO IN TOP"
+  ],
+  /* Высоты стоек/врезных (Complanar, NEO, NEO75, ZERO, ZERO IN, UNIO) — одни и те же ступени */
+  BoxHeights: [2170, 2400, 2700, 2950, 3000],
+  NalHeights: [2250, 2400, 2700, 3000],
+  /* ZERO TOP / ZERO IN TOP — отдельная логика (прайс + инф.письмо 17.11.2026) */
+  ZeroTopHeights: [
+    "2500-2600","2650-2750","2800-2900","2950-3050",
+    "3100-3200","3250-3350","3400-3500"
+  ],
+  Nal_PP: ["Evo 50","Evo 90x10,5","Evo 120","Evo 150","Modo 75x28","Onda 90x32","Grazia 90x32","Avenue 90x22","Aura 90x23","Lyra 80x36","Aria","Poly"],
+  Nal_OK: ["Evo 50","Evo 90x10,5","Evo 120","Evo 150","Modo 75x28","Onda 90x32","Lyra 80x36"],
+  DobType: ["NEO","Complanar","NEO (обрамление проёмов)"],
+  DobW: [100,140,190,400],
+  Sys_PP: ["Telescopico (до 50 кг)","Telescopico (до 80-120 кг)","Cascad","Twice 180","Twice 90","Hide 34","Hide 22","Раздвижная система","Трек 2м","Трек 3м","Трек 4м","Доводчик до 40 кг","Доводчик до 80-120 кг"],
+  Sys_OK: ["Раздвижная система","Hide 34","Hide 22","Трек 2м","Трек 3м","Трек 4м","Доводчик до 40 кг","Доводчик до 80-120 кг"],
+  Colors: ["LACCATO Beige","LACCATO Bianco","LACCATO Bianco Night","LACCATO Salvia","LACCATO Mandorla","LACCATO Tortora","LACCATO Lino","LACCATO Porcellana","LACCATO Oliva","LACCATO Cream","LACCATO Seta","LACCATO Pesca","LACCATO Corda","LACCATO Argilla","LACCATO Ardesia","ROVERE Terra","ROVERE Naturale","ROVERE Scuro","ROVERE Carbone","ROVERE Cenere","ROVERE Tinto","ROVERE Terroso","ROVERE Noce Americano","COLOR Arctic white","COLOR Taupe","COLOR Silky grey","COLOR Beige","COLOR Bianco","COLOR Bianco Night","COLOR Salvia","COLOR Mandorla","COLOR Tortora","COLOR Lino","COLOR Porcellana","COLOR Oliva","COLOR Cream","FINEWOOD Nordic Oak","FINEWOOD Breeze Oak","FINEWOOD Grey Oak","Lignum Honey Oak","Lignum Antique Oak","Lignum Snow Ash","PRIMER (грунт)","FONDO (под покраску)","RAL/NCS","RAL"],
+  Hardware: ["Замок TINO","Замок TINO цилиндр","Замок TESLA","Цилиндр FUARO 60","Цилиндр FUARO 70","Петли H","Петли A","Петли D","Петли Z","Ригель","Автопорог","Другое..."],
+  HWColor: ["Латунь","Хром матовый","Бронза","Чёрный","Золото матовое","Белый"],
+  DecorType: ["Сандрик","Декор","Плинтус","Карниз","Притворная планка"],
+  DecorName: ["Adela","Argo","Levia","Arno","Levia Deco","Blocco A","Base A","Blocco B","Base B","Blocco C","Base C","Патина Vintage"]
+};
+
+/* ========== HELPERS ========== */
+const cnt = {pol:0,polNs:0,box:0,boxNs:0,nal:0,nalNs:0,dob:0,dobNs:0,hw:0,dec:0,decNs:0,sys:0,md:0,pan:0};
+
+function tog(h){h.parentElement.classList.toggle('col')}
+function money(n){return new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n||0)}
+function disc(){return (parseFloat(document.getElementById('discount').value)||0)/100}
+function brand(){return document.getElementById('brand').value}
+function opts(arr, empty){return (empty!==false?'<option value="">—</option>':'')+arr.map(v=>`<option value="${v}">${v}</option>`).join('')}
+function collOpts(){const b=brand(); return opts(b==='OK'?REFS.Coll_OK:REFS.Coll_PP)}
+function modelOpts(coll){
+  const map = brand()==='OK'?REFS.Models_OK:REFS.Models_PP;
+  return opts(map[coll]||[]);
+}
+function openOpts(coll){
+  const map = brand()==='OK'?REFS.Open_OK:REFS.Open_PP;
+  return opts(map[coll] || map["SEGMENTI"] || ["Распашное"]);
+}
+function glassOpts(coll){
+  const map = brand()==='OK'?REFS.Glass_OK:REFS.Glass_PP;
+  if(map[coll]) return opts(map[coll], false);
+  return opts(map.default || ["—"]);
+}
+function nalOpts(){
+  return opts(brand()==='OK'?REFS.Nal_OK:REFS.Nal_PP);
+}
+function sysOpts(){
+  return opts(brand()==='OK'?REFS.Sys_OK:REFS.Sys_PP);
+}
+
+function onBrand(){
+  const isOK = brand()==='OK';
+  document.body.classList.toggle('ocean', isOK);
+  document.querySelectorAll('#brand-switch button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.brand === brand());
+  });
+  document.querySelectorAll('.coll-sel').forEach(s=>{
+    const v=s.value; s.innerHTML=collOpts();
+    if([...s.options].some(o=>o.value===v)) s.value=v;
+    const tr=s.closest('tr'); if(tr) updateModels(tr);
+  });
+  // refresh nal lists
+  document.querySelectorAll('#t-nal .cl, #t-nal select').forEach(s=>{
+    if(s.tagName==='SELECT' && s.options.length>3){
+      const v=s.value; s.innerHTML=nalOpts(); if([...s.options].some(o=>o.value===v)) s.value=v;
+    }
+  });
+  document.querySelectorAll('#t-sys select').forEach(s=>{
+    const v=s.value; s.innerHTML=sysOpts(); if([...s.options].some(o=>o.value===v)) s.value=v;
+  });
+  calcAll();
+}
+
+function updateModels(tr){
+  const coll=tr.querySelector('.coll-sel')?.value || '';
+  const ms=tr.querySelector('.model-sel');
+  if(ms){const v=ms.value; ms.innerHTML=modelOpts(coll); if([...ms.options].some(o=>o.value===v)) ms.value=v;}
+  // Cascade openings
+  const os=tr.querySelector('.open-sel');
+  if(os){const v=os.value; os.innerHTML=openOpts(coll); if([...os.options].some(o=>o.value===v)) os.value=v; else os.selectedIndex=0;}
+  // Cascade glass
+  const gs=tr.querySelector('.glass-sel');
+  if(gs){const v=gs.value; gs.innerHTML=glassOpts(coll); if([...gs.options].some(o=>o.value===v)) gs.value=v; else gs.selectedIndex=0;}
+  updateRowLogic(tr);
+}
+
+function updateRowLogic(tr){
+  if(!tr || tr.dataset.sec!=='pol') return;
+  const coll = tr.querySelector('.coll-sel')?.value||'';
+  const open = tr.querySelector('.open-sel')?.value||'';
+  const h = parseInt(tr.querySelector('.h-sel')?.value)||0;
+  const side = tr.querySelector('.side-sel')?.value||'';
+  const glass = (tr.querySelector('.glass-sel')?.value || tr.querySelector('.glass-inp')?.value || '').toLowerCase();
+  const kit = tr.querySelector('.kit-cell');
+  const chk = tr.querySelector('.chk-cell');
+  const hin = tr.querySelector('.hin-cell');
+
+  // Комплект (ближе к Excel)
+  let kitTxt='—';
+  if(coll==='PLANA') kitTxt='PLANA → скрытый короб ZERO';
+  else if(open.includes('Hide 22')) kitTxt='Полотно + Hide 22';
+  else if(open.includes('Hide 34')) kitTxt='Полотно + Hide 34';
+  else if(open.includes('Twice')) kitTxt='Полотно + TWICE';
+  else if(open.includes('Раздвиж')) kitTxt='Полотно + раздвижная';
+  else if(open.includes('Обратное') || open.includes('четверт')) kitTxt='Обратное → короб + врезка H';
+  else if(open) kitTxt='Полотно + Короб + Наличник + Петли + Замок';
+  if(kit) kit.textContent=kitTxt;
+
+  // Проверка (усиленная)
+  let warns=[];
+  if(open.includes('Hide 22') && !side) warns.push('⚠ Hide 22: укажите сторону R/L');
+  if(h && h>2700) warns.push('⚠ H>'+h+' — проверьте доступность');
+  if(coll==='PLANA' && !open.includes('Обратное') && open) warns.push('⚠ PLANA → рекомендуется ZERO');
+  // quarter availability
+  const qOk = (REFS.QUARTER_OK || {})[coll];
+  if((open.includes('Обратное') || open.includes('четверт')) && qOk===0) warns.push('⚠ четверть недоступна для коллекции');
+  if(chk) chk.innerHTML=warns.join('<br>')||'';
+
+  // Петли (ближе к Excel, с учётом зеркала)
+  let p='—';
+  const hasMirror = /зеркал|specchio/i.test(glass);
+  if(h){
+    if(hasMirror){
+      p = (h<=2300) ? '3 петли' : '4 петли';
+    } else {
+      if(h<=2250) p='2 петли';
+      else if(h<=2450) p='3 петли';
+      else if(h<=2950) p='4 петли';
+      else p='нестандарт';
+    }
+  }
+  if(hin) hin.textContent=p;
+
+  updateRecHeights();
+  calcAll();
+}
+
+function updateRecHeights(){
+  const firstH = parseInt(document.querySelector('#t-pol .h-sel')?.value)||0;
+  const el=document.getElementById('recHeights');
+  const badge=document.getElementById('stBadge');
+  if(!firstH){
+    el.innerHTML='<strong>Реком. высоты ← 1-е полотно:</strong> <span>укажите высоту</span>';
+    badge.className='status st-warn'; badge.textContent='⚠ укажите высоту 1-го полотна';
+    return;
+  }
+  badge.className='status st-ok'; badge.textContent='✓ бланк готов';
+
+  /* Общая логика высот стоек / врезных комплектов (Complanar, NEO, NEO75, ZERO, ZERO IN, UNIO)
+     Источник: «НЕСТАНДАРТ погонаж» прайсов PP и Океан 01.11.2026 + лист «Расчёт стоимости» бланка */
+  let boxH=2170, dobH=2170, nalEvo=2250, nalAura=2250, nalModo=2250, markupHint='база';
+
+  if (firstH <= 2100) {
+    // ZERO 1900/1950/2000/2100; врезной COMPLANAR/NEO 1900-1950, 2000-2100
+    boxH=2170; dobH=2170; nalEvo=2250; nalAura=2250; nalModo=2250; markupHint='база (0%)';
+  } else if (firstH <= 2300) {
+    // ZERO 2050/2150/2200/2250/2300; врезной 2150-2250, 2300 → длина 2400, +30%
+    boxH=2400; dobH=2400;
+    if (firstH <= 2250) { nalEvo=2400; nalAura=2700; nalModo=2400; }
+    else { nalEvo=2400; nalAura=2700; nalModo=2700; }
+    markupHint='+30%';
+  } else if (firstH <= 2450) {
+    // ZERO 2350/2400/2450; врезной 2350-2450 → 2700, +50%
+    boxH=2700; dobH=2700; nalEvo=2700; nalAura=2700; nalModo=2700; markupHint='+50%';
+  } else if (firstH <= 2750) {
+    // ZERO 2500…2750; NEO 2500-2600; Complanar 2500-2750 → 3000, +70%
+    boxH=3000; dobH=3000; nalEvo=3000; nalAura=3000; nalModo=0; markupHint='+70%';
+  } else if (firstH <= 3050) {
+    // ZERO 2800…2950; Complanar 2800-3050 → +100%
+    boxH=3000; dobH=3000; nalEvo=3000; nalAura=3000; nalModo=0; markupHint='+100%';
+  } else {
+    // Complanar 3100+ → +120%
+    boxH=3000; dobH=3000; nalEvo=3000; nalAura=3000; nalModo=0; markupHint='+120%';
+  }
+
+  /* ZERO TOP / ZERO IN TOP — отдельная линейка (без верхней перемычки)
+     Прайс PP + инф.письмо 17.11.2026: диапазоны 2500-2600 … 3400-3500 */
+  let zeroTop = '— (для H≥2500)';
+  if (firstH >= 2500 && firstH <= 2600) zeroTop = '2500-2600';
+  else if (firstH <= 2750 && firstH >= 2650) zeroTop = '2650-2750';
+  else if (firstH <= 2900 && firstH >= 2800) zeroTop = '2800-2900';
+  else if (firstH <= 3050 && firstH >= 2950) zeroTop = '2950-3050';
+  else if (firstH <= 3200 && firstH >= 3100) zeroTop = '3100-3200';
+  else if (firstH <= 3350 && firstH >= 3250) zeroTop = '3250-3350';
+  else if (firstH <= 3500 && firstH >= 3400) zeroTop = '3400-3500';
+  else if (firstH > 2450 && firstH < 2500) zeroTop = '2500-2600 (ближайший TOP)';
+  else if (firstH > 3500) zeroTop = 'нестандарт >3500';
+
+  const firstOpen=document.querySelector('#t-pol .open-sel')?.value||'';
+  const firstColl=(document.querySelector('#t-pol .coll-sel')?.value||'');
+  let kit='Стойка/комплект + наличник + добор';
+  if(/Hide/i.test(firstOpen)) kit='Hide';
+  else if(/Twice/i.test(firstOpen)) kit='Twice (верх Twice + 2× Complanar)';
+  else if(/Раздвиж/i.test(firstOpen)) kit='Раздвижная';
+  else if(/обратн/i.test(firstOpen) || firstColl==='PLANA') kit='ZERO / ZERO IN (без наличника и добора)';
+
+  const fmt = (v)=> v ? v : '—';
+  el.innerHTML=`<strong>Реком. ← H${firstH}:</strong>
+    <span>Стойка / врезной / ZERO: <b>${boxH}</b> <small>(${markupHint})</small></span>
+    <span>Добор: <b>${dobH}</b>${dobH===3000?' (2950 при шир.400)':''}</span>
+    <span>Наличник Evo: <b>${fmt(nalEvo)}</b> · Aura/Avenue: <b>${fmt(nalAura)}</b></span>
+    <span>ZERO TOP: <b>${zeroTop}</b></span>
+    <span>Комплект: <b>${kit}</b></span>`;
+}
+
+/* ========== ADD ROWS ========== */
+function addPol(){
+  cnt.pol++; const n=cnt.pol;
+  const tr=document.createElement('tr'); tr.className='r-auto'; tr.dataset.sec='pol';
+  tr.innerHTML=`
+    <td>${n}</td>
+    <td><select class="cl coll-sel" onchange="updateModels(this.closest('tr'))">${collOpts()}</select></td>
+    <td><select class="cl model-sel" onchange="updateRowLogic(this.closest('tr'))"><option value="">—</option></select></td>
+    <td><select class="cl color-sel" onchange="updateRowLogic(this.closest('tr'))">${opts(REFS.Colors)}</select></td>
+    <td><select class="cl cl-n w-sel" onchange="updateRowLogic(this.closest('tr'))">${opts(REFS.Widths)}</select></td>
+    <td><select class="cl cl-n h-sel" onchange="updateRowLogic(this.closest('tr'))">${opts(REFS.Heights)}</select></td>
+    <td><select class="cl glass-sel" onchange="updateRowLogic(this.closest('tr'))"><option value="">—</option></select></td>
+    <td><select class="cl open-sel" onchange="updateRowLogic(this.closest('tr'))"><option value="">—</option></select></td>
+    <td><select class="cl side-sel" onchange="updateRowLogic(this.closest('tr'))">${opts(REFS.Sides)}</select></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><select class="cl insert-sel" onchange="updateRowLogic(this.closest('tr'))">${opts(REFS.Inserts)}</select></td>
+    <td><select class="cl al-sel" onchange="updateRowLogic(this.closest('tr'))">${opts(REFS.AL)}</select></td>
+    <td><input class="cl ral-inp" type="text" placeholder="" style="width:50px" onchange="updateRowLogic(this.closest('tr'))"></td>
+    <td class="markup-comp" style="font-size:.7rem;color:#744210;max-width:140px;line-height:1.2"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" min="0" readonly title="Авто из формул Excel" style="background:#feebc8"></td>
+    <td class="cl-kit kit-cell print-hide">—</td>
+    <td class="cl-chk chk-cell print-hide"></td>
+    <td class="cl-hin hin-cell print-hide">—</td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td><input class="cl cl-p price-al" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll();updateRecHeights()">✕</button></td>`;
+  document.querySelector('#t-pol tbody').appendChild(tr);
+  calcAll();
+}
+
+function addPolNs(){
+  cnt.polNs++; const n=cnt.polNs;
+  const tr=document.createElement('tr'); tr.className='r-man'; tr.dataset.sec='polNs';
+  tr.innerHTML=`
+    <td>${n}</td>
+    <td><input class="cl" type="text" placeholder="Коллекция / Модель"></td>
+    <td><input class="cl" type="text" placeholder="Цвет"></td>
+    <td><input class="cl cl-n" type="number" placeholder="шир" onchange="calcAll()"></td>
+    <td><input class="cl cl-n" type="number" placeholder="выс" onchange="calcAll()"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" min="0" onchange="calcAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
+  document.querySelector('#t-pol-ns tbody').appendChild(tr); calcAll();
+}
+
+function addBox(){
+  cnt.box++; const n=cnt.box;
+  const tr=document.createElement('tr'); tr.className='r-auto'; tr.dataset.sec='box';
+  tr.innerHTML=`
+    <td>${n}</td>
+    <td><select class="cl box-sel" onchange="onBoxChange(this)">${opts(REFS.Box)}</select></td>
+    <td><input class="cl" type="text" placeholder="необяз."></td>
+    <td><select class="cl cl-n box-h">${opts(REFS.BoxHeights)}</select></td>
+    <td><select class="cl">${opts(REFS.Colors)}</select></td>
+    <td><input class="cl" type="text" style="width:50px"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" min="0" onchange="calcAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
+  document.querySelector('#t-box tbody').appendChild(tr); calcAll();
+}
+
+function onBoxChange(sel){
+  const v=sel.value||'';
+  const tr=sel.closest('tr');
+  const hSel = tr?.querySelector('select.box-h') || tr?.querySelector('select.cl-n');
+  if(hSel){
+    const isZeroTop = /ZERO\s*IN\s*TOP|ZERO\s*TOP/i.test(v);
+    const cur = hSel.value;
+    if(isZeroTop){
+      hSel.innerHTML = opts(REFS.ZeroTopHeights, false);
+    } else {
+      // стойки, врезные, ZERO, ZERO IN, UNIO — единые высоты 2170/2400/2700/3000
+      hSel.innerHTML = opts(REFS.BoxHeights, false);
+    }
+    if([...hSel.options].some(o=>o.value===cur)) hSel.value=cur;
+  }
+  calcAll();
+  updateRecHeights();
+}
+
+function addBoxNs(){
+  cnt.boxNs++; const n=cnt.boxNs;
+  const tr=document.createElement('tr'); tr.className='r-man';
+  tr.innerHTML=`
+    <td>${n}</td><td><input class="cl" type="text" placeholder="Тип / описание"></td>
+    <td><input class="cl cl-n" type="number" placeholder="H"></td>
+    <td><input class="cl" type="text" placeholder="Цвет"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
+  document.querySelector('#t-box-ns tbody').appendChild(tr); calcAll();
+}
+
+function addNal(){
+  cnt.nal++; const n=cnt.nal;
+  const tr=document.createElement('tr'); tr.className='r-auto';
+  tr.innerHTML=`
+    <td>${n}</td>
+    <td><select class="cl">${nalOpts()}</select></td>
+    <td><select class="cl cl-n">${opts(REFS.NalHeights)}</select></td>
+    <td><select class="cl">${opts(REFS.Colors)}</select></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
+  document.querySelector('#t-nal tbody').appendChild(tr); calcAll();
+}
+
+function addNalNs(){
+  cnt.nalNs++; const n=cnt.nalNs;
+  const tr=document.createElement('tr'); tr.className='r-man';
+  tr.innerHTML=`
+    <td>${n}</td><td><input class="cl" type="text" placeholder="Тип"></td>
+    <td><input class="cl cl-n" type="number" placeholder="H"></td>
+    <td><input class="cl" type="text" placeholder="Цвет"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
+  document.querySelector('#t-nal-ns tbody').appendChild(tr); calcAll();
+}
+
+function addDob(){
+  cnt.dob++; const n=cnt.dob;
+  const tr=document.createElement('tr'); tr.className='r-auto';
+  tr.innerHTML=`
+    <td>${n}</td>
+    <td><select class="cl">${opts(REFS.DobType)}</select></td>
+    <td><select class="cl cl-n">${opts(REFS.DobW)}</select></td>
+    <td><select class="cl cl-n">${opts(REFS.BoxHeights)}</select></td>
+    <td><select class="cl">${opts(REFS.Colors)}</select></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
+  document.querySelector('#t-dob tbody').appendChild(tr); calcAll();
+}
+
+function addDobNs(){
+  cnt.dobNs++; const n=cnt.dobNs;
+  const tr=document.createElement('tr'); tr.className='r-man';
+  tr.innerHTML=`
+    <td>${n}</td><td><input class="cl" type="text" placeholder="Тип"></td>
+    <td><input class="cl cl-n" type="number" placeholder="W"></td>
+    <td><input class="cl cl-n" type="number" placeholder="H"></td>
+    <td><input class="cl" type="text" placeholder="Цвет"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
+  document.querySelector('#t-dob-ns tbody').appendChild(tr); calcAll();
+}
+
+function addHw(){
+  cnt.hw++; const n=cnt.hw;
+  const tr=document.createElement('tr');
+  tr.innerHTML=`
+    <td>${n}</td>
+    <td><select class="cl">${opts(REFS.Hardware.concat(['Другое...']))}</select></td>
+    <td><select class="cl">${opts(REFS.HWColor)}</select></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="50" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
+  document.querySelector('#t-hw tbody').appendChild(tr); calcAll();
+}
+
+function addDec(){
+  cnt.dec++; const n=cnt.dec;
+  const tr=document.createElement('tr'); tr.className='r-auto';
+  tr.innerHTML=`
+    <td>${n}</td>
+    <td><select class="cl">${opts(REFS.DecorType)}</select></td>
+    <td><select class="cl">${opts(REFS.DecorName)}</select></td>
+    <td><input class="cl" type="text" placeholder="Размер" style="width:70px"></td>
+    <td><select class="cl">${opts(REFS.Colors)}</select></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="50" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
+  document.querySelector('#t-dec tbody').appendChild(tr); calcAll();
+}
+
+function addDecNs(){
+  cnt.decNs++; const n=cnt.decNs;
+  const tr=document.createElement('tr'); tr.className='r-man';
+  tr.innerHTML=`
+    <td>${n}</td><td><input class="cl" type="text" placeholder="Тип / наименование"></td>
+    <td><input class="cl" type="text" placeholder="Размер" style="width:70px"></td>
+    <td><input class="cl" type="text" placeholder="Цвет"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="50" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
+  document.querySelector('#t-dec-ns tbody').appendChild(tr); calcAll();
+}
+
+function addSys(){
+  cnt.sys++; const n=cnt.sys;
+  const tr=document.createElement('tr');
+  tr.innerHTML=`
+    <td>${n}</td>
+    <td><select class="cl">${sysOpts()}</select></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
+  document.querySelector('#t-sys tbody').appendChild(tr); calcAll();
+}
+
+function addMd(){
+  cnt.md++; const n=cnt.md;
+  const tr=document.createElement('tr');
+  tr.innerHTML=`
+    <td>${n}</td>
+    <td><input class="cl" type="text" placeholder="Коллекция / Модель"></td>
+    <td><input class="cl cl-n" type="number" placeholder="шир"></td>
+    <td><input class="cl cl-n" type="number" placeholder="выс"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
+  document.querySelector('#t-md tbody').appendChild(tr); calcAll();
+}
+
+function addPan(){
+  cnt.pan++; const n=cnt.pan;
+  const tr=document.createElement('tr');
+  tr.innerHTML=`
+    <td>${n}</td>
+    <td><input class="cl" type="text" placeholder="Модель"></td>
+    <td><input class="cl" type="text" placeholder="Цвет"></td>
+    <td><input class="cl cl-n h-p" type="number" placeholder="H" onchange="calcPan(this)"></td>
+    <td><input class="cl cl-n w-p" type="number" placeholder="W" onchange="calcPan(this)"></td>
+    <td class="area">0</td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="50" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
+  document.querySelector('#t-pan tbody').appendChild(tr); calcAll();
+}
+
+function calcPan(el){
+  const tr=el.closest('tr');
+  const h=parseFloat(tr.querySelector('.h-p').value)||0;
+  const w=parseFloat(tr.querySelector('.w-p').value)||0;
+  let a=(h*w)/1e6; if(a>0 && a<0.5) a=0.5;
+  tr.querySelector('.area').textContent=a.toFixed(2);
+  if(h>2750){const m=tr.querySelector('.markup'); if(m && !parseFloat(m.value)) m.value=20;}
+  calcAll();
+}
+
+
+/* ========== FULL MARKUP ENGINE (from Excel formulas) ========== */
+/* moved to REFS */ const _Q = {
+  "SEGMENTI":1,"DIAMANTE":1,"STILISTA":0,"PUNTO":1,"KU-KU":1,"LINEA":1,"MODULA":1,"STRATO":1,
+  "VISTA":0,"PLANA":1,"TESLA":0,"SOLO":1,"LIBERTY":0,"VERONA":0,"SIENA":1,"TOSCANA":1,
+  "STATUS":1,"DINASTIA":1,"ETERNA":0,"SPAZIO":0,
+  "NEBULA":1,"ATLAS":1,"MIRAX":1,"ORION":1,"NORMA":1,"VEGA":0,"VIRGO":1,"NAVA":1,
+  "UNICA":1,"PANGEA":0,"SELENA":0,"ASTORIA":1,"CARINA":1
+};
+
+function calcMarkup(tr) {
+  // Returns {pct: number, text: string, alMult: number}
+  const coll = (tr.querySelector('.coll-sel')?.value || '').trim();
+  const w = parseInt(tr.querySelector('.w-sel')?.value) || 0;
+  const h = parseInt(tr.querySelector('.h-sel')?.value) || 0;
+  const glass = (tr.querySelector('.glass-sel')?.value || tr.querySelector('.glass-inp')?.value || '').toLowerCase();
+  const open = (tr.querySelector('.open-sel')?.value || '');
+  const insert = (tr.querySelector('.insert-sel')?.value || '');
+  const al = (tr.querySelector('.al-sel')?.value || '');
+  const color = (tr.querySelector('.color-sel')?.value || '');
+  const ral = (tr.querySelector('.ral-inp')?.value || '');
+  const isOK = brand() === 'OK';
+  let pct = 0;
+  const parts = [];
+
+  if (!coll && !w && !h) return {pct:0, text:'', alMult:1};
+
+  // --- WIDTH (из прайсов PP/OK 01.11.2026) ---
+  // База: 400/600/700/800. Наценки:
+  if (w === 900) { pct += 10; parts.push('+10% w'); }
+  else if ([450,500,550,650,750,850,950,1000].includes(w)) { pct += 20; parts.push('+20% w'); }
+
+  // --- HEIGHT (из прайсов PP/OK 01.11.2026) ---
+  // H 190/195/205/215/240 → +30%
+  // H 220/230 → +20%
+  // H 225/235 → +40%
+  // H 245/250/260/270 → +50%
+  // H 255/265/(275 PP) → +70%
+  // H 280/290 → +80% (PP)
+  // H 285/295 → +100% (PP)
+  if ([1900,1950,2050,2150,2400].includes(h)) { pct += 30; parts.push('+30% h'); }
+  else if ([2200,2300].includes(h)) { pct += 20; parts.push('+20% h'); }
+  else if ([2250,2350].includes(h)) { pct += 40; parts.push('+40% h'); }
+  else if ([2450,2500,2600,2700].includes(h)) { pct += 50; parts.push('+50% h'); }
+  else if ([2550,2650,2750].includes(h)) { pct += 70; parts.push('+70% h'); }
+  else if ([2800,2900].includes(h)) { pct += 80; parts.push('+80% h'); }
+  else if ([2850,2950].includes(h)) { pct += 100; parts.push('+100% h'); }
+  else if (h === 3000) { pct += 100; parts.push('+100% h'); }
+
+  // --- QUARTER / REVERSE (PP +10%, OK +30%) ---
+  const isReverse = /обратн/i.test(open);
+  const isQuarter = /четверт/i.test(open + ' ' + insert) || /H \(четверть\)/i.test(insert);
+  const collQ = (REFS.QUARTER_OK||{})[coll] === 1;
+  if ((isReverse || isQuarter) && (collQ !== 0 || isReverse)) {
+    // если коллекция явно без четверти (0) и не reverse-open в списке — не начисляем
+    if (collQ === 0 && !isReverse) {
+      /* skip */
+    } else {
+      const q = isOK ? 30 : 10;
+      pct += q;
+      parts.push(isOK ? '+30% q' : '+10% q');
+    }
+  }
+
+  // --- 59mm (PP: врезка D / толщина 59) ---
+  if (/59/i.test(insert) || /^D\b/i.test(insert) || /D \(Segmenti\)/i.test(insert) || /B \(Plana\)/i.test(insert)) {
+    pct += 20; parts.push('+20% 59мм');
+  }
+
+  // --- Twice (PP) ---
+  if (/Twice/i.test(open)) { pct += 30; parts.push('+30% Twice'); }
+
+  // --- GLASS (по прайсам) ---
+  // OK: Clear/Clear Tem = база; Satinato/Bronzo/Fume/… = +5%
+  // PP STILISTA и др.: Fume/Bronzo +5%, Satinato +5%/+10%, Fume/Bronzo Satinato +10%, Specchio +20%
+  if (/fume\s*satinato/i.test(glass) || /bronzo\s*satinato/i.test(glass)) {
+    pct += isOK ? 5 : 10; parts.push(isOK ? '+5% glass' : '+10% glass');
+  } else if (/facet\s*satinato/i.test(glass)) {
+    pct += 15; parts.push('+15% glass');
+  } else if (/facet\s*transparente/i.test(glass)) {
+    pct += 10; parts.push('+10% glass');
+  } else if (/specchio/i.test(glass)) {
+    pct += 20; parts.push('+20% glass');
+  } else if (/fume/i.test(glass) && !/satinato/i.test(glass)) {
+    pct += 5; parts.push('+5% glass');
+  } else if ((/bronzo/i.test(glass) || /бронз/i.test(glass)) && !/satinato/i.test(glass)) {
+    pct += 5; parts.push('+5% glass');
+  } else if (/satinato/i.test(glass) && !/fume/i.test(glass) && !/bronzo/i.test(glass) && !/facet/i.test(glass)) {
+    // OK: +5%, PP: часто +5% (Stilista) или +10% в старых формулах — берём +5% как в актуальном прайсе OK и Stilista
+    pct += 5; parts.push('+5% glass');
+  }
+  if (/зеркал/i.test(glass) && /фацет/i.test(glass)) { pct += 30; parts.push('+30% зерк.фацет'); }
+  else if (/зеркал/i.test(glass) && !/specchio/i.test(glass)) { pct += 20; parts.push('+20% зеркало'); }
+
+  // --- RAL / NCS (PP +20%, OK +30%) ---
+  const isRAL = /^(RAL|RAL\/NCS)/i.test(color) || /^RAL/i.test(ral) || color.toUpperCase() === 'RAL' || color.toUpperCase() === 'RAL/NCS' || ral.toUpperCase() === 'RAL';
+  if (isRAL) {
+    const r = isOK ? 30 : 20;
+    pct += r;
+    parts.push(isOK ? '+30% RAL' : '+20% RAL');
+  }
+
+  // --- AL multiplier (кромка) ---
+  let alMult = 1;
+  if (/^RAL/i.test(al) || al.toUpperCase() === 'RAL') { alMult = 2; parts.push('| кромка +100% RAL'); }
+  else if (/порошок/i.test(al)) { alMult = 1.4; parts.push('| кромка +40% порошок'); }
+
+  // Hide — без % (система отдельной строкой)
+  if (/Hide/i.test(open)) parts.push('+Hide');
+
+  return { pct, text: parts.join(' '), alMult };
+}
+
+/* ========== CALCULATE ========== */
+function calcAll(){
+  const d=disc();
+  const S={pol:0,polNs:0,box:0,boxNs:0,nal:0,nalNs:0,dob:0,dobNs:0,hw:0,dec:0,decNs:0,sys:0,md:0,pan:0};
+
+  // Polotna AUTO — full Excel markup formulas
+  document.querySelectorAll('#t-pol tbody tr').forEach(tr=>{
+    const q=parseFloat(tr.querySelector('.qty')?.value)||0;
+    const p=parseFloat(tr.querySelector('.price')?.value)||0;
+    const alPrice=parseFloat(tr.querySelector('.price-al')?.value)||0;
+    const mk = calcMarkup(tr);
+    // Show composition & auto %
+    const compCell = tr.querySelector('.markup-comp');
+    const pctCell = tr.querySelector('.markup');
+    if(compCell) compCell.textContent = mk.text;
+    if(pctCell) { pctCell.value = mk.pct; pctCell.readOnly = true; pctCell.title = 'Автоматический расчёт из Excel-формул'; }
+    const priceWith = p ? Math.round(p * (1 + mk.pct/100) * (1-d)) : 0;
+    const alWith = alPrice ? Math.round(alPrice * mk.alMult * (1-d)) : 0;
+    const sum = (priceWith + alWith) * q;
+    tr.querySelector('.sum').textContent=money(sum); S.pol+=sum;
+  });
+  // Polotna NS
+  document.querySelectorAll('#t-pol-ns tbody tr').forEach(tr=>{
+    const q=parseFloat(tr.querySelector('.qty')?.value)||0;
+    const p=parseFloat(tr.querySelector('.price')?.value)||0;
+    const m=(parseFloat(tr.querySelector('.markup')?.value)||0)/100;
+    const sum=p*(1+m)*q*(1-d);
+    tr.querySelector('.sum').textContent=money(sum); S.polNs+=sum;
+  });
+  // Generic sections
+  const gens=[
+    ['#t-box','box'],['#t-box-ns','boxNs'],['#t-nal','nal'],['#t-nal-ns','nalNs'],
+    ['#t-dob','dob'],['#t-dob-ns','dobNs'],['#t-hw','hw'],['#t-dec','dec'],
+    ['#t-dec-ns','decNs'],['#t-sys','sys']
+  ];
+  gens.forEach(([sel,key])=>{
+    document.querySelectorAll(sel+' tbody tr').forEach(tr=>{
+      const q=parseFloat(tr.querySelector('.qty')?.value)||0;
+      const p=parseFloat(tr.querySelector('.price')?.value)||0;
+      const m=(parseFloat(tr.querySelector('.markup')?.value)||0)/100;
+      const sum=p*(1+m)*q*(1-d);
+      tr.querySelector('.sum').textContent=money(sum); S[key]+=sum;
+    });
+  });
+  // MD -15%
+  document.querySelectorAll('#t-md tbody tr').forEach(tr=>{
+    const q=parseFloat(tr.querySelector('.qty')?.value)||0;
+    const p=parseFloat(tr.querySelector('.price')?.value)||0;
+    const sum=p*0.85*q*(1-d);
+    tr.querySelector('.sum').textContent=money(sum); S.md+=sum;
+  });
+  // Panels
+  document.querySelectorAll('#t-pan tbody tr').forEach(tr=>{
+    const q=parseFloat(tr.querySelector('.qty')?.value)||0;
+    const p=parseFloat(tr.querySelector('.price')?.value)||0;
+    const a=parseFloat(tr.querySelector('.area')?.textContent)||0;
+    const m=(parseFloat(tr.querySelector('.markup')?.value)||0)/100;
+    const sum=a*p*(1+m)*q*(1-d);
+    tr.querySelector('.sum').textContent=money(sum); S.pan+=sum;
+  });
+
+  document.getElementById('s-pol-sum').textContent=money(S.pol+S.polNs);
+  document.getElementById('s-md-sum').textContent=money(S.md);
+  document.getElementById('s-box-sum').textContent=money(S.box+S.boxNs);
+  document.getElementById('s-nal-sum').textContent=money(S.nal+S.nalNs);
+  document.getElementById('s-dob-sum').textContent=money(S.dob+S.dobNs);
+  document.getElementById('s-hw-sum').textContent=money(S.hw);
+  document.getElementById('s-dec-sum').textContent=money(S.dec+S.decNs);
+  document.getElementById('s-sys-sum').textContent=money(S.sys);
+  document.getElementById('s-pan-sum').textContent=money(S.pan);
+  const total=Object.values(S).reduce((a,b)=>a+b,0);
+  document.getElementById('s-total').textContent=money(total);
+}
+
+/* ========== INIT ========== */
+document.getElementById('orderDate').valueAsDate=new Date();
+document.querySelectorAll('#brand-switch button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.getElementById('brand').value = btn.dataset.brand;
+    onBrand();
+  });
+});
+
+addPol(); addBox(); addNal(); addDob();
+</script>
+</body>
+</html>
