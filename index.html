@@ -3,21 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Бланк заказа 2026 — Perfecto Porte / Океан (v95 hybrid)</title>
+<title>Бланк заказа 2026 — Perfecto Porte / Океан (v110)</title>
 <style>
-
-:root {
-  --pp:#1a365d; --pp2:#2b4c7e; --ok:#0d7377; --ok2:#14919b;
-  --green:#276749; --green-bg:#f0fff4; --beige:#975a16; --beige-bg:#fffff0;
-  --peach:#c05621; --yellow:#d69e2e; --blue:#2b6cb0; --orange:#c05621;
-  --gray:#4a5568; --border:#e8e5de; --bg:#f4f2ed; --card:#fff; --text:#25241f;
-  --muted:#77766f; --danger:#c53030; --radius:10px;
-  --shadow:0 2px 8px #25241f08;
-  --accent:#9b6848;
-}
+:root{--pp:#1a365d;--ok:#0d7377;--green-bg:#f0fff4;--beige-bg:#fffff0;--border:#e8e5de;--bg:#f4f2ed;--card:#fff;--text:#25241f;--muted:#77766f;--danger:#c53030;--radius:10px;--shadow:0 2px 8px #25241f08;--accent:#9b6848;--print-border:#999;--print-head:#e8e8e8;--print-row:#f5f5f5}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;font-size:13px;font-synthesis:none}
-.topbar{height:56px;padding:0 max(20px,calc((100vw - 1480px)/2));display:flex;align-items:center;gap:18px;background:#fff;border-bottom:1px solid var(--border);color:var(--muted);font-size:13px;position:sticky;top:0;z-index:50}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;font-size:13px}
+.topbar{height:56px;padding:0 max(20px,calc((100vw - 1480px)/2));display:flex;align-items:center;gap:18px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;flex-wrap:wrap}
 .brand{font-weight:700;color:#292821;font-size:15px;margin-right:auto}
 .brand-switch{display:flex;gap:4px;background:#f4f2ed;padding:4px;border-radius:8px}
 .brand-switch button{border:0;background:transparent;padding:6px 14px;border-radius:6px;font:inherit;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
@@ -27,7 +18,34 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,san
 .btn-print:hover{background:#f8f7f4}
 .btn-recalc{background:var(--accent);color:#fff;border-color:var(--accent)}
 .btn-recalc:hover{background:#87583d}
-.layout{max-width:1480px;margin:20px auto;padding:0 20px 40px;display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.btn-sec{background:#fff;border:1px solid var(--border);color:#5b574f;padding:6px 10px;border-radius:6px;font-weight:600;cursor:pointer;font-size:.75rem}
+.btn-sec:hover{background:#f8f7f4}
+.btn-primary{background:var(--pp);color:#fff;border-color:var(--pp)}
+.btn-primary:hover{background:#15304f}
+body.ocean .btn-primary{background:var(--ok)}
+.btn-danger{background:#fff;border-color:#f5c2c2;color:var(--danger)}
+.btn-danger:hover{background:#fff5f5}
+.topbar-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.progress-bar{height:4px;background:#e8e5de;border-radius:2px;margin:8px 0 0;overflow:hidden}
+.progress-bar > i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+body.ocean .progress-bar > i{background:var(--ok)}
+.kit-card{background:#f8f7f4;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:.8rem;line-height:1.45}
+.kit-card h3{font-size:.85rem;margin:0 0 6px;color:#5b574f}
+.kit-card .kit-body{color:#3d3b36}
+.toast{position:fixed;bottom:24px;right:24px;background:#292821;color:#fff;padding:12px 18px;border-radius:8px;font-size:.85rem;z-index:100;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.err{background:var(--danger)}
+.modal-bg{position:fixed;inset:0;background:#0006;z-index:90;display:none;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:12px;padding:20px;max-width:420px;width:90%;box-shadow:0 12px 40px #0003}
+.modal h3{margin:0 0 10px}
+.modal ul{margin:0 0 14px;padding-left:18px;font-size:.9rem}
+.modal .actions{display:flex;gap:8px;justify-content:flex-end}
+.compact .print-hide,.compact .cl-kit,.compact .cl-chk,.compact .cl-hin,.compact .markup-comp{display:none!important}
+.compact table{min-width:900px}
+.sec-count{font-size:.7rem;font-weight:600;color:var(--muted);margin-left:6px}
+.field-error{border-color:var(--danger)!important;box-shadow:0 0 0 2px #c5303020!important}
+.layout{max-width:1480px;margin:20px auto;padding:0 20px 40px;display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
 .main-col{min-width:0}
 .side-col{position:sticky;top:72px}
 .header-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
@@ -54,18 +72,17 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,san
 .tog{font-size:1.05rem;color:var(--muted);transition:transform .2s}
 .sec.col .tog{transform:rotate(-90deg)}.sec.col .sec-b{display:none}
 .sec-b{padding:10px 12px 14px}
-.tbl-w{overflow-x:auto;margin:0 -2px}
-table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:1100px}
-th{background:#f4f2ed;padding:7px 5px;text-align:left;font-weight:600;color:#67665f;border-bottom:2px solid var(--border);white-space:nowrap;position:sticky;top:0;z-index:1}
-td{padding:4px 3px;border-bottom:1px solid #efede8;vertical-align:middle}
+.tbl-w{overflow-x:auto;margin:0 -2px;padding-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:1200px}
+th{background:#f4f2ed;padding:8px 6px;text-align:left;font-weight:600;color:#67665f;border-bottom:2px solid var(--border);white-space:nowrap;position:sticky;top:0;z-index:1}
+td{padding:6px 5px;border-bottom:1px solid #efede8;vertical-align:middle}
 tr:hover td{background:#faf9f7}
 .r-auto{background:var(--green-bg)}.r-auto:hover td{background:#c6f6d5!important}
 .r-man{background:var(--beige-bg)}.r-man:hover td{background:#fefcbf!important}
-input.cl,select.cl{width:100%;padding:5px 6px;border:1px solid #e1ded7;border-radius:4px;font-size:.8rem;background:#fff;font:inherit}
+input.cl,select.cl{width:100%;min-width:90px;padding:6px 8px;border:1px solid #e1ded7;border-radius:4px;font-size:.82rem;background:#fff;font:inherit}
 input.cl:focus,select.cl:focus{outline:none;border-color:var(--accent)}
-.cl-n{width:62px;text-align:right}.cl-p{width:78px;text-align:right}
-.cl-s{font-weight:700;color:var(--orange);text-align:right;min-width:80px;white-space:nowrap}
-.cl-chk{font-size:.72rem;color:var(--danger);max-width:130px;line-height:1.2}
+.cl-n{min-width:70px;text-align:right}.cl-p{min-width:90px;text-align:right}
+.cl-s{font-weight:700;color:var(--orange);text-align:right;min-width:90px;white-space:nowrap}
 .cl-kit{font-size:.72rem;color:#2b6cb0;max-width:120px}
 .cl-hin{font-size:.75rem;color:var(--gray);text-align:center}
 .add-r{margin-top:8px;display:flex;gap:8px}
@@ -90,80 +107,162 @@ body.ocean .totals-lines .total-row strong{color:var(--ok)}
 .manual ol{padding-left:18px;margin-bottom:6px}.manual li{margin-bottom:2px}
 .tip{background:#fff;border-left:3px solid var(--accent);padding:6px 10px;margin-top:6px;border-radius:0 4px 4px 0}
 .disclaimer{color:#929087;font-size:10px;line-height:1.5;margin-top:14px}
+.img-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end;margin-bottom:12px}
+.img-controls .field{min-width:0}
+.img-controls .field input{width:100%}
+.img-controls .btn-a{grid-column:1/-1;justify-self:start;margin-top:4px}
+.img-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.img-item{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#f8f7f4;position:relative}
+.img-item img{display:block;width:100%;height:140px;object-fit:cover;background:#fff}
+.img-item .img-desc{padding:6px 8px;font-size:.75rem;color:#4e4c46;line-height:1.35;min-height:36px;word-break:break-word}
+.img-item .img-remove{position:absolute;top:4px;right:4px;background:#fff;border:1px solid var(--border);border-radius:4px;color:var(--danger);cursor:pointer;font-size:.85rem;padding:1px 6px}
+.img-item .img-remove:hover{background:#fff5f5}
+.img-item .img-src{padding:0 8px 6px;font-size:.65rem;color:#929087;word-break:break-all}
+
+/* Полотно — раскладка B: основная линия + свёрнутые опции */
+.pol-list{display:flex;flex-direction:column;gap:10px}
+.pol-card{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.pol-card.r-auto{background:var(--green-bg);border-color:#c6f6d5}
+.pol-main{display:grid;grid-template-columns:32px 1.1fr 0.9fr 1fr 1.1fr 70px 70px 56px 90px 90px 28px;gap:6px;align-items:end;padding:10px 10px 8px;font-size:.8rem}
+.pol-main label{font-size:.62rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;display:block;margin-bottom:2px}
+.pol-main .cl,.pol-main select.cl,.pol-main input.cl{width:100%;min-width:0;padding:6px 7px;font-size:.8rem}
+.pol-main .n-cell{font-weight:700;color:var(--muted);padding-top:18px;text-align:center}
+.pol-main .sum{font-weight:700;color:var(--accent);padding-top:18px;white-space:nowrap;font-size:.9rem}
+.pol-opts{display:none;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;padding:8px 10px 12px;background:#faf9f7;border-top:1px dashed var(--border)}
+.pol-card.open .pol-opts{display:grid}
+.pol-opts label{font-size:.62rem;font-weight:600;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:2px}
+.pol-opts .cl{width:100%;min-width:0;padding:6px 7px;font-size:.8rem}
+.pol-foot{display:flex;flex-wrap:wrap;gap:8px 14px;padding:6px 10px 8px;font-size:.72rem;color:var(--muted);border-top:1px solid #efede8;align-items:center}
+.pol-foot .markup-comp{color:#744210;max-width:none}
+.pol-foot .cl-chk{color:var(--danger)}
+.btn-opts{background:transparent;border:1px dashed #c9a38a;color:var(--accent);padding:4px 10px;border-radius:4px;font-size:.72rem;font-weight:600;cursor:pointer}
+.btn-opts:hover{background:#f4eee8}
+@media(max-width:1100px){
+  .pol-main{grid-template-columns:32px 1fr 1fr 1fr;}
+  .pol-main .hide-m{display:none}
+}
+@media print{
+  .pol-opts{display:grid!important;border:none;padding:4px 0}
+  .btn-opts,.pol-card .btn-x{display:none!important}
+  .pol-card{break-inside:avoid;border:1px solid #ccc;margin-bottom:6px}
+}
+
 @page{size:A4 landscape;margin:8mm}
 @media print{
   body{padding:0;background:#fff;font-size:9px;max-width:none;width:100%}
-  .topbar,.btn-a,.btn-x,.manual,.tog,.add-r,.legend,.rec-h,.side-col,.btn-print,.btn-recalc,.brand-switch{display:none!important}
+  .topbar,.btn-a,.btn-x,.manual,.tog,.add-r,.legend,.rec-h,.side-col,.btn-print,.btn-recalc,.brand-switch,.btn-sec,.btn-primary,.btn-danger,.toast,.modal-bg,.kit-card,.progress-bar,.img-controls,.img-remove{display:none!important}
   .layout{display:block;margin:0;padding:0;max-width:none}
-  .header-card{padding:8px 12px;margin-bottom:6px;box-shadow:none;border:1px solid #ccc}
-  .header-card h1{font-size:1rem}
-  .sec{box-shadow:none;border:1px solid #bbb;break-inside:avoid;margin-bottom:6px}
-  .sec-h{padding:5px 8px;background:#f0f0f0}
-  .sec-h h2{font-size:.8rem}
+  .header-card{padding:6px 10px;margin-bottom:4px;box-shadow:none;border:1px solid var(--print-border);background:#fbfbfb}
+  .header-card h1{font-size:1rem;color:#1a1a1a}
+  .header-card .ver{font-size:.7rem;color:#555}
+  .sec{box-shadow:none;border:1px solid var(--print-border);break-inside:avoid;margin-bottom:5px;background:#fff}
+  .sec-h{padding:4px 8px;background:var(--print-head);border-bottom:1px solid var(--print-border)}
+  .sec-h h2{font-size:.78rem;color:#1a1a1a}
   .sec-b{display:block!important;padding:4px 6px}.sec.col .sec-b{display:block!important}
-  .top{box-shadow:none;border:1px solid #ccc;padding:8px;margin-bottom:6px;gap:6px}
-  .field label{font-size:.6rem}
-  .field input,.field select{padding:3px 5px;font-size:.75rem}
-  table{min-width:0!important;width:100%!important;font-size:.58rem;table-layout:fixed}
-  th,td{padding:2px 1px!important;word-wrap:break-word;overflow:hidden;text-overflow:ellipsis}
-  th{font-size:.55rem;white-space:normal;line-height:1.15}
-  input.cl,select.cl{padding:1px 2px;font-size:.58rem;border:1px solid #ccc}
-  .cl-n{width:36px!important}.cl-p{width:48px!important}
-  .cl-s{min-width:0;font-size:.6rem}
-  .cl-chk,.cl-kit,.cl-hin{max-width:none;font-size:.52rem}
+  .top{box-shadow:none;border:1px solid var(--print-border);padding:6px;margin-bottom:4px;gap:6px;background:#fafafa}
+  .field label{font-size:.6rem;color:#444}
+  .field input,.field select,.field textarea{padding:2px 4px;font-size:.72rem;border:1px solid #bbb;background:#fff;color:#111}
+  table{min-width:0!important;width:100%!important;font-size:.64rem;table-layout:auto}
+  th{background:var(--print-head)!important;color:#1a1a1a!important;font-size:.58rem;padding:3px 2px!important;border-bottom:1px solid var(--print-border);white-space:normal!important;line-height:1.15;word-break:break-word}
+  td{padding:3px 2px!important;border-bottom:1px solid #ccc!important;white-space:normal!important;word-break:break-word;color:#111;font-size:.62rem}
+  tr:nth-child(even) td{background:var(--print-row)!important}
+  tr:hover td{background:inherit!important}
+  input.cl,select.cl{padding:1px 3px;font-size:.62rem;border:1px solid #bbb;background:#fff;color:#111;min-width:50px}
+  .cl-n{min-width:44px!important}.cl-p{min-width:56px!important}
+  .cl-s{min-width:0;font-size:.66rem;color:#7a3b00;font-weight:700}
+  .cl-kit,.cl-hin{max-width:none;font-size:.56rem}
   .print-hide{display:none!important}
   .sec.col{display:none!important}
+  .tbl-w{overflow:visible!important;padding-bottom:0!important}
+  .r-auto td{background:#f7fff9!important}
+  .r-man td{background:#fffef5!important}
+  .img-list{grid-template-columns:repeat(2,1fr);gap:8px}
+  .img-item{border:1px solid var(--print-border);background:#fafafa;break-inside:avoid}
+  .img-item img{height:110px;object-fit:contain;background:#fff}
+  .img-item .img-desc{font-size:.65rem;padding:3px 5px;color:#111;min-height:auto}
+  .img-item .img-src{font-size:.55rem;padding:0 5px 3px;color:#555}
+  .quote, .quote-title, .totals-lines, .totals-lines .row{display:none!important}
+  .disclaimer{display:none!important}
+  .sec-h .badge{display:inline-block!important;font-size:.55rem;padding:1px 5px;background:#eee!important;color:#333!important}
+  .side-sel.field-error{border-color:#c53030!important;background:#fff5f5!important}
 }
-@media(max-width:1100px){
-  .layout{grid-template-columns:1fr}
-  .side-col{position:static}
-}
-@media(max-width:900px){body{padding:0}table{font-size:.75rem}.top{grid-template-columns:1fr 1fr}.topbar{padding:0 12px}}
+@media(max-width:1100px){.layout{grid-template-columns:1fr}.side-col{position:static}}
+@media(max-width:900px){table{font-size:.75rem}.top{grid-template-columns:1fr 1fr}.topbar{padding:0 12px}.img-controls{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body class="compact">
 
 <header class="topbar">
-  <span class="brand">Бланк заказа 2026</span>
+  <span class="brand">Бланк заказа 2026 <small style="font-weight:500;color:var(--muted)">v110</small></span>
   <div class="brand-switch" id="brand-switch">
-    <button type="button" data-brand="PP" class="active" id="btn-pp">Perfecto Porte</button>
-    <button type="button" data-brand="OK" id="btn-ok">Океан</button>
+    <button type="button" data-brand="PP" class="active">Perfecto Porte</button>
+    <button type="button" data-brand="OK">Океан</button>
   </div>
-  <button class="btn btn-print" onclick="window.print()">🖨 Печать</button>
-  <button class="btn btn-recalc" onclick="calcAll()">↻ Пересчитать</button>
+  <div class="topbar-actions">
+    <button class="btn btn-sec" onclick="applyRecommendedKit()" title="Заполнить короб/наличник/добор по 1-му полотну">✦ Комплект</button>
+    <button class="btn btn-sec" onclick="toggleCompact()" title="Скрыть служебные колонки" id="btnCompact">☰ Обычный</button>
+    <button class="btn btn-sec" onclick="saveToStorage()" title="Ctrl+S">💾 Сохранить</button>
+    <button class="btn btn-sec" onclick="document.getElementById('priceFile').click()" title="Загрузить prices.json">📂 Прайс</button>
+    <input type="file" id="priceFile" accept=".json,application/json" hidden onchange="handlePriceFile(this)">
+    <span id="priceVersionLabel" style="font-size:.7rem;color:var(--muted);margin-left:4px">01.11.2026</span>
+    <button class="btn btn-sec" onclick="loadFromStorage()">↩ Загрузить</button>
+    <button class="btn btn-print" onclick="printWithValidation()" title="Ctrl+P">🖨 Печать</button>
+    <button class="btn btn-recalc" onclick="recalculateAll()">↻ Пересчитать</button>
+    <select class="cl" id="fileMenu" style="min-width:170px;padding:6px 10px;font-size:.75rem;font-weight:600" onchange="onFileMenu(this.value)">
+      <option value="">📁 Экспорт…</option>
+      <option value="saveTpl">Сохранить как шаблон</option>
+      <option value="loadTpl">Загрузить шаблон</option>
+      <option value="json">Экспорт JSON</option>
+      <option value="csv">Экспорт CSV</option>
+      <option value="clear">Очистить бланк</option>
+      <option value="resetPrice">Сбросить прайс</option>
+    </select>
+  </div>
 </header>
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3 id="modalTitle">Внимание</h3>
+    <ul id="modalList"></ul>
+    <div class="actions">
+      <button class="btn btn-sec" onclick="closeModal()">Отмена</button>
+      <button class="btn btn-primary" id="modalOk">Продолжить</button>
+    </div>
+  </div>
+</div>
 
 <div class="layout">
 <div class="main-col">
 
 <div class="header-card">
   <h1>Бланк заказа РР и ОКЕАН</h1>
-  <div class="ver">v95.2 · ZERO=врезной · ZERO TOP отдельно · UNIO верх/комплект · прайсы 01.11.2026 · инф.письма нояб.2026</div>
+  <div class="ver">v110 · карточка полотна · компакт · 
+    <span id="priceDateLabel">прайс: <b id="priceBrandDate">01.11.2026</b></span>
+    <span id="priceSourceLabel" style="color:var(--muted);font-size:.7rem">(встроенный)</span></div>
 </div>
 
 <div class="manual">
   <h3>📋 Мануал (кратко)</h3>
   <ol>
-    <li>Выберите <b>бренд</b> → автоматически обновятся коллекции и списки.</li>
-    <li>Полотна: Коллекция → Модель → размеры → цены. Смотрите «Проверку» и «Комплект».</li>
-    <li>Короб → затем Наличник → Добор. При ZERO — наличник и добор не ставятся.</li>
-    <li>Нестандарт — бежевые строки, размеры и наценку % вводите вручную.</li>
-    <li>Цены базы — в жёлтые поля. Суммы и скидка считаются автоматически.</li>
+    <li>Выберите <b>бренд</b> → обновятся коллекции, модели, покрытия, цвета.</li>
+    <li>Полотна: Коллекция → <b>Модель</b> → каскад сужает ширину, высоту, стекло, AL, открывание.</li>
+    <li><b>Сторона R/L</b> — обязательна для остеклённых, Hide 22/34, Twice (красная рамка, если пусто).</li>
+    <li>Нажмите <b>«✦ Комплект»</b> — подставит короб, высоты наличника/добора по 1-му полотну.</li>
+    <li>Меню <b>«Экспорт…»</b> — шаблоны, JSON, CSV, очистка.</li>
   </ol>
-  <div class="tip"><b>Важно:</b> Hide 22 — обязательно сторона R/L. Высота 1-го полотна влияет на рекомендуемые высоты погонажа.</div>
 </div>
 
 <div class="top">
-  <div class="field">
-    <label>Бренд</label>
+  <div class="field"><label>Бренд</label>
     <select class="brand-sel" id="brand" onchange="onBrand()">
       <option value="PP">PERFECTO PORTE</option>
       <option value="OK">Океан</option>
     </select>
   </div>
+  <div class="field"><label>№ заказа</label><input type="text" id="orderNo" placeholder="авто"></div>
   <div class="field"><label>Заказчик</label><input type="text" id="customer" placeholder="ФИО / компания"></div>
   <div class="field"><label>Дата</label><input type="date" id="orderDate"></div>
-  <div class="field"><label>Скидка % на весь бланк</label><input type="number" id="discount" value="0" min="0" max="100" onchange="calcAll()"></div>
+  <div class="field"><label>Скидка %</label><input type="number" id="discount" value="0" min="0" max="100" onchange="recalculateAll()"></div>
   <div class="field"><label>Статус</label><div class="status st-warn" id="stBadge">⚠ укажите высоту 1-го полотна</div></div>
 </div>
 
@@ -176,33 +275,27 @@ body.ocean .totals-lines .total-row strong{color:var(--ok)}
 </div>
 
 <div class="legend">
-  <div class="leg"><span class="dot d-auto"></span> АВТО (стандарт)</div>
-  <div class="leg"><span class="dot d-man"></span> Инд. нестандарт</div>
+  <div class="leg"><span class="dot d-auto"></span> АВТО</div>
+  <div class="leg"><span class="dot d-man"></span> Нестандарт</div>
   <div class="leg"><span class="dot d-price"></span> Цена базы</div>
-  <div class="leg"><span class="dot d-sum"></span> Сумма строки</div>
-  <div class="leg">Комплект / Проверка / Петли — служебные</div>
+  <div class="leg"><span class="dot d-sum"></span> Сумма</div>
 </div>
 
-<!-- 1. ПОЛОТНА АВТО -->
+<!-- 1. ПОЛОТНА — карточка -->
 <div class="sec" id="s-pol">
-  <div class="sec-h" onclick="tog(this)"><h2>1. Дверное полотно — АВТО <span class="badge b-auto">стандарт, наценки авто</span></h2><span class="tog">▼</span></div>
+  <div class="sec-h" onclick="tog(this)"><h2>1. Дверное полотно — АВТО <span class="badge b-auto">стандарт</span></h2><span class="tog">▼</span></div>
   <div class="sec-b">
-    <div class="tbl-w"><table id="t-pol"><thead><tr>
-      <th>N</th><th>Коллекция</th><th>Модель</th><th>Цвет</th><th>Ширина</th><th>Высота</th><th>Стекло</th><th>Открывание</th><th>Сторона</th><th>Кол-во</th>
-      <th>Врезка</th><th>AL-кромка</th><th>RAL</th><th>Наценка (состав)</th><th>Наценка %</th>
-      <th class="print-hide">Комплект</th><th class="print-hide">Проверка</th><th class="print-hide">Петли</th>
-      <th>Цена полотна</th><th>Цена AL</th><th>Сумма</th><th class="print-hide"></th>
-    </tr></thead><tbody></tbody></table></div>
+    <div class="pol-list" id="t-pol"></div>
     <div class="add-r"><button class="btn-a" onclick="addPol()">+ Добавить полотно</button></div>
   </div>
 </div>
 
 <!-- 1а. НЕСТАНДАРТ -->
 <div class="sec col" id="s-pol-ns">
-  <div class="sec-h" onclick="tog(this)"><h2>1а. Полотна — Индивидуальный нестандарт <span class="badge b-man">ручной ввод</span></h2><span class="tog">▼</span></div>
+  <div class="sec-h" onclick="tog(this)"><h2>1а. Полотна — Нестандарт <span class="badge b-man">ручной</span></h2><span class="tog">▼</span></div>
   <div class="sec-b">
     <div class="tbl-w"><table id="t-pol-ns"><thead><tr>
-      <th>N</th><th>Коллекция / Модель</th><th>Цвет</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
+      <th>N</th><th>Коллекция</th><th>Модель</th><th>Покрытие</th><th>Цвет</th><th>Ширина</th><th>Высота</th><th>Стекло</th><th>Открывание</th><th>Сторона *</th><th>Кол-во</th><th>Наценка %</th><th>Цена</th><th>Сумма</th><th></th>
     </tr></thead><tbody></tbody></table></div>
     <div class="add-r"><button class="btn-a" onclick="addPolNs()">+ Добавить нестандарт</button></div>
   </div>
@@ -213,18 +306,18 @@ body.ocean .totals-lines .total-row strong{color:var(--ok)}
   <div class="sec-h" onclick="tog(this)"><h2>2. Короб — АВТО <span class="badge b-auto">стандарт</span></h2><span class="tog">▼</span></div>
   <div class="sec-b">
     <div class="tbl-w"><table id="t-box"><thead><tr>
-      <th>N</th><th>Тип короба</th><th>Примечание</th><th>Высота</th><th>Цвет</th><th>RAL</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
+      <th>N</th><th>Тип короба</th><th>Примечание</th><th>Высота</th><th>Цвет</th><th>RAL</th><th>Кол-во</th><th>Наценка %</th><th>Цена</th><th>Сумма</th><th></th>
     </tr></thead><tbody></tbody></table></div>
     <div class="add-r"><button class="btn-a" onclick="addBox()">+ Добавить короб</button></div>
   </div>
 </div>
 
 <!-- 2а -->
-<div class="sec col" id="s-box-ns">
-  <div class="sec-h" onclick="tog(this)"><h2>2а. Короб — Индивидуальный нестандарт <span class="badge b-man">ручной</span></h2><span class="tog">▼</span></div>
+<div class="sec col">
+  <div class="sec-h" onclick="tog(this)"><h2>2а. Короб — Нестандарт <span class="badge b-man">ручной</span></h2><span class="tog">▼</span></div>
   <div class="sec-b">
     <div class="tbl-w"><table id="t-box-ns"><thead><tr>
-      <th>N</th><th>Тип / описание</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
+      <th>N</th><th>Тип / описание</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена</th><th>Сумма</th><th></th>
     </tr></thead><tbody></tbody></table></div>
     <div class="add-r"><button class="btn-a" onclick="addBoxNs()">+ Добавить</button></div>
   </div>
@@ -235,20 +328,9 @@ body.ocean .totals-lines .total-row strong{color:var(--ok)}
   <div class="sec-h" onclick="tog(this)"><h2>3. Наличник — АВТО <span class="badge b-auto">стандарт</span></h2><span class="tog">▼</span></div>
   <div class="sec-b">
     <div class="tbl-w"><table id="t-nal"><thead><tr>
-      <th>N</th><th>Тип (ширина)</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
+      <th>N</th><th>Тип</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена</th><th>Сумма</th><th></th>
     </tr></thead><tbody></tbody></table></div>
     <div class="add-r"><button class="btn-a" onclick="addNal()">+ Добавить наличник</button></div>
-  </div>
-</div>
-
-<!-- 3а -->
-<div class="sec col">
-  <div class="sec-h" onclick="tog(this)"><h2>3а. Наличник — Индивидуальный нестандарт <span class="badge b-man">ручной</span></h2><span class="tog">▼</span></div>
-  <div class="sec-b">
-    <div class="tbl-w"><table id="t-nal-ns"><thead><tr>
-      <th>N</th><th>Тип</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
-    </tr></thead><tbody></tbody></table></div>
-    <div class="add-r"><button class="btn-a" onclick="addNalNs()">+ Добавить</button></div>
   </div>
 </div>
 
@@ -257,26 +339,15 @@ body.ocean .totals-lines .total-row strong{color:var(--ok)}
   <div class="sec-h" onclick="tog(this)"><h2>4. Добор — АВТО <span class="badge b-auto">стандарт</span></h2><span class="tog">▼</span></div>
   <div class="sec-b">
     <div class="tbl-w"><table id="t-dob"><thead><tr>
-      <th>N</th><th>Тип</th><th>Ширина</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
+      <th>N</th><th>Тип</th><th>Ширина</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена</th><th>Сумма</th><th></th>
     </tr></thead><tbody></tbody></table></div>
     <div class="add-r"><button class="btn-a" onclick="addDob()">+ Добавить добор</button></div>
   </div>
 </div>
 
-<!-- 4а -->
-<div class="sec col">
-  <div class="sec-h" onclick="tog(this)"><h2>4а. Добор — Индивидуальный нестандарт <span class="badge b-man">ручной</span></h2><span class="tog">▼</span></div>
-  <div class="sec-b">
-    <div class="tbl-w"><table id="t-dob-ns"><thead><tr>
-      <th>N</th><th>Тип</th><th>Ширина</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена базы</th><th>Сумма</th><th></th>
-    </tr></thead><tbody></tbody></table></div>
-    <div class="add-r"><button class="btn-a" onclick="addDobNs()">+ Добавить</button></div>
-  </div>
-</div>
-
 <!-- 5. ФУРНИТУРА -->
 <div class="sec col">
-  <div class="sec-h" onclick="tog(this)"><h2>5. Фурнитура <span class="badge b-info">ручной ввод</span></h2><span class="tog">▼</span></div>
+  <div class="sec-h" onclick="tog(this)"><h2>5. Фурнитура <span class="badge b-info">ручной</span></h2><span class="tog">▼</span></div>
   <div class="sec-b">
     <div class="tbl-w"><table id="t-hw"><thead><tr>
       <th>N</th><th>Наименование</th><th>Цвет</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th>
@@ -287,7 +358,7 @@ body.ocean .totals-lines .total-row strong{color:var(--ok)}
 
 <!-- 6. ДЕКОР -->
 <div class="sec col">
-  <div class="sec-h" onclick="tog(this)"><h2>6. Декор — АВТО <span class="badge b-auto">стандарт</span></h2><span class="tog">▼</span></div>
+  <div class="sec-h" onclick="tog(this)"><h2>6. Декор <span class="badge b-auto">стандарт</span></h2><span class="tog">▼</span></div>
   <div class="sec-b">
     <div class="tbl-w"><table id="t-dec"><thead><tr>
       <th>N</th><th>Тип</th><th>Наименование</th><th>Размер</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена</th><th>Сумма</th><th></th>
@@ -296,20 +367,9 @@ body.ocean .totals-lines .total-row strong{color:var(--ok)}
   </div>
 </div>
 
-<!-- 6а -->
-<div class="sec col">
-  <div class="sec-h" onclick="tog(this)"><h2>6а. Декор — Индивидуальный нестандарт <span class="badge b-man">ручной</span></h2><span class="tog">▼</span></div>
-  <div class="sec-b">
-    <div class="tbl-w"><table id="t-dec-ns"><thead><tr>
-      <th>N</th><th>Тип / наименование</th><th>Размер</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th>Цена</th><th>Сумма</th><th></th>
-    </tr></thead><tbody></tbody></table></div>
-    <div class="add-r"><button class="btn-a" onclick="addDecNs()">+ Добавить</button></div>
-  </div>
-</div>
-
 <!-- 7. СИСТЕМЫ -->
 <div class="sec col">
-  <div class="sec-h" onclick="tog(this)"><h2>7. Системы <span class="badge b-info">ручной ввод</span></h2><span class="tog">▼</span></div>
+  <div class="sec-h" onclick="tog(this)"><h2>7. Системы <span class="badge b-info">ручной</span></h2><span class="tog">▼</span></div>
   <div class="sec-b">
     <div class="tbl-w"><table id="t-sys"><thead><tr>
       <th>N</th><th>Система</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th>
@@ -320,10 +380,10 @@ body.ocean .totals-lines .total-row strong{color:var(--ok)}
 
 <!-- 1б. НАКЛАДКА МД -->
 <div class="sec col">
-  <div class="sec-h" onclick="tog(this)"><h2>1б. Накладка на металлическую дверь (МД) <span class="badge b-info">−15%</span></h2><span class="tog">▼</span></div>
+  <div class="sec-h" onclick="tog(this)"><h2>1б. Накладка на МД <span class="badge b-info">−15%</span></h2><span class="tog">▼</span></div>
   <div class="sec-b">
     <div class="tbl-w"><table id="t-md"><thead><tr>
-      <th>N</th><th>Коллекция / Модель</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th>Цена базы</th><th>Сумма (−15%)</th><th></th>
+      <th>N</th><th>Коллекция / Модель</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th>Цена</th><th>Сумма (−15%)</th><th></th>
     </tr></thead><tbody></tbody></table></div>
     <div class="add-r"><button class="btn-a" onclick="addMd()">+ Добавить</button></div>
   </div>
@@ -331,12 +391,49 @@ body.ocean .totals-lines .total-row strong{color:var(--ok)}
 
 <!-- 8. ПАНЕЛИ -->
 <div class="sec col">
-  <div class="sec-h" onclick="tog(this)"><h2>8. Стеновые панели <span class="badge b-info">ручной ввод · площадь ≥ 0,5 м²</span></h2><span class="tog">▼</span></div>
+  <div class="sec-h" onclick="tog(this)"><h2>8. Стеновые панели <span class="badge b-info">площадь ≥ 0,5 м²</span></h2><span class="tog">▼</span></div>
   <div class="sec-b">
     <div class="tbl-w"><table id="t-pan"><thead><tr>
       <th>N</th><th>Модель</th><th>Цвет</th><th>Высота</th><th>Ширина</th><th>Площадь м²</th><th>Кол-во</th><th>Наценка %</th><th>Цена/м²</th><th>Сумма</th><th></th>
     </tr></thead><tbody></tbody></table></div>
     <div class="add-r"><button class="btn-a" onclick="addPan()">+ Добавить</button></div>
+  </div>
+</div>
+
+<!-- 10. ДОП. ОПЦИИ -->
+<div class="sec">
+  <div class="sec-h" onclick="tog(this)"><h2>10. Доп. опции <span class="badge b-info">цена вручную</span></h2><span class="tog">▼</span></div>
+  <div class="sec-b">
+    <div class="tbl-w"><table id="t-extra"><thead><tr>
+      <th>N</th><th>Опция</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="add-r"><button class="btn-a" onclick="addExtra()">+ Добавить опцию</button></div>
+  </div>
+</div>
+
+<!-- 11. ИЗОБРАЖЕНИЯ -->
+<div class="sec" id="s-images">
+  <div class="sec-h" onclick="tog(this)">
+    <h2>11. Изображения <span class="badge b-info">загрузка / ссылка / описание</span></h2>
+    <span class="tog">▼</span>
+  </div>
+  <div class="sec-b">
+    <div class="img-controls">
+      <div class="field">
+        <label>Загрузить с компьютера</label>
+        <input type="file" id="imgFile" accept="image/*" multiple onchange="handleImageFiles(this)">
+      </div>
+      <div class="field">
+        <label>Или вставить по ссылке</label>
+        <input type="text" id="imgUrl" placeholder="https://…/image.jpg">
+      </div>
+      <div class="field">
+        <label>Описание</label>
+        <input type="text" id="imgDesc" placeholder="Например: фасад двери, узел короба">
+      </div>
+      <button class="btn-a" type="button" onclick="addImageByUrl()">+ Добавить по ссылке</button>
+    </div>
+    <div id="imgList" class="img-list"></div>
   </div>
 </div>
 
@@ -346,36 +443,49 @@ body.ocean .totals-lines .total-row strong{color:var(--ok)}
   <div class="sec-b"><textarea id="notes" style="width:100%;min-height:70px;padding:8px;border:1.5px solid var(--border);border-radius:6px" placeholder="Доп. пожелания..."></textarea></div>
 </div>
 
-
 </div><!-- /main-col -->
 
 <aside class="side-col">
+  <div class="kit-card" id="kitCard">
+    <h3>Текущий комплект</h3>
+    <div class="kit-body" id="kitBody">Выберите полотно и открывание</div>
+  </div>
   <div class="quote" id="sticky-totals">
     <div class="quote-title">
       <h2>Итоги заказа</h2>
-      <p>Скидка уже учтена. После правок — «Пересчитать»</p>
+      <p>Скидка: <strong id="discountLabel">0%</strong> · учтена в суммах</p>
+      <p style="margin-top:4px">Заполнено: <span id="progressLabel">0%</span></p>
+      <div class="progress-bar"><i id="progressFill"></i></div>
     </div>
     <div class="totals-lines" id="tot">
       <div class="row"><span>1. Полотна</span><strong id="s-pol-sum">0 ₽</strong></div>
-      <div class="row"><span>1б. Накладка на МД</span><strong id="s-md-sum">0 ₽</strong></div>
+      <div class="row"><span>1б. Накладка МД</span><strong id="s-md-sum">0 ₽</strong></div>
       <div class="row"><span>2. Короб</span><strong id="s-box-sum">0 ₽</strong></div>
       <div class="row"><span>3. Наличник</span><strong id="s-nal-sum">0 ₽</strong></div>
       <div class="row"><span>4. Добор</span><strong id="s-dob-sum">0 ₽</strong></div>
       <div class="row"><span>5. Фурнитура</span><strong id="s-hw-sum">0 ₽</strong></div>
       <div class="row"><span>6. Декор</span><strong id="s-dec-sum">0 ₽</strong></div>
       <div class="row"><span>7. Системы</span><strong id="s-sys-sum">0 ₽</strong></div>
-      <div class="row"><span>8. Стеновые панели</span><strong id="s-pan-sum">0 ₽</strong></div>
+      <div class="row"><span>8. Панели</span><strong id="s-pan-sum">0 ₽</strong></div>
+      <div class="row"><span>10. Доп. опции</span><strong id="s-extra-sum">0 ₽</strong></div>
       <div class="row total-row"><span>ИТОГО</span><strong id="s-total">0 ₽</strong></div>
     </div>
-    <p class="disclaimer">Цены базы — вручную по прайсу 01.11.2026. Наценки % на зелёных строках считаются автоматически.</p>
+    <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+      <button class="btn btn-primary" style="width:100%" onclick="applyRecommendedKit()">✦ Применить рекомендуемый комплект</button>
+      <button class="btn btn-sec" style="width:100%" onclick="saveAsTemplate()">💾 Сохранить как шаблон</button>
+      <select id="templateSelect" class="cl" style="width:100%;padding:7px" onchange="loadTemplate(this.value)">
+        <option value="">— Шаблоны —</option>
+      </select>
+    </div>
+    <p class="disclaimer">Цены базы — вручную по прайсу 01.11.2026. Наценки % считаются автоматически. Ctrl+S — сохранить, Ctrl+Enter — пересчёт.</p>
   </div>
 </aside>
-
 </div><!-- /layout -->
 
-
 <script>
-/* ========== REFERENCE DATA (из Refs Excel) ========== */
+/* ============================================================
+   СПРАВОЧНИКИ
+   ============================================================ */
 const REFS = {
   Coll_PP: ["SEGMENTI","DIAMANTE","STILISTA","PUNTO","KU-KU","LINEA","MODULA","STRATO","VISTA","SOLO","LIBERTY","VERONA","SIENA","TOSCANA","DINASTIA","SPAZIO","PLANA","TESLA","STATUS","ETERNA"],
   Coll_OK: ["NEBULA","MIRAX","NORMA","VEGA","ATLAS","ORION","VIRGO","NAVA","UNICA","PANGEA","SELENA","ASTORIA","CARINA"],
@@ -416,7 +526,33 @@ const REFS = {
     "ASTORIA":["AST01","AST01V","AST02","AST02V","AST03","AST03V","ASTG01","ASTG02","ASTG02V","ASTG03","ASTG03V"],
     "CARINA":["CAR01","CAR01V","CAR02","CAR02V","CAR032","CAR032V","CAR033","CAR033V"]
   },
-  // Openings per collection (from Excel Refs o_*)
+  Finish_PP: {
+    "SEGMENTI":["LACCATO"], "DIAMANTE":["LACCATO"], "STILISTA":["LACCATO"],
+    "PUNTO":["LACCATO"], "KU-KU":["LACCATO"], "LINEA":["LACCATO"],
+    "MODULA":["ROVERE","FINEWOOD"], "STRATO":["LACCATO"],
+    "VISTA":["ROVERE","LACCATO","FINEWOOD"], "SOLO":["LACCATO"],
+    "LIBERTY":["LACCATO"], "VERONA":["ROVERE","LACCATO"],
+    "SIENA":["LACCATO"], "TOSCANA":["LACCATO"],
+    "DINASTIA":["ROVERE","LACCATO"], "SPAZIO":["PRIMER","LACCATO","FINEWOOD"],
+    "PLANA":["ROVERE","LACCATO","FINEWOOD"], "TESLA":["ROVERE","LACCATO","FINEWOOD"],
+    "STATUS":["ROVERE","LACCATO"], "ETERNA":["ROVERE","FINEWOOD"]
+  },
+  Finish_OK: {
+    "NEBULA":["COLOR"], "MIRAX":["COLOR"], "NORMA":["FINEWOOD"],
+    "VEGA":["LIGNUM","FINEWOOD","COLOR"], "ATLAS":["LIGNUM","COLOR"],
+    "ORION":["PRIMER","LIGNUM","FINEWOOD","COLOR"], "VIRGO":["COLOR"],
+    "NAVA":["COLOR"], "UNICA":["COLOR"], "PANGEA":["COLOR"],
+    "SELENA":["LIGNUM"], "ASTORIA":["COLOR"], "CARINA":["COLOR"]
+  },
+  Colors_By_Finish: {
+    "LACCATO":["LACCATO Beige","LACCATO Bianco","LACCATO Bianco Night","LACCATO Salvia","LACCATO Mandorla","LACCATO Tortora","LACCATO Lino","LACCATO Porcellana","LACCATO Oliva","LACCATO Cream","LACCATO Seta","LACCATO Pesca","LACCATO Corda","LACCATO Argilla","LACCATO Ardesia"],
+    "ROVERE":["ROVERE Terra","ROVERE Naturale","ROVERE Scuro","ROVERE Carbone","ROVERE Cenere","ROVERE Tinto","ROVERE Terroso","ROVERE Noce Americano"],
+    "FINEWOOD":["FINEWOOD Nordic Oak","FINEWOOD Breeze Oak","FINEWOOD Grey Oak"],
+    "LIGNUM":["Lignum Honey Oak","Lignum Antique Oak","Lignum Snow Ash"],
+    "PRIMER":["PRIMER (грунт)"],
+    "FONDO":["FONDO (под покраску)"],
+    "COLOR":["COLOR Arctic white","COLOR Taupe","COLOR Silky grey","COLOR Beige","COLOR Bianco","COLOR Bianco Night","COLOR Salvia","COLOR Mandorla","COLOR Tortora","COLOR Lino","COLOR Porcellana","COLOR Oliva","COLOR Cream"]
+  },
   Open_PP: {
     "SEGMENTI":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
     "DIAMANTE":["Распашное","Обратное открывание (четверть)","Twice","Hide 22","Hide 34","Раздвижная"],
@@ -454,7 +590,6 @@ const REFS = {
     "ASTORIA":["Распашное","Обратное открывание (четверть)","Раздвижная","Hide 34"],
     "CARINA":["Распашное","Обратное открывание (четверть)","Раздвижная","Hide 34"]
   },
-  // Glass per collection (simplified but closer)
   Glass_PP: {
     "default":["—","Transparente","Fume","Bronzo","Satinato","Fume Satinato","Bronzo Satinato","Specchio","Facet Satinato","Facet Transparente"],
     "PLANA":["— (стекло не применяется)"],
@@ -469,36 +604,18 @@ const REFS = {
   Heights: [1900,1950,2000,2050,2100,2150,2200,2250,2300,2350,2400,2450,2500,2550,2600,2650,2700,2750,2800,2850,2900,2950,3000],
   Sides: ["","Правая","Левая"],
   Inserts: ["","А (прямое)","H (четверть)","Z (зеркало)","D (Segmenti)","B (Plana)","S (раздвиж)","-"],
-  AL: ["","-","Хром (анод)","Чёрный (анод)","Бронза","Золото","RAL","Порошок"],
+  AL: ["","-","матовый хром","чёрный анодированный","Canella","Oro","Pallido","Caldo","RAL"],
   Box: [
-    /* —— Стойка без врезки / верх —— */
-    "Стойка Complanar незарезная",
-    "Стойка Complanar IN",
-    "Стойка NEO",
-    "Стойка NEO 75",
-    "Короб Complanar UNIO верх",
-    "Короб Complanar IN UNIO верх",
-    "Короб Piano",
-    /* —— Комплект врезной —— */
-    "Комплект врезной NEO",
-    "Комплект врезной NEO 75",
-    "Комплект врезной Complanar",
-    "Комплект врезной Complanar IN",
-    "Комплект врезной Complanar UNIO",
-    "Комплект врезной Complanar IN UNIO",
-    "Комплект ZERO",
-    "Комплект ZERO IN",
-    "Комплект ZERO TOP",
-    "Комплект ZERO IN TOP"
+    "Стойка Complanar незарезная","Стойка Complanar IN","Стойка NEO","Стойка NEO 75",
+    "Короб Complanar UNIO верх","Короб Complanar IN UNIO верх","Короб Piano",
+    "Комплект врезной NEO","Комплект врезной NEO 75","Комплект врезной Complanar",
+    "Комплект врезной Complanar IN","Комплект врезной Complanar UNIO",
+    "Комплект врезной Complanar IN UNIO","Комплект ZERO","Комплект ZERO IN",
+    "Комплект ZERO TOP","Комплект ZERO IN TOP"
   ],
-  /* Высоты стоек/врезных (Complanar, NEO, NEO75, ZERO, ZERO IN, UNIO) — одни и те же ступени */
-  BoxHeights: [2170, 2400, 2700, 2950, 3000],
-  NalHeights: [2250, 2400, 2700, 3000],
-  /* ZERO TOP / ZERO IN TOP — отдельная логика (прайс + инф.письмо 17.11.2026) */
-  ZeroTopHeights: [
-    "2500-2600","2650-2750","2800-2900","2950-3050",
-    "3100-3200","3250-3350","3400-3500"
-  ],
+  BoxHeights: [2170,2400,2700,3000],
+  NalHeights: [2250,2400,2700,3000],
+  ZeroTopHeights: ["2500-2600","2650-2750","2800-2900","2950-3050","3100-3200","3250-3350","3400-3500"],
   Nal_PP: ["Evo 50","Evo 90x10,5","Evo 120","Evo 150","Modo 75x28","Onda 90x32","Grazia 90x32","Avenue 90x22","Aura 90x23","Lyra 80x36","Aria","Poly"],
   Nal_OK: ["Evo 50","Evo 90x10,5","Evo 120","Evo 150","Modo 75x28","Onda 90x32","Lyra 80x36"],
   DobType: ["NEO","Complanar","NEO (обрамление проёмов)"],
@@ -509,86 +626,427 @@ const REFS = {
   Hardware: ["Замок TINO","Замок TINO цилиндр","Замок TESLA","Цилиндр FUARO 60","Цилиндр FUARO 70","Петли H","Петли A","Петли D","Петли Z","Ригель","Автопорог","Другое..."],
   HWColor: ["Латунь","Хром матовый","Бронза","Чёрный","Золото матовое","Белый"],
   DecorType: ["Сандрик","Декор","Плинтус","Карниз","Притворная планка"],
-  DecorName: ["Adela","Argo","Levia","Arno","Levia Deco","Blocco A","Base A","Blocco B","Base B","Blocco C","Base C","Патина Vintage"]
+  DecorName: ["Adela","Argo","Levia","Arno","Levia Deco","Blocco A","Base A","Blocco B","Base B","Blocco C","Base C","Патина Vintage"],
+  ExtraOptions: [
+    "Шумоизоляция 44 мм","Шумоизоляция 59 мм","УВС","Шаг минус 10 мм","Глянец (Gloss)",
+    "Двустороннее полотно","Зеркало с 1 стороны","Зеркало с 2 сторон",
+    "Зеркало с фацетом (1 сторона)","Зеркало с фацетом (2 стороны)",
+    "Накладки на металл (−15%)","Жёсткая упаковка 3-5 полотен",
+    "Жёсткая упаковка 6-8 полотен","Жёсткая упаковка погонажа",
+    "Образец RAL матовый","Рем. комплект","Замена филенки на стекло / рисунка",
+    "Фрамуга (+40% PP / +80% ОК)","PLS (зеркало Plana)","Другое..."
+  ]
 };
 
-/* ========== HELPERS ========== */
-const cnt = {pol:0,polNs:0,box:0,boxNs:0,nal:0,nalNs:0,dob:0,dobNs:0,hw:0,dec:0,decNs:0,sys:0,md:0,pan:0};
+/* ============================================================
+   НАЛИЧНИК / ДОБОР
+   ============================================================ */
+const NAL_BY_BOX = {
+  NEO:         ["Modo 75x28","Onda 90x32","Gracia 90x32"],
+  NEO75:       ["Modo 75x28","Onda 90x32","Gracia 90x32"],
+  COMPLANAR:   ["Evo 50","Evo 90x10,5","Evo 120","Evo 150","Avenue 90x22","Aura 90x23","Poly","Aria"],
+  COMPLANAR_IN:["Evo 50","Evo 90x10,5","Evo 120","Evo 150","Avenue 90x22","Aura 90x23","Poly","Aria"],
+  ZERO:        [],
+  ZERO_IN:     []
+};
+const DOB_BY_BOX = {
+  NEO:         ["NEO","NEO (обрамление проёмов)"],
+  NEO75:       ["NEO","NEO (обрамление проёмов)"],
+  COMPLANAR:   ["Complanar"],
+  COMPLANAR_IN:["Complanar"],
+  ZERO:        [],
+  ZERO_IN:     []
+};
+const NAL_HEIGHTS_BY_TYPE = {
+  'Evo 50':[2250,2400,2700,3000], 'Evo 90x10,5':[2250,2400,2700,3000],
+  'Evo 120':[2250,2400,2700,3000], 'Evo 150':[2250,2400,2700,3000],
+  'Modo 75x28':[2250,2400,2700], 'Onda 90x32':[2250,2400,2700], 'Grazia 90x32':[2250,2400,2700],
+  'Avenue 90x22':[2250,2700,3000], 'Aura 90x23':[2250,2700,3000],
+  'Poly':[2250,2700], 'Aria':[2250,2700], 'Lyra 80x36':[2250,2400,2700]
+};
 
+function getPrimaryBox(){
+  const sel = document.querySelector('#t-box .box-sel');
+  if(!sel || !sel.value) return null;
+  const v = sel.value;
+  if(/ZERO\s*IN/i.test(v)) return 'ZERO_IN';
+  if(/ZERO/i.test(v)) return 'ZERO';
+  if(/NEO\s*75/i.test(v)) return 'NEO75';
+  if(/NEO/i.test(v)) return 'NEO';
+  if(/Complanar\s*IN/i.test(v)) return 'COMPLANAR_IN';
+  return 'COMPLANAR';
+}
+function isZeroBox(){ const b = getPrimaryBox(); return b === 'ZERO' || b === 'ZERO_IN'; }
+
+function refreshNalDob(){
+  const box = getPrimaryBox();
+  const nalList = box && NAL_BY_BOX[box] ? NAL_BY_BOX[box] : REFS.Nal_PP;
+  const dobList = box && DOB_BY_BOX[box] ? DOB_BY_BOX[box] : REFS.DobType;
+  document.querySelectorAll('#t-nal .nal-type').forEach(s=>{
+    const v = s.value;
+    s.innerHTML = opts(nalList.length ? nalList : REFS.Nal_PP);
+    if(nalList.length && [...s.options].some(o=>o.value===v)) s.value = v;
+  });
+  document.querySelectorAll('#t-dob .dob-type').forEach(s=>{
+    const v = s.value;
+    s.innerHTML = opts(dobList.length ? dobList : REFS.DobType);
+    if(dobList.length && [...s.options].some(o=>o.value===v)) s.value = v;
+  });
+  const zero = isZeroBox();
+  document.getElementById('s-nal').hidden = zero;
+  document.getElementById('s-dob').hidden = zero;
+  if(zero){
+    document.querySelectorAll('#t-nal tbody tr, #t-dob tbody tr').forEach(tr=>tr.remove());
+    document.getElementById('s-nal').classList.add('col');
+    document.getElementById('s-dob').classList.add('col');
+  }
+}
+
+/* ============================================================
+   ОГРАНИЧЕНИЯ
+   ============================================================ */
+const LIMITS = {
+  PN6:{noW:[400,450], why:'PN6: ширина 400/450 недоступна'},
+  MD3:{noH:[2750,2800,2850,2900,2950,3000], why:'MD3: H≥2750 недоступна'},
+  MD7:{noH:[2750,2800,2850,2900,2950,3000], why:'MD7: H≥2750 недоступна'},
+  STR11:{noW:[400,450,500,550], why:'STR11: только ≥600'},
+  STR12:{noW:[400,450,500,550], why:'STR12: только ≥600'},
+  STR22:{noW:[400,450,500,550], why:'STR22: только ≥600'},
+  STR23:{noW:[400,450,500,550], why:'STR23: только ≥600'},
+  SLG:{noGlass:['MORU','Stella','Asty'], why:'SLG: нельзя MORU/Stella/Asty'},
+  VR01V:{noGlass:['Asty','Stella'], why:'VR01V: нельзя Asty/Stella'},
+  SN01V:{onlyGlass:['Facet Transparente','Facet Satinato','—'], why:'SN01V: только Facet'},
+  SN02V:{onlyGlass:['Facet Transparente','Facet Satinato','—'], why:'SN02V: только Facet'},
+  SN023V:{onlyGlass:['Facet Transparente','Facet Satinato','—'], why:'только Facet'},
+  SN033V:{onlyGlass:['Facet Transparente','Facet Satinato','—'], why:'только Facet'},
+  TS01V:{onlyGlass:['MORU','Asty','Stella','—'], why:'TS01V: только MORU/Asty/Stella'},
+  TS02V:{onlyGlass:['MORU','Asty','Stella','—'], why:'TS02V: только MORU/Asty/Stella'},
+  TS032V:{onlyGlass:['MORU','Asty','Stella','—'], why:'только MORU/Asty/Stella'},
+  TS034V:{onlyGlass:['MORU','Asty','Stella','—'], why:'только MORU/Asty/Stella'},
+  DN02V:{noGlass:['Sculpture'], why:'DN02V: нельзя Sculpture'},
+  STILISTA:{noQuarter:true, why:'STILISTA: четверть недоступна'},
+  VISTA:{noQuarter:true, why:'VISTA: четверть недоступна'},
+  LIBERTY:{noQuarter:true, why:'LIBERTY: четверть недоступна'},
+  SPAZIO:{noQuarter:true, why:'SPAZIO: четверть недоступна'},
+  TESLA:{noQuarter:true, why:'TESLA: четверть недоступна'},
+  ETERNA:{noQuarter:true, why:'ETERNA: четверть недоступна'},
+  NB12:{noW:[400], why:'NB12: нет ширины 400'},
+  NB01V:{noW:[400], noAl:true, maxH:2400, noQuarter:true, why:'NB01V: нет 400, нет AL, H≤2400, без четверти'},
+  NB12V:{noW:[400], noAl:true, maxH:2400, noQuarter:true, why:'NB12V: нет 400, нет AL, H≤2400, без четверти'},
+  NB01:{maxH:2700, why:'NB01: H≤2700'},
+  NB11:{maxH:2700, why:'NB11: H≤2700'},
+  NB02:{maxH:2700, why:'NB02: H≤2700'},
+  OR11:{noSystem:true, noQuarter:true, why:'OR11: без систем и четверти'},
+  OR12:{noSystem:true, noQuarter:true, why:'OR12: без систем и четверти'},
+  MR6:{noQuarter:true, noAl:true, why:'MR6: без четверти и AL'},
+  MR9:{noQuarter:true, noAl:true, why:'MR9: без четверти и AL'},
+  MR1:{noAl:true, why:'MIRAX: AL не применяется'},
+  MR2:{noAl:true, why:'MIRAX: AL не применяется'},
+  MR4:{noAl:true, why:'MIRAX: AL не применяется'},
+  MR7:{noAl:true, why:'MIRAX: AL не применяется'},
+  CAR01V:{noQuarter:true, noAl:true, why:'CAR*V: без четверти и AL'},
+  CAR02V:{noQuarter:true, noAl:true, why:'CAR*V: без четверти и AL'},
+  CAR032V:{noQuarter:true, noAl:true, why:'CAR*V: без четверти и AL'},
+  CAR033V:{noQuarter:true, noAl:true, noGlass:['MORU'], why:'CAR033V: без MORU, четверти, AL'},
+  UN01V:{noQuarter:true, why:'UN*V: без четверти'},
+  UN02V:{noQuarter:true, why:'UN*V: без четверти'},
+  UN032V:{noQuarter:true, why:'UN*V: без четверти'},
+  NV01V:{noQuarter:true, why:'NV*V/G: без четверти'},
+  NV02V:{noQuarter:true, why:'NV*V/G: без четверти'},
+  NV032V:{noQuarter:true, why:'NV*V/G: без четверти'},
+  NV01G:{noQuarter:true, why:'NV*V/G: без четверти'},
+  NV02G:{noQuarter:true, why:'NV*V/G: без четверти'},
+  VG1:{noAl:true}, VG2:{noAl:true}, VG3:{noAl:true}, VG4:{noAl:true},
+  VRG1:{noAl:true}, VRG2:{noAl:true}, VRG3:{noAl:true},
+  PN01:{noAl:true}, PN02:{noAl:true}, PN01S:{noAl:true}, PN02S:{noAl:true}, PN021S:{noAl:true},
+  SLN01:{noAl:true}, SLN01V:{noAl:true}, SLN02:{noAl:true}, SLN02V:{noAl:true}, SLN032:{noAl:true}, SLN032V:{noAl:true},
+  AST01:{noAl:true}, AST01V:{noAl:true}, AST02:{noAl:true}, AST02V:{noAl:true},
+  AST03:{noAl:true}, AST03V:{noAl:true}, ASTG01:{noAl:true}, ASTG02:{noAl:true}, ASTG02V:{noAl:true},
+  ASTG03:{noAl:true}, ASTG03V:{noAl:true}
+};
+const NO_AL_COLLS = new Set(['MIRAX','VEGA','VIRGO','PANGEA','SELENA','ASTORIA']);
+const QUARTER_OK = {
+  MIRAX: new Set(['MR1','MR2','MR4','MR7']),
+  CARINA: new Set(['CAR01','CAR02','CAR032','CAR033']),
+  UNICA: new Set(['UN01','UN02','UN032','UN033']),
+  NAVA: new Set(['NV01','NV02','NV032']),
+  NEBULA: new Set(['NB01','NB11','NB12','NB02']),
+  ATLAS: null, ORION: new Set(['OR1','OR1M','OR1P','OR2','OR3','OR9']),
+  NORMA: null, VIRGO: null
+};
+
+function getLimit(model, coll){ return Object.assign({}, LIMITS[model]||{}, LIMITS[coll]||{}); }
+function whyLimit(model, coll){ const L = getLimit(model, coll); return L.why || ''; }
+
+/* ============================================================
+   НАЦЕНКИ
+   ============================================================ */
+const SIZE_MARKUP = {
+  PP: {
+    w: { 900:10, 500:20, 550:20, 650:20, 750:20, 850:20, 950:20, 1000:20, 450:20 },
+    h: { 1900:30,1950:30,2050:30,2150:30,2400:30,2200:20,2300:20,2250:40,2350:40,
+         2450:50,2500:50,2600:50,2700:50,2550:70,2650:70,2750:70,2800:80,2900:80,2850:100,2950:100,3000:100 }
+  },
+  OK: {
+    w: { 900:10, 450:20, 500:20, 550:20, 650:20, 750:20, 850:20, 950:20 },
+    h: { 1900:30,1950:30,2050:30,2150:30,2400:30,2200:20,2300:20,2250:40,2350:40,
+         2450:50,2500:50,2600:50,2700:50,2550:70,2650:70 }
+  }
+};
+const MARKUP_RULES = [
+  { label:'+10% четверть', pct:10, cond:r => r.brand==='PP' && (r.isReverse||r.isQuarter) },
+  { label:'+30% четверть', pct:30, cond:r => r.brand==='OK' && (r.isReverse||r.isQuarter) },
+  { label:'+20% 59мм', pct:20, cond:r => /59|^D\b|D \(Segmenti\)|B \(Plana\)/i.test(r.insert||'') },
+  { label:'+30% Twice', pct:30, cond:r => /Twice/i.test(r.open||'') },
+  { label:'+30% зерк.фацет', pct:30, cond:r => /зеркал/i.test(r.glass) && /фацет/i.test(r.glass) },
+  { label:'+20% Specchio', pct:20, cond:r => /specchio/i.test(r.glass) },
+  { label:'+20% зеркало', pct:20, cond:r => /зеркал/i.test(r.glass) && !/фацет|specchio/i.test(r.glass) },
+  { label:'+15% Facet Sat', pct:15, cond:r => /facet\s*satinato/i.test(r.glass) },
+  { label:'+10% Facet Tr', pct:10, cond:r => /facet\s*transparente|facet\s*clear/i.test(r.glass) },
+  { label:'+10% glass PP', pct:10, cond:r => r.brand==='PP' && /fume\s*satinato|bronzo\s*satinato/i.test(r.glass) },
+  { label:'+5% glass OK', pct:5, cond:r => r.brand==='OK' && /fume\s*satinato|bronzo\s*satinato/i.test(r.glass) },
+  { label:'+5% Fume', pct:5, cond:r => /fume/i.test(r.glass) && !/satinato|facet|specchio|зеркал/i.test(r.glass) },
+  { label:'+5% Bronzo', pct:5, cond:r => /bronzo|бронз/i.test(r.glass) && !/satinato|facet|specchio|зеркал/i.test(r.glass) },
+  { label:'+5% Satinato', pct:5, cond:r => /satinato/i.test(r.glass) && !/fume|bronzo|facet|specchio|зеркал/i.test(r.glass) },
+  { label:'+20% RAL', pct:20, cond:r => r.brand==='PP' && r.isRAL },
+  { label:'+30% RAL', pct:30, cond:r => r.brand==='OK' && r.isRAL }
+];
+
+/* ============================================================
+   ВЫСОТЫ
+   ============================================================ */
+const HEIGHT_MAP = {
+  box_vreznoi: (firstH) => firstH >= 1900 ? firstH : null,
+  zero_top_ranges: [
+    {min:2500,max:2600,label:'2500-2600'},
+    {min:2650,max:2750,label:'2650-2750'},
+    {min:2800,max:2900,label:'2800-2900'},
+    {min:2950,max:3050,label:'2950-3050'},
+    {min:3100,max:3200,label:'3100-3200'},
+    {min:3250,max:3350,label:'3250-3350'},
+    {min:3400,max:3500,label:'3400-3500'}
+  ],
+  nal_evo:  [{max:2100,h:2250},{max:2300,h:2400},{max:2700,h:2700},{max:9999,h:3000}],
+  nal_aura: [{max:2100,h:2250},{max:2300,h:2700},{max:2700,h:2700},{max:9999,h:3000}],
+  nal_modo: [{max:2100,h:2250},{max:2300,h:2400},{max:2700,h:2700},{max:9999,h:0}],
+  nal_poly: [{max:2100,h:2250},{max:2300,h:2700},{max:2700,h:2700},{max:9999,h:0}],
+  dobor_neo:       [{max:2100,h:2170},{max:2300,h:2400},{max:2700,h:2700},{max:9999,h:2700}],
+  dobor_complanar: [{max:2100,h:2170},{max:2300,h:2400},{max:2700,h:2700},{max:9999,h:3000}]
+};
+function recommendedBoxHeight(firstH, boxType){
+  if(!firstH) return null;
+  if(/ZERO\s*TOP|ZERO\s*IN\s*TOP/i.test(boxType)){
+    const r = HEIGHT_MAP.zero_top_ranges.find(r => firstH >= r.min && firstH <= r.max);
+    return r ? r.label : '—';
+  }
+  return HEIGHT_MAP.box_vreznoi(firstH);
+}
+function recommendedDoborHeight(firstH, boxType){
+  if(!firstH) return null;
+  if(/NEO/i.test(boxType)) return HEIGHT_MAP.dobor_neo.find(r=>firstH<=r.max).h;
+  return HEIGHT_MAP.dobor_complanar.find(r=>firstH<=r.max).h;
+}
+function recommendedNalHeight(firstH, nalType){
+  if(!firstH) return null;
+  const t = (nalType||'').toLowerCase();
+  if(/aura|avenue|poly|aria/i.test(t)) return HEIGHT_MAP.nal_aura.find(r=>firstH<=r.max).h;
+  if(/modo|onda|grazia/i.test(t)) return HEIGHT_MAP.nal_modo.find(r=>firstH<=r.max).h;
+  return HEIGHT_MAP.nal_evo.find(r=>firstH<=r.max).h;
+}
+
+/* ============================================================
+   УТИЛИТЫ
+   ============================================================ */
+
+/* ============================================================
+   ВСТРОЕННЫЙ ПРАЙС (fallback) — 01.11.2026
+   Приоритет: внешний prices.json > localStorage > этот объект
+   ============================================================ */
+const FALLBACK_PRICES = {"version": "01.11.2026", "updated": "2026-12-06", "source": "Розничный прайс НРП Океан + PerfectoPorte 01.11.2026", "brand_dates": {"PP": "01.11.2026", "OK": "01.11.2026"}, "base_prices": {"OK|NEBULA|NB12V|COLOR": {"default": 29850}, "OK|NEBULA|*|COLOR": {"default": 25950}, "OK|ATLAS|*|COLOR": {"default": 25950}, "OK|ATLAS|*|LIGNUM": {"default": 30730}, "OK|ATLAS|*|FINEWOOD": {"default": 27260}, "OK|MIRAX|*|COLOR": {"default": 25950}, "OK|ORION|*|PRIMER": {"default": 18390}, "OK|ORION|*|COLOR": {"default": 22700}, "OK|ORION|*|LIGNUM": {"default": 29440}, "OK|ORION|*|FINEWOOD": {"default": 26760}, "OK|NORMA|*|FINEWOOD": {"default": 33530}, "OK|VEGA|*|COLOR": {"default": 31180}, "OK|VEGA|*|LIGNUM": {"default": 34300}, "OK|VEGA|*|FINEWOOD": {"default": 31180}, "OK|VIRGO|*|COLOR": {"default": 25950}, "OK|NAVA|*|COLOR": {"default": 27570}, "OK|CARINA|*|COLOR": {"default": 23630}, "OK|UNICA|*|COLOR": {"default": 22700}, "OK|PLANA|*|FONDO": {"default": 17580}, "OK|ASTORIA|*|COLOR": {"default": 25950}, "OK|SELENA|*|COLOR": {"default": 25950}, "OK|PANGEA|*|COLOR": {"default": 25950}, "PP|SEGMENTI|*|LACCATO": {"default": 46700}, "PP|DIAMANTE|*|LACCATO": {"default": 58220}, "PP|STILISTA|*|LACCATO": {"default": 46700}, "PP|PUNTO|*|LACCATO": {"default": 46700}, "PP|KU-KU|*|LACCATO": {"default": 46700}, "PP|LINEA|*|LACCATO": {"default": 29840}, "PP|MODULA|*|ROVERE": {"default": 48810}, "PP|MODULA|*|FINEWOOD": {"default": 44370}, "PP|STRATO|*|LACCATO": {"default": 39200}, "PP|PLANA|*|FONDO": {"default": 19160}, "PP|PLANA|*|LACCATO": {"default": 27490}, "PP|PLANA|*|ROVERE": {"default": 39940}, "PP|PLANA|*|FINEWOOD": {"default": 36290}, "PP|STATUS|*|LACCATO": {"default": 46700}, "PP|LIBERTY|*|LACCATO": {"default": 46700}, "PP|VERONA|*|LACCATO": {"default": 46700}, "PP|SIENA|*|LACCATO": {"default": 46700}, "PP|TOSCANA|*|LACCATO": {"default": 46700}, "PP|SOLO|*|LACCATO": {"default": 46700}, "PP|DINASTIA|*|LACCATO": {"default": 46700}}, "size_markup": {"OK": {"w": {"450": 20, "500": 20, "550": 20, "650": 20, "750": 20, "850": 20, "900": 10, "950": 20}, "h": {"1900": 30, "1950": 30, "2050": 30, "2150": 30, "2400": 30, "2200": 20, "2300": 20, "2250": 40, "2350": 40, "2450": 50, "2500": 50, "2600": 50, "2700": 50, "2550": 70, "2650": 70}}, "PP": {"w": {"450": 20, "500": 20, "550": 20, "650": 20, "750": 20, "850": 20, "900": 10, "950": 20, "1000": 20}, "h": {"1900": 30, "1950": 30, "2050": 30, "2150": 30, "2400": 30, "2200": 20, "2300": 20, "2250": 40, "2350": 40, "2450": 50, "2500": 50, "2600": 50, "2700": 50, "2550": 70, "2650": 70, "2750": 70, "2800": 80, "2900": 80, "2850": 100, "2950": 100, "3000": 100}}}, "options": {"quarter_ok": 30, "quarter_pp_44": 10, "quarter_pp_59": 20, "ral_ok": 30, "ral_pp": 20, "sound44_ok": 6470, "sound44_pp": 7020, "sound59": 18810, "uvs_ok": 2960, "uvs_pp": 3220, "gloss": 40, "double_side_color": 20, "double_side_veneer": 50, "mirror1": 30, "mirror2": 60, "mirror_facet1": 40, "mirror_facet2": 80, "pack_small_ok": 4430, "pack_small_pp": 4020, "pack_large_ok": 7350, "pack_large_pp": 6680, "pack_pogonazh_ok": 3690, "pack_pogonazh_pp": 3350, "ral_sample_ok": 4020, "ral_sample_pp": 4370, "repair_kit_ok": 800, "repair_kit_pp": 860, "glass_replace": 20, "sg_nero": 3690, "patina": 10}, "hardware": {"locks": {"tino": {"latun": 2630, "chrom": 2630, "bronza": 2630, "black": 2630, "gold": 2630}, "tino_cyl": {"latun": 2630, "chrom": 2630, "bronza": 2630, "black": 2630}, "tesla": {"latun": 7900}, "cyl60_kk": {"latun": 2240, "chrom": 2240, "bronza": 2860}, "cyl60_ver": {"latun": 1740, "chrom": 1740, "bronza": 1740}, "cyl70": {"chrom": 3210}}, "hinges": {"A": {"latun": 7880, "chrom": 4540, "bronza": 5640, "black": 5920, "gold": 6860, "white": 5530}, "H": {"latun": 8940, "chrom": 6200, "bronza": 7440, "black": 6920, "gold": 7820, "white": 6780}, "Z": {"latun": 7720, "chrom": 5720, "bronza": 6510, "black": 5920, "gold": 7000, "white": 6510}}, "al_edge": {"straight": {"<=2100": {"chrome": 10660, "black": 12350, "canella": 13860}, "2150-2400": {"chrome": 11490, "black": 13350, "canella": 14940}, "2450-2700": {"chrome": 12410, "black": 14400, "canella": 16120}}, "quarter": {"<=2100": {"chrome": 12080, "black": 13230, "canella": 15700}, "2150-2400": {"chrome": 13060, "black": 14370, "canella": 16970}, "2450-2700": {"chrome": 14070, "black": 15470, "canella": 18310}}}}, "systems": {"telescopico_50": 8400, "telescopico_120": 11320, "cascad": 40640, "hide_22": 75470, "hide_34": 75470, "track_2m": 7810, "track_3m": 11690, "track_4m": 15090, "closer_40": 7170, "closer_120": 8320}, "pogonazh": {"box_zero": {"chrome": 15280, "black": 17480, "canella": 19860}, "box_complanar_komplekt": {"lignum_oak": 7920, "lignum_ash": 6640, "finewood_1": 6320, "finewood_2": 6960, "color": 5810, "primer": 0}, "box_complanar_stoyka": {"lignum_oak": 3980, "lignum_ash": 3330, "finewood_1": 3190, "finewood_2": 3510, "color": 2910}, "box_neo_komplekt": {"lignum_oak": 6680, "lignum_ash": 6110, "finewood_1": 5810, "finewood_2": 6400, "color": 5270}, "box_neo_stoyka": {"lignum_oak": 3340, "lignum_ash": 3060, "finewood_1": 2910, "finewood_2": 3210, "color": 2640}, "nal_evo": {"lignum_oak": 2340, "lignum_ash": 2150, "finewood_1": 2120, "finewood_2": 2340, "color": 1850}, "nal_modo": {"lignum_oak": 2150, "lignum_ash": 1820, "finewood_1": 1950, "finewood_2": 2150, "color": 1570}, "nal_onda": {"lignum_oak": 2960, "lignum_ash": 2470, "color": 2130}, "nal_lyra": {"lignum_oak": 3040, "lignum_ash": 2620, "color": 2260}, "dobor_neo_100": {"lignum_oak": 2350, "lignum_ash": 2020, "finewood_1": 1920, "finewood_2": 2120, "color": 1590}, "dobor_neo_140": {"lignum_oak": 2870, "lignum_ash": 2480, "finewood_1": 2360, "finewood_2": 2600, "color": 1970}, "dobor_neo_190": {"lignum_oak": 3400, "lignum_ash": 2820, "finewood_1": 2680, "finewood_2": 2960, "color": 2230}, "dobor_neo_400": {"lignum_oak": 7200, "lignum_ash": 6450, "finewood_1": 6150, "finewood_2": 6760, "color": 5580}, "dobor_complanar_100": {"lignum_oak": 2350, "lignum_ash": 2020, "finewood_1": 1920, "finewood_2": 2120, "color": 1590}, "dobor_complanar_140": {"lignum_oak": 2870, "lignum_ash": 2480, "finewood_1": 2360, "finewood_2": 2600, "color": 1970}, "dobor_complanar_190": {"lignum_oak": 3400, "lignum_ash": 2820, "finewood_1": 2680, "finewood_2": 2960, "color": 2230}, "dobor_complanar_400": {"lignum_oak": 7200, "lignum_ash": 6450, "finewood_1": 6150, "finewood_2": 6760, "color": 5580}, "dobor_complanar_600": {"lignum_oak": 10780, "lignum_ash": 9660, "finewood_1": 9190, "finewood_2": 10120, "color": 8360}, "dobor_complanar_800": {"lignum_oak": 14350, "lignum_ash": 12870, "finewood_1": 12250, "finewood_2": 13480, "color": 11130}, "sandrik_adela_800": {"lignum_oak": 8670, "lignum_ash": 7920, "color": 7530}, "sandrik_adela_900": {"lignum_oak": 10820, "lignum_ash": 9820, "color": 9350}, "rozetka_blocco_a": {"color": 1680}, "rozetka_base_a": {"color": 2610}, "rozetka_blocco_b": {"color": 1680}, "rozetka_base_b": {"color": 2610}, "rozetka_blocco_c": {"lignum_oak": 1850, "lignum_ash": 1790}, "rozetka_base_c": {"lignum_oak": 2870, "lignum_ash": 2750}, "plintus_modo": {"lignum_oak": 2960, "lignum_ash": 2470, "finewood_1": 2680, "finewood_2": 2960, "color": 2130}, "plintus_modo_light": {"lignum_oak": 2960, "lignum_ash": 2470, "finewood_1": 2680, "finewood_2": 2960, "color": 2130}, "karniz_140": {"lignum_oak": 4760, "lignum_ash": 4100, "finewood_1": 3910, "finewood_2": 4310, "color": 3910}, "pritvornaya_planka": {"color": 4430}}, "panels": {"smooth_orion": {"primer": 13150, "lignum_oak": 11710, "lignum_ash": 11150, "finewood": 12270, "color": 11150}, "atlas": {"lignum_oak": 14420, "lignum_ash": 12690, "color": 12080}, "orion": {"lignum_oak": 14420, "lignum_ash": 12690, "finewood": 12080, "color": 13290}, "mirax": {"color": 12080}, "nava_carina_unica": {"color": 11610}, "norma": {"finewood": 13940, "color": 15330}}};
+let PRICE_DATA = null; // активный прайс (после apply)
+
+const cnt = {pol:0,polNs:0,box:0,boxNs:0,nal:0,nalNs:0,dob:0,dobNs:0,hw:0,dec:0,decNs:0,sys:0,md:0,pan:0,extra:0};
 function tog(h){h.parentElement.classList.toggle('col')}
 function money(n){return new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n||0)}
 function disc(){return (parseFloat(document.getElementById('discount').value)||0)/100}
 function brand(){return document.getElementById('brand').value}
 function opts(arr, empty){return (empty!==false?'<option value="">—</option>':'')+arr.map(v=>`<option value="${v}">${v}</option>`).join('')}
-function collOpts(){const b=brand(); return opts(b==='OK'?REFS.Coll_OK:REFS.Coll_PP)}
-function modelOpts(coll){
-  const map = brand()==='OK'?REFS.Models_OK:REFS.Models_PP;
-  return opts(map[coll]||[]);
-}
-function openOpts(coll){
-  const map = brand()==='OK'?REFS.Open_OK:REFS.Open_PP;
-  return opts(map[coll] || map["SEGMENTI"] || ["Распашное"]);
-}
-function glassOpts(coll){
+function collOpts(){return opts(brand()==='OK'?REFS.Coll_OK:REFS.Coll_PP)}
+function modelOpts(coll){return opts((brand()==='OK'?REFS.Models_OK:REFS.Models_PP)[coll]||[])}
+function finishOpts(coll){return opts((brand()==='OK'?REFS.Finish_OK:REFS.Finish_PP)[coll]||[])}
+function colorOpts(finish){return opts(finish?REFS.Colors_By_Finish[finish]||REFS.Colors:REFS.Colors)}
+function openOpts(coll){const map = brand()==='OK'?REFS.Open_OK:REFS.Open_PP; return opts(map[coll]||["Распашное"])}
+function glassOpts(coll, model){
   const map = brand()==='OK'?REFS.Glass_OK:REFS.Glass_PP;
-  if(map[coll]) return opts(map[coll], false);
-  return opts(map.default || ["—"]);
+  let list = map[coll] ? map[coll].slice() : (map.default||["—"]).slice();
+  const L = getLimit(model, coll);
+  if(L.onlyGlass) list = L.onlyGlass.slice();
+  else if(L.noGlass) list = list.filter(g=>!L.noGlass.some(ng=>g.toLowerCase().includes(ng.toLowerCase())));
+  if(coll==='MIRAX' || (coll==='PLANA' && brand()==='PP')) list = ['— (стекло не применяется)'];
+  return opts(list, false);
+}
+function widthOpts(model, coll){
+  let list = REFS.Widths.slice();
+  const L = getLimit(model, coll);
+  if(L.noW) list = list.filter(w=>!L.noW.includes(w));
+  if(L.onlyW) list = list.filter(w=>L.onlyW.includes(w));
+  return opts(list);
+}
+function heightOpts(model, coll){
+  let list = REFS.Heights.slice();
+  const L = getLimit(model, coll);
+  if(L.noH) list = list.filter(h=>!L.noH.includes(h));
+  if(L.maxH) list = list.filter(h=>h<=L.maxH);
+  if(L.onlyH) list = list.filter(h=>L.onlyH.includes(h));
+  return opts(list);
+}
+function alOpts(model, coll){
+  const L = getLimit(model, coll);
+  if(L.noAl || NO_AL_COLLS.has(coll)) return opts(['—'], false);
+  return opts(REFS.AL);
+}
+function openOptsForModel(coll, model){
+  const map = brand()==='OK'?REFS.Open_OK:REFS.Open_PP;
+  let list = (map[coll]||["Распашное"]).slice();
+  const L = getLimit(model, coll);
+  let allowQuarter = !L.noQuarter;
+  if(brand()==='OK' && QUARTER_OK[coll] !== undefined){
+    const allowed = QUARTER_OK[coll];
+    if(allowed && model && !allowed.has(model)) allowQuarter = false;
+  }
+  if(!allowQuarter) list = list.filter(o=>!/обратн|четверт/i.test(o));
+  if(L.noSystem) list = list.filter(o=>/Распашное/i.test(o));
+  if(coll==='PLANA') list = list.filter(o=>/Распашное|Обратное/i.test(o));
+  return opts(list);
 }
 function nalOpts(){
-  return opts(brand()==='OK'?REFS.Nal_OK:REFS.Nal_PP);
+  const box = getPrimaryBox();
+  const list = box && NAL_BY_BOX[box] ? NAL_BY_BOX[box] : (brand()==='OK'?REFS.Nal_OK:REFS.Nal_PP);
+  return opts(list.length ? list : (brand()==='OK'?REFS.Nal_OK:REFS.Nal_PP));
 }
-function sysOpts(){
-  return opts(brand()==='OK'?REFS.Sys_OK:REFS.Sys_PP);
+function dobOpts(){
+  const box = getPrimaryBox();
+  const list = box && DOB_BY_BOX[box] ? DOB_BY_BOX[box] : REFS.DobType;
+  return opts(list.length ? list : REFS.DobType);
+}
+function sysOpts(){return opts(brand()==='OK'?REFS.Sys_OK:REFS.Sys_PP)}
+
+/* ============================================================
+   ИЗОБРАЖЕНИЯ
+   ============================================================ */
+let IMAGES = [];
+function addImageByUrl(){
+  const url = document.getElementById('imgUrl').value.trim();
+  const desc = document.getElementById('imgDesc').value.trim();
+  if(!url){ toast('Введите ссылку на изображение', true); return; }
+  IMAGES.push({src: url, desc: desc || '', type: 'url'});
+  document.getElementById('imgUrl').value = '';
+  document.getElementById('imgDesc').value = '';
+  renderImages();
+  toast('Изображение добавлено по ссылке');
+}
+function handleImageFiles(input){
+  const files = [...input.files];
+  if(!files.length) return;
+  let pending = files.length;
+  for(const file of files){
+    if(!/^image\//.test(file.type)){ pending--; continue; }
+    const reader = new FileReader();
+    reader.onload = (e)=>{
+      IMAGES.push({ src: e.target.result, desc: document.getElementById('imgDesc').value.trim() || file.name, type: 'file', name: file.name });
+      pending--;
+      if(pending === 0){ input.value = ''; renderImages(); toast(`Добавлено: ${files.length}`); }
+    };
+    reader.readAsDataURL(file);
+  }
+}
+function removeImage(index){ IMAGES.splice(index, 1); renderImages(); }
+function renderImages(){
+  const list = document.getElementById('imgList');
+  if(!IMAGES.length){
+    list.innerHTML = '<p class="muted" style="grid-column:1/-1">Нет изображений. Загрузите файл или вставьте ссылку.</p>';
+    return;
+  }
+  list.innerHTML = IMAGES.map((img, i)=>`
+    <div class="img-item">
+      <img src="${img.src}" alt="${(img.desc||'').replace(/"/g,'&quot;')}" onerror="this.style.display='none'">
+      <div class="img-desc">${(img.desc||'Без описания')}</div>
+      <div class="img-src">${img.type === 'file' ? '📁 '+(img.name||'файл') : '🔗 '+img.src}</div>
+      <button class="img-remove" type="button" onclick="removeImage(${i})" title="Удалить">✕</button>
+    </div>
+  `).join('');
 }
 
+/* ============================================================
+   БРЕНД
+   ============================================================ */
 function onBrand(){
-  const isOK = brand()==='OK';
-  document.body.classList.toggle('ocean', isOK);
+  try{ updatePriceDateLabel(PRICE_DATA === FALLBACK_PRICES ? "встроенный" : (PRICE_DATA ? "внешний" : "встроенный")); }catch(e){}
+
+  document.body.classList.toggle('ocean', brand()==='OK');
   document.querySelectorAll('#brand-switch button').forEach(b=>{
     b.classList.toggle('active', b.dataset.brand === brand());
   });
   document.querySelectorAll('.coll-sel').forEach(s=>{
     const v=s.value; s.innerHTML=collOpts();
     if([...s.options].some(o=>o.value===v)) s.value=v;
-    const tr=s.closest('tr'); if(tr) updateModels(tr);
+    const tr=s.closest('.pol-card'); if(tr) updateRow(tr);
   });
-  // refresh nal lists
-  document.querySelectorAll('#t-nal .cl, #t-nal select').forEach(s=>{
-    if(s.tagName==='SELECT' && s.options.length>3){
-      const v=s.value; s.innerHTML=nalOpts(); if([...s.options].some(o=>o.value===v)) s.value=v;
-    }
+  document.querySelectorAll('#t-nal select').forEach(s=>{
+    const v=s.value; s.innerHTML=nalOpts(); if([...s.options].some(o=>o.value===v)) s.value=v;
+  });
+  document.querySelectorAll('#t-dob select').forEach(s=>{
+    const v=s.value; s.innerHTML=dobOpts(); if([...s.options].some(o=>o.value===v)) s.value=v;
   });
   document.querySelectorAll('#t-sys select').forEach(s=>{
     const v=s.value; s.innerHTML=sysOpts(); if([...s.options].some(o=>o.value===v)) s.value=v;
   });
-  calcAll();
+  recalculateAll();
 }
 
-function updateModels(tr){
-  const coll=tr.querySelector('.coll-sel')?.value || '';
-  const ms=tr.querySelector('.model-sel');
-  if(ms){const v=ms.value; ms.innerHTML=modelOpts(coll); if([...ms.options].some(o=>o.value===v)) ms.value=v;}
-  // Cascade openings
-  const os=tr.querySelector('.open-sel');
-  if(os){const v=os.value; os.innerHTML=openOpts(coll); if([...os.options].some(o=>o.value===v)) os.value=v; else os.selectedIndex=0;}
-  // Cascade glass
-  const gs=tr.querySelector('.glass-sel');
-  if(gs){const v=gs.value; gs.innerHTML=glassOpts(coll); if([...gs.options].some(o=>o.value===v)) gs.value=v; else gs.selectedIndex=0;}
-  updateRowLogic(tr);
+/* ============================================================
+   КАСКАД
+   ============================================================ */
+function updateRow(card){
+  if(!card) return;
+  const coll = card.querySelector('.coll-sel')?.value || '';
+  const finSel = card.querySelector('.finish-sel');
+  if(finSel){ const v=finSel.value; finSel.innerHTML=finishOpts(coll); if([...finSel.options].some(o=>o.value===v)) finSel.value=v; }
+  const colorSel = card.querySelector('.color-sel');
+  if(colorSel){ const v=colorSel.value; colorSel.innerHTML=colorOpts(finSel?.value); if([...colorSel.options].some(o=>o.value===v)) colorSel.value=v; }
+  const modelSel = card.querySelector('.model-sel');
+  if(modelSel){ const v=modelSel.value; modelSel.innerHTML=modelOpts(coll); if([...modelSel.options].some(o=>o.value===v)) modelSel.value=v; }
+  const curModel = modelSel?.value || '';
+  const wSel = card.querySelector('.w-sel');
+  if(wSel){ const v=wSel.value; wSel.innerHTML=widthOpts(curModel, coll); if([...wSel.options].some(o=>o.value===v)) wSel.value=v; else wSel.selectedIndex=0; }
+  const hSel = card.querySelector('.h-sel');
+  if(hSel){ const v=hSel.value; hSel.innerHTML=heightOpts(curModel, coll); if([...hSel.options].some(o=>o.value===v)) hSel.value=v; else hSel.selectedIndex=0; }
+  const glassSel = card.querySelector('.glass-sel');
+  if(glassSel){ const v=glassSel.value; glassSel.innerHTML=glassOpts(coll, curModel); if([...glassSel.options].some(o=>o.value===v)) glassSel.value=v; else glassSel.selectedIndex=0; }
+  const openSel = card.querySelector('.open-sel');
+  if(openSel){ const v=openSel.value; openSel.innerHTML=openOptsForModel(coll, curModel); if([...openSel.options].some(o=>o.value===v)) openSel.value=v; else openSel.selectedIndex=0; }
+  const alSel = card.querySelector('.al-sel');
+  if(alSel){ const v=alSel.value; alSel.innerHTML=alOpts(curModel, coll); if([...alSel.options].some(o=>o.value===v)) alSel.value=v; else alSel.selectedIndex=0; }
+  updateRowLogic(card);
 }
 
-function updateRowLogic(tr){
-  if(!tr || tr.dataset.sec!=='pol') return;
-  const coll = tr.querySelector('.coll-sel')?.value||'';
-  const open = tr.querySelector('.open-sel')?.value||'';
-  const h = parseInt(tr.querySelector('.h-sel')?.value)||0;
-  const side = tr.querySelector('.side-sel')?.value||'';
-  const glass = (tr.querySelector('.glass-sel')?.value || tr.querySelector('.glass-inp')?.value || '').toLowerCase();
-  const kit = tr.querySelector('.kit-cell');
-  const chk = tr.querySelector('.chk-cell');
-  const hin = tr.querySelector('.hin-cell');
-
-  // Комплект (ближе к Excel)
+function updateRowLogic(card){
+  if(!card || (card.dataset.sec && card.dataset.sec!=='pol')) return;
+  const coll = card.querySelector('.coll-sel')?.value||'';
+  const open = card.querySelector('.open-sel')?.value||'';
+  const h = parseInt(card.querySelector('.h-sel')?.value)||0;
+  const glassVal = card.querySelector('.glass-sel')?.value||'';
+  const sideSel = card.querySelector('.side-sel');
+  const isGlass = glassVal && !/^—/.test(glassVal);
+  const isHide = /Hide/i.test(open);
+  const isTwice = /Twice/i.test(open);
+  const needSide = isGlass || isHide || isTwice;
+  if(sideSel){
+    sideSel.required = needSide;
+    sideSel.classList.toggle('field-error', needSide && !sideSel.value);
+    sideSel.title = needSide ? 'Сторона обязательна для остеклённых / Hide / Twice' : '';
+  }
+  const kit = card.querySelector('.kit-cell');
   let kitTxt='—';
   if(coll==='PLANA') kitTxt='PLANA → скрытый короб ZERO';
   else if(open.includes('Hide 22')) kitTxt='Полотно + Hide 22';
@@ -597,41 +1055,26 @@ function updateRowLogic(tr){
   else if(open.includes('Раздвиж')) kitTxt='Полотно + раздвижная';
   else if(open.includes('Обратное') || open.includes('четверт')) kitTxt='Обратное → короб + врезка H';
   else if(open) kitTxt='Полотно + Короб + Наличник + Петли + Замок';
-  if(kit) kit.textContent=kitTxt;
-
-  // Проверка (усиленная)
-  let warns=[];
-  if(open.includes('Hide 22') && !side) warns.push('⚠ Hide 22: укажите сторону R/L');
-  if(h && h>2700) warns.push('⚠ H>'+h+' — проверьте доступность');
-  if(coll==='PLANA' && !open.includes('Обратное') && open) warns.push('⚠ PLANA → рекомендуется ZERO');
-  // quarter availability
-  const qOk = (REFS.QUARTER_OK || {})[coll];
-  if((open.includes('Обратное') || open.includes('четверт')) && qOk===0) warns.push('⚠ четверть недоступна для коллекции');
-  if(chk) chk.innerHTML=warns.join('<br>')||'';
-
-  // Петли (ближе к Excel, с учётом зеркала)
+  if(kit) kit.textContent = kitTxt;
+  const hin = card.querySelector('.hin-cell');
   let p='—';
-  const hasMirror = /зеркал|specchio/i.test(glass);
+  const hasMirror = /зеркал|specchio/i.test((glassVal||'').toLowerCase());
   if(h){
-    if(hasMirror){
-      p = (h<=2300) ? '3 петли' : '4 петли';
-    } else {
-      if(h<=2250) p='2 петли';
-      else if(h<=2450) p='3 петли';
-      else if(h<=2950) p='4 петли';
-      else p='нестандарт';
-    }
+    if(hasMirror) p = (h<=2300) ? '3 петли' : '4 петли';
+    else if(h<=2250) p='2 петли';
+    else if(h<=2450) p='3 петли';
+    else if(h<=2950) p='4 петли';
+    else p='нестандарт';
   }
   if(hin) hin.textContent=p;
-
   updateRecHeights();
-  calcAll();
+  recalculateAll();
 }
 
 function updateRecHeights(){
   const firstH = parseInt(document.querySelector('#t-pol .h-sel')?.value)||0;
-  const el=document.getElementById('recHeights');
-  const badge=document.getElementById('stBadge');
+  const el = document.getElementById('recHeights');
+  const badge = document.getElementById('stBadge');
   if(!firstH){
     el.innerHTML='<strong>Реком. высоты ← 1-е полотно:</strong> <span>укажите высоту</span>';
     badge.className='status st-warn'; badge.textContent='⚠ укажите высоту 1-го полотна';
@@ -639,146 +1082,161 @@ function updateRecHeights(){
   }
   badge.className='status st-ok'; badge.textContent='✓ бланк готов';
 
-  /* Общая логика высот стоек / врезных комплектов (Complanar, NEO, NEO75, ZERO, ZERO IN, UNIO)
-     Источник: «НЕСТАНДАРТ погонаж» прайсов PP и Океан 01.11.2026 + лист «Расчёт стоимости» бланка */
-  let boxH=2170, dobH=2170, nalEvo=2250, nalAura=2250, nalModo=2250, markupHint='база';
+  const boxSel = document.querySelector('#t-box .box-sel');
+  const boxType = boxSel?.value || '';
+  const isZeroTop = /ZERO\s*TOP|ZERO\s*IN\s*TOP/i.test(boxType);
+  const boxH = recommendedBoxHeight(firstH, boxType);
+  const doborH = recommendedDoborHeight(firstH, boxType);
+  const nalTr = document.querySelector('#t-nal .nal-type');
+  const nalType = nalTr?.value || 'Evo 90x10,5';
+  const nalH = recommendedNalHeight(firstH, nalType);
 
-  if (firstH <= 2100) {
-    // ZERO 1900/1950/2000/2100; врезной COMPLANAR/NEO 1900-1950, 2000-2100
-    boxH=2170; dobH=2170; nalEvo=2250; nalAura=2250; nalModo=2250; markupHint='база (0%)';
-  } else if (firstH <= 2300) {
-    // ZERO 2050/2150/2200/2250/2300; врезной 2150-2250, 2300 → длина 2400, +30%
-    boxH=2400; dobH=2400;
-    if (firstH <= 2250) { nalEvo=2400; nalAura=2700; nalModo=2400; }
-    else { nalEvo=2400; nalAura=2700; nalModo=2700; }
-    markupHint='+30%';
-  } else if (firstH <= 2450) {
-    // ZERO 2350/2400/2450; врезной 2350-2450 → 2700, +50%
-    boxH=2700; dobH=2700; nalEvo=2700; nalAura=2700; nalModo=2700; markupHint='+50%';
-  } else if (firstH <= 2750) {
-    // ZERO 2500…2750; NEO 2500-2600; Complanar 2500-2750 → 3000, +70%
-    boxH=3000; dobH=3000; nalEvo=3000; nalAura=3000; nalModo=0; markupHint='+70%';
-  } else if (firstH <= 3050) {
-    // ZERO 2800…2950; Complanar 2800-3050 → +100%
-    boxH=3000; dobH=3000; nalEvo=3000; nalAura=3000; nalModo=0; markupHint='+100%';
-  } else {
-    // Complanar 3100+ → +120%
-    boxH=3000; dobH=3000; nalEvo=3000; nalAura=3000; nalModo=0; markupHint='+120%';
-  }
-
-  /* ZERO TOP / ZERO IN TOP — отдельная линейка (без верхней перемычки)
-     Прайс PP + инф.письмо 17.11.2026: диапазоны 2500-2600 … 3400-3500 */
   let zeroTop = '— (для H≥2500)';
-  if (firstH >= 2500 && firstH <= 2600) zeroTop = '2500-2600';
-  else if (firstH <= 2750 && firstH >= 2650) zeroTop = '2650-2750';
-  else if (firstH <= 2900 && firstH >= 2800) zeroTop = '2800-2900';
-  else if (firstH <= 3050 && firstH >= 2950) zeroTop = '2950-3050';
-  else if (firstH <= 3200 && firstH >= 3100) zeroTop = '3100-3200';
-  else if (firstH <= 3350 && firstH >= 3250) zeroTop = '3250-3350';
-  else if (firstH <= 3500 && firstH >= 3400) zeroTop = '3400-3500';
-  else if (firstH > 2450 && firstH < 2500) zeroTop = '2500-2600 (ближайший TOP)';
-  else if (firstH > 3500) zeroTop = 'нестандарт >3500';
+  if(firstH >= 2500 && firstH <= 2600) zeroTop = '2500-2600';
+  else if(firstH <= 2750 && firstH >= 2650) zeroTop = '2650-2750';
+  else if(firstH <= 2900 && firstH >= 2800) zeroTop = '2800-2900';
+  else if(firstH <= 3050 && firstH >= 2950) zeroTop = '2950-3050';
+  else if(firstH <= 3200 && firstH >= 3100) zeroTop = '3100-3200';
+  else if(firstH <= 3350 && firstH >= 3250) zeroTop = '3250-3350';
+  else if(firstH <= 3500 && firstH >= 3400) zeroTop = '3400-3500';
+  else if(firstH > 2450 && firstH < 2500) zeroTop = '2500-2600 (ближайший TOP)';
 
-  const firstOpen=document.querySelector('#t-pol .open-sel')?.value||'';
-  const firstColl=(document.querySelector('#t-pol .coll-sel')?.value||'');
-  let kit='Стойка/комплект + наличник + добор';
-  if(/Hide/i.test(firstOpen)) kit='Hide';
-  else if(/Twice/i.test(firstOpen)) kit='Twice (верх Twice + 2× Complanar)';
-  else if(/Раздвиж/i.test(firstOpen)) kit='Раздвижная';
-  else if(/обратн/i.test(firstOpen) || firstColl==='PLANA') kit='ZERO / ZERO IN (без наличника и добора)';
-
-  const fmt = (v)=> v ? v : '—';
   el.innerHTML=`<strong>Реком. ← H${firstH}:</strong>
-    <span>Стойка / врезной / ZERO: <b>${boxH}</b> <small>(${markupHint})</small></span>
-    <span>Добор: <b>${dobH}</b>${dobH===3000?' (2950 при шир.400)':''}</span>
-    <span>Наличник Evo: <b>${fmt(nalEvo)}</b> · Aura/Avenue: <b>${fmt(nalAura)}</b></span>
-    <span>ZERO TOP: <b>${zeroTop}</b></span>
-    <span>Комплект: <b>${kit}</b></span>`;
+    <span>Врезной короб: <b>${boxH ?? '—'}</b>${isZeroTop ? ' (ZERO TOP: '+zeroTop+')' : ''}</span>
+    <span>Добор: <b>${doborH ?? '—'}</b>${doborH===3000?' (2950 при шир.400)':''}</span>
+    <span>Наличник: <b>${nalH ?? '—'}</b></span>`;
+
+  document.querySelectorAll('#t-box select.box-h').forEach(s=>{
+    if(typeof boxH === 'number'){
+      if(![...s.options].some(o=>+o.value===boxH)){
+        const o = document.createElement('option'); o.value = boxH; o.textContent = boxH; s.appendChild(o);
+      }
+      s.value = boxH;
+    }
+  });
+  document.querySelectorAll('#t-nal select.nal-h').forEach(s=>{
+    if(nalH && [...s.options].some(o=>+o.value===nalH)) s.value = nalH;
+  });
+  document.querySelectorAll('#t-dob select.dob-h').forEach(s=>{
+    if(doborH && [...s.options].some(o=>+o.value===doborH)) s.value = doborH;
+  });
 }
 
-/* ========== ADD ROWS ========== */
+/* ============================================================
+   ДОБАВЛЕНИЕ СТРОК
+   ============================================================ */
 function addPol(){
   cnt.pol++; const n=cnt.pol;
-  const tr=document.createElement('tr'); tr.className='r-auto'; tr.dataset.sec='pol';
-  tr.innerHTML=`
-    <td>${n}</td>
-    <td><select class="cl coll-sel" onchange="updateModels(this.closest('tr'))">${collOpts()}</select></td>
-    <td><select class="cl model-sel" onchange="updateRowLogic(this.closest('tr'))"><option value="">—</option></select></td>
-    <td><select class="cl color-sel" onchange="updateRowLogic(this.closest('tr'))">${opts(REFS.Colors)}</select></td>
-    <td><select class="cl cl-n w-sel" onchange="updateRowLogic(this.closest('tr'))">${opts(REFS.Widths)}</select></td>
-    <td><select class="cl cl-n h-sel" onchange="updateRowLogic(this.closest('tr'))">${opts(REFS.Heights)}</select></td>
-    <td><select class="cl glass-sel" onchange="updateRowLogic(this.closest('tr'))"><option value="">—</option></select></td>
-    <td><select class="cl open-sel" onchange="updateRowLogic(this.closest('tr'))"><option value="">—</option></select></td>
-    <td><select class="cl side-sel" onchange="updateRowLogic(this.closest('tr'))">${opts(REFS.Sides)}</select></td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><select class="cl insert-sel" onchange="updateRowLogic(this.closest('tr'))">${opts(REFS.Inserts)}</select></td>
-    <td><select class="cl al-sel" onchange="updateRowLogic(this.closest('tr'))">${opts(REFS.AL)}</select></td>
-    <td><input class="cl ral-inp" type="text" placeholder="" style="width:50px" onchange="updateRowLogic(this.closest('tr'))"></td>
-    <td class="markup-comp" style="font-size:.7rem;color:#744210;max-width:140px;line-height:1.2"></td>
-    <td><input class="cl cl-n markup" type="number" value="0" min="0" readonly title="Авто из формул Excel" style="background:#feebc8"></td>
-    <td class="cl-kit kit-cell print-hide">—</td>
-    <td class="cl-chk chk-cell print-hide"></td>
-    <td class="cl-hin hin-cell print-hide">—</td>
-    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
-    <td><input class="cl cl-p price-al" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
-    <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll();updateRecHeights()">✕</button></td>`;
-  document.querySelector('#t-pol tbody').appendChild(tr);
-  calcAll();
+  const card=document.createElement('div');
+  card.className='pol-card r-auto';
+  card.dataset.sec='pol';
+  card.innerHTML=`
+    <div class="pol-main">
+      <div class="n-cell">${n}</div>
+      <div><label>Коллекция</label><select class="cl coll-sel" onchange="updateRow(this.closest('.pol-card'))">${collOpts()}</select></div>
+      <div><label>Модель</label><select class="cl model-sel" onchange="updateRow(this.closest('.pol-card'))"><option value="">—</option></select></div>
+      <div><label>Покрытие</label><select class="cl finish-sel" onchange="updateRow(this.closest('.pol-card'))"><option value="">—</option></select></div>
+      <div><label>Цвет</label><select class="cl color-sel" onchange="updateRowLogic(this.closest('.pol-card'))">${colorOpts('')}</select></div>
+      <div><label>Шир.</label><select class="cl cl-n w-sel" onchange="updateRowLogic(this.closest('.pol-card'))">${opts(REFS.Widths)}</select></div>
+      <div><label>Выс.</label><select class="cl cl-n h-sel" onchange="updateRowLogic(this.closest('.pol-card'))">${opts(REFS.Heights)}</select></div>
+      <div><label>Кол-во</label><input class="cl cl-n qty" type="number" value="1" min="1" onchange="recalculateAll()"></div>
+      <div><label>Цена</label><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="recalculateAll()" style="background:#fefcbf"></div>
+      <div class="sum">0 ₽</div>
+      <div style="padding-top:16px"><button class="btn-x" onclick="this.closest('.pol-card').remove();recalculateAll()">✕</button></div>
+    </div>
+    <div class="pol-opts">
+      <div><label>Стекло</label><select class="cl glass-sel" onchange="updateRowLogic(this.closest('.pol-card'))"><option value="">—</option></select></div>
+      <div><label>Открывание</label><select class="cl open-sel" onchange="updateRowLogic(this.closest('.pol-card'))"><option value="">—</option></select></div>
+      <div><label>Сторона *</label><select class="cl side-sel" onchange="updateRowLogic(this.closest('.pol-card'))">${opts(REFS.Sides)}</select></div>
+      <div><label>Врезка</label><select class="cl insert-sel" onchange="updateRowLogic(this.closest('.pol-card'))">${opts(REFS.Inserts)}</select></div>
+      <div><label>AL</label><select class="cl al-sel" onchange="updateRowLogic(this.closest('.pol-card'))">${opts(REFS.AL)}</select></div>
+      <div><label>RAL</label><input class="cl ral-inp" type="text" onchange="updateRowLogic(this.closest('.pol-card'))"></div>
+      <div><label>Цена AL</label><input class="cl cl-p price-al" type="number" min="0" step="100" placeholder="0" onchange="recalculateAll()" style="background:#fefcbf"></div>
+      <div><label>Наценка %</label><input class="cl cl-n markup" type="number" value="0" readonly style="background:#feebc8"></div>
+    </div>
+    <div class="pol-foot">
+      <button type="button" class="btn-opts" onclick="this.closest('.pol-card').classList.toggle('open')">⚙ Опции</button>
+      <span class="markup-comp">—</span>
+      <span class="cl-kit kit-cell">—</span>
+      <span class="cl-chk chk-cell"></span>
+      <span class="cl-hin hin-cell">—</span>
+    </div>`;
+  document.getElementById('t-pol').appendChild(card);
+  updateRow(card);
+  recalculateAll();
 }
 
 function addPolNs(){
   cnt.polNs++; const n=cnt.polNs;
-  const tr=document.createElement('tr'); tr.className='r-man'; tr.dataset.sec='polNs';
+  const tr=document.createElement('tr'); tr.className='r-man';
   tr.innerHTML=`
     <td>${n}</td>
-    <td><input class="cl" type="text" placeholder="Коллекция / Модель"></td>
-    <td><input class="cl" type="text" placeholder="Цвет"></td>
-    <td><input class="cl cl-n" type="number" placeholder="шир" onchange="calcAll()"></td>
-    <td><input class="cl cl-n" type="number" placeholder="выс" onchange="calcAll()"></td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><input class="cl cl-n markup" type="number" value="0" min="0" onchange="calcAll()"></td>
-    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td><select class="cl coll-sel" onchange="updateRow(this.closest('tr'))">${collOpts()}</select></td>
+    <td><select class="cl model-sel" onchange="updateRow(this.closest('tr'))"><option value="">—</option></select></td>
+    <td><select class="cl finish-sel" onchange="updateRow(this.closest('tr'))"><option value="">—</option></select></td>
+    <td><select class="cl color-sel">${colorOpts('')}</select></td>
+    <td><select class="cl cl-n w-sel">${opts(REFS.Widths)}</select></td>
+    <td><select class="cl cl-n h-sel">${opts(REFS.Heights)}</select></td>
+    <td><select class="cl glass-sel"><option value="">—</option></select></td>
+    <td><select class="cl open-sel"><option value="">—</option></select></td>
+    <td><select class="cl side-sel">${opts(REFS.Sides)}</select></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" onchange="recalculateAll()" style="background:#fefcbf"></td>
     <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
-  document.querySelector('#t-pol-ns tbody').appendChild(tr); calcAll();
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();recalculateAll()">✕</button></td>`;
+  document.querySelector('#t-pol-ns tbody').appendChild(tr);
+  updateRow(tr);
+  recalculateAll();
 }
 
 function addBox(){
   cnt.box++; const n=cnt.box;
-  const tr=document.createElement('tr'); tr.className='r-auto'; tr.dataset.sec='box';
+  const tr=document.createElement('tr'); tr.className='r-auto';
   tr.innerHTML=`
     <td>${n}</td>
     <td><select class="cl box-sel" onchange="onBoxChange(this)">${opts(REFS.Box)}</select></td>
     <td><input class="cl" type="text" placeholder="необяз."></td>
     <td><select class="cl cl-n box-h">${opts(REFS.BoxHeights)}</select></td>
-    <td><select class="cl">${opts(REFS.Colors)}</select></td>
-    <td><input class="cl" type="text" style="width:50px"></td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><input class="cl cl-n markup" type="number" value="0" min="0" onchange="calcAll()"></td>
-    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td><select class="cl box-color">${opts(REFS.Colors)}</select></td>
+    <td><input class="cl" type="text" style="width:60px"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" onchange="recalculateAll()" style="background:#fefcbf"></td>
     <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
-  document.querySelector('#t-box tbody').appendChild(tr); calcAll();
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();recalculateAll()">✕</button></td>`;
+  document.querySelector('#t-box tbody').appendChild(tr); recalculateAll();
 }
 
 function onBoxChange(sel){
-  const v=sel.value||'';
-  const tr=sel.closest('tr');
-  const hSel = tr?.querySelector('select.box-h') || tr?.querySelector('select.cl-n');
+  const v = sel.value || '';
+  const tr = sel.closest('tr');
+  const hSel = tr.querySelector('select.box-h');
+  const colorSel = tr.querySelector('select.box-color');
+  const isZero = /ZERO/i.test(v);
+  const isZeroTop = /ZERO\s*TOP|ZERO\s*IN\s*TOP/i.test(v);
   if(hSel){
-    const isZeroTop = /ZERO\s*IN\s*TOP|ZERO\s*TOP/i.test(v);
     const cur = hSel.value;
-    if(isZeroTop){
-      hSel.innerHTML = opts(REFS.ZeroTopHeights, false);
-    } else {
-      // стойки, врезные, ZERO, ZERO IN, UNIO — единые высоты 2170/2400/2700/3000
+    if(isZeroTop){ hSel.innerHTML = opts(REFS.ZeroTopHeights, false); }
+    else {
       hSel.innerHTML = opts(REFS.BoxHeights, false);
+      const firstH = parseInt(document.querySelector('#t-pol .h-sel')?.value)||0;
+      if(firstH){
+        if(![...hSel.options].some(o=>+o.value===firstH)){
+          const o = document.createElement('option'); o.value = firstH; o.textContent = firstH; hSel.appendChild(o);
+        }
+        hSel.value = firstH;
+      }
     }
-    if([...hSel.options].some(o=>o.value===cur)) hSel.value=cur;
+    if(!isZeroTop && [...hSel.options].some(o=>o.value===cur)) hSel.value = cur;
   }
-  calcAll();
-  updateRecHeights();
+  if(colorSel){
+    colorSel.innerHTML = isZero
+      ? opts(["матовый хром","чёрный анодированный"], false)
+      : opts(REFS.Colors);
+  }
+  refreshNalDob();
+  recalculateAll();
 }
 
 function addBoxNs(){
@@ -788,12 +1246,12 @@ function addBoxNs(){
     <td>${n}</td><td><input class="cl" type="text" placeholder="Тип / описание"></td>
     <td><input class="cl cl-n" type="number" placeholder="H"></td>
     <td><input class="cl" type="text" placeholder="Цвет"></td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
-    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" onchange="recalculateAll()" style="background:#fefcbf"></td>
     <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
-  document.querySelector('#t-box-ns tbody').appendChild(tr); calcAll();
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();recalculateAll()">✕</button></td>`;
+  document.querySelector('#t-box-ns tbody').appendChild(tr); recalculateAll();
 }
 
 function addNal(){
@@ -801,30 +1259,15 @@ function addNal(){
   const tr=document.createElement('tr'); tr.className='r-auto';
   tr.innerHTML=`
     <td>${n}</td>
-    <td><select class="cl">${nalOpts()}</select></td>
-    <td><select class="cl cl-n">${opts(REFS.NalHeights)}</select></td>
+    <td><select class="cl nal-type">${nalOpts()}</select></td>
+    <td><select class="cl cl-n nal-h">${opts(REFS.NalHeights)}</select></td>
     <td><select class="cl">${opts(REFS.Colors)}</select></td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
-    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" onchange="recalculateAll()" style="background:#fefcbf"></td>
     <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
-  document.querySelector('#t-nal tbody').appendChild(tr); calcAll();
-}
-
-function addNalNs(){
-  cnt.nalNs++; const n=cnt.nalNs;
-  const tr=document.createElement('tr'); tr.className='r-man';
-  tr.innerHTML=`
-    <td>${n}</td><td><input class="cl" type="text" placeholder="Тип"></td>
-    <td><input class="cl cl-n" type="number" placeholder="H"></td>
-    <td><input class="cl" type="text" placeholder="Цвет"></td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
-    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
-    <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
-  document.querySelector('#t-nal-ns tbody').appendChild(tr); calcAll();
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();recalculateAll()">✕</button></td>`;
+  document.querySelector('#t-nal tbody').appendChild(tr); recalculateAll();
 }
 
 function addDob(){
@@ -832,32 +1275,16 @@ function addDob(){
   const tr=document.createElement('tr'); tr.className='r-auto';
   tr.innerHTML=`
     <td>${n}</td>
-    <td><select class="cl">${opts(REFS.DobType)}</select></td>
+    <td><select class="cl dob-type">${dobOpts()}</select></td>
     <td><select class="cl cl-n">${opts(REFS.DobW)}</select></td>
-    <td><select class="cl cl-n">${opts(REFS.BoxHeights)}</select></td>
+    <td><select class="cl cl-n dob-h">${opts(REFS.BoxHeights)}</select></td>
     <td><select class="cl">${opts(REFS.Colors)}</select></td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
-    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" onchange="recalculateAll()" style="background:#fefcbf"></td>
     <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
-  document.querySelector('#t-dob tbody').appendChild(tr); calcAll();
-}
-
-function addDobNs(){
-  cnt.dobNs++; const n=cnt.dobNs;
-  const tr=document.createElement('tr'); tr.className='r-man';
-  tr.innerHTML=`
-    <td>${n}</td><td><input class="cl" type="text" placeholder="Тип"></td>
-    <td><input class="cl cl-n" type="number" placeholder="W"></td>
-    <td><input class="cl cl-n" type="number" placeholder="H"></td>
-    <td><input class="cl" type="text" placeholder="Цвет"></td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
-    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
-    <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
-  document.querySelector('#t-dob-ns tbody').appendChild(tr); calcAll();
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();recalculateAll()">✕</button></td>`;
+  document.querySelector('#t-dob tbody').appendChild(tr); recalculateAll();
 }
 
 function addHw(){
@@ -865,13 +1292,13 @@ function addHw(){
   const tr=document.createElement('tr');
   tr.innerHTML=`
     <td>${n}</td>
-    <td><select class="cl">${opts(REFS.Hardware.concat(['Другое...']))}</select></td>
+    <td><select class="cl">${opts(REFS.Hardware)}</select></td>
     <td><select class="cl">${opts(REFS.HWColor)}</select></td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><input class="cl cl-p price" type="number" min="0" step="50" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="50" onchange="recalculateAll()" style="background:#fefcbf"></td>
     <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
-  document.querySelector('#t-hw tbody').appendChild(tr); calcAll();
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();recalculateAll()">✕</button></td>`;
+  document.querySelector('#t-hw tbody').appendChild(tr); recalculateAll();
 }
 
 function addDec(){
@@ -881,29 +1308,14 @@ function addDec(){
     <td>${n}</td>
     <td><select class="cl">${opts(REFS.DecorType)}</select></td>
     <td><select class="cl">${opts(REFS.DecorName)}</select></td>
-    <td><input class="cl" type="text" placeholder="Размер" style="width:70px"></td>
+    <td><input class="cl" type="text" placeholder="Размер" style="width:80px"></td>
     <td><select class="cl">${opts(REFS.Colors)}</select></td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
-    <td><input class="cl cl-p price" type="number" min="0" step="50" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="50" onchange="recalculateAll()" style="background:#fefcbf"></td>
     <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
-  document.querySelector('#t-dec tbody').appendChild(tr); calcAll();
-}
-
-function addDecNs(){
-  cnt.decNs++; const n=cnt.decNs;
-  const tr=document.createElement('tr'); tr.className='r-man';
-  tr.innerHTML=`
-    <td>${n}</td><td><input class="cl" type="text" placeholder="Тип / наименование"></td>
-    <td><input class="cl" type="text" placeholder="Размер" style="width:70px"></td>
-    <td><input class="cl" type="text" placeholder="Цвет"></td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
-    <td><input class="cl cl-p price" type="number" min="0" step="50" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
-    <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
-  document.querySelector('#t-dec-ns tbody').appendChild(tr); calcAll();
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();recalculateAll()">✕</button></td>`;
+  document.querySelector('#t-dec tbody').appendChild(tr); recalculateAll();
 }
 
 function addSys(){
@@ -912,11 +1324,11 @@ function addSys(){
   tr.innerHTML=`
     <td>${n}</td>
     <td><select class="cl">${sysOpts()}</select></td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" onchange="recalculateAll()" style="background:#fefcbf"></td>
     <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
-  document.querySelector('#t-sys tbody').appendChild(tr); calcAll();
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();recalculateAll()">✕</button></td>`;
+  document.querySelector('#t-sys tbody').appendChild(tr); recalculateAll();
 }
 
 function addMd(){
@@ -927,11 +1339,11 @@ function addMd(){
     <td><input class="cl" type="text" placeholder="Коллекция / Модель"></td>
     <td><input class="cl cl-n" type="number" placeholder="шир"></td>
     <td><input class="cl cl-n" type="number" placeholder="выс"></td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><input class="cl cl-p price" type="number" min="0" step="100" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="100" onchange="recalculateAll()" style="background:#fefcbf"></td>
     <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
-  document.querySelector('#t-md tbody').appendChild(tr); calcAll();
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();recalculateAll()">✕</button></td>`;
+  document.querySelector('#t-md tbody').appendChild(tr); recalculateAll();
 }
 
 function addPan(){
@@ -944,12 +1356,12 @@ function addPan(){
     <td><input class="cl cl-n h-p" type="number" placeholder="H" onchange="calcPan(this)"></td>
     <td><input class="cl cl-n w-p" type="number" placeholder="W" onchange="calcPan(this)"></td>
     <td class="area">0</td>
-    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="calcAll()"></td>
-    <td><input class="cl cl-n markup" type="number" value="0" onchange="calcAll()"></td>
-    <td><input class="cl cl-p price" type="number" min="0" step="50" placeholder="0" onchange="calcAll()" style="background:#fefcbf"></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-n markup" type="number" value="0" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="50" onchange="recalculateAll()" style="background:#fefcbf"></td>
     <td class="cl-s sum">0 ₽</td>
-    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();calcAll()">✕</button></td>`;
-  document.querySelector('#t-pan tbody').appendChild(tr); calcAll();
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();recalculateAll()">✕</button></td>`;
+  document.querySelector('#t-pan tbody').appendChild(tr); recalculateAll();
 }
 
 function calcPan(el){
@@ -959,206 +1371,704 @@ function calcPan(el){
   let a=(h*w)/1e6; if(a>0 && a<0.5) a=0.5;
   tr.querySelector('.area').textContent=a.toFixed(2);
   if(h>2750){const m=tr.querySelector('.markup'); if(m && !parseFloat(m.value)) m.value=20;}
-  calcAll();
+  recalculateAll();
 }
 
+function addExtra(){
+  cnt.extra++; const n=cnt.extra;
+  const tr=document.createElement('tr');
+  tr.innerHTML=`
+    <td>${n}</td>
+    <td><select class="cl">${opts(REFS.ExtraOptions)}</select></td>
+    <td><input class="cl cl-n qty" type="number" value="1" min="1" onchange="recalculateAll()"></td>
+    <td><input class="cl cl-p price" type="number" min="0" step="50" onchange="recalculateAll()" style="background:#fefcbf"></td>
+    <td class="cl-s sum">0 ₽</td>
+    <td class="print-hide"><button class="btn-x" onclick="this.closest('tr').remove();recalculateAll()">✕</button></td>`;
+  document.querySelector('#t-extra tbody').appendChild(tr); recalculateAll();
+}
 
-/* ========== FULL MARKUP ENGINE (from Excel formulas) ========== */
-/* moved to REFS */ const _Q = {
-  "SEGMENTI":1,"DIAMANTE":1,"STILISTA":0,"PUNTO":1,"KU-KU":1,"LINEA":1,"MODULA":1,"STRATO":1,
-  "VISTA":0,"PLANA":1,"TESLA":0,"SOLO":1,"LIBERTY":0,"VERONA":0,"SIENA":1,"TOSCANA":1,
-  "STATUS":1,"DINASTIA":1,"ETERNA":0,"SPAZIO":0,
-  "NEBULA":1,"ATLAS":1,"MIRAX":1,"ORION":1,"NORMA":1,"VEGA":0,"VIRGO":1,"NAVA":1,
-  "UNICA":1,"PANGEA":0,"SELENA":0,"ASTORIA":1,"CARINA":1
-};
-
-function calcMarkup(tr) {
-  // Returns {pct: number, text: string, alMult: number}
-  const coll = (tr.querySelector('.coll-sel')?.value || '').trim();
-  const w = parseInt(tr.querySelector('.w-sel')?.value) || 0;
-  const h = parseInt(tr.querySelector('.h-sel')?.value) || 0;
-  const glass = (tr.querySelector('.glass-sel')?.value || tr.querySelector('.glass-inp')?.value || '').toLowerCase();
-  const open = (tr.querySelector('.open-sel')?.value || '');
-  const insert = (tr.querySelector('.insert-sel')?.value || '');
-  const al = (tr.querySelector('.al-sel')?.value || '');
-  const color = (tr.querySelector('.color-sel')?.value || '');
-  const ral = (tr.querySelector('.ral-inp')?.value || '');
-  const isOK = brand() === 'OK';
-  let pct = 0;
-  const parts = [];
-
-  if (!coll && !w && !h) return {pct:0, text:'', alMult:1};
-
-  // --- WIDTH (из прайсов PP/OK 01.11.2026) ---
-  // База: 400/600/700/800. Наценки:
-  if (w === 900) { pct += 10; parts.push('+10% w'); }
-  else if ([450,500,550,650,750,850,950,1000].includes(w)) { pct += 20; parts.push('+20% w'); }
-
-  // --- HEIGHT (из прайсов PP/OK 01.11.2026) ---
-  // H 190/195/205/215/240 → +30%
-  // H 220/230 → +20%
-  // H 225/235 → +40%
-  // H 245/250/260/270 → +50%
-  // H 255/265/(275 PP) → +70%
-  // H 280/290 → +80% (PP)
-  // H 285/295 → +100% (PP)
-  if ([1900,1950,2050,2150,2400].includes(h)) { pct += 30; parts.push('+30% h'); }
-  else if ([2200,2300].includes(h)) { pct += 20; parts.push('+20% h'); }
-  else if ([2250,2350].includes(h)) { pct += 40; parts.push('+40% h'); }
-  else if ([2450,2500,2600,2700].includes(h)) { pct += 50; parts.push('+50% h'); }
-  else if ([2550,2650,2750].includes(h)) { pct += 70; parts.push('+70% h'); }
-  else if ([2800,2900].includes(h)) { pct += 80; parts.push('+80% h'); }
-  else if ([2850,2950].includes(h)) { pct += 100; parts.push('+100% h'); }
-  else if (h === 3000) { pct += 100; parts.push('+100% h'); }
-
-  // --- QUARTER / REVERSE (PP +10%, OK +30%) ---
+/* ============================================================
+   РАСЧЁТ
+   ============================================================ */
+function calcMarkup(card){
+  const coll = card.querySelector('.coll-sel')?.value||'';
+  const model = card.querySelector('.model-sel')?.value||'';
+  const w = parseInt(card.querySelector('.w-sel')?.value)||0;
+  const h = parseInt(card.querySelector('.h-sel')?.value)||0;
+  const glass = (card.querySelector('.glass-sel')?.value||'').toLowerCase();
+  const open = card.querySelector('.open-sel')?.value||'';
+  const insert = card.querySelector('.insert-sel')?.value||'';
+  const al = card.querySelector('.al-sel')?.value||'';
+  const color = card.querySelector('.color-sel')?.value||'';
+  const ral = card.querySelector('.ral-inp')?.value||'';
+  if(!coll && !w && !h) return {pct:0, text:'', alMult:1, parts:[]};
   const isReverse = /обратн/i.test(open);
-  const isQuarter = /четверт/i.test(open + ' ' + insert) || /H \(четверть\)/i.test(insert);
-  const collQ = (REFS.QUARTER_OK||{})[coll] === 1;
-  if ((isReverse || isQuarter) && (collQ !== 0 || isReverse)) {
-    // если коллекция явно без четверти (0) и не reverse-open в списке — не начисляем
-    if (collQ === 0 && !isReverse) {
-      /* skip */
-    } else {
-      const q = isOK ? 30 : 10;
-      pct += q;
-      parts.push(isOK ? '+30% q' : '+10% q');
-    }
+  const isQuarter = /четверт/i.test(open+' '+insert) || /H \(четверть\)/i.test(insert);
+  const isRAL = /^(RAL|RAL\/NCS)/i.test(color) || /^RAL/i.test(ral) || (ral||'').toUpperCase()==='RAL';
+  const ctx = { brand: brand(), width:w, height:h, glass, open, insert, al, color, ral, isReverse, isQuarter, isRAL, coll, model };
+  let pct = 0; const parts = []; let glassApplied = false;
+  const sm = SIZE_MARKUP[ctx.brand] || SIZE_MARKUP.PP;
+  if(sm.w[ctx.width]){ pct += sm.w[ctx.width]; parts.push(`+${sm.w[ctx.width]}% шир.${ctx.width/10}`); }
+  if(sm.h[ctx.height]){ pct += sm.h[ctx.height]; parts.push(`+${sm.h[ctx.height]}% выс.${ctx.height}`); }
+  for(const rule of MARKUP_RULES){
+    const isGlassRule = /glass|стекл|Facet|Specchio|Fume|Bronzo|Satinato|зерк/i.test(rule.label);
+    if(isGlassRule && glassApplied) continue;
+    if(rule.cond(ctx)){ pct += rule.pct; parts.push(rule.label); if(isGlassRule) glassApplied = true; }
   }
-
-  // --- 59mm (PP: врезка D / толщина 59) ---
-  if (/59/i.test(insert) || /^D\b/i.test(insert) || /D \(Segmenti\)/i.test(insert) || /B \(Plana\)/i.test(insert)) {
-    pct += 20; parts.push('+20% 59мм');
-  }
-
-  // --- Twice (PP) ---
-  if (/Twice/i.test(open)) { pct += 30; parts.push('+30% Twice'); }
-
-  // --- GLASS (по прайсам) ---
-  // OK: Clear/Clear Tem = база; Satinato/Bronzo/Fume/… = +5%
-  // PP STILISTA и др.: Fume/Bronzo +5%, Satinato +5%/+10%, Fume/Bronzo Satinato +10%, Specchio +20%
-  if (/fume\s*satinato/i.test(glass) || /bronzo\s*satinato/i.test(glass)) {
-    pct += isOK ? 5 : 10; parts.push(isOK ? '+5% glass' : '+10% glass');
-  } else if (/facet\s*satinato/i.test(glass)) {
-    pct += 15; parts.push('+15% glass');
-  } else if (/facet\s*transparente/i.test(glass)) {
-    pct += 10; parts.push('+10% glass');
-  } else if (/specchio/i.test(glass)) {
-    pct += 20; parts.push('+20% glass');
-  } else if (/fume/i.test(glass) && !/satinato/i.test(glass)) {
-    pct += 5; parts.push('+5% glass');
-  } else if ((/bronzo/i.test(glass) || /бронз/i.test(glass)) && !/satinato/i.test(glass)) {
-    pct += 5; parts.push('+5% glass');
-  } else if (/satinato/i.test(glass) && !/fume/i.test(glass) && !/bronzo/i.test(glass) && !/facet/i.test(glass)) {
-    // OK: +5%, PP: часто +5% (Stilista) или +10% в старых формулах — берём +5% как в актуальном прайсе OK и Stilista
-    pct += 5; parts.push('+5% glass');
-  }
-  if (/зеркал/i.test(glass) && /фацет/i.test(glass)) { pct += 30; parts.push('+30% зерк.фацет'); }
-  else if (/зеркал/i.test(glass) && !/specchio/i.test(glass)) { pct += 20; parts.push('+20% зеркало'); }
-
-  // --- RAL / NCS (PP +20%, OK +30%) ---
-  const isRAL = /^(RAL|RAL\/NCS)/i.test(color) || /^RAL/i.test(ral) || color.toUpperCase() === 'RAL' || color.toUpperCase() === 'RAL/NCS' || ral.toUpperCase() === 'RAL';
-  if (isRAL) {
-    const r = isOK ? 30 : 20;
-    pct += r;
-    parts.push(isOK ? '+30% RAL' : '+20% RAL');
-  }
-
-  // --- AL multiplier (кромка) ---
   let alMult = 1;
-  if (/^RAL/i.test(al) || al.toUpperCase() === 'RAL') { alMult = 2; parts.push('| кромка +100% RAL'); }
-  else if (/порошок/i.test(al)) { alMult = 1.4; parts.push('| кромка +40% порошок'); }
-
-  // Hide — без % (система отдельной строкой)
-  if (/Hide/i.test(open)) parts.push('+Hide');
-
-  return { pct, text: parts.join(' '), alMult };
+  if(al && (/^RAL/i.test(al) || al.toUpperCase()==='RAL')){ alMult = 2; parts.push('AL RAL ×2'); }
+  return { pct, text: parts.join(' · '), alMult, parts };
 }
 
-/* ========== CALCULATE ========== */
-function calcAll(){
-  const d=disc();
-  const S={pol:0,polNs:0,box:0,boxNs:0,nal:0,nalNs:0,dob:0,dobNs:0,hw:0,dec:0,decNs:0,sys:0,md:0,pan:0};
-
-  // Polotna AUTO — full Excel markup formulas
-  document.querySelectorAll('#t-pol tbody tr').forEach(tr=>{
-    const q=parseFloat(tr.querySelector('.qty')?.value)||0;
-    const p=parseFloat(tr.querySelector('.price')?.value)||0;
-    const alPrice=parseFloat(tr.querySelector('.price-al')?.value)||0;
-    const mk = calcMarkup(tr);
-    // Show composition & auto %
-    const compCell = tr.querySelector('.markup-comp');
-    const pctCell = tr.querySelector('.markup');
-    if(compCell) compCell.textContent = mk.text;
-    if(pctCell) { pctCell.value = mk.pct; pctCell.readOnly = true; pctCell.title = 'Автоматический расчёт из Excel-формул'; }
-    const priceWith = p ? Math.round(p * (1 + mk.pct/100) * (1-d)) : 0;
-    const alWith = alPrice ? Math.round(alPrice * mk.alMult * (1-d)) : 0;
-    const sum = (priceWith + alWith) * q;
-    tr.querySelector('.sum').textContent=money(sum); S.pol+=sum;
+function recalculateAll(){
+  const d = disc();
+  const S = {pol:0,polNs:0,box:0,boxNs:0,nal:0,nalNs:0,dob:0,dobNs:0,hw:0,dec:0,decNs:0,sys:0,md:0,pan:0,extra:0};
+  document.querySelectorAll('#t-pol .pol-card').forEach(card=>{
+    const q = parseFloat(card.querySelector('.qty')?.value)||0;
+    const p = parseFloat(card.querySelector('.price')?.value)||0;
+    const alPrice = parseFloat(card.querySelector('.price-al')?.value)||0;
+    const mk = calcMarkup(card);
+    const compCell = card.querySelector('.markup-comp');
+    const pctCell = card.querySelector('.markup');
+    if(compCell){ compCell.textContent = mk.text || '—'; compCell.title = mk.parts.join(', '); }
+    if(pctCell){ pctCell.value = mk.pct; pctCell.readOnly = true; }
+    const leafNet = p ? Math.round(p * (1 + mk.pct/100) * (1-d)) : 0;
+    const alNet = alPrice ? Math.round(alPrice * mk.alMult * (1-d)) : 0;
+    const sum = (leafNet + alNet) * q;
+    card.querySelector('.sum').textContent = money(sum);
+    S.pol += sum;
   });
-  // Polotna NS
   document.querySelectorAll('#t-pol-ns tbody tr').forEach(tr=>{
-    const q=parseFloat(tr.querySelector('.qty')?.value)||0;
-    const p=parseFloat(tr.querySelector('.price')?.value)||0;
-    const m=(parseFloat(tr.querySelector('.markup')?.value)||0)/100;
-    const sum=p*(1+m)*q*(1-d);
-    tr.querySelector('.sum').textContent=money(sum); S.polNs+=sum;
+    const q = parseFloat(tr.querySelector('.qty')?.value)||0;
+    const p = parseFloat(tr.querySelector('.price')?.value)||0;
+    const m = (parseFloat(tr.querySelector('.markup')?.value)||0)/100;
+    const sum = p*(1+m)*q*(1-d);
+    tr.querySelector('.sum').textContent = money(sum);
+    S.polNs += sum;
   });
-  // Generic sections
-  const gens=[
+  const gens = [
     ['#t-box','box'],['#t-box-ns','boxNs'],['#t-nal','nal'],['#t-nal-ns','nalNs'],
     ['#t-dob','dob'],['#t-dob-ns','dobNs'],['#t-hw','hw'],['#t-dec','dec'],
-    ['#t-dec-ns','decNs'],['#t-sys','sys']
+    ['#t-dec-ns','decNs'],['#t-sys','sys'],['#t-extra','extra']
   ];
   gens.forEach(([sel,key])=>{
     document.querySelectorAll(sel+' tbody tr').forEach(tr=>{
-      const q=parseFloat(tr.querySelector('.qty')?.value)||0;
-      const p=parseFloat(tr.querySelector('.price')?.value)||0;
-      const m=(parseFloat(tr.querySelector('.markup')?.value)||0)/100;
-      const sum=p*(1+m)*q*(1-d);
-      tr.querySelector('.sum').textContent=money(sum); S[key]+=sum;
+      const q = parseFloat(tr.querySelector('.qty')?.value)||0;
+      const p = parseFloat(tr.querySelector('.price')?.value)||0;
+      const m = (parseFloat(tr.querySelector('.markup')?.value)||0)/100;
+      const sum = p*(1+m)*q*(1-d);
+      tr.querySelector('.sum').textContent = money(sum);
+      S[key] += sum;
     });
   });
-  // MD -15%
   document.querySelectorAll('#t-md tbody tr').forEach(tr=>{
-    const q=parseFloat(tr.querySelector('.qty')?.value)||0;
-    const p=parseFloat(tr.querySelector('.price')?.value)||0;
-    const sum=p*0.85*q*(1-d);
-    tr.querySelector('.sum').textContent=money(sum); S.md+=sum;
+    const q = parseFloat(tr.querySelector('.qty')?.value)||0;
+    const p = parseFloat(tr.querySelector('.price')?.value)||0;
+    const sum = p*0.85*q*(1-d);
+    tr.querySelector('.sum').textContent = money(sum);
+    S.md += sum;
   });
-  // Panels
   document.querySelectorAll('#t-pan tbody tr').forEach(tr=>{
-    const q=parseFloat(tr.querySelector('.qty')?.value)||0;
-    const p=parseFloat(tr.querySelector('.price')?.value)||0;
-    const a=parseFloat(tr.querySelector('.area')?.textContent)||0;
-    const m=(parseFloat(tr.querySelector('.markup')?.value)||0)/100;
-    const sum=a*p*(1+m)*q*(1-d);
-    tr.querySelector('.sum').textContent=money(sum); S.pan+=sum;
+    const q = parseFloat(tr.querySelector('.qty')?.value)||0;
+    const p = parseFloat(tr.querySelector('.price')?.value)||0;
+    const a = parseFloat(tr.querySelector('.area')?.textContent)||0;
+    const m = (parseFloat(tr.querySelector('.markup')?.value)||0)/100;
+    const sum = a*p*(1+m)*q*(1-d);
+    tr.querySelector('.sum').textContent = money(sum);
+    S.pan += sum;
   });
-
-  document.getElementById('s-pol-sum').textContent=money(S.pol+S.polNs);
-  document.getElementById('s-md-sum').textContent=money(S.md);
-  document.getElementById('s-box-sum').textContent=money(S.box+S.boxNs);
-  document.getElementById('s-nal-sum').textContent=money(S.nal+S.nalNs);
-  document.getElementById('s-dob-sum').textContent=money(S.dob+S.dobNs);
-  document.getElementById('s-hw-sum').textContent=money(S.hw);
-  document.getElementById('s-dec-sum').textContent=money(S.dec+S.decNs);
-  document.getElementById('s-sys-sum').textContent=money(S.sys);
-  document.getElementById('s-pan-sum').textContent=money(S.pan);
-  const total=Object.values(S).reduce((a,b)=>a+b,0);
-  document.getElementById('s-total').textContent=money(total);
+  document.getElementById('s-pol-sum').textContent = money(S.pol+S.polNs);
+  document.getElementById('s-md-sum').textContent = money(S.md);
+  document.getElementById('s-box-sum').textContent = money(S.box+S.boxNs);
+  document.getElementById('s-nal-sum').textContent = money(S.nal+S.nalNs);
+  document.getElementById('s-dob-sum').textContent = money(S.dob+S.dobNs);
+  document.getElementById('s-hw-sum').textContent = money(S.hw);
+  document.getElementById('s-dec-sum').textContent = money(S.dec+S.decNs);
+  document.getElementById('s-sys-sum').textContent = money(S.sys);
+  document.getElementById('s-pan-sum').textContent = money(S.pan);
+  document.getElementById('s-extra-sum').textContent = money(S.extra);
+  const total = Object.values(S).reduce((a,b)=>a+b,0);
+  document.getElementById('s-total').textContent = money(total);
+  updateKitCard();
+  updateProgress();
 }
 
-/* ========== INIT ========== */
-document.getElementById('orderDate').valueAsDate=new Date();
+/* ============================================================
+   UI
+   ============================================================ */
+function toast(msg, isErr){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (isErr ? ' err' : '');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=> el.classList.remove('show'), 2800);
+}
+function closeModal(){ document.getElementById('modalBg').classList.remove('show'); }
+function showModal(title, items, onOk){
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalList').innerHTML = items.map(i=>`<li>${i}</li>`).join('');
+  const ok = document.getElementById('modalOk');
+  ok.onclick = ()=>{ closeModal(); if(onOk) onOk(); };
+  document.getElementById('modalBg').classList.add('show');
+}
+function updateKitCard(){
+  const card = document.querySelector('#t-pol .pol-card');
+  const body = document.getElementById('kitBody');
+  if(!card){ body.textContent = 'Добавьте полотно'; return; }
+  const coll = card.querySelector('.coll-sel')?.value || '—';
+  const model = card.querySelector('.model-sel')?.value || '—';
+  const w = card.querySelector('.w-sel')?.value || '—';
+  const h = card.querySelector('.h-sel')?.value || '—';
+  const open = card.querySelector('.open-sel')?.value || '—';
+  const color = card.querySelector('.color-sel')?.value || '—';
+  const al = card.querySelector('.al-sel')?.value || '';
+  const boxTr = document.querySelector('#t-box tbody tr');
+  const boxType = boxTr?.querySelector('.box-sel')?.value || '—';
+  const nalTr = document.querySelector('#t-nal tbody tr');
+  const nalType = nalTr?.querySelector('.nal-type')?.value || '—';
+  const isZero = /ZERO/i.test(boxType);
+  let txt = `<b>${coll} ${model}</b> ${w}×${h}<br>Цвет: ${color}<br>Открывание: ${open}`;
+  if(al && al !== '—' && al !== '-') txt += `<br>AL: ${al}`;
+  txt += `<br>Короб: ${boxType}`;
+  if(!isZero) txt += `<br>Наличник: ${nalType}`;
+  else txt += `<br><i>ZERO → наличник/добор не требуются</i>`;
+  body.innerHTML = txt;
+}
+function updateProgress(){
+  let score = 0, max = 5;
+  if(document.querySelector('#t-pol .model-sel')?.value) score++;
+  if(document.querySelector('#t-pol .h-sel')?.value) score++;
+  if(document.querySelector('#t-box .box-sel')?.value) score++;
+  if(document.getElementById('customer')?.value) score++;
+  if((document.getElementById('s-total')?.textContent||'0') !== '0 ₽') score++;
+  const pct = Math.round(score/max*100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct + '%';
+  const dl = document.getElementById('discountLabel');
+  if(dl){
+    const d = parseFloat(document.getElementById('discount').value) || 0;
+    dl.textContent = d + '%';
+  }
+}
+
+/* ============================================================
+   КОМПЛЕКТ
+   ============================================================ */
+function applyRecommendedKit(){
+  const card = document.querySelector('#t-pol .pol-card');
+  if(!card){ toast('Сначала добавьте полотно', true); return; }
+  const h = parseInt(card.querySelector('.h-sel')?.value)||0;
+  const open = card.querySelector('.open-sel')?.value||'';
+  const coll = card.querySelector('.coll-sel')?.value||'';
+  if(!h){ toast('Укажите высоту полотна', true); return; }
+  const boxH = recommendedBoxHeight(h, getPrimaryBox() || '');
+  const dobH = recommendedDoborHeight(h, getPrimaryBox() || '');
+  const isReverse = /обратн|четверт/i.test(open);
+  const isHide = /Hide/i.test(open);
+  const isSlide = /Раздвиж/i.test(open);
+  const isPlana = coll === 'PLANA';
+  let boxType = 'Стойка Complanar';
+  if(isPlana || /ZERO/i.test(open)) boxType = 'ZERO IN';
+  else if(isReverse) boxType = 'Стойка Complanar IN';
+  else if(isHide) boxType = 'ZERO IN';
+  else if(isSlide) boxType = '— (раздвижная)';
+  let boxTr = document.querySelector('#t-box tbody tr');
+  if(!boxTr){ addBox(); boxTr = document.querySelector('#t-box tbody tr'); }
+  const boxSel = boxTr.querySelector('.box-sel');
+  if(boxSel){
+    const optsArr = [...boxSel.options];
+    let found = optsArr.find(o => /ZERO/i.test(o.value) && /ZERO/i.test(boxType));
+    if(!found) found = optsArr.find(o => /Complanar IN/i.test(o.value) && isReverse);
+    if(!found) found = optsArr.find(o => /Complanar/i.test(o.value) && !/IN/i.test(o.value));
+    if(found) boxSel.value = found.value;
+    onBoxChange(boxSel);
+  }
+  const boxHSel = boxTr.querySelector('.box-h');
+  if(boxHSel && typeof boxH === 'number'){
+    if(![...boxHSel.options].some(o=>+o.value===boxH)){
+      const o = document.createElement('option'); o.value = boxH; o.textContent = boxH; boxHSel.appendChild(o);
+    }
+    boxHSel.value = boxH;
+  }
+  const isZeroNow = /ZERO/i.test(boxSel?.value||'');
+  if(!isZeroNow && !isSlide){
+    let nalTr = document.querySelector('#t-nal tbody tr');
+    if(!nalTr){ addNal(); nalTr = document.querySelector('#t-nal tbody tr'); }
+    const nalTypeSel = nalTr.querySelector('.nal-type');
+    if(nalTypeSel && nalTypeSel.options.length){
+      const nalH2 = recommendedNalHeight(h, nalTypeSel.value);
+      if(nalH2){
+        const hSel = nalTr.querySelector('.nal-h');
+        if(![...hSel.options].some(o=>+o.value===nalH2)){
+          const o = document.createElement('option'); o.value = nalH2; o.textContent = nalH2; hSel.appendChild(o);
+        }
+        hSel.value = nalH2;
+      }
+    }
+    let dobTr = document.querySelector('#t-dob tbody tr');
+    if(!dobTr){ addDob(); dobTr = document.querySelector('#t-dob tbody tr'); }
+    const dobHSel = dobTr.querySelector('.dob-h');
+    if(dobHSel && dobH){
+      if(![...dobHSel.options].some(o=>+o.value===dobH)){
+        const o = document.createElement('option'); o.value = dobH; o.textContent = dobH; dobHSel.appendChild(o);
+      }
+      dobHSel.value = dobH;
+    }
+  } else if(isZeroNow){
+    document.querySelectorAll('#t-nal tbody tr, #t-dob tbody tr').forEach(tr=>tr.remove());
+  }
+  recalculateAll();
+  autoFillPogonazhPrices();
+  toast('Комплект применён по 1-му полотну');
+}
+
+/* ============================================================
+   ФАЙЛ
+   ============================================================ */
+function toggleCompact(){
+  document.body.classList.toggle('compact');
+  const btn = document.getElementById('btnCompact');
+  btn.textContent = document.body.classList.contains('compact') ? '☰ Обычный' : '☰ Компакт';
+}
+function saveToStorage(){
+  const data = collectForm();
+  localStorage.setItem('blank_zakaz_2026', JSON.stringify(data));
+  toast('Сохранено в localStorage');
+}
+function loadFromStorage(){
+  const raw = localStorage.getItem('blank_zakaz_2026');
+  if(!raw){ toast('Нет сохранённых данных', true); return; }
+  try { applyForm(JSON.parse(raw)); toast('Загружено из localStorage'); } catch(e){ toast('Ошибка загрузки', true); }
+}
+function saveAsTemplate(){
+  const name = prompt('Название шаблона:');
+  if(!name) return;
+  const all = JSON.parse(localStorage.getItem('blank_templates_2026')||'{}');
+  all[name] = collectForm();
+  localStorage.setItem('blank_templates_2026', JSON.stringify(all));
+  refreshTemplateList();
+  toast(`Шаблон «${name}» сохранён`);
+}
+function loadTemplate(name){
+  if(!name) return;
+  const all = JSON.parse(localStorage.getItem('blank_templates_2026')||'{}');
+  if(!all[name]) return;
+  applyForm(all[name]);
+  toast(`Шаблон «${name}» загружен`);
+  document.getElementById('templateSelect').value = '';
+}
+function refreshTemplateList(){
+  const sel = document.getElementById('templateSelect');
+  const all = JSON.parse(localStorage.getItem('blank_templates_2026')||'{}');
+  sel.innerHTML = '<option value="">— Шаблоны —</option>' + Object.keys(all).map(k=>`<option value="${k}">${k}</option>`).join('');
+}
+function collectForm(){
+  return {
+    brand: document.getElementById('brand').value,
+    orderNo: document.getElementById('orderNo').value,
+    customer: document.getElementById('customer').value,
+    orderDate: document.getElementById('orderDate').value,
+    discount: document.getElementById('discount').value,
+    notes: document.getElementById('notes').value,
+    images: IMAGES.map(img=>({src: img.src, desc: img.desc, type: img.type, name: img.name})),
+    pol: [...document.querySelectorAll('#t-pol .pol-card')].map(rowToObj),
+    polNs: [...document.querySelectorAll('#t-pol-ns tbody tr')].map(rowToObj),
+    box: [...document.querySelectorAll('#t-box tbody tr')].map(rowToObj),
+    boxNs: [...document.querySelectorAll('#t-box-ns tbody tr')].map(rowToObj),
+    nal: [...document.querySelectorAll('#t-nal tbody tr')].map(rowToObj),
+    nalNs: [...document.querySelectorAll('#t-nal-ns tbody tr')].map(rowToObj),
+    dob: [...document.querySelectorAll('#t-dob tbody tr')].map(rowToObj),
+    dobNs: [...document.querySelectorAll('#t-dob-ns tbody tr')].map(rowToObj),
+    hw: [...document.querySelectorAll('#t-hw tbody tr')].map(rowToObj),
+    dec: [...document.querySelectorAll('#t-dec tbody tr')].map(rowToObj),
+    sys: [...document.querySelectorAll('#t-sys tbody tr')].map(rowToObj),
+    md: [...document.querySelectorAll('#t-md tbody tr')].map(rowToObj),
+    pan: [...document.querySelectorAll('#t-pan tbody tr')].map(rowToObj),
+    extra: [...document.querySelectorAll('#t-extra tbody tr')].map(rowToObj)
+  };
+}
+function rowToObj(card){
+  const o = {};
+  card.querySelectorAll('input,select,textarea').forEach(el=>{
+    if(el.classList.contains('coll-sel')) o.coll = el.value;
+    else if(el.classList.contains('model-sel')) o.model = el.value;
+    else if(el.classList.contains('finish-sel')) o.finish = el.value;
+    else if(el.classList.contains('color-sel')) o.color = el.value;
+    else if(el.classList.contains('w-sel')) o.w = el.value;
+    else if(el.classList.contains('h-sel')) o.h = el.value;
+    else if(el.classList.contains('glass-sel')) o.glass = el.value;
+    else if(el.classList.contains('open-sel')) o.open = el.value;
+    else if(el.classList.contains('side-sel')) o.side = el.value;
+    else if(el.classList.contains('insert-sel')) o.insert = el.value;
+    else if(el.classList.contains('al-sel')) o.al = el.value;
+    else if(el.classList.contains('ral-inp')) o.ral = el.value;
+    else if(el.classList.contains('qty')) o.qty = el.value;
+    else if(el.classList.contains('price')) o.price = el.value;
+    else if(el.classList.contains('price-al')) o.priceAl = el.value;
+    else if(el.classList.contains('markup')) o.markup = el.value;
+    else if(el.classList.contains('box-sel')) o.box = el.value;
+    else if(el.classList.contains('box-h')) o.boxH = el.value;
+    else if(el.classList.contains('nal-type')) o.nalType = el.value;
+    else if(el.classList.contains('nal-h')) o.nalH = el.value;
+    else if(el.classList.contains('dob-type')) o.dobType = el.value;
+    else if(el.classList.contains('dob-h')) o.dobH = el.value;
+    else if(el.classList.contains('h-p')) o.hPan = el.value;
+    else if(el.classList.contains('w-p')) o.wPan = el.value;
+  });
+  return o;
+}
+function applyForm(data){
+  document.getElementById('brand').value = data.brand || 'PP';
+  document.getElementById('orderNo').value = data.orderNo || '';
+  document.getElementById('customer').value = data.customer || '';
+  document.getElementById('orderDate').value = data.orderDate || '';
+  document.getElementById('discount').value = data.discount || 0;
+  document.getElementById('notes').value = data.notes || '';
+  onBrand();
+  ['pol','polNs','box','boxNs','nal','nalNs','dob','dobNs','hw','dec','sys','md','pan','extra'].forEach(k=>{
+    document.querySelectorAll(`#t-${k} .pol-card, #t-${k} tbody tr`).forEach(tr=>tr.remove());
+  });
+  if(data.pol?.length) data.pol.forEach(r=>{ addPol(); fillLastRow('#t-pol .pol-card', r); });
+  if(data.box?.length) data.box.forEach(r=>{ addBox(); fillLastRow('#t-box tbody tr', r); });
+  if(data.nal?.length) data.nal.forEach(r=>{ addNal(); fillLastRow('#t-nal tbody tr', r); });
+  if(data.dob?.length) data.dob.forEach(r=>{ addDob(); fillLastRow('#t-dob tbody tr', r); });
+  if(data.extra?.length) data.extra.forEach(r=>{ addExtra(); fillLastRow('#t-extra tbody tr', r); });
+  if(Array.isArray(data.images)){
+    IMAGES = data.images.map(img=>({src: img.src, desc: img.desc||'', type: img.type||'url', name: img.name||''}));
+    renderImages();
+  }
+  recalculateAll();
+}
+function fillLastRow(sel, r){
+  const tr = document.querySelector(sel+':last-child');
+  if(!tr) return;
+  if(r.coll) tr.querySelector('.coll-sel') && (tr.querySelector('.coll-sel').value = r.coll);
+  if(r.model) tr.querySelector('.model-sel') && (tr.querySelector('.model-sel').value = r.model);
+  if(r.finish) tr.querySelector('.finish-sel') && (tr.querySelector('.finish-sel').value = r.finish);
+  if(r.color) tr.querySelector('.color-sel') && (tr.querySelector('.color-sel').value = r.color);
+  if(r.w) tr.querySelector('.w-sel') && (tr.querySelector('.w-sel').value = r.w);
+  if(r.h) tr.querySelector('.h-sel') && (tr.querySelector('.h-sel').value = r.h);
+  if(r.glass) tr.querySelector('.glass-sel') && (tr.querySelector('.glass-sel').value = r.glass);
+  if(r.open) tr.querySelector('.open-sel') && (tr.querySelector('.open-sel').value = r.open);
+  if(r.side) tr.querySelector('.side-sel') && (tr.querySelector('.side-sel').value = r.side);
+  if(r.insert) tr.querySelector('.insert-sel') && (tr.querySelector('.insert-sel').value = r.insert);
+  if(r.al) tr.querySelector('.al-sel') && (tr.querySelector('.al-sel').value = r.al);
+  if(r.ral) tr.querySelector('.ral-inp') && (tr.querySelector('.ral-inp').value = r.ral);
+  if(r.qty) tr.querySelector('.qty') && (tr.querySelector('.qty').value = r.qty);
+  if(r.price) tr.querySelector('.price') && (tr.querySelector('.price').value = r.price);
+  if(r.priceAl) tr.querySelector('.price-al') && (tr.querySelector('.price-al').value = r.priceAl);
+  if(r.markup) tr.querySelector('.markup') && (tr.querySelector('.markup').value = r.markup);
+}
+function exportJSON(){
+  const data = collectForm();
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `blank_zakaz_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('JSON экспортирован');
+}
+function exportCSV(){
+  const data = collectForm();
+  const rows = [];
+  rows.push(['Раздел','Поле','Значение']);
+  Object.entries(data).forEach(([section, items])=>{
+    if(Array.isArray(items)){
+      items.forEach((row, i)=>{
+        if(section === 'images'){
+          rows.push([section, `src_${i+1}`, row.src]);
+          rows.push([section, `desc_${i+1}`, row.desc||'']);
+        } else {
+          Object.entries(row).forEach(([k,v])=> rows.push([section, `${k}_${i+1}`, v]));
+        }
+      });
+    } else {
+      rows.push(['header', section, items]);
+    }
+  });
+  const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n');
+  const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `blank_zakaz_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  toast('CSV экспортирован');
+}
+function clearForm(){
+  showModal('Очистить бланк?', ['Все введённые данные и изображения будут удалены.'], ()=>{
+    ['pol','polNs','box','boxNs','nal','nalNs','dob','dobNs','hw','dec','sys','md','pan','extra'].forEach(k=>{
+      document.querySelectorAll(`#t-${k} .pol-card, #t-${k} tbody tr`).forEach(tr=>tr.remove());
+    });
+    document.getElementById('notes').value = '';
+    document.getElementById('discount').value = 0;
+    document.getElementById('customer').value = '';
+    document.getElementById('orderNo').value = '';
+    IMAGES = []; renderImages();
+    cnt.pol=0;cnt.polNs=0;cnt.box=0;cnt.boxNs=0;cnt.nal=0;cnt.nalNs=0;cnt.dob=0;cnt.dobNs=0;cnt.hw=0;cnt.dec=0;cnt.sys=0;cnt.md=0;cnt.pan=0;cnt.extra=0;
+    addPol(); addBox(); addNal(); addDob(); addExtra();
+loadSavedPrices();
+    recalculateAll();
+    toast('Бланк очищен');
+  });
+}
+function onFileMenu(v){
+  if(!v) return;
+  if(v==='saveTpl') saveAsTemplate();
+  else if(v==='loadTpl') refreshTemplateList();
+  else if(v==='json') exportJSON();
+  else if(v==='csv') exportCSV();
+  else if(v==='clear') clearForm();
+  else if(v==='resetPrice'){
+    localStorage.removeItem('price_data_v110');
+    PRICE_DATA = null;
+    const lbl = document.getElementById('priceVersionLabel');
+    if(lbl) lbl.textContent = 'сброшен';
+    toast('Прайс сброшен. Перезагрузите страницу для встроенных цен.');
+  }
+  document.getElementById('fileMenu').value = '';
+}
+function printWithValidation(){
+  const errors = [];
+  document.querySelectorAll('#t-pol .pol-card').forEach((card, i)=>{
+    const open = card.querySelector('.open-sel')?.value||'';
+    const glassVal = card.querySelector('.glass-sel')?.value||'';
+    const side = card.querySelector('.side-sel')?.value||'';
+    const isGlass = glassVal && !/^—/.test(glassVal);
+    const needSide = isGlass || /Hide/i.test(open) || /Twice/i.test(open);
+    if(needSide && !side) errors.push(`Полотно ${i+1}: укажите сторону R/L (${isGlass?'остекление':open})`);
+  });
+  if(!document.querySelector('#t-pol .model-sel')?.value) errors.push('Не выбрано полотно');
+  if(!document.querySelector('#t-box .box-sel')?.value) errors.push('Не выбран короб');
+  if(errors.length) showModal('Проверка перед печатью', errors, ()=>window.print());
+  else window.print();
+}
+
+
+/* ============================================================
+   ЗАГРУЗКА ПРАЙСА (JSON) — v110
+   ============================================================ */
+
+function handlePriceFile(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (e)=>{
+    try {
+      const data = JSON.parse(e.target.result);
+      applyPrices(data, 'внешний');
+      localStorage.setItem('price_data_v110', JSON.stringify(data));
+      const lbl = document.getElementById('priceVersionLabel');
+      if(lbl) lbl.textContent = data.version || 'загружен';
+      toast('Прайс загружен: ' + (data.version || file.name));
+    } catch(err){
+      toast('Ошибка чтения прайса: ' + err.message, true);
+    }
+  };
+  reader.readAsText(file);
+  input.value = '';
+}
+
+function applyPrices(data, source){
+  if(!data) return;
+  PRICE_DATA = data;
+  // Обновляем глобальные справочники если они есть
+  if(data.base_prices && typeof BASE_PRICES !== 'undefined'){
+    Object.assign(BASE_PRICES, data.base_prices);
+  }
+  if(data.size_markup){
+    if(typeof SIZE_MARKUP !== 'undefined'){
+      if(data.size_markup.PP) SIZE_MARKUP.PP = data.size_markup.PP;
+      if(data.size_markup.OK) SIZE_MARKUP.OK = data.size_markup.OK;
+    }
+  }
+  if(data.options && typeof OPTIONS_PRICES !== 'undefined'){
+    Object.entries(data.options).forEach(([k,v])=>{
+      if(OPTIONS_PRICES[k] !== undefined) OPTIONS_PRICES[k] = v;
+    });
+  }
+  if(data.hardware && typeof HARDWARE_PRICES !== 'undefined'){
+    if(data.hardware.locks) Object.assign(HARDWARE_PRICES.locks || {}, data.hardware.locks);
+    if(data.hardware.hinges) Object.assign(HARDWARE_PRICES.hinges || {}, data.hardware.hinges);
+    if(data.hardware.al_edge) HARDWARE_PRICES.al_edge = data.hardware.al_edge;
+  }
+  if(data.systems && typeof SYSTEMS_PRICES !== 'undefined'){
+    Object.assign(SYSTEMS_PRICES, data.systems);
+  }
+  if(data.pogonazh && typeof POGONAZH_PRICES !== 'undefined'){
+    Object.assign(POGONAZH_PRICES, data.pogonazh);
+  }
+  updatePriceDateLabel(source || 'встроенный');
+  recalculateAll();
+  // автоподстановка базовой цены в пустые поля полотен
+  document.querySelectorAll('#t-pol .pol-card').forEach(card=>{
+    const priceInp = card.querySelector('.price');
+    if(priceInp && (!priceInp.value || priceInp.value === '0')){
+      const coll = card.querySelector('.coll-sel')?.value || '';
+      const model = card.querySelector('.model-sel')?.value || '';
+      const fin = card.querySelector('.finish-sel')?.value || '';
+      const bp = lookupBasePrice(brand(), coll, model, fin);
+      if(bp) priceInp.value = bp;
+    }
+  });
+  // автоподстановка цен на короб / наличник / добор
+  autoFillPogonazhPrices();
+}
+
+function updatePriceDateLabel(source){
+  const br = (typeof brand === 'function' ? brand() : 'PP') || 'PP';
+  const dates = (PRICE_DATA && PRICE_DATA.brand_dates) || (FALLBACK_PRICES && FALLBACK_PRICES.brand_dates) || {};
+  const d = dates[br] || (PRICE_DATA && PRICE_DATA.version) || '01.11.2026';
+  const el = document.getElementById('priceBrandDate');
+  if(el) el.textContent = d + ' (' + (br==='OK'?'Океан':'Perfecto Porte') + ')';
+  const src = document.getElementById('priceSourceLabel');
+  if(src) src.textContent = source ? '('+source+')' : '';
+  const lbl = document.getElementById('priceVersionLabel');
+  if(lbl) lbl.textContent = d;
+}
+
+function lookupPogonazhPrice(key, finishHint){
+  if(!PRICE_DATA || !PRICE_DATA.pogonazh) return null;
+  const entry = PRICE_DATA.pogonazh[key];
+  if(!entry) return null;
+  if(typeof entry === 'number') return entry;
+  // try finish-based key
+  const fin = (finishHint || '').toLowerCase();
+  if(fin.includes('oak') || fin.includes('дуб') || fin.includes('lignum')) return entry.lignum_oak || entry.lignum_ash || entry.color || null;
+  if(fin.includes('ash') || fin.includes('ясень')) return entry.lignum_ash || entry.color || null;
+  if(fin.includes('fine') || fin.includes('nordic') || fin.includes('walnut')) return entry.finewood_1 || entry.finewood_2 || entry.color || null;
+  if(fin.includes('color') || fin.includes('laccato') || fin.includes('color')) return entry.color || null;
+  if(fin.includes('primer') || fin.includes('fondo')) return entry.primer || entry.color || null;
+  // fallback
+  return entry.color || entry.lignum_oak || entry.default || Object.values(entry)[0] || null;
+}
+
+function autoFillPogonazhPrices(){
+  // Короб
+  document.querySelectorAll('#t-box tbody tr').forEach(tr=>{
+    const boxSel = tr.querySelector('.box-sel');
+    const priceInp = tr.querySelector('.price');
+    if(!boxSel || !priceInp) return;
+    if(priceInp.value && priceInp.value !== '0') return; // already set
+    const v = (boxSel.value || '').toLowerCase();
+    let key = null;
+    if(/zero/i.test(v)) key = 'box_zero';
+    else if(/complanar/i.test(v) && /комплект|2/i.test(v)) key = 'box_complanar_komplekt';
+    else if(/complanar/i.test(v)) key = 'box_complanar_stoyka';
+    else if(/neo/i.test(v) && /комплект|2/i.test(v)) key = 'box_neo_komplekt';
+    else if(/neo/i.test(v)) key = 'box_neo_stoyka';
+    if(key){
+      // for zero use chrome as default
+      let p = null;
+      if(key === 'box_zero'){
+        const entry = PRICE_DATA?.pogonazh?.box_zero;
+        p = entry ? (entry.chrome || entry.black || entry.canella) : null;
+      } else {
+        p = lookupPogonazhPrice(key, tr.querySelector('.color-sel')?.value || document.querySelector('#t-pol .color-sel')?.value || 'COLOR');
+      }
+      if(p) priceInp.value = p;
+    }
+  });
+  // Наличник
+  document.querySelectorAll('#t-nal tbody tr').forEach(tr=>{
+    const typeSel = tr.querySelector('.nal-type');
+    const priceInp = tr.querySelector('.price');
+    if(!typeSel || !priceInp) return;
+    if(priceInp.value && priceInp.value !== '0') return;
+    const v = (typeSel.value || '').toLowerCase();
+    let key = 'nal_evo';
+    if(/modo/i.test(v)) key = 'nal_modo';
+    else if(/onda/i.test(v)) key = 'nal_onda';
+    else if(/lyra/i.test(v)) key = 'nal_lyra';
+    else if(/evo/i.test(v)) key = 'nal_evo';
+    const p = lookupPogonazhPrice(key, tr.querySelector('.color-sel')?.value || document.querySelector('#t-pol .color-sel')?.value || 'COLOR');
+    if(p) priceInp.value = p;
+  });
+  // Добор
+  document.querySelectorAll('#t-dob tbody tr').forEach(tr=>{
+    const typeSel = tr.querySelector('.dob-type');
+    const priceInp = tr.querySelector('.price');
+    if(!typeSel || !priceInp) return;
+    if(priceInp.value && priceInp.value !== '0') return;
+    const v = (typeSel.value || '').toLowerCase();
+    let w = 100;
+    const wMatch = v.match(/(\d{2,3})\s*мм/);
+    if(wMatch) w = parseInt(wMatch[1]);
+    let key = null;
+    if(/neo/i.test(v)){
+      if(w <= 100) key = 'dobor_neo_100';
+      else if(w <= 140) key = 'dobor_neo_140';
+      else if(w <= 190) key = 'dobor_neo_190';
+      else key = 'dobor_neo_400';
+    } else {
+      if(w <= 100) key = 'dobor_complanar_100';
+      else if(w <= 140) key = 'dobor_complanar_140';
+      else if(w <= 190) key = 'dobor_complanar_190';
+      else if(w <= 400) key = 'dobor_complanar_400';
+      else if(w <= 600) key = 'dobor_complanar_600';
+      else key = 'dobor_complanar_800';
+    }
+    if(key){
+      const p = lookupPogonazhPrice(key, tr.querySelector('.color-sel')?.value || document.querySelector('#t-pol .color-sel')?.value || 'COLOR');
+      if(p) priceInp.value = p;
+    }
+  });
+}
+
+
+function lookupBasePrice(br, coll, model, finish){
+  if(!PRICE_DATA || !PRICE_DATA.base_prices) return null;
+  const keys = [
+    `${br}|${coll}|${model}|${finish}`,
+    `${br}|${coll}|*|${finish}`,
+    `${br}|${coll}|*|*`
+  ];
+  for(const k of keys){
+    if(PRICE_DATA.base_prices[k]){
+      const entry = PRICE_DATA.base_prices[k];
+      return entry[model] || entry.default || null;
+    }
+  }
+  return null;
+}
+
+function loadSavedPrices(){
+  // 1. localStorage (external previously loaded)
+  const raw = localStorage.getItem('price_data_v110');
+  if(raw){
+    try {
+      const data = JSON.parse(raw);
+      applyPrices(data, 'localStorage');
+      return;
+    } catch(e){}
+  }
+  // 2. FALLBACK embedded
+  if(typeof FALLBACK_PRICES !== 'undefined'){
+    applyPrices(FALLBACK_PRICES, 'встроенный');
+  }
+}
+
+
+/* ============================================================
+   ИНИЦИАЛИЗАЦИЯ
+   ============================================================ */
+document.getElementById('orderDate').valueAsDate = new Date();
 document.querySelectorAll('#brand-switch button').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     document.getElementById('brand').value = btn.dataset.brand;
     onBrand();
   });
 });
+document.addEventListener('keydown', (e)=>{
+  if((e.ctrlKey||e.metaKey) && e.key==='s'){ e.preventDefault(); saveToStorage(); }
+  if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ e.preventDefault(); recalculateAll(); }
+  if((e.ctrlKey||e.metaKey) && e.key==='p'){ e.preventDefault(); printWithValidation(); }
+});
 
-addPol(); addBox(); addNal(); addDob();
+addPol(); addBox(); addNal(); addDob(); addExtra();
+loadSavedPrices();
+refreshTemplateList();
+renderImages();
+recalculateAll();
 </script>
 </body>
 </html>
