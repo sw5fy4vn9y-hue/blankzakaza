@@ -1,0 +1,381 @@
+{
+  "version": "01.11.2026",
+  "brand_dates": { "PP": "01.11.2026", "OK": "01.11.2026" },
+
+  "limits": {
+    "brand": {
+      "PP": { "maxH": 2950, "maxW": 1000 },
+      "OK": { "maxH": 2700, "maxW": 950 }
+    },
+    "spazio": { "minW": 600, "maxW": 1200, "minH": 1800, "maxH": 3000 },
+    "unio": { "minW": 600, "maxW": 1200, "minH": 2000, "maxH": 3500 },
+    "widths": [400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1100, 1200],
+    "heights": [1900, 1950, 2000, 2050, 2100, 2150, 2200, 2250, 2300, 2350, 2400, 2450, 2500, 2550, 2600, 2650, 2700, 2750, 2800, 2850, 2900, 2950, 3000, 3050, 3100, 3200, 3350, 3500]
+  },
+
+  "finish_groups": {
+    "FINEWOOD": ["Nordic Oak","Grigio Creta","Pietra","Europen Walnut","Deep Walnut","Tabacco","Noce Miele"],
+    "FINEWOOD_2": ["Breez Oak","Grey Oak","Cacao","Moka","Tortora","Sbiancato","Puro"]
+  },
+
+  "base_prices": {
+    "PP|SEGMENTI|*|LACCATO": 46700,
+    "PP|DIAMANTE|*|LACCATO": 58220,
+    "PP|STILISTA|*|LACCATO": 46700,
+    "PP|STILISTA|STL01V|LACCATO": 50940,
+    "PP|PUNTO|*|LACCATO": 46700,
+    "PP|KU-KU|*|LACCATO": 46700,
+    "PP|LINEA|*|LACCATO": 29840,
+    "PP|LINEA|LN13|LACCATO": 34620,
+    "PP|MODULA|*|ROVERE": 48810,
+    "PP|MODULA|*|FINEWOOD": 44370,
+    "PP|MODULA|*|FINEWOOD_2": 48810,
+    "PP|MODULA|*|COLOR": 48810,
+    "PP|STRATO|*|LACCATO": 39200,
+    "PP|DUO|*|ROVERE": 77810,
+    "PP|DUO|*|LACCATO": 59750,
+    "PP|DUO|*|FINEWOOD": 55440,
+    "PP|PLANA|*|FONDO": 19160,
+    "PP|PLANA|*|ROVERE": 39940,
+    "PP|PLANA|*|LACCATO": 27490,
+    "PP|PLANA|*|FINEWOOD": 36290,
+    "PP|PLANA|*|FINEWOOD_2": 39940,
+    "PP|VISTA|*|ROVERE": 43240,
+    "PP|VISTA|*|LACCATO": 35540,
+    "PP|VISTA|*|FINEWOOD": 39310,
+    "PP|VISTA|*|FINEWOOD_2": 43240,
+    "PP|TESLA|*|ROVERE": 35390,
+    "PP|TESLA|*|LACCATO": 22530,
+    "PP|TESLA|*|FINEWOOD": 32170,
+    "PP|TESLA|*|FINEWOOD_2": 35390,
+    "PP|SOLO|*|LACCATO": 29840,
+    "PP|SOLO|SL01V|LACCATO": 37040,
+    "PP|SOLO|SLG|LACCATO": 69860,
+    "PP|LIBERTY|*|LACCATO": 44510,
+    "PP|VERONA|VR01|ROVERE": 98400,
+    "PP|VERONA|VR01|LACCATO": 69330,
+    "PP|VERONA|VR02|ROVERE": 89440,
+    "PP|VERONA|VR02|LACCATO": 69330,
+    "PP|VERONA|VR021|LACCATO": 76260,
+    "PP|VERONA|VR01V|ROVERE": 89430,
+    "PP|VERONA|VR01V|LACCATO": 73900,
+    "PP|VERONA|VR02V|ROVERE": 81300,
+    "PP|VERONA|VR02V|LACCATO": 73900,
+    "PP|VERONA|VR021V|LACCATO": 81300,
+    "PP|SIENA|SN01|LACCATO": 54950,
+    "PP|SIENA|SN02|LACCATO": 54950,
+    "PP|SIENA|SN01V|LACCATO": 61040,
+    "PP|SIENA|SN02V|LACCATO": 61040,
+    "PP|SIENA|SNG|LACCATO": 83230,
+    "PP|TOSCANA|TS01|LACCATO": 33170,
+    "PP|TOSCANA|TS02|LACCATO": 33170,
+    "PP|TOSCANA|TS01V|LACCATO": 33170,
+    "PP|TOSCANA|TS02V|LACCATO": 33170,
+    "PP|TOSCANA|TS032|LACCATO": 33170,
+    "PP|TOSCANA|TS033|LACCATO": 33170,
+    "PP|TOSCANA|TS034|LACCATO": 39350,
+    "PP|STATUS|ST01|ROVERE": 73750, "PP|STATUS|ST01|LACCATO": 48760,
+    "PP|STATUS|ST02|ROVERE": 73750, "PP|STATUS|ST02|LACCATO": 48760,
+    "PP|STATUS|ST032|ROVERE": 73750, "PP|STATUS|ST032|LACCATO": 48760,
+    "PP|DINASTIA|DN01|ROVERE": 107310, "PP|DINASTIA|DN01|LACCATO": 73900,
+    "PP|DINASTIA|DN02|ROVERE": 97560, "PP|DINASTIA|DN02|LACCATO": 73900,
+    "PP|DINASTIA|DN032|ROVERE": 97600, "PP|DINASTIA|DN032|LACCATO": 67220,
+    "PP|DINASTIA|DN01V|ROVERE": 88730, "PP|DINASTIA|DN01V|LACCATO": 67220,
+    "PP|DINASTIA|DN02V|ROVERE": 88730, "PP|DINASTIA|DN02V|LACCATO": 67220,
+    "PP|DINASTIA|DN032V|ROVERE": 88730, "PP|DINASTIA|DN032V|LACCATO": 67220,
+    "PP|ETERNA|ET01|ROVERE": 57310,
+    "PP|ETERNA|ET02|ROVERE": 57310,
+    "PP|ETERNA|ET01V|ROVERE": 51590,
+    "PP|ETERNA|ET02V|ROVERE": 51590,
+    "PP|ETERNA|ET032|ROVERE": 51590,
+    "PP|ETERNA|ET032V|ROVERE": 51590,
+    "PP|PALAZZO|*|LACCATO": 53640,
+    "PP|SPAZIO|*|PRIMER": 43880,
+    "PP|SPAZIO|*|LACCATO": 30700,
+    "PP|SPAZIO|*|FINEWOOD": 39890,
+    "PP|SPAZIO|*|FINEWOOD_2": 43880,
+    "PP|SPAZIO|*|COLOR": 43880,
+
+    "OK|NEBULA|NB12V|COLOR": 29850,
+    "OK|NEBULA|NB01|COLOR": 25950, "OK|NEBULA|NB11|COLOR": 25950,
+    "OK|NEBULA|NB12|COLOR": 25950, "OK|NEBULA|NB02|COLOR": 25950,
+    "OK|ATLAS|*|LIGNUM": 30730,
+    "OK|ATLAS|*|FINEWOOD": 27260,
+    "OK|ATLAS|*|FINEWOOD_2": 30730,
+    "OK|ATLAS|*|COLOR": 25950,
+    "OK|MIRAX|*|COLOR": 25950,
+    "OK|ORION|*|PRIMER": 18390,
+    "OK|ORION|*|LIGNUM": 29440,
+    "OK|ORION|*|FINEWOOD": 26760,
+    "OK|ORION|*|FINEWOOD_2": 29440,
+    "OK|ORION|*|COLOR": 22700,
+    "OK|NORMA|*|FINEWOOD": 33530,
+    "OK|NORMA|*|FINEWOOD_2": 36880,
+    "OK|PLANA|*|FONDO": 17580,
+    "OK|VEGA|*|LIGNUM": 34300,
+    "OK|VEGA|*|FINEWOOD": 31180,
+    "OK|VEGA|*|FINEWOOD_2": 34300,
+    "OK|VEGA|*|COLOR": 31180,
+    "OK|VIRGO|*|COLOR": 25950,
+    "OK|NAVA|*|COLOR": 27570,
+    "OK|NAVA|NV032|COLOR": 35840,
+    "OK|CARINA|*|COLOR": 23630,
+    "OK|CARINA|CAR02|COLOR": 26540,
+    "OK|UNICA|*|COLOR": 22700,
+    "OK|UNICA|UN02|COLOR": 25650,
+    "OK|UNICA|UN033|COLOR": 33350,
+    "OK|PANGEA|*|COLOR": 31180,
+    "OK|PANGEA|PN02|COLOR": 34260,
+    "OK|SELENA|*|LIGNUM": 42820,
+    "OK|SELENA|SLN02|LIGNUM": 38550,
+    "OK|ASTORIA|*|COLOR": 31180
+  },
+
+  "size_markup": {
+    "PP": {
+      "w": { "450":0.2, "500":0.2, "550":0.2, "650":0.2, "750":0.2, "850":0.2, "950":0.2, "1000":0.2, "900":0.1 },
+      "h": { "1900":0.3, "1950":0.3, "2050":0.3, "2150":0.3, "2400":0.3, "2200":0.2, "2300":0.2, "2250":0.4, "2350":0.4, "2450":0.5, "2500":0.5, "2600":0.5, "2700":0.5, "2550":0.7, "2650":0.7, "2750":0.7, "2800":0.8, "2900":0.8, "2850":1.0, "2950":1.0 }
+    },
+    "OK": {
+      "w": { "450":0.2, "500":0.2, "550":0.2, "650":0.2, "750":0.2, "850":0.2, "950":0.2, "900":0.1 },
+      "h": { "1900":0.3, "1950":0.3, "2050":0.3, "2150":0.3, "2400":0.3, "2200":0.2, "2300":0.2, "2250":0.4, "2350":0.4, "2450":0.5, "2500":0.5, "2600":0.5, "2700":0.5, "2550":0.7, "2650":0.7 }
+    }
+  },
+
+  "quarter_pct": { "PP": 0.10, "OK": 0.30 },
+  "thick59_pct": { "PP": 0.20 },
+  "ral_pct": { "PP": { "polotno": 0.20, "pogonazh": 0.20 }, "OK": { "polotno": 0.30, "pogonazh": 0.30 } },
+
+  "glass": {
+    "PP": {
+      "base_included": "Transparente",
+      "types": { "Fume":0.05, "Bronzo":0.05, "Satinato":0.05, "Fume Satinato":0.1, "Bronzo Satinato":0.1, "Specchio Tr":0.2, "Facet Transparente":0.1, "Facet Satinato":0.15 },
+      "patterns": { "Stella":0.05, "Agata":0.05, "Grigliato":0.05, "Rombo":0.05, "Asty":0.05, "MORU":0.3, "Facet":0.1, "Classico":0.1 },
+      "patterns_by_coll": {
+        "SEGMENTI":["Stella","Agata","Grigliato","Rombo"],
+        "STILISTA":["Grigliato"],
+        "VISTA":["Stella","Agata","Grigliato","Rombo"],
+        "SOLO":["Stella","Agata","Grigliato","Rombo","MORU","Facet Transparente","Facet Satinato"],
+        "LIBERTY":["Rombo","Grigliato","Asty","Stella"],
+        "VERONA":["Classico","Rombo","Grigliato","Asty","Stella"],
+        "SIENA":["Asty","Rombo","Grigliato","Stella","Facet Transparente","Facet Satinato"],
+        "TOSCANA":["Rombo","Grigliato","Asty","Stella","MORU"],
+        "STATUS":["Agata","Rombo","Grigliato","Asty","Stella","Facet Transparente","Facet Satinato"],
+        "DINASTIA":["Classico","Rombo","Grigliato","Asty","Stella"],
+        "ETERNA":["Agata","Rombo","Grigliato","Asty","Stella","Facet Transparente","Facet Satinato"],
+        "DIAMANTE":[]
+      }
+    },
+    "OK": {
+      "base_included": "Clear",
+      "types": { "Satinato":0.05, "Bronzo":0.05, "Fume":0.05, "Bronzo Satinato":0.05, "Fume Satinato":0.05 },
+      "patterns": { "Stella":0, "Agata":0, "Grigliato":0, "Rombo":0, "MORU":0.3, "Facet":0.1 },
+      "patterns_by_coll": {
+        "NAVA":["Stella","Agata","Grigliato","Rombo","MORU","Facet Clear","Facet Satinato"],
+        "CARINA":["Stella","Agata","Grigliato","Rombo","MORU"],
+        "UNICA":["Stella","Agata","Grigliato","Rombo","MORU"],
+        "SELENA":["Stella","Agata","Grigliato","Rombo","Facet Clear","Facet Satinato"],
+        "ASTORIA":["Stella","Grigliato","Rombo","Facet Clear","Facet Satinato"],
+        "PANGEA":["Satinato","Fume Satinato","Bronzo Satinato"]
+      }
+    }
+  },
+
+  "al_edge": {
+    "straight": {
+      "<=2100":    { "chrome":10660, "black":12350, "canella":13860 },
+      "2150-2400": { "chrome":11490, "black":13350, "canella":14940 },
+      "2450-2700": { "chrome":12410, "black":14400, "canella":16120 },
+      "2750-2950": { "chrome":13400, "black":15500, "canella":17300 }
+    },
+    "quarter": {
+      "<=2100":    { "chrome":12080, "black":13230, "canella":15700 },
+      "2150-2400": { "chrome":13060, "black":14370, "canella":16970 },
+      "2450-2700": { "chrome":14070, "black":15470, "canella":18310 },
+      "2750-2950": { "chrome":15100, "black":16600, "canella":19700 }
+    }
+  },
+
+  "pogonazh": {
+    "height_markup": {
+      "PP": { "0":0, "30":0.30, "50":0.50, "70":0.70, "100":1.00, "120":1.20 },
+      "OK": { "0":0, "30":0.30, "50":0.50, "70":0.70 }
+    },
+    "height_ranges": [
+      { "maxH": 2100, "pct": 0 },
+      { "maxH": 2300, "pct": 30 },
+      { "maxH": 2450, "pct": 50 },
+      { "maxH": 2750, "pct": 70 },
+      { "maxH": 3050, "pct": 100 },
+      { "maxH": 3500, "pct": 120 }
+    ],
+    "nal_width_markup": {
+      "2700": { "50":0.50, "120":0.70, "150":1.00 },
+      "3000": { "50":0.70, "120":0.90, "150":1.20 }
+    },
+
+    "PP": {
+      "box_zero": { "chrome":16660, "black":19050, "canella":21660 },
+      "box_zero_in": { "chrome":16660, "black":19050, "canella":21660 },
+      "box_zero_top": {
+        "2500-2600": { "chrome":28320, "black":19050, "canella":21660 },
+        "2610-2750": { "chrome":28320, "black":19050, "canella":21660 },
+        "2760-2900": { "chrome":33310, "black":38100, "canella":43310 },
+        "2910-3050": { "chrome":33310, "black":38100, "canella":43310 },
+        "3060-3200": { "chrome":36650, "black":41910, "canella":47640 },
+        "3210-3350": { "chrome":36650, "black":41910, "canella":47640 },
+        "3360-3500": { "chrome":36650, "black":41910, "canella":47640 }
+      },
+      "box_complanar_stoyka": { "rovere":4740, "laccato":3190, "finewood":4310, "finewood_2":4740, "color":4740 },
+      "box_complanar_komplekt": { "rovere":9400, "laccato":6300, "finewood":8540, "finewood_2":9400, "color":9400 },
+      "box_complanar_unio_stoyka": { "rovere":11280, "laccato":7560, "finewood":10250, "finewood_2":11280, "color":11280 },
+      "box_complanar_unio_top": { "rovere":2850, "laccato":1920, "finewood":2590, "finewood_2":2850, "color":2850 },
+      "box_neo_stoyka": { "rovere":4740, "laccato":3190, "finewood":4310, "finewood_2":4740, "color":4740 },
+      "box_neo_komplekt": { "rovere":9400, "laccato":6300, "finewood":8540, "finewood_2":9400, "color":9400 },
+      "box_neo75_stoyka": { "rovere":4740, "laccato":3190, "finewood":4310, "finewood_2":4740, "color":4740 },
+      "box_neo75_komplekt": { "rovere":9400, "laccato":6300, "finewood":8540, "finewood_2":9400, "color":9400 },
+      "box_twice_komplekt": { "rovere":9400, "laccato":6300, "finewood":8540, "finewood_2":9400, "color":9400 },
+      "nal_evo":    { "rovere":2340, "finewood":2120, "finewood_2":2340, "color":1850 },
+      "nal_modo":   { "rovere":2150, "finewood":1950, "finewood_2":2150, "color":1570 },
+      "nal_onda":   { "rovere":2960, "color":2130 },
+      "nal_lyra":   { "rovere":3040, "color":2260 },
+      "dobor_neo_100": { "rovere":2350, "finewood":2120, "finewood_2":2350, "color":1590 },
+      "dobor_neo_140": { "rovere":2870, "finewood":2600, "finewood_2":2870, "color":1970 },
+      "dobor_neo_190": { "rovere":3400, "finewood":2960, "finewood_2":3400, "color":2230 },
+      "dobor_neo_400": { "rovere":7200, "finewood":6760, "finewood_2":7200, "color":5580 },
+      "dobor_complanar_100": { "rovere":2350, "finewood":2120, "finewood_2":2350, "color":1590 },
+      "dobor_complanar_140": { "rovere":2870, "finewood":2600, "finewood_2":2870, "color":1970 },
+      "dobor_complanar_190": { "rovere":3400, "finewood":2960, "finewood_2":3400, "color":2230 },
+      "dobor_complanar_400": { "rovere":7200, "finewood":6760, "finewood_2":7200, "color":5580 },
+      "dobor_complanar_600": { "rovere":10780, "finewood":10120, "finewood_2":10780, "color":8360 },
+      "dobor_complanar_800": { "rovere":14350, "finewood":13480, "finewood_2":14350, "color":11130 },
+      "plinth_modo": { "rovere":2960, "finewood":2960, "finewood_2":2960, "color":2130 },
+      "karniz_sliding": { "rovere":4760, "finewood":4310, "finewood_2":4760, "color":3910 },
+      "privor_planka": { "color":4430 }
+    },
+
+    "OK": {
+      "box_zero": { "chrome":15280, "black":17480, "canella":19860 },
+      "box_zero_in": { "chrome":15280, "black":17480, "canella":19860 },
+      "box_complanar_stoyka": { "lignum_oak":3980, "lignum_ash":3330, "finewood":3510, "finewood_2":3980, "color":2910 },
+      "box_complanar_komplekt": { "lignum_oak":7920, "lignum_ash":6640, "finewood":6960, "finewood_2":7920, "color":5810 },
+      "box_complanar_in_komplekt": { "lignum_oak":7920, "lignum_ash":6640, "finewood":6960, "finewood_2":7920, "color":5810 },
+      "box_neo_stoyka": { "lignum_oak":3340, "lignum_ash":3060, "finewood":3210, "finewood_2":3340, "color":2640 },
+      "box_neo_komplekt": { "lignum_oak":6680, "lignum_ash":6110, "finewood":6400, "finewood_2":6680, "color":5270 },
+      "box_neo75_stoyka": { "lignum_oak":3340, "lignum_ash":3060, "finewood":3210, "finewood_2":3340, "color":2640 },
+      "box_neo75_komplekt": { "lignum_oak":6680, "lignum_ash":6110, "finewood":6400, "finewood_2":6680, "color":5270 },
+      "nal_modo": { "lignum_oak":2150, "lignum_ash":1820, "finewood":2150, "finewood_2":2150, "color":1570 },
+      "nal_onda": { "lignum_oak":2960, "lignum_ash":2470, "color":2130 },
+      "nal_lyra": { "lignum_oak":3040, "lignum_ash":2620, "color":2260 },
+      "nal_evo":  { "lignum_oak":2340, "lignum_ash":2150, "finewood":2340, "finewood_2":2340, "color":1850 },
+      "dobor_neo_100": { "lignum_oak":2350, "lignum_ash":2020, "finewood":2120, "finewood_2":2350, "color":1590 },
+      "dobor_neo_140": { "lignum_oak":2870, "lignum_ash":2480, "finewood":2600, "finewood_2":2870, "color":1970 },
+      "dobor_neo_190": { "lignum_oak":3400, "lignum_ash":2820, "finewood":2960, "finewood_2":3400, "color":2230 },
+      "dobor_neo_400": { "lignum_oak":7200, "lignum_ash":6450, "finewood":6760, "finewood_2":7200, "color":5580 },
+      "dobor_complanar_100": { "lignum_oak":2350, "lignum_ash":2020, "finewood":2120, "finewood_2":2350, "color":1590 },
+      "dobor_complanar_140": { "lignum_oak":2870, "lignum_ash":2480, "finewood":2600, "finewood_2":2870, "color":1970 },
+      "dobor_complanar_190": { "lignum_oak":3400, "lignum_ash":2820, "finewood":2960, "finewood_2":3400, "color":2230 },
+      "dobor_complanar_400": { "lignum_oak":7200, "lignum_ash":6450, "finewood":6760, "finewood_2":7200, "color":5580 },
+      "dobor_complanar_600": { "lignum_oak":10780, "lignum_ash":9660, "finewood":10120, "finewood_2":10780, "color":8360 },
+      "dobor_complanar_800": { "lignum_oak":14350, "lignum_ash":12870, "finewood":13480, "finewood_2":14350, "color":11130 },
+      "plinth_modo": { "lignum_oak":2960, "lignum_ash":2470, "finewood":2960, "finewood_2":2960, "color":2130 },
+      "plinth_modo_light": { "lignum_oak":2960, "lignum_ash":2470, "finewood":2960, "finewood_2":2960, "color":2130 },
+      "karniz_sliding": { "lignum_oak":4760, "lignum_ash":4100, "finewood":4310, "finewood_2":4760, "color":3910 },
+      "privor_planka": { "color":4430 }
+    }
+  },
+
+  "hardware": {
+    "lock_tino": { "default":2630, "brass":2630, "chrome":2630, "bronze":2630, "black":2630, "gold":2630 },
+    "lock_tino_cylinder": { "default":2630, "brass":2630, "chrome":2630, "bronze":2630, "black":2630 },
+    "lock_tesla": { "default":7900, "chrome":7900 },
+    "cylinder_60_kk": { "brass":2240, "chrome":2240, "bronze":2860 },
+    "cylinder_60_vertochka": { "brass":1740, "chrome":1740, "bronze":1740 },
+    "cylinder_70_kk": { "chrome":3210 },
+    "hinge_A": { "brass":7880, "chrome":4540, "bronze":5640, "black":5920, "gold":6860, "white":5530 },
+    "hinge_H": { "brass":8940, "chrome":6200, "bronze":7440, "black":6920, "gold":7820, "white":6780 },
+    "hinge_Z": { "brass":7720, "chrome":5720, "bronze":6510, "black":5920, "gold":7000, "white":6510 },
+    "rigel": { "default":600, "brass":600, "chrome":600, "bronze":600, "black":600 },
+    "profile_docking": { "black":380 },
+    "autoporog": { "chrome":4010 },
+    "clips_plinth_50": { "chrome":3760 },
+    "handle_sliding_pcs": { "brass":1130, "chrome":1130, "bronze":1130, "black":1130 },
+    "handle_sliding_set": { "brass":4080, "chrome":4080, "bronze":4080, "black":4080 }
+  },
+
+  "systems": {
+    "PP": {
+      "sliding_50": 8400, "sliding_80_120": 11320, "cascade": 40640,
+      "hide_34": 75470, "hide_22": 75470,
+      "track_2m": 7810, "track_3m": 11690, "track_4m": 15090,
+      "softclose_40": 7170, "softclose_80_120": 8320
+    },
+    "OK": {
+      "sliding_50": 8400, "sliding_80_120": 11320, "cascade": 40640,
+      "hide_34": 75470, "hide_22": 75470,
+      "track_2m": 7810, "track_3m": 11690, "track_4m": 15090,
+      "softclose_40": 7170, "softclose_80_120": 8320
+    },
+    "spazio": {
+      "carniz": { "rovere":9090, "laccato":6360, "finewood":8260, "finewood_2":9090, "color":9090 },
+      "track_per_m": 6070,
+      "set1_no_softclose": 16200,
+      "set2_softclose": 28700
+    }
+  },
+
+  "nonstandard": {
+    "PP": {
+      "ral": 0.2, "gloss": 0.4, "double_color": 0.5, "double_wood": 0.5, "double_color_primer": 0.2,
+      "sample_ral_matte": 4370, "sample_ral_gloss": 5460, "rem_kit_laccato": 860,
+      "replace_fill_with_glass": 0.2,
+      "mirror_1": 0.3, "mirror_2": 0.6, "mirror_facet_1": 0.4, "mirror_facet_2": 0.8,
+      "mirror_graphite_1": 0.5, "mirror_graphite_2": 1.0, "mirror_graphite_facet_1": 0.6, "mirror_graphite_facet_2": 1.2,
+      "quarter44": 0.1, "thick59": 0.2,
+      "step_minus_10": { "1890_2290":0.5, "2340_2390":0.7, "2440_2690":0.9, "2790_2940":1.1 },
+      "noise_plate": 7020, "noise_plate_59": 18810, "uvs": 3220,
+      "pack_3_5": 4020, "pack_6_8": 6680, "pack_pogonazh": 3350,
+      "pls_mirror_1": 0.5, "pls_mirror_2": 1.0, "vintage_nero_3d": 0.3
+    },
+    "OK": {
+      "ral": 0.3, "double_color": 0.5, "double_wood": 0.5, "double_color_primer": 0.2,
+      "sample_ral_matte": 4020, "rem_kit_color": 800,
+      "replace_fill_with_glass": 0.2,
+      "mirror_1": 0.3, "mirror_2": 0.6, "mirror_facet_1": 0.4, "mirror_facet_2": 0.8,
+      "mirror_graphite_1": 0.5, "mirror_graphite_2": 1.0, "mirror_graphite_facet_1": 0.6, "mirror_graphite_facet_2": 1.2,
+      "quarter44": 0.3,
+      "step_minus_10": { "1890_2290":0.5, "2340_2390":0.7, "2440_2690":0.9 },
+      "noise_plate": 6470, "uvs": 2960,
+      "pack_3_5": 4430, "pack_6_8": 7350, "pack_pogonazh": 3690
+    }
+  },
+
+  "panels": {
+    "PP": {
+      "PL1": { "rovere":17270, "laccato":13090, "finewood":15690, "finewood_2":17270, "color":17270 },
+      "PL2_PL3_PL5_PL9": { "rovere":18590, "laccato":14180, "finewood":16880, "finewood_2":18590, "color":18590 },
+      "SEGMENTI_PUNTO_KUKU": { "laccato":22980 },
+      "VINTAGE_NERO_3D": { "rovere":22610, "finewood":20510, "finewood_2":22610, "color":22610 },
+      "TOSCANA_LINEA_SOLO": { "laccato":15690 },
+      "VERONA": { "rovere":49090, "laccato":36240 },
+      "STATUS": { "rovere":38620, "laccato":25500 },
+      "MODULA": { "rovere":23920, "finewood":21740, "finewood_2":23920, "color":23920 }
+    },
+    "OK": {
+      "ORION_1": { "lignum_oak":13150, "lignum_ash":11710, "finewood":12270, "finewood_2":13150, "color":11150 },
+      "ATLAS":   { "lignum_oak":14420, "lignum_ash":12690, "color":12080 },
+      "ORION":   { "lignum_oak":14420, "lignum_ash":12690, "finewood":13290, "finewood_2":14420, "color":12080 },
+      "MIRAX":   { "color":12080 },
+      "NAVA_CARINA_UNICA": { "color":11610 },
+      "NORMA":   { "finewood":15330, "finewood_2":15330, "lignum_oak":13940 }
+    }
+  },
+
+  "kit": {
+    "reverse_markup_44": { "PP": 0.10, "OK": 0.30 },
+    "thick59_only_brand": "PP",
+    "zero_top_nal_dobor": false,
+    "twice_as_box": true,
+    "unio_only_brand": "PP"
+  }
+}
