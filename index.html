@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Бланк заказа 2026 — Perfecto Porte / Океан (v146.3.3 offline)</title>
+<title>Бланк заказа 2026 — Perfecto Porte / Океан (v146.3.4 offline)</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{--bg:#f3efe6;--card:#fffdf7;--line:#e2dcc9;--ink:#3f3d33;--muted:#8a8672;--green:#3f7a34;--greenbg:#dcecd4;--row:#eef6ea;--amber:#fdf2d9;--amberline:#e8cf95;--amberink:#8a6d1f;--btn:#6f7b4f;--accent:#a8763e;--err:#c0392b;--ok:#27ae60;--warn:#e67e22;--info:#2980b9;--divider:#c9c3b0;--topbar-h:56px;--sidenav-w:220px;--sidebar-w:280px}
@@ -167,12 +167,62 @@ td.cell-price.warn,td.cell-sum.warn{background-color:#fef5e7 !important;color:va
 
 .manual-base-header{background:#fffbe6 !important;color:#a8763e !important;font-weight:700 !important;min-width:90px !important}
 .opt-type,.opt-fixed{font-size:10px;color:var(--muted);white-space:nowrap}
+
+/* Режим КП для клиента */
+body.print-kp .topbar, body.print-kp .side-nav, body.print-kp .sidebar, 
+body.print-kp .groupops, body.print-kp .sec-actions, body.print-kp .sec-actions-inline,
+body.print-kp .btn, body.print-kp .dropdown { display: none !important; }
+body.print-kp .main { margin: 0 !important; padding: 0 !important; }
+body.print-kp .sec.empty { display: none !important; }
+body.print-kp .sec { break-inside: avoid; }
+body.print-kp .kp-signature { display: block !important; margin-top: 40px; padding-top: 20px; border-top: 1px solid #000; }
+.kp-signature { display: none; }
+@media print {
+  body.print-kp { @page { size: A4 portrait; margin: 15mm; } }
+  body:not(.print-kp) { @page { size: A4 landscape; margin: 10mm; } }
+}
+
+
+/* Кастомный dropdown цветов */
+.color-dropdown-custom::-webkit-scrollbar { width: 6px; }
+.color-dropdown-custom::-webkit-scrollbar-thumb { background: #c9c3b0; border-radius: 3px; }
+.color-indicator {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid #c9c3b0; border-radius: 6px;
+  font-size: 13px; line-height: 1; color: #8a5a2e; font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12); cursor: pointer; user-select: none;
+  z-index: 3; pointer-events: auto;
+}
+.color-indicator:hover {
+  background: #a8763e; border-color: #8a5a2e; color: #fff;
+  box-shadow: 0 2px 9px rgba(168,118,62,.5);
+}
+input.has-color-btn { padding-right: 30px !important; }
+.color-dropdown-custom {
+  display: none; position: fixed; background: #fff;
+  border: 1px solid #c9c3b0; border-radius: 7px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.18); z-index: 10000;
+  max-height: 280px; overflow-y: auto; min-width: 180px; padding: 4px 0;
+}
+.color-dropdown-custom .color-option {
+  padding: 7px 14px; cursor: pointer; font-size: 13px;
+  border-bottom: 1px solid #f0ede0; white-space: nowrap; color: #2c2a24;
+}
+.color-dropdown-custom .color-option:last-child { border-bottom: none; }
+.color-dropdown-custom .color-option.selected { background: #dcecd4; font-weight: 600; }
+.color-dropdown-custom .color-option:hover { background: #dcecd4 !important; }
+.trow.active-row { background: transparent !important; border-left: 3px solid transparent !important; font-weight: 400 !important; }
+.trow.active-totals-row {
+  background: #fff3cd !important; border-left: 3px solid #ffc107 !important; font-weight: 600;
+}
+
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <span class="logo">Бланк заказа 2026 · v146.3.3</span>
+  <span class="logo">Бланк заказа 2026 · v146.3.4</span>
   <span class="price-date">прайс <span id="priceDate">17.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
     <div class="dropdown" id="ddCalc">
@@ -212,7 +262,7 @@ td.cell-price.warn,td.cell-sum.warn{background-color:#fef5e7 !important;color:va
     </div>
   </div>
   <div class="topbar-group">
-    <button class="btn" id="btnPrint">🖨 Печать</button>
+    <button class="btn" id="btnPrint" onclick="showPrintMode()">🖨 Печать</button>
   </div>
   <div class="topbar-group">
     <div class="dropdown" id="ddDev">
@@ -256,7 +306,7 @@ td.cell-price.warn,td.cell-sum.warn{background-color:#fef5e7 !important;color:va
 
 <div class="main">
 <h1>Бланк заказа РР и ОКЕАН</h1>
-<div class="sub">v146.3.3 · Боковая навигация · Ручной ввод · Подсветка итогов · Undo/Redo · Стабильные ID · Ключи * · Явные списки стекла</div>
+<div class="sub">v146.3.4 · Цвета из прайса · Боковая навигация · Ручной ввод · Подсветка итогов · Undo/Redo · Стабильные ID · Ключи * · Явные списки стекла</div>
 <div class="note">⚠️ <b>Проверяйте актуальность Прайса.</b> <a href="#" onclick="alert('Мануал — отдельный файл.');return false">Мануал</a>.</div>
 
 <div class="headgrid">
@@ -266,6 +316,20 @@ td.cell-price.warn,td.cell-sum.warn{background-color:#fef5e7 !important;color:va
   <div class="f"><label>Дата</label><input id="ordDate" type="date"></div>
   <div class="f"><label>Скидка %</label><input id="ordDisc" type="number" min="0" max="50" value="0"></div>
   <div class="f"><label>Статус</label><select id="ordStatus"><option>Черновик</option><option>Согласование</option><option>В производстве</option><option>Готов</option></select></div>
+    </div>
+    <div class="kp-parties" style="margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:15px">
+      <div style="border:1px solid var(--line);padding:10px;border-radius:4px;background:var(--card)">
+        <label style="font-weight:700;color:var(--accent);display:block;margin-bottom:5px">Продавец</label>
+        <div class="f" style="margin-bottom:5px"><input id="seller" placeholder="Название компании"></div>
+        <div class="f" style="margin-bottom:5px"><input id="sellerPhone" placeholder="Телефон"></div>
+        <div class="f"><input id="sellerManager" placeholder="Менеджер"></div>
+      </div>
+      <div style="border:1px solid var(--line);padding:10px;border-radius:4px;background:var(--card)">
+        <label style="font-weight:700;color:var(--accent);display:block;margin-bottom:5px">Покупатель</label>
+        <div class="f" style="margin-bottom:5px"><input id="buyer" placeholder="ФИО или компания"></div>
+        <div class="f" style="margin-bottom:5px"><input id="buyerPhone" placeholder="Телефон"></div>
+        <div class="f"><input id="buyerAddress" placeholder="Адрес"></div>
+      </div>
 </div>
 
 <div class="recom" id="recomBar">⚠ выберите бренд и укажите высоту 1-го полотна</div>
@@ -279,35 +343,36 @@ td.cell-price.warn,td.cell-sum.warn{background-color:#fef5e7 !important;color:va
   <button class="btn" id="btnApplySide">Применить сторону</button>
 </div>
 
-<div class="sec empty" id="sec1"><div class="sec-h"><h2>1. Дверное полотно — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addPolItem()">+ Добавить полотно</button></div></div><div class="sec-b"><table><thead><tr><th></th><th>N</th><th>Колл.</th><th>Модель</th><th>Покрытие</th><th>Цвет</th><th>Шир.</th><th>Выс.</th><th>Кол-во</th><th>Откр.</th><th>AL</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPol"></tbody></table></div></div>
+<div class="sec empty" id="sec1"><div class="sec-h"><h2>1. Дверное полотно — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addPolItem()">+ Добавить полотно</button></div></div><div class="sec-b"><table><thead><tr><th></th><th>N</th><th>Колл.</th><th>Модель</th><th>Покрытие</th><th>Цвет</th><th>Шир.</th><th>Выс.</th><th>Кол-во</th><th>Откр.</th><th>AL</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPol" data-section-key="pol"></tbody></table></div></div>
 
-<div class="sec empty" id="sec1a"><div class="sec-h"><h2>1а. Полотна — Нестандарт</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('polNS',{n:'',w:'',h:'',alEdge:'',alColor:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Колл./Модель</th><th>Шир.</th><th>Выс.</th><th>AL</th><th>Цвет AL</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPolNS"></tbody></table></div></div>
+<div class="sec empty" id="sec1a"><div class="sec-h"><h2>1а. Полотна — Нестандарт</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('polNS',{n:'',w:'',h:'',alEdge:'',alColor:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Колл./Модель</th><th>Шир.</th><th>Выс.</th><th>AL</th><th>Цвет AL</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPolNS" data-section-key="polNS"></tbody></table></div></div>
 
-<div class="sec empty" id="sec2"><div class="sec-h"><h2>2. Короб — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addBoxItem()">+ Добавить короб</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип короба</th><th>Покрытие</th><th>Цвет</th><th>Высота</th><th>Кол-во</th><th>2-ств.</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbBox"></tbody></table></div></div>
+<div class="sec empty" id="sec2"><div class="sec-h"><h2>2. Короб — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addBoxItem()">+ Добавить короб</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип короба</th><th>Покрытие</th><th>Цвет</th><th>Высота</th><th>Кол-во</th><th>2-ств.</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbBox" data-section-key="box"></tbody></table></div></div>
 
-<div class="sec empty" id="sec2a"><div class="sec-h"><h2>2а. Короб — Нестандарт</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('boxNS',{n:'',h:'',c:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbBoxNS"></tbody></table></div></div>
+<div class="sec empty" id="sec2a"><div class="sec-h"><h2>2а. Короб — Нестандарт</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('boxNS',{n:'',h:'',c:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbBoxNS" data-section-key="boxNS"></tbody></table></div></div>
 
-<div class="sec empty" id="sec3"><div class="sec-h"><h2>3. Наличник — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addNalItem()">+ Добавить наличник</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Покрытие</th><th>Цвет</th><th>Высота</th><th>Шир.</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbNal"></tbody></table></div></div>
+<div class="sec empty" id="sec3"><div class="sec-h"><h2>3. Наличник — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addNalItem()">+ Добавить наличник</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Покрытие</th><th>Цвет</th><th>Высота</th><th>Шир.</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbNal" data-section-key="nal"></tbody></table></div></div>
 
-<div class="sec empty" id="sec3a"><div class="sec-h"><h2>3а. Наличник — Нестандарт</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('nalNS',{n:'',h:'',c:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbNalNS"></tbody></table></div></div>
+<div class="sec empty" id="sec3a"><div class="sec-h"><h2>3а. Наличник — Нестандарт</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('nalNS',{n:'',h:'',c:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbNalNS" data-section-key="nalNS"></tbody></table></div></div>
 
-<div class="sec empty" id="sec4"><div class="sec-h"><h2>4. Добор — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addDobItem()">+ Добавить добор</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Покрытие</th><th>Цвет</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDob"></tbody></table></div></div>
+<div class="sec empty" id="sec4"><div class="sec-h"><h2>4. Добор — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addDobItem()">+ Добавить добор</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Покрытие</th><th>Цвет</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDob" data-section-key="dob"></tbody></table></div></div>
 
-<div class="sec empty" id="sec4a"><div class="sec-h"><h2>4а. Добор — Нестандарт</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('dobNS',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDobNS"></tbody></table></div></div>
+<div class="sec empty" id="sec4a"><div class="sec-h"><h2>4а. Добор — Нестандарт</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('dobNS',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDobNS" data-section-key="dobNS"></tbody></table></div></div>
 
-<div class="sec empty" id="sec5"><div class="sec-h"><h2>5. Фурнитура</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('hw',{n:'',c:'chrome',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Наименование</th><th>Цвет</th><th>Кол-во</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbHW"></tbody></table></div></div>
+<div class="sec empty" id="sec5"><div class="sec-h"><h2>5. Фурнитура</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('hw',{n:'',c:'chrome',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Наименование</th><th>Цвет</th><th>Кол-во</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbHW" data-section-key="hw"></tbody></table></div></div>
 
-<div class="sec empty" id="sec6"><div class="sec-h"><h2>6. Декор</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('dec',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Наименование</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDec"></tbody></table></div></div>
+<div class="sec empty" id="sec6"><div class="sec-h"><h2>6. Декор</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('dec',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Наименование</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDec" data-section-key="dec"></tbody></table></div></div>
 
-<div class="sec empty" id="sec7"><div class="sec-h"><h2>7. Системы</h2><span class="badge new">+площадь фрамуги</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('sys',{type:'',area:'',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип системы</th><th>Компоненты</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbSys"></tbody></table></div></div>
+<div class="sec empty" id="sec7"><div class="sec-h"><h2>7. Системы</h2><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('sys',{type:'',area:'',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип системы</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbSys" data-section-key="sys"></tbody></table></div></div>
 
-<div class="sec empty" id="sec1b"><div class="sec-h"><h2>1б. Накладка на МД</h2><span class="badge">−15%</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('md',{n:'',w:'',h:'',qty:1,mk:-15,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Колл./Модель</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма (−15%)</th><th></th></tr></thead><tbody id="tbMD"></tbody></table></div></div>
+<div class="sec empty" id="sec1b"><div class="sec-h"><h2>1б. Накладка на МД</h2><span class="badge">−15%</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('md',{n:'',w:'',h:'',qty:1,mk:-15,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Колл./Модель</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма (−15%)</th><th></th></tr></thead><tbody id="tbMD" data-section-key="md"></tbody></table></div></div>
 
-<div class="sec empty" id="sec8"><div class="sec-h"><h2>8. Панели ≥ 0,5 м²</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('pan',{g:'',f:'',c:'',h:2700,w:1000,qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Группа</th><th>Покрытие</th><th>Цвет</th><th>Выс.</th><th>Шир.</th><th>Площадь м²</th><th>Кол-во</th><th class="cell-price">Цена/м²</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPan"></tbody></table></div></div>
+<div class="sec empty" id="sec8"><div class="sec-h"><h2>8. Панели ≥ 0,5 м²</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('pan',{g:'',f:'',c:'',h:2700,w:1000,qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Группа</th><th>Покрытие</th><th>Цвет</th><th>Выс.</th><th>Шир.</th><th>Площадь м²</th><th>Кол-во</th><th class="cell-price">Цена/м²</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPan" data-section-key="panel"></tbody></table></div></div>
 
-<div class="sec empty" id="sec10"><div class="sec-h"><h2>10. Опции</h2><span class="badge hand">свободный ввод</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('opt',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Опция</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbOpt"></tbody></table></div></div>
+<div class="sec empty" id="sec10"><div class="sec-h"><h2>10. Опции</h2><span class="badge hand">свободный ввод</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('opt',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Опция</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbOpt" data-section-key="opt"></tbody></table></div></div>
 
-<div class="sec empty" id="sec11"><div class="sec-h"><h2>11. Изображения</h2><span class="badge hand">ссылка</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('img',{url:'',desc:''})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Ссылка</th><th>Описание</th><th></th></tr></thead><tbody id="tbImg"></tbody></table></div></div>
+<div class="sec empty" id="sec11"><div class="sec-h"><h2>11. Изображения</h2><span class="badge hand">ссылка</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('img',{url:'',desc:''})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Ссылка</th><th>Описание</th><th></th></tr></thead><div id="imgDropZone" style="border:2px dashed #ccc;padding:15px;text-align:center;margin:10px 0;border-radius:8px;font-size:12px;color:#666">📎 Перетащите изображения сюда или используйте кнопку "Загрузить" в строке</div>
+<tbody id="tbImg" data-section-key="img"></tbody></table></div></div>
 
 <div class="sec" id="sec9"><div class="sec-h"><h2>9. Примечание</h2></div><div class="sec-b"><textarea id="note" rows="3" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;font-size:12px"></textarea></div></div>
 </div>
@@ -473,6 +538,34 @@ function validateOpt(optId, brand, polOpen, polH, polColl, qty) {
   return null;
 }
 
+
+// Цвета фурнитуры из PDF
+
+// Русские наименования фурнитуры
+const HW_NAMES = {
+  lock_tino: 'Замок TINO',
+  lock_tesla: 'Замок TESLA',
+  cylinder_60_kk: 'Цилиндр 60 KK',
+  cylinder_60_vertochka: 'Цилиндр 60 вертушка',
+  cylinder_70: 'Цилиндр 70 мм',
+  hinge_A: 'Петля A',
+  hinge_H: 'Петля H',
+  hinge_Z: 'Петля Z',
+  hinge_D: 'Петля D',
+  rigel: 'Ригель',
+  autoporog: 'Автопорог'
+};
+
+const HW_COLORS = ['chrome', 'brass', 'bronze', 'black', 'gold', 'white'];
+const HW_COLOR_NAMES = {
+  chrome: 'Хром',
+  brass: 'Латунь',
+  bronze: 'Бронза',
+  black: 'Чёрный мат',
+  gold: 'Золото мат',
+  white: 'Белый'
+};
+
 const BUILTIN_PRICE = {
 version: "17.11.2026",
 limits: {
@@ -621,15 +714,15 @@ glass: {
   }
 },
 al_edge: {
-  straight: { "<=2100": { chrome: 10660, black: 12350, oro_pallido: 13860, caldo: 13860, cannella: 13860, cioccolato: 13860 }, "2150-2400": { chrome: 11490, black: 13350, oro_pallido: 14940, caldo: 14940, cannella: 14940, cioccolato: 14940 }, "2450-2700": { chrome: 12410, black: 14400, oro_pallido: 16120, caldo: 16120, cannella: 16120, cioccolato: 16120 }, "2750-2950": { chrome: 13400, black: 15500, oro_pallido: 17300, caldo: 17300, cannella: 17300, cioccolato: 17300 }, "2951-3500": { chrome: 14400, black: 16600, oro_pallido: 18500, caldo: 18500, cannella: 18500, cioccolato: 18500 } },
-  quarter: { "<=2100": { chrome: 12080, black: 13230, oro_pallido: 15700, caldo: 15700, cannella: 15700, cioccolato: 15700 }, "2150-2400": { chrome: 13060, black: 14370, oro_pallido: 16970, caldo: 16970, cannella: 16970, cioccolato: 16970 }, "2450-2700": { chrome: 14070, black: 15470, oro_pallido: 18310, caldo: 18310, cannella: 18310, cioccolato: 18310 }, "2750-2950": { chrome: 15100, black: 16600, oro_pallido: 19700, caldo: 19700, cannella: 19700, cioccolato: 19700 }, "2951-3500": { chrome: 16100, black: 17700, oro_pallido: 21000, caldo: 21000, cannella: 21000, cioccolato: 21000 } }
+  straight: { "<=2100": { chrome: 10660, black: 12350, oro_pallido: 13860, caldo: 13860, cannella: 13860, }, "2150-2400": { chrome: 11490, black: 13350, oro_pallido: 14940, caldo: 14940, cannella: 14940, }, "2450-2700": { chrome: 12410, black: 14400, oro_pallido: 16120, caldo: 16120, cannella: 16120, }, "2750-2950": { chrome: 13400, black: 15500, oro_pallido: 17300, caldo: 17300, cannella: 17300, }, "2951-3500": { chrome: 14400, black: 16600, oro_pallido: 18500, caldo: 18500, cannella: 18500, } },
+  quarter: { "<=2100": { chrome: 12080, black: 13230, oro_pallido: 15700, caldo: 15700, cannella: 15700, }, "2150-2400": { chrome: 13060, black: 14370, oro_pallido: 16970, caldo: 16970, cannella: 16970, }, "2450-2700": { chrome: 14070, black: 15470, oro_pallido: 18310, caldo: 18310, cannella: 18310, }, "2750-2950": { chrome: 15100, black: 16600, oro_pallido: 19700, caldo: 19700, cannella: 19700, }, "2951-3500": { chrome: 16100, black: 17700, oro_pallido: 21000, caldo: 21000, cannella: 21000, } }
 },
 pogonazh: {
   height_ranges: [{ maxH: 2170, pct: 0 }, { maxH: 2400, pct: 30 }, { maxH: 2700, pct: 50 }, { maxH: 3000, pct: 70 }, { maxH: 3050, pct: 100 }, { maxH: 3500, pct: 120 }],
   nal_width_markup: { "2700": { "50": 0.5, "120": 0.7, "150": 1.0 }, "3000": { "50": 0.7, "120": 0.9, "150": 1.2 } },
   nal_markup: { evo: { 2250: 0, 2400: 30, 2700: 50, 3000: 70, 9999: 50 }, evo_50: { 2700: { 50: 50 }, 3000: { 50: 70 }, 9999: 70 }, evo_120: { 2700: { 120: 70 }, 3000: { 120: 90 }, 9999: 90 }, evo_150: { 2700: { 150: 100 }, 3000: { 150: 120 }, 9999: 120 }, modo: { 2250: 0, 2400: 30, 2700: 50, 9999: 50 }, onda: { 2250: 0, 2400: 30, 2700: 50, 9999: 50 }, gracia: { 2250: 0, 2400: 30, 2700: 50, 9999: 50 }, lyra: { 2250: 0, 2400: 30, 2700: 50, 9999: 50 }, poly: { 2250: 0, 2700: 50, 3000: 70, 9999: 70 }, aria: { 2250: 0, 2700: 50, 3000: 70, 9999: 70 }, avenue: { 2250: 0, 2700: 50, 3000: 70, 9999: 70 }, aura: { 2250: 0, 2700: 50, 3000: 70, 9999: 70 }, other: { 2250: 0, 2400: 30, 2700: 50, 3000: 70, 9999: 50 } },
-  PP: { box_zero: { chrome: 16660, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, cioccolato: 21660 }, box_zero_in: { chrome: 16660, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, cioccolato: 21660 }, box_zero_top: { "2500-2600": { chrome: 28320, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, cioccolato: 21660 }, "2650-2750": { chrome: 28320, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, cioccolato: 21660 }, "2800-2900": { chrome: 33310, black: 38100, oro_pallido: 43310, caldo: 43310, cannella: 43310, cioccolato: 43310 }, "2950-3050": { chrome: 33310, black: 38100, oro_pallido: 43310, caldo: 43310, cannella: 43310, cioccolato: 43310 }, "3100-3200": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, cioccolato: 47640 }, "3250-3350": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, cioccolato: 47640 }, "3400-3500": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, cioccolato: 47640 } }, box_complanar_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_complanar_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_complanar_in_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_complanar_in_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_piano_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_neo_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_neo_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_neo75_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_neo75_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_twice_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_unio_stoyka: { rovere: 5640, laccato: 3780, finewood: 5125, finewood_2: 5640 }, box_unio_komplekt: { rovere: 11280, laccato: 7560, finewood: 10250, finewood_2: 11280 }, box_unio_in_stoyka: { rovere: 5640, laccato: 3780, finewood: 5125, finewood_2: 5640 }, box_unio_in_komplekt: { rovere: 11280, laccato: 7560, finewood: 10250, finewood_2: 11280 }, box_unio_top: { rovere: 2850, laccato: 1920, finewood: 2590, finewood_2: 2850 }, nal_evo: { rovere: 2340, finewood: 2120, finewood_2: 2340, laccato: 2340 }, nal_modo: { rovere: 2150, finewood: 1950, finewood_2: 2150, laccato: 2150 }, nal_onda: { rovere: 2960, laccato: 2960 }, nal_lyra: { rovere: 3040, laccato: 3040 }, nal_gracia: { rovere: 2850, finewood: 2630, finewood_2: 2850, laccato: 2850 }, nal_avenue: { rovere: 2450, finewood: 2230, finewood_2: 2450, laccato: 2450 }, nal_aura: { rovere: 2550, finewood: 2330, finewood_2: 2550, laccato: 2550 }, nal_aria: { rovere: 2650, finewood: 2430, finewood_2: 2650, laccato: 2650 }, nal_poly: { rovere: 2750, finewood: 2530, finewood_2: 2750, laccato: 2750 }, dobor_neo_100: { rovere: 2350, finewood: 2120, finewood_2: 2350, laccato: 2350 }, dobor_neo_140: { rovere: 2870, finewood: 2600, finewood_2: 2870, laccato: 2870 }, dobor_neo_190: { rovere: 3400, finewood: 2960, finewood_2: 3400, laccato: 3400 }, dobor_neo_400: { rovere: 7200, finewood: 6760, finewood_2: 7200, laccato: 7200 }, dobor_neo75_100: { rovere: 2350, finewood: 2120, finewood_2: 2350, laccato: 2350 }, dobor_neo75_140: { rovere: 2870, finewood: 2600, finewood_2: 2870, laccato: 2870 }, dobor_neo75_190: { rovere: 3400, finewood: 2960, finewood_2: 3400, laccato: 3400 }, dobor_neo75_400: { rovere: 7200, finewood: 6760, finewood_2: 7200, laccato: 7200 }, dobor_complanar_100: { rovere: 2350, finewood: 2120, finewood_2: 2350, laccato: 2350 }, dobor_complanar_140: { rovere: 2870, finewood: 2600, finewood_2: 2870, laccato: 2870 }, dobor_complanar_190: { rovere: 3400, finewood: 2960, finewood_2: 3400, laccato: 3400 }, dobor_complanar_400: { rovere: 7200, finewood: 6760, finewood_2: 7200, laccato: 7200 }, dobor_complanar_600: { rovere: 10780, finewood: 10120, finewood_2: 10780, laccato: 10780 }, dobor_complanar_800: { rovere: 14350, finewood: 13480, finewood_2: 14350, laccato: 14350 } },
-  OK: { box_zero: { chrome: 15280, black: 17480, oro_pallido: 19860, caldo: 19860, cannella: 19860, cioccolato: 19860 }, box_zero_in: { chrome: 15280, black: 17480, oro_pallido: 19860, caldo: 19860, cannella: 19860, cioccolato: 19860 }, box_complanar_stoyka: { lignum_oak: 3980, lignum_ash: 3330, finewood: 3190, finewood_2: 3510, color: 2910 }, box_complanar_komplekt: { lignum_oak: 7920, lignum_ash: 6640, finewood: 6320, finewood_2: 6960, color: 5810 }, box_complanar_in_stoyka: { lignum_oak: 3980, lignum_ash: 3330, finewood: 3190, finewood_2: 3510, color: 2910 }, box_complanar_in_komplekt: { lignum_oak: 7920, lignum_ash: 6640, finewood: 6320, finewood_2: 6960, color: 5810 }, box_neo_stoyka: { lignum_oak: 3340, lignum_ash: 3060, finewood: 2910, finewood_2: 3210, color: 2640 }, box_neo_komplekt: { lignum_oak: 6680, lignum_ash: 6110, finewood: 5810, finewood_2: 6400, color: 5270 }, box_neo75_stoyka: { lignum_oak: 3340, lignum_ash: 3060, finewood: 2910, finewood_2: 3210, color: 2640 }, box_neo75_komplekt: { lignum_oak: 6680, lignum_ash: 6110, finewood: 5810, finewood_2: 6400, color: 5270 }, nal_evo: { lignum_oak: 2340, lignum_ash: 2150, finewood: 2120, finewood_2: 2340, color: 1850, laccato: 2120 }, nal_modo: { lignum_oak: 2150, lignum_ash: 1820, finewood: 1950, finewood_2: 2150, color: 1570, laccato: 1950 }, nal_onda: { lignum_oak: 2960, lignum_ash: 2470, color: 2130 }, nal_lyra: { lignum_oak: 3040, lignum_ash: 2620, color: 2260 }, dobor_neo_100: { lignum_oak: 2350, lignum_ash: 2020, finewood: 2120, finewood_2: 2350, color: 1590, laccato: 1920 }, dobor_neo_140: { lignum_oak: 2870, lignum_ash: 2480, finewood: 2600, finewood_2: 2870, color: 1970, laccato: 2360 }, dobor_neo_190: { lignum_oak: 3400, lignum_ash: 2820, finewood: 2960, finewood_2: 3400, color: 2230, laccato: 2680 }, dobor_neo_400: { lignum_oak: 7200, lignum_ash: 6450, finewood: 6760, finewood_2: 7200, color: 5580, laccato: 6150 }, dobor_neo75_100: { lignum_oak: 2350, lignum_ash: 2020, finewood: 2120, finewood_2: 2350, color: 1590, laccato: 1920 }, dobor_neo75_140: { lignum_oak: 2870, lignum_ash: 2480, finewood: 2600, finewood_2: 2870, color: 1970, laccato: 2360 }, dobor_neo75_190: { lignum_oak: 3400, lignum_ash: 2820, finewood: 2960, finewood_2: 3400, color: 2230, laccato: 2680 }, dobor_neo75_400: { lignum_oak: 7200, lignum_ash: 6450, finewood: 6760, finewood_2: 7200, color: 5580, laccato: 6150 }, dobor_complanar_100: { lignum_oak: 2350, lignum_ash: 2020, finewood: 2120, finewood_2: 2350, color: 1590, laccato: 1920 }, dobor_complanar_140: { lignum_oak: 2870, lignum_ash: 2480, finewood: 2600, finewood_2: 2870, color: 1970, laccato: 2360 }, dobor_complanar_190: { lignum_oak: 3400, lignum_ash: 2820, finewood: 2960, finewood_2: 3400, color: 2230, laccato: 2680 }, dobor_complanar_400: { lignum_oak: 7200, lignum_ash: 6450, finewood: 6760, finewood_2: 7200, color: 5580, laccato: 6150 }, dobor_complanar_600: { lignum_oak: 10780, lignum_ash: 9660, finewood: 10120, finewood_2: 10780, color: 8360, laccato: 9190 }, dobor_complanar_800: { lignum_oak: 14350, lignum_ash: 12870, finewood: 13480, finewood_2: 14350, color: 11130, laccato: 12250 } }
+  PP: { box_zero: { chrome: 16660, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, box_zero_in: { chrome: 16660, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, box_zero_top: { "2500-2600": { chrome: 28320, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, "2650-2750": { chrome: 28320, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, "2800-2900": { chrome: 33310, black: 38100, oro_pallido: 43310, caldo: 43310, cannella: 43310, }, "2950-3050": { chrome: 33310, black: 38100, oro_pallido: 43310, caldo: 43310, cannella: 43310, }, "3100-3200": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, }, "3250-3350": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, }, "3400-3500": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, } }, box_complanar_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_complanar_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_complanar_in_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_complanar_in_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_piano_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_neo_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_neo_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_neo75_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_neo75_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_twice_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_unio_stoyka: { rovere: 5640, laccato: 3780, finewood: 5125, finewood_2: 5640 }, box_unio_komplekt: { rovere: 11280, laccato: 7560, finewood: 10250, finewood_2: 11280 }, box_unio_in_stoyka: { rovere: 5640, laccato: 3780, finewood: 5125, finewood_2: 5640 }, box_unio_in_komplekt: { rovere: 11280, laccato: 7560, finewood: 10250, finewood_2: 11280 }, box_unio_top: { rovere: 2850, laccato: 1920, finewood: 2590, finewood_2: 2850 }, nal_evo: { rovere: 2340, finewood: 2120, finewood_2: 2340, laccato: 2340 }, nal_modo: { rovere: 2150, finewood: 1950, finewood_2: 2150, laccato: 2150 }, nal_onda: { rovere: 2960, laccato: 2960 }, nal_lyra: { rovere: 3040, laccato: 3040 }, nal_gracia: { rovere: 2850, finewood: 2630, finewood_2: 2850, laccato: 2850 }, nal_avenue: { rovere: 2450, finewood: 2230, finewood_2: 2450, laccato: 2450 }, nal_aura: { rovere: 2550, finewood: 2330, finewood_2: 2550, laccato: 2550 }, nal_aria: { rovere: 2650, finewood: 2430, finewood_2: 2650, laccato: 2650 }, nal_poly: { rovere: 2750, finewood: 2530, finewood_2: 2750, laccato: 2750 }, dobor_neo_100: { rovere: 2350, finewood: 2120, finewood_2: 2350, laccato: 2350 }, dobor_neo_140: { rovere: 2870, finewood: 2600, finewood_2: 2870, laccato: 2870 }, dobor_neo_190: { rovere: 3400, finewood: 2960, finewood_2: 3400, laccato: 3400 }, dobor_neo_400: { rovere: 7200, finewood: 6760, finewood_2: 7200, laccato: 7200 }, dobor_neo75_100: { rovere: 2350, finewood: 2120, finewood_2: 2350, laccato: 2350 }, dobor_neo75_140: { rovere: 2870, finewood: 2600, finewood_2: 2870, laccato: 2870 }, dobor_neo75_190: { rovere: 3400, finewood: 2960, finewood_2: 3400, laccato: 3400 }, dobor_neo75_400: { rovere: 7200, finewood: 6760, finewood_2: 7200, laccato: 7200 }, dobor_complanar_100: { rovere: 2350, finewood: 2120, finewood_2: 2350, laccato: 2350 }, dobor_complanar_140: { rovere: 2870, finewood: 2600, finewood_2: 2870, laccato: 2870 }, dobor_complanar_190: { rovere: 3400, finewood: 2960, finewood_2: 3400, laccato: 3400 }, dobor_complanar_400: { rovere: 7200, finewood: 6760, finewood_2: 7200, laccato: 7200 }, dobor_complanar_600: { rovere: 10780, finewood: 10120, finewood_2: 10780, laccato: 10780 }, dobor_complanar_800: { rovere: 14350, finewood: 13480, finewood_2: 14350, laccato: 14350 } },
+  OK: { box_zero: { chrome: 15280, black: 17480, oro_pallido: 19860, caldo: 19860, cannella: 19860, }, box_zero_in: { chrome: 15280, black: 17480, oro_pallido: 19860, caldo: 19860, cannella: 19860, }, box_complanar_stoyka: { lignum_oak: 3980, lignum_ash: 3330, finewood: 3190, finewood_2: 3510, color: 2910 }, box_complanar_komplekt: { lignum_oak: 7920, lignum_ash: 6640, finewood: 6320, finewood_2: 6960, color: 5810 }, box_complanar_in_stoyka: { lignum_oak: 3980, lignum_ash: 3330, finewood: 3190, finewood_2: 3510, color: 2910 }, box_complanar_in_komplekt: { lignum_oak: 7920, lignum_ash: 6640, finewood: 6320, finewood_2: 6960, color: 5810 }, box_neo_stoyka: { lignum_oak: 3340, lignum_ash: 3060, finewood: 2910, finewood_2: 3210, color: 2640 }, box_neo_komplekt: { lignum_oak: 6680, lignum_ash: 6110, finewood: 5810, finewood_2: 6400, color: 5270 }, box_neo75_stoyka: { lignum_oak: 3340, lignum_ash: 3060, finewood: 2910, finewood_2: 3210, color: 2640 }, box_neo75_komplekt: { lignum_oak: 6680, lignum_ash: 6110, finewood: 5810, finewood_2: 6400, color: 5270 }, nal_evo: { lignum_oak: 2340, lignum_ash: 2150, finewood: 2120, finewood_2: 2340, color: 1850, laccato: 2120 }, nal_modo: { lignum_oak: 2150, lignum_ash: 1820, finewood: 1950, finewood_2: 2150, color: 1570, laccato: 1950 }, nal_onda: { lignum_oak: 2960, lignum_ash: 2470, color: 2130 }, nal_lyra: { lignum_oak: 3040, lignum_ash: 2620, color: 2260 }, dobor_neo_100: { lignum_oak: 2350, lignum_ash: 2020, finewood: 2120, finewood_2: 2350, color: 1590, laccato: 1920 }, dobor_neo_140: { lignum_oak: 2870, lignum_ash: 2480, finewood: 2600, finewood_2: 2870, color: 1970, laccato: 2360 }, dobor_neo_190: { lignum_oak: 3400, lignum_ash: 2820, finewood: 2960, finewood_2: 3400, color: 2230, laccato: 2680 }, dobor_neo_400: { lignum_oak: 7200, lignum_ash: 6450, finewood: 6760, finewood_2: 7200, color: 5580, laccato: 6150 }, dobor_neo75_100: { lignum_oak: 2350, lignum_ash: 2020, finewood: 2120, finewood_2: 2350, color: 1590, laccato: 1920 }, dobor_neo75_140: { lignum_oak: 2870, lignum_ash: 2480, finewood: 2600, finewood_2: 2870, color: 1970, laccato: 2360 }, dobor_neo75_190: { lignum_oak: 3400, lignum_ash: 2820, finewood: 2960, finewood_2: 3400, color: 2230, laccato: 2680 }, dobor_neo75_400: { lignum_oak: 7200, lignum_ash: 6450, finewood: 6760, finewood_2: 7200, color: 5580, laccato: 6150 }, dobor_complanar_100: { lignum_oak: 2350, lignum_ash: 2020, finewood: 2120, finewood_2: 2350, color: 1590, laccato: 1920 }, dobor_complanar_140: { lignum_oak: 2870, lignum_ash: 2480, finewood: 2600, finewood_2: 2870, color: 1970, laccato: 2360 }, dobor_complanar_190: { lignum_oak: 3400, lignum_ash: 2820, finewood: 2960, finewood_2: 3400, color: 2230, laccato: 2680 }, dobor_complanar_400: { lignum_oak: 7200, lignum_ash: 6450, finewood: 6760, finewood_2: 7200, color: 5580, laccato: 6150 }, dobor_complanar_600: { lignum_oak: 10780, lignum_ash: 9660, finewood: 10120, finewood_2: 10780, color: 8360, laccato: 9190 }, dobor_complanar_800: { lignum_oak: 14350, lignum_ash: 12870, finewood: 13480, finewood_2: 14350, color: 11130, laccato: 12250 } }
 },
 systems: { PP: { sliding_50: 8400, sliding_80_120: 11320, cascade: 40640, hide_34: 75470, hide_22: 75470, twice_180: 0, twice_90: 0, track_2m: 7810, track_3m: 11690, track_4m: 15090, softclose_40: 7170, softclose_80_120: 8320 }, OK: { sliding_50: 8400, sliding_80_120: 11320, cascade: 40640, hide_34: 75470, hide_22: 75470, twice_180: 0, twice_90: 0, track_2m: 7810, track_3m: 11690, track_4m: 15090, softclose_40: 7170, softclose_80_120: 8320 } },
 hardware: { PP: { lock_tino: 2630, lock_tesla: 7900, cylinder_60_kk: 2240, cylinder_60_vertochka: 1740, cylinder_70: 3210, hinge_A: 4540, hinge_H: 6200, hinge_Z: 5720, hinge_D: 4540, rigel: 600, autoporog: 4010 }, OK: { lock_tino: 2630, lock_tesla: 7900, cylinder_60_kk: 2240, cylinder_60_vertochka: 1740, cylinder_70: 3210, hinge_A: 4540, hinge_H: 6200, hinge_Z: 5720, hinge_D: 4540, rigel: 600, autoporog: 4010 } },
@@ -644,10 +737,15 @@ const TWO_LEAF_BOXES = new Set(['ZERO','ZERO_IN','ZERO_TOP','ZERO_TOP_IN','COMPL
 const FINC = ['rovere','laccato','finewood','finewood_2','color','lignum_oak','lignum_ash','fondo','primer','duo_rl','duo_lr','duo_lf','duo_fl'];
 const PANEL_FINC = ['rovere','laccato','finewood','finewood_2','color','lignum_oak','lignum_ash'];
 const NAL_TYPES = ['EVO','EVO_50','EVO_120','EVO_150','EVO_IN_50','EVO_IN_120','EVO_IN_150','MODO','ONDA','GRACIA','LYRA','AVENUE','AURA','ARIA','POLY'];
-const ZERO_COLORS = ['chrome','nero','oro_pallido','caldo','cannella','cioccolato'];
-const ZERO_COLOR_NAMES = { chrome:'Хром матовый', nero:'Nero (Чёрный)', oro_pallido:'Oro Pallido', caldo:'Caldo', cannella:'Cannella', cioccolato:'Cioccolato' };
+const ZERO_COLORS = ['canella', 'oro', 'pallido', 'caldo'];
+const ZERO_COLOR_NAMES = {
+  canella: 'Canella',
+  oro: 'Oro',
+  pallido: 'Pallido',
+  caldo: 'Caldo'
+};
 const AL_EDGE_TYPES = ['straight','quarter'];
-const AL_EDGE_NAMES = { straight:'Прямая', quarter:'Четверть' };
+const AL_EDGE_NAMES = { canella: 'Canella', oro: 'Oro', pallido: 'Pallido', caldo: 'Caldo' };
 const NAL_HEIGHT_GAP = 70;
 const SYS_TYPES = [
   { id:'sliding_50', name:'Раздвижная 50 кг (Telescopic 50)', sysKey:'sliding_50', markup:0 },
@@ -683,11 +781,11 @@ function addNalItem() { const brand = OrderStore.state.meta.brand; const polFin 
 function addDobItem() { const brand = OrderStore.state.meta.brand; const polFin = OrderStore.state.items.pol[0]?.fin || (brand === 'PP' ? 'laccato' : 'lignum_oak'); const allowedFin = getPogonazhFinishes(polFin, 'dobor', brand, P); OrderStore.addItem('dob', { dt: 'neo', df: allowedFin[0] || '', dc: '', dw: '100', dh: '2170', qty: 1, manualBasePrice: 0 }); }
 
 const OrderStore = {
-  state: { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '' }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] } },
+  state: { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '', seller: '', sellerPhone: '', sellerManager: '', buyer: '', buyerPhone: '', buyerAddress: '' }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] } },
   history: [], historyIndex: -1, MAX_HISTORY: 50, _isDirty: false,
   genId() { if (globalThis.crypto?.randomUUID) return crypto.randomUUID(); return Date.now().toString(36) + Math.random().toString(36).substr(2, 9); },
   markDirty() { if (!this._isDirty) { this._isDirty = true; document.title = "● Бланк заказа 2026 (есть изменения)"; } },
-  clearDirtyFlag() { this._isDirty = false; document.title = "Бланк заказа 2026 · v146.3.3"; },
+  clearDirtyFlag() { this._isDirty = false; document.title = "Бланк заказа 2026 · v146.3.4"; },
   saveHistory() { this.history = this.history.slice(0, this.historyIndex + 1); this.history.push(JSON.parse(JSON.stringify(this.state))); if (this.history.length > this.MAX_HISTORY) this.history.shift(); this.historyIndex = this.history.length - 1; this.updateUndoRedoButtons(); },
   undo() { if (this.historyIndex > 0) { this.historyIndex--; this.state = JSON.parse(JSON.stringify(this.history[this.historyIndex])); this.renderAll(); this.recalcAll(); this.updateUndoRedoButtons(); } },
   redo() { if (this.historyIndex < this.history.length - 1) { this.historyIndex++; this.state = JSON.parse(JSON.stringify(this.history[this.historyIndex])); this.renderAll(); this.recalcAll(); this.updateUndoRedoButtons(); } },
@@ -698,7 +796,14 @@ const OrderStore = {
   updateItemWithHistory(section, id, changes) { this.markDirty(); this.saveHistory(); this.updateItem(section, id, changes); },
   clear() { this.markDirty(); this.saveHistory(); this.state.items = { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] }; this.renderAll(); this.recalcAll(); this.updateNavCounts(); },
   serialize() { return { version: '146.3.3', meta: { ...this.state.meta }, items: JSON.parse(JSON.stringify(this.state.items)) }; },
-  restore(data) { if (!data) return; if (!data.meta || !data.items) { alert('❌ Неверная структура'); return; } this.state.meta = { ...data.meta }; this.state.items = { pol: data.items?.pol || [], polNS: data.items?.polNS || [], box: data.items?.box || [], boxNS: data.items?.boxNS || [], nal: data.items?.nal || [], nalNS: data.items?.nalNS || [], dob: data.items?.dob || [], dobNS: data.items?.dobNS || [], hw: data.items?.hw || [], sys: data.items?.sys || [], pan: data.items?.pan || [], dec: data.items?.dec || [], opt: data.items?.opt || [], img: data.items?.img || [], md: data.items?.md || [] }; $('brand').value = this.state.meta.brand || 'PP'; $('ordNum').value = this.state.meta.orderNum || ''; $('ordCust').value = this.state.meta.customer || ''; $('ordDate').value = this.state.meta.date || ''; $('ordDisc').value = this.state.meta.discount || 0; $('ordStatus').value = this.state.meta.status || 'Черновик'; $('note').value = this.state.meta.note || ''; this.history = []; this.historyIndex = -1; this.clearDirtyFlag(); this.renderAll(); this.recalcAll(); this.updateNavCounts(); },
+  restore(data) { if (!data) return; if (!data.meta || !data.items) { alert('❌ Неверная структура'); return; } this.state.meta = { ...data.meta }; this.state.items = { pol: data.items?.pol || [], polNS: data.items?.polNS || [], box: data.items?.box || [], boxNS: data.items?.boxNS || [], nal: data.items?.nal || [], nalNS: data.items?.nalNS || [], dob: data.items?.dob || [], dobNS: data.items?.dobNS || [], hw: data.items?.hw || [], sys: data.items?.sys || [], pan: data.items?.pan || [], dec: data.items?.dec || [], opt: data.items?.opt || [], img: data.items?.img || [], md: data.items?.md || [] }; $('brand').value = this.state.meta.brand || 'PP'; $('ordNum').value = this.state.meta.orderNum || ''; $('ordCust').value = this.state.meta.customer || ''; $('ordDate').value = this.state.meta.date || ''; $('ordDisc').value = this.state.meta.discount || 0; $('ordStatus').value = this.state.meta.status || 'Черновик'; $('note').value = this.state.meta.note || '';
+    $('seller').value = this.state.meta.seller || '';
+    $('sellerPhone').value = this.state.meta.sellerPhone || '';
+    $('sellerManager').value = this.state.meta.sellerManager || '';
+    $('buyer').value = this.state.meta.buyer || '';
+    $('buyerPhone').value = this.state.meta.buyerPhone || '';
+    $('buyerAddress').value = this.state.meta.buyerAddress || '';
+    this.history = []; this.historyIndex = -1; this.clearDirtyFlag(); this.renderAll(); this.recalcAll(); this.updateNavCounts(); },
   renderSection(section) { const renderers = { pol: renderPolSection, polNS: renderPolNSSection, box: renderBoxSection, boxNS: renderBoxNSSection, nal: renderNalSection, nalNS: renderNalNSSection, dob: renderDobSection, dobNS: renderDobNSSection, hw: renderHWSection, sys: renderSysSection, pan: renderPanSection, dec: renderDecSection, opt: renderOptSection, img: renderImgSection, md: renderMDSection }; if (renderers[section]) renderers[section](); this.updateSectionEmptyState(section); },
   renderAll() { ['pol','polNS','box','boxNS','nal','nalNS','dob','dobNS','hw','sys','pan','dec','opt','img','md'].forEach(s => this.renderSection(s)); updateRecom(); updateNavErrors(); this.updateNavCounts(); enhanceLongSelects(); setupFieldTooltips(); },
   updateNavCounts() { const counts = { pol: this.state.items.pol.length, polNS: this.state.items.polNS.length, box: this.state.items.box.length, boxNS: this.state.items.boxNS.length, nal: this.state.items.nal.length, nalNS: this.state.items.nalNS.length, dob: this.state.items.dob.length, dobNS: this.state.items.dobNS.length, hw: this.state.items.hw.length, dec: this.state.items.dec.length, sys: this.state.items.sys.length, md: this.state.items.md.length, pan: this.state.items.pan.length, opt: this.state.items.opt.length, img: this.state.items.img.length }; document.querySelectorAll('.nav-count').forEach(el => { const key = el.dataset.count; const count = counts[key] || 0; el.textContent = count; el.classList.toggle('has-items', count > 0); }); },
@@ -748,6 +853,11 @@ const OrderStore = {
         if (section === 'box') return calcBoxPriceWithBase(item.manualBasePrice, item, brand, P);
         if (section === 'nal') return calcNalPriceWithBase(item.manualBasePrice, item, brand, P);
         if (section === 'dob') return calcDobPriceWithBase(item.manualBasePrice, item, brand, P);
+        if (section === 'hw') return item.manualBasePrice;
+        if (section === 'dec') return item.manualBasePrice;
+        if (section === 'sys') return item.manualBasePrice;
+        if (section === 'pan') return item.manualBasePrice;
+        if (section === 'opt') return item.manualBasePrice;
         return item.manualBasePrice;
       }
       // АВТО РЕЖИМ
@@ -952,6 +1062,24 @@ function validateImportedJSON(data, type) { if (!data || typeof data !== 'object
 const NAV_SECTIONS = ['sec1','sec1a','sec2','sec2a','sec3','sec3a','sec4','sec4a','sec5','sec6','sec7','sec1b','sec8','sec10','sec11','sec9'];
 const NAV_SECTION_MAP = { 'sec1': 'pol', 'sec1a': 'polNS', 'sec2': 'box', 'sec2a': 'boxNS', 'sec3': 'nal', 'sec3a': 'nalNS', 'sec4': 'dob', 'sec4a': 'dobNS', 'sec5': 'hw', 'sec6': 'dec', 'sec7': 'sys', 'sec1b': 'md', 'sec8': 'pan', 'sec10': 'opt', 'sec11': 'img' };
 
+
+// Обработчики вертикальной навигации
+function setupSideNav() {
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = btn.dataset.target;
+      if (!targetId) return;
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    });
+  });
+}
+
 function initSideNav() {
   const navItems = document.querySelectorAll('#sideNav .nav-item');
   navItems.forEach(btn => {
@@ -1014,18 +1142,235 @@ function showCustomDropdown(select) { const existing = document.querySelector('.
 // COLOR DROPDOWN (ИСПРАВЛЕНИЕ 2: восстановление attachColorDropdown)
 // ============================================================
 let colorDropdownTimeout = null, colorDropdownIndex = -1, colorDropdownItems = [];
-function showColorDropdown(el, fin) { const dd = $('colorDropdown'); if (!dd) return; const c = P.finish_groups?.[fin] || []; if (!c.length) { dd.innerHTML = '<div class="cd-item" role="option">—</div>'; } else { const v = el.value.toLowerCase(); dd.innerHTML = c.map((x, i) => `<div class="cd-item${x.toLowerCase() === v ? ' selected' : ''}" data-value="${esc(x)}" data-index="${i}" role="option" id="cd-opt-${i}" aria-selected="${x.toLowerCase() === v}">${esc(x)}</div>`).join(''); colorDropdownItems = dd.querySelectorAll('.cd-item'); colorDropdownIndex = -1; colorDropdownItems.forEach(it => { it.onmousedown = e => { e.preventDefault(); e.stopPropagation(); selectColorFromDropdown(el, it.dataset.value); }; }); } const r = el.getBoundingClientRect(); dd.style.top = (r.bottom + 2) + 'px'; dd.style.left = r.left + 'px'; dd.style.minWidth = Math.max(r.width, 200) + 'px'; dd.classList.add('show'); dd.setAttribute('role', 'listbox'); dd.setAttribute('aria-label', 'Список цветов'); clearTimeout(colorDropdownTimeout); colorDropdownTimeout = setTimeout(hideColorDropdown, 3000); }
+function showColorDropdown(el, fin) {
+  const dd = $('colorDropdown'); if (!dd) return;
+  const list = (typeof getColorList === 'function') ? getColorList(fin, false) : [];
+  const c = list.map(x => x.value || x.name || x);
+  if (!c.length) {
+    dd.innerHTML = '<div class="cd-item" role="option">—</div>';
+  } else {
+    const v = (el.value || '').toLowerCase();
+    dd.innerHTML = c.map((x, i) => `<div class="cd-item${String(x).toLowerCase() === v ? ' selected' : ''}" data-value="${esc(x)}" data-index="${i}" role="option" id="cd-opt-${i}" aria-selected="${String(x).toLowerCase() === v}">${esc(x)}</div>`).join('');
+    colorDropdownItems = dd.querySelectorAll('.cd-item');
+    colorDropdownIndex = -1;
+    colorDropdownItems.forEach(it => {
+      it.onmousedown = e => { e.preventDefault(); e.stopPropagation(); selectColorFromDropdown(el, it.dataset.value); };
+    });
+  }
+  const r = el.getBoundingClientRect();
+  dd.style.top = (r.bottom + 2) + 'px';
+  dd.style.left = r.left + 'px';
+  dd.style.minWidth = Math.max(r.width, 200) + 'px';
+  dd.classList.add('show');
+  dd.setAttribute('role', 'listbox');
+  dd.setAttribute('aria-label', 'Список цветов');
+  clearTimeout(colorDropdownTimeout);
+  colorDropdownTimeout = setTimeout(hideColorDropdown, 3000);
+}
 function selectColorFromDropdown(el, value) { el.value = value; hideColorDropdown(); el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); el.focus(); }
 function hideColorDropdown() { const dd = $('colorDropdown'); if (dd) dd.classList.remove('show'); clearTimeout(colorDropdownTimeout); colorDropdownIndex = -1; colorDropdownItems = []; }
 function updateDropdownHighlight() { colorDropdownItems.forEach((item, i) => { item.classList.toggle('highlighted', i === colorDropdownIndex); item.setAttribute('aria-selected', i === colorDropdownIndex ? 'true' : 'false'); }); if (colorDropdownIndex >= 0 && colorDropdownItems[colorDropdownIndex]) colorDropdownItems[colorDropdownIndex].scrollIntoView({ block: 'nearest' }); }
-function attachColorDropdown(el, getFin) {
-  el.addEventListener('focus', () => { const f = getFin(); if (f) showColorDropdown(el, f); });
-  el.addEventListener('click', (e) => { e.stopPropagation(); const f = getFin(); if (f) showColorDropdown(el, f); });
-  el.addEventListener('input', () => { const f = getFin(); if (f) showColorDropdown(el, f); });
-  el.addEventListener('blur', () => { setTimeout(hideColorDropdown, 200); });
+
+
+// === СПИСКИ ЦВЕТОВ (правильные — из P.finish_groups) ===
+function getColorList(finish, isALZero = false) {
+  if (isALZero) {
+    return [
+      { value: 'oro', name: 'Oro' },
+      { value: 'pallido', name: 'Pallido' },
+      { value: 'caldo', name: 'Caldo' },
+      { value: 'chrome', name: 'Хром' },
+      { value: 'black', name: 'Чёрный' },
+      { value: 'brass', name: 'Латунь' },
+      { value: 'bronze', name: 'Бронза' },
+      { value: 'gold', name: 'Золото мат' },
+      { value: 'white', name: 'Белый' }
+    ];
+  }
+  const key = String(finish || '').trim();
+  const candidates = [
+    key, key.toUpperCase(), key.toLowerCase(),
+    key.replace(/-/g, '_').toUpperCase(),
+    key.replace(/-/g, '_').toLowerCase()
+  ];
+  let rawColors = null;
+  for (const k of candidates) {
+    if (!k) continue;
+    rawColors = (P.colors && P.colors[k])
+      || (P.finish_colors && P.finish_colors[k])
+      || (P.finish_groups && P.finish_groups[k])
+      || null;
+    if (rawColors && Array.isArray(rawColors) && rawColors.length) break;
+  }
+  if ((!rawColors || !rawColors.length) && key) {
+    const fg = P.finish_groups || {};
+    const hit = Object.keys(fg).find(k => k.toLowerCase() === key.toLowerCase());
+    if (hit) rawColors = fg[hit];
+  }
+  if (rawColors && Array.isArray(rawColors) && rawColors.length) {
+    return rawColors.map(c => {
+      if (typeof c === 'string') return { value: c, name: c };
+      return { value: c.value || c.name || '', name: c.name || c.value || '' };
+    }).filter(c => c.value || c.name);
+  }
+  console.warn('Список цветов для покрытия "' + finish + '" не найден — fallback metals');
+  return getColorList('', true);
 }
-document.addEventListener('click', e => { if (!e.target.closest('.dropdown') && !e.target.closest('#colorDropdown')) document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('open')); if (!e.target.closest('#colorDropdown') && !e.target.matches('input.col,input.bc,input.nc,input.dc')) hideColorDropdown(); });
-document.addEventListener('keydown', e => { const dd = $('colorDropdown'); if (!dd || !dd.classList.contains('show')) return; const items = colorDropdownItems; if (!items.length) return; if (e.key === 'ArrowDown') { e.preventDefault(); colorDropdownIndex = (colorDropdownIndex + 1) % items.length; updateDropdownHighlight(); } else if (e.key === 'ArrowUp') { e.preventDefault(); colorDropdownIndex = colorDropdownIndex <= 0 ? items.length - 1 : colorDropdownIndex - 1; updateDropdownHighlight(); } else if (e.key === 'Enter') { e.preventDefault(); if (colorDropdownIndex >= 0 && items[colorDropdownIndex]) { const activeEl = document.activeElement; if (activeEl && (activeEl.classList.contains('col') || activeEl.classList.contains('bc') || activeEl.classList.contains('nc') || activeEl.classList.contains('dc'))) selectColorFromDropdown(activeEl, items[colorDropdownIndex].dataset.value); } } else if (e.key === 'Escape') { e.preventDefault(); hideColorDropdown(); const activeEl = document.activeElement; if (activeEl) activeEl.focus(); } });
+
+function getColorListForHardware() {
+  return [
+    { value: 'chrome', name: 'Хром' },
+    { value: 'brass', name: 'Латунь' },
+    { value: 'bronze', name: 'Бронза' },
+    { value: 'black', name: 'Чёрный мат' },
+    { value: 'gold', name: 'Золото мат' },
+    { value: 'white', name: 'Белый' }
+  ];
+}
+
+function getColorListForFinish(finish) {
+  return getColorList(finish, false);
+}
+
+function attachColorDropdown(el, getFinishFn, isALZero = false, isHardware = false) {
+  if (!el || el.dataset.colorDropdownAttached === '1') return;
+  el.dataset.colorDropdownAttached = '1';
+  el.classList.add('has-color-btn');
+
+  const indicator = document.createElement('span');
+  indicator.className = 'color-indicator';
+  indicator.textContent = '▾';
+  indicator.title = 'Выбрать цвет';
+
+  const parentTd = el.closest('td');
+  if (parentTd) {
+    parentTd.style.position = 'relative';
+    parentTd.style.overflow = 'visible';
+    parentTd.appendChild(indicator);
+  }
+
+  const dropdown = document.createElement('div');
+  dropdown.className = 'color-dropdown-custom';
+  document.body.appendChild(dropdown);
+
+  function rebuildColors() {
+    dropdown.innerHTML = '';
+    let colors;
+    if (isHardware) colors = getColorListForHardware();
+    else {
+      const finish = (typeof getFinishFn === 'function' ? getFinishFn() : '') || '';
+      colors = getColorList(finish, isALZero);
+    }
+    if (!colors.length) {
+      const empty = document.createElement('div');
+      empty.textContent = 'Нет цветов для покрытия';
+      empty.style.cssText = 'padding:8px 12px;color:#999;font-size:11px';
+      dropdown.appendChild(empty);
+      return;
+    }
+    colors.forEach(color => {
+      const opt = document.createElement('div');
+      opt.className = 'color-option' + (el.value === color.value ? ' selected' : '');
+      opt.textContent = color.name;
+      opt.dataset.value = color.value;
+      opt.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        el.value = color.value;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+        dropdown.style.display = 'none';
+      });
+      dropdown.appendChild(opt);
+    });
+  }
+
+  const positionDropdown = () => {
+    const rect = el.getBoundingClientRect();
+    dropdown.style.left = rect.left + 'px';
+    dropdown.style.minWidth = Math.max(rect.width, 180) + 'px';
+    const ddH = dropdown.offsetHeight || 200;
+    if (rect.bottom + 2 + ddH > window.innerHeight && rect.top - ddH - 2 > 0) {
+      dropdown.style.top = (rect.top - ddH - 2) + 'px';
+    } else {
+      dropdown.style.top = (rect.bottom + 2) + 'px';
+    }
+  };
+
+  const openDD = () => {
+    document.querySelectorAll('.color-dropdown-custom').forEach(d => {
+      if (d !== dropdown) d.style.display = 'none';
+    });
+    rebuildColors();
+    dropdown.style.display = 'block';
+    positionDropdown();
+  };
+
+  indicator.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (dropdown.style.display === 'block') dropdown.style.display = 'none';
+    else openDD();
+  });
+
+  el.addEventListener('focus', openDD);
+  el.addEventListener('click', (e) => { e.stopPropagation(); openDD(); });
+  el.addEventListener('blur', () => { setTimeout(() => { dropdown.style.display = 'none'; }, 180); });
+
+  document.addEventListener('mousedown', (e) => {
+    if (dropdown.style.display === 'block' &&
+        !dropdown.contains(e.target) &&
+        e.target !== el && e.target !== indicator) {
+      dropdown.style.display = 'none';
+    }
+  });
+  window.addEventListener('scroll', () => {
+    if (dropdown.style.display === 'block') positionDropdown();
+  }, true);
+  window.addEventListener('resize', () => {
+    if (dropdown.style.display === 'block') positionDropdown();
+  });
+}
+
+function attachColorDropdownsInRow(tr, brand, item) {
+  if (!tr) return;
+  const colEl = tr.querySelector('[data-field="col"]');
+  if (colEl) {
+    attachColorDropdown(colEl, () => {
+      return item.fin || (tr.querySelector('[data-field="fin"]') || {}).value || '';
+    }, false);
+  }
+  const bcEl = tr.querySelector('[data-field="bc"]');
+  if (bcEl) {
+    const bt = String(item.bt || '');
+    const isZero = (typeof ZERO_ONLY_KOMPLEKT !== 'undefined' && ZERO_ONLY_KOMPLEKT.has(bt))
+      || /ZERO/i.test(bt);
+    attachColorDropdown(bcEl, () => {
+      return item.bf || item.fin || (tr.querySelector('[data-field="bf"]') || {}).value || 'laccato';
+    }, isZero);
+  }
+  const ncEl = tr.querySelector('[data-field="nc"]');
+  if (ncEl) {
+    attachColorDropdown(ncEl, () => {
+      return item.nf || (tr.querySelector('[data-field="nf"]') || {}).value || 'laccato';
+    }, false);
+  }
+  const dcEl = tr.querySelector('[data-field="dc"]');
+  if (dcEl) {
+    attachColorDropdown(dcEl, () => {
+      return item.df || (tr.querySelector('[data-field="df"]') || {}).value || 'laccato';
+    }, false);
+  }
+  const alColorEl = tr.querySelector('[data-field="alColor"]');
+  if (alColorEl && alColorEl.tagName === 'INPUT') {
+    attachColorDropdown(alColorEl, () => '', true);
+  }
+  const hwColorEl = tr.querySelector('input[data-field="c"]');
+  if (hwColorEl) {
+    attachColorDropdown(hwColorEl, () => '', false, true);
+  }
+}
+
 
 function buildOpenOptions(c, b) { const qOK = (b === 'PP') ? (P.limits?.quarter_allowed_pp || []).includes(c) : (P.limits?.quarter_allowed_coll_ok || []).includes(c); const tOK = (b === 'PP') && (P.limits?.twice_collections?.PP || []).includes(c); let html = opt('straight', 'Прямое'); if (qOK) html += opt('quarter', 'Обратное (четверть)'); if (tOK) html += opt('twice', 'Twice (+30%)'); return html; }
 function updateRecom() { const firstPol = OrderStore.state.items.pol[0]; if (!firstPol) { $('recomBar').innerHTML = '⚠ выберите бренд и укажите высоту 1-го полотна'; $('kitTxt').innerHTML = '<div class="empty">Выберите полотно</div>'; $('kitTxt').classList.add('empty'); return; } const f = { coll: firstPol.coll, h: +firstPol.h || 0, w: +firstPol.w || 0 }; const b = OrderStore.state.meta.brand; if (!b) { $('kitTxt').innerHTML = '<div class="empty">Выберите бренд</div>'; $('kitTxt').classList.add('empty'); return; } const boxes = P.allowed_boxes?.[b]?.[f.coll] || BOXES; const box = boxes[0] || '—'; const nals = P.allowed_nals_by_box?.[box] || []; const nalType = nals[0] || '—'; const dobType = box.startsWith('NEO') ? 'neo' : box.startsWith('COMPLANAR') ? 'complanar' : '—'; const hw = getHardwareHeights(f.h, nalType, dobType, '100'); const isHidden = ZERO_ONLY_KOMPLEKT.has(box); $('recomBar').innerHTML = `Полотно <b>${f.h}</b> → короб <b>${hw.box}</b> · наличник <b>${hw.nal}</b> · добор <b>${hw.dob}</b> · 1-е: <b>${esc(f.coll)}</b> · ${box}`; if (isHidden) { $('kitTxt').innerHTML = `<div class="kit-row"><b>Короб:</b> <b>${box}</b> <span style="color:#999">(без наличника)</span></div><div class="kit-row"><b>Высота короба:</b> ${hw.box} мм</div>`; } else { $('kitTxt').innerHTML = `<div class="kit-row"><b>Короб:</b> <b>${box}</b></div><div class="kit-row"><b>Высота короба:</b> ${hw.box} мм</div><div class="kit-row"><b>Наличник:</b> ${nalType}</div><div class="kit-row"><b>Высота наличника:</b> ${hw.nal || '—'} мм</div>${dobType !== '—' ? `<div class="kit-row"><b>Добор:</b> ${dobType}</div><div class="kit-row"><b>Высота добора:</b> ${hw.dob || '—'} мм</div>` : ''}`; } $('kitTxt').classList.remove('empty'); }
@@ -1052,9 +1397,28 @@ function renderBaseRow({ tbody, item, idx, section, cellsHtml, errors, priceErr,
 }
 
 function bindFieldHandlers(tr, section, itemId, { selectFields = [], inputFields = [], blurSaveFields = [] }) {
-  selectFields.forEach(field => { const el = tr.querySelector(`[data-field="${field}"]`); if (el) el.onchange = (e) => OrderStore.updateItemWithHistory(section, itemId, { [field]: e.target.value }); });
-  inputFields.forEach(field => { const el = tr.querySelector(`[data-field="${field}"]`); if (el) { const isNumeric = ['qty', 'mk', 'p', 'h', 'w', 'area', 'manualBasePrice'].includes(field); el.oninput = (e) => OrderStore.updateItem(section, itemId, { [field]: isNumeric ? +e.target.value : e.target.value }); } });
-  blurSaveFields.forEach(field => { const el = tr.querySelector(`[data-field="${field}"]`); if (el) el.onblur = () => OrderStore.saveHistory(); });
+  selectFields.forEach(field => {
+    const el = tr.querySelector(`[data-field="${field}"]`);
+    if (el) el.onchange = (e) => OrderStore.updateItemWithHistory(section, itemId, { [field]: e.target.value });
+  });
+  inputFields.forEach(field => {
+    const el = tr.querySelector(`[data-field="${field}"]`);
+    if (!el) return;
+    const isNumeric = ['qty', 'mk', 'p', 'h', 'w', 'area', 'manualBasePrice'].includes(field);
+    el.oninput = (e) => {
+      OrderStore.markDirty();
+      OrderStore.updateItem(section, itemId, { [field]: isNumeric ? +e.target.value : e.target.value });
+    };
+  });
+  blurSaveFields.forEach(field => {
+    const el = tr.querySelector(`[data-field="${field}"]`);
+    if (!el) return;
+    el.onblur = () => {
+      if (OrderStore._debouncedRefresh) OrderStore._debouncedRefresh.flush(section);
+      else if (OrderStore.softRecalc) OrderStore.softRecalc(section);
+      OrderStore.saveHistory();
+    };
+  });
 }
 
 function formatPriceDisplay(item, priceErr, errText) { const priceValid = !isNaN(item._price) && item._price !== null; return { priceText: priceValid ? fmt(item._price) : (priceErr ? errText : '0'), sumText: priceValid ? fmt(item._sum || 0) : (priceErr ? '⚠' : '0') }; }
@@ -1065,33 +1429,25 @@ function renderManualBaseCell(item) {
   return `<td><input class="manual-base" data-field="manualBasePrice" type="number" min="0" step="100" value="${val}" placeholder="Цена база" title="Базовая цена. Наценки считаются автоматически."></td>`;
 }
 
-// ИСПРАВЛЕНИЕ 2: attachColorDropdown для полей цвета погонажа
-function attachColorDropdownsInRow(tr, brand, item) {
-  const colEl = tr.querySelector('[data-field="col"]');
-  if (colEl) attachColorDropdown(colEl, () => item.fin);
-  const bcEl = tr.querySelector('[data-field="bc"]');
-  if (bcEl) attachColorDropdown(bcEl, () => item.bf || 'laccato');
-  const ncEl = tr.querySelector('[data-field="nc"]');
-  if (ncEl) attachColorDropdown(ncEl, () => item.nf || 'laccato');
-  const dcEl = tr.querySelector('[data-field="dc"]');
-  if (dcEl) attachColorDropdown(dcEl, () => item.df || 'laccato');
-}
-
+// Добавить заголовок "Цена база" в thead при включении режима
 function addManualBaseHeader() {
   if (!manualPriceMode) return;
-  ['tbPol','tbBox','tbNal','tbDob'].forEach(id => {
-    const tr = document.querySelector('#'+id+' thead tr');
-    if (!tr || tr.querySelector('.manual-base-header')) return;
-    const th = document.createElement('th');
-    th.className = 'manual-base-header';
-    th.textContent = 'Цена база';
-    const priceTh = tr.querySelector('th.cell-price');
-    if (priceTh) tr.insertBefore(th, priceTh); else tr.appendChild(th);
+  ['tbPol', 'tbBox', 'tbNal', 'tbDob'].forEach(tbId => {
+    const thead = document.querySelector('#' + tbId + ' thead tr');
+    if (thead && !thead.querySelector('.manual-base-header')) {
+      const th = document.createElement('th');
+      th.className = 'manual-base-header';
+      th.textContent = 'Цена база';
+      const priceTh = thead.querySelector('.cell-price');
+      if (priceTh) thead.insertBefore(th, priceTh);
+    }
   });
 }
+
 function removeManualBaseHeader() {
-  document.querySelectorAll('th.manual-base-header').forEach(t => t.remove());
+  document.querySelectorAll('.manual-base-header').forEach(th => th.remove());
 }
+
 
 function renderPolSection() { const tbody = $('tbPol'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; OrderStore.state.items.pol.forEach((item, idx) => { const models = item.coll ? getModels(item.coll, brand) : ['—']; const finishes = item.coll ? getAvailableFinishes(item.coll, brand) : []; const isPlanaPP = (brand === 'PP' && item.coll === 'PLANA'); const errors = OrderStore.getItemErrors('pol', item.id); const priceErr = (isNaN(item._price) || item._price === null) && item.coll && item.fin && !manualPriceMode; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const manualBaseHtml = renderManualBaseCell(item); const cellsHtml = `<td><button class="toggle-opts" type="button">✕</button></td><td><select class="coll" data-field="coll">${opt('', '—')}${sel(P.brand_collections?.[brand] || [], item.coll)}</select></td><td><select class="mod" data-field="mod">${sel(models, item.mod || '—')}</select></td><td><select class="fin" data-field="fin">${opt('', '—')}${sel(finishes, item.fin)}</select></td><td><input class="col" data-field="col" value="${esc(item.col || '')}" placeholder="цвет/RAL/NCS"></td><td><select class="w" data-field="w">${opt('', '—')}${sel(W.map(String), item.w)}</select></td><td><select class="h" data-field="h">${opt('', '—')}${sel(H.map(String), item.h)}</select></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><select class="open" data-field="open">${buildOpenOptions(item.coll || '', brand)}</select></td><td><select class="al-edge" data-field="alEdge">${opt('', '—')}${AL_EDGE_TYPES.map(t => opt(t, AL_EDGE_NAMES[t])).join('')}</select></td><td class="mk cell-mk">${item._mkText || '—'}</td>`; const tr = renderBaseRow({ tbody, item, idx, section: 'pol', cellsHtml, errors, priceErr, priceText, sumText, deleteLabel: 'Удалить полотно', manualBaseInput: manualBaseHtml }); const trOpts = document.createElement('tr'); trOpts.className = 'opts-row'; trOpts.dataset.id = item.id; trOpts.innerHTML = `<td colspan="15"><div class="opts-grid"><div class="opt-item"><label>Стекло</label><select class="gt" data-field="gt">${opt('', '—')}${sel(getGlassTypesForColl(item.coll || '', brand), item.gt)}</select></div><div class="opt-item"><label>Рисунок</label><select class="gp" data-field="gp">${opt('', '—')}${sel(P.glass?.[brand]?.patterns_by_coll?.[item.coll] || [], item.gp)}</select></div><div class="opt-item"><label>Сторона</label><select class="sd" data-field="sd">${opt('', '—')}${opt('R', 'Правая (R)')}${opt('L', 'Левая (L)')}</select></div><div class="opt-item"><label>Толщина</label><select class="thick" data-field="thick">${opt('44', '44 мм')}${opt('59', '59 мм (+20%)')}</select></div><div class="opt-item"><label>Цвет AL</label><select class="al-color" data-field="alColor">${opt('', '—')}${ZERO_COLORS.map(c => opt(c, ZERO_COLOR_NAMES[c])).join('')}</select></div>${isPlanaPP ? `<div class="opt-item"><label>PLS</label><select class="pls" data-field="pls">${opt('', '—')}${opt('1', 'PLS 1 стор. (+50%)')}${opt('2', 'PLS 2 стор. (+100%)')}</select></div><div class="opt-item"><label>Молдинг</label><select class="mold" data-field="mold">${opt('', '—')}${opt('chrome', 'Хром')}${opt('sg_nero', 'Sg Nero')}${opt('sg_oro', 'Sg Oro')}${opt('sg_bronzo', 'Sg Bronzo')}${opt('am_chrome', 'Am Хром')}${opt('am_nero', 'Am Nero')}${opt('am_oro_pallido', 'Am Oro Pallido')}${opt('am_caldo', 'Am Caldo')}${opt('am_cannella', 'Am Cannella')}</select></div><div class="opt-item"><label>3D Vintage</label><select class="v3d" data-field="v3d">${opt('', '—')}${opt('yes', '3D Vintage Nero (+30%)')}</select></div>` : ''}</div></td>`; tbody.appendChild(trOpts); tr.querySelector('.toggle-opts').onclick = (e) => { e.stopPropagation(); trOpts.classList.toggle('hide'); e.target.textContent = trOpts.classList.contains('hide') ? '⚙' : '✕'; }; bindFieldHandlers(tr, 'pol', item.id, { selectFields: ['coll', 'mod', 'fin', 'w', 'h', 'open', 'alEdge', 'gt', 'gp', 'sd', 'thick', 'alColor', 'pls', 'mold', 'v3d'], inputFields: ['col', 'qty', 'manualBasePrice'], blurSaveFields: ['col', 'qty', 'manualBasePrice'] }); const collEl = tr.querySelector('[data-field="coll"]'); if (collEl) { collEl.onchange = (e) => { OrderStore.updateItemWithHistory('pol', item.id, { coll: e.target.value, mod: '—', fin: '' }); }; } attachColorDropdownsInRow(tr, brand, item); }); }
 
@@ -1109,13 +1465,14 @@ function renderDobSection() { const tbody = $('tbDob'); tbody.innerHTML = ''; co
 
 function renderDobNSSection() { const tbody = $('tbDobNS'); tbody.innerHTML = ''; OrderStore.state.items.dobNS.forEach((item, idx) => { const cellsHtml = `<td><input data-field="n" value="${esc(item.n || '')}"></td><td><input data-field="w" value="${esc(item.w || '')}"></td><td><input data-field="h" value="${esc(item.h || '')}"></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><input class="mkp" data-field="mk" type="number" value="${item.mk || 0}">%</td><td><input class="pr" data-field="p" type="number" value="${item.p || 0}"></td>`; renderBaseRow({ tbody, item, idx, section: 'dobNS', cellsHtml, errors: [], priceErr: false, priceText: fmt(item._price || 0), sumText: fmt(item._sum || 0) }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'dobNS', item.id, { inputFields: ['n', 'w', 'h', 'qty', 'mk', 'p'], blurSaveFields: ['n', 'w', 'h', 'qty', 'mk', 'p'] }); }); }
 
-function renderHWSection() { const tbody = $('tbHW'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; const hwList = Object.keys(P.hardware?.[brand] || {}); OrderStore.state.items.hw.forEach((item, idx) => { const priceErr = (isNaN(item._price) || item._price === null) && item.n; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const cellsHtml = `<td><select data-field="n">${opt('', '—')}${sel(hwList, item.n)}</select></td><td><input data-field="c" value="${esc(item.c || 'chrome')}"></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td>`; renderBaseRow({ tbody, item, idx, section: 'hw', cellsHtml, errors: [], priceErr, priceText, sumText }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'hw', item.id, { selectFields: ['n'], inputFields: ['c', 'qty'], blurSaveFields: ['c', 'qty'] }); }); }
+function renderHWSection() { const tbody = $('tbHW'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; const hwList = Object.keys(P.hardware?.[brand] || {}); OrderStore.state.items.hw.forEach((item, idx) => { const priceErr = (isNaN(item._price) || item._price === null) && item.n; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const manualBaseHtml = manualPriceMode ? `<td><input class="manual-base" data-field="manualBasePrice" type="number" min="0" step="100" value="${item.manualBasePrice || 0}" placeholder="Цена база"></td>` : ''; const hwColorOpts = HW_COLORS.map(c => `<option value="${c}"${c === (item.c || 'chrome') ? ' selected' : ''}>${HW_COLOR_NAMES[c] || c}</option>`).join(''); const hwNameOpts = hwList.map(k => `<option value="${k}"${k === item.n ? ' selected' : ''}>${HW_NAMES[k] || k}</option>`).join(''); const cellsHtml = `<td><select data-field="n">${opt('', '—')}${hwNameOpts}</select></td><td><select data-field="c">${opt('', '—')}${hwColorOpts}</select></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td>`; renderBaseRow({ tbody, item, idx, section: 'hw', cellsHtml, errors: [], priceErr, priceText, sumText, manualBaseInput: manualBaseHtml }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'hw', item.id, { selectFields: ['n', 'c'], inputFields: ['qty', 'manualBasePrice'], blurSaveFields: ['qty', 'manualBasePrice'] }); }); }
 
-function renderSysSection() { const tbody = $('tbSys'); tbody.innerHTML = ''; OrderStore.state.items.sys.forEach((item, idx) => { const cellsHtml = `<td><select class="sys-type" data-field="type">${opt('', '—')}${SYS_TYPES.map(s => opt(s.id, s.name)).join('')}</select></td><td class="sys-comp">${item.area !== undefined && item.area !== '' ? `S м²: <input class="frame-area" type="number" step="0.01" min="0" value="${item.area}">` : '—'}</td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td class="mk cell-mk">${item._mkText || '—'}</td>`; renderBaseRow({ tbody, item, idx, section: 'sys', cellsHtml, errors: [], priceErr: false, priceText: fmt(item._price || 0), sumText: fmt(item._sum || 0) }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'sys', item.id, { selectFields: ['type'], inputFields: ['qty'], blurSaveFields: ['qty'] }); const areaInput = tr.querySelector('.frame-area'); if (areaInput) areaInput.oninput = (e) => OrderStore.updateItem('sys', item.id, { area: +e.target.value }); }); }
+function renderSysSection() { const tbody = $('tbSys'); tbody.innerHTML = ''; OrderStore.state.items.sys.forEach((item, idx) => { const manualBaseHtml = manualPriceMode ? `<td><input class="manual-base" data-field="manualBasePrice" type="number" min="0" step="100" value="${item.manualBasePrice || 0}" placeholder="Цена база"></td>` : ''; const cellsHtml = `<td><select class="sys-type" data-field="type">${opt('', '—')}${SYS_TYPES.map(s => opt(s.id, s.name)).join('')}</select></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td class="mk cell-mk">${item._mkText || '—'}</td>`; renderBaseRow({ tbody, item, idx, section: 'sys', cellsHtml, errors: [], priceErr: false, priceText: fmt(item._price || 0), sumText: fmt(item._sum || 0), manualBaseInput: manualBaseHtml }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'sys', item.id, { selectFields: ['type'], inputFields: ['qty', 'manualBasePrice'], blurSaveFields: ['qty', 'manualBasePrice'] }); }); }
 
-function renderPanSection() { const tbody = $('tbPan'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; const panGroups = Object.keys(P.panels?.[brand] || {}); OrderStore.state.items.pan.forEach((item, idx) => { const priceErr = (isNaN(item._price) || item._price === null) && item.g && item.f; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const cellsHtml = `<td><select data-field="g">${opt('', '—')}${sel(panGroups, item.g)}</select></td><td><select data-field="f">${opt('', '—')}${sel(PANEL_FINC, item.f)}</select></td><td><input data-field="c" value="${esc(item.c || '')}" placeholder="цвет"></td><td><input type="number" data-field="h" value="${item.h || 2700}"></td><td><input type="number" data-field="w" value="${item.w || 1000}"></td><td class="area">${((+item.h || 2700) * (+item.w || 1000) / 1e6).toFixed(2)}</td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td>`; renderBaseRow({ tbody, item, idx, section: 'pan', cellsHtml, errors: [], priceErr, priceText, sumText }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'pan', item.id, { selectFields: ['g', 'f'], inputFields: ['c', 'h', 'w', 'qty'], blurSaveFields: ['c', 'h', 'w', 'qty'] }); }); }
+function renderPanSection() { const tbody = $('tbPan'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; const panGroups = Object.keys(P.panels?.[brand] || {}); OrderStore.state.items.pan.forEach((item, idx) => { const priceErr = (isNaN(item._price) || item._price === null) && item.g && item.f; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const manualBaseHtml = manualPriceMode ? `<td><input class="manual-base" data-field="manualBasePrice" type="number" min="0" step="100" value="${item.manualBasePrice || 0}" placeholder="Цена база"></td>` : ''; const cellsHtml = `<td><select data-field="g">${opt('', '—')}${sel(panGroups, item.g)}</select></td><td><select data-field="f">${opt('', '—')}${sel(PANEL_FINC, item.f)}</select></td><td><input data-field="c" value="${esc(item.c || '')}" placeholder="цвет"></td><td><input type="number" data-field="h" value="${item.h || 2700}"></td><td><input type="number" data-field="w" value="${item.w || 1000}"></td><td class="area">${((+item.h || 2700) * (+item.w || 1000) / 1e6).toFixed(2)}</td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td>`; renderBaseRow({ tbody, item, idx, section: 'pan', cellsHtml, errors: [], priceErr, priceText, sumText, manualBaseInput: manualBaseHtml }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'pan', item.id, { selectFields: ['g', 'f'], inputFields: ['c', 'h', 'w', 'qty', 'manualBasePrice'], blurSaveFields: ['c', 'h', 'w', 'qty', 'manualBasePrice'] }); }); }
 
-function renderDecSection() { const tbody = $('tbDec'); tbody.innerHTML = ''; OrderStore.state.items.dec.forEach((item, idx) => { const cellsHtml = `<td><input data-field="n" value="${esc(item.n || '')}"></td><td><input data-field="w" value="${esc(item.w || '')}"></td><td><input data-field="h" value="${esc(item.h || '')}"></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><input class="mkp" data-field="mk" type="number" value="${item.mk || 0}">%</td><td><input class="pr" data-field="p" type="number" value="${item.p || 0}"></td>`; renderBaseRow({ tbody, item, idx, section: 'dec', cellsHtml, errors: [], priceErr: false, priceText: fmt(item._price || 0), sumText: fmt(item._sum || 0) }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'dec', item.id, { inputFields: ['n', 'w', 'h', 'qty', 'mk', 'p'], blurSaveFields: ['n', 'w', 'h', 'qty', 'mk', 'p'] }); }); }
+function renderDecSection() { const tbody = $('tbDec'); tbody.innerHTML = ''; OrderStore.state.items.dec.forEach((item, idx) => { const cellsHtml = `<td><input data-field="n" value="${esc(item.n || '')}"></td><td><input data-field="w" value="${esc(item.w || '')}"></td><td><input data-field="h" value="${esc(item.h || '')}"></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><input class="mkp" data-field="mk" type="number" value="${item.mk || 0}">%</td><td><input class="pr" data-field="p" type="number" value="${item.p || 0}"></td>`;     const manualBaseHtml = manualPriceMode ? `<td><input class="manual-base" data-field="manualBasePrice" type="number" min="0" step="100" value="${item.manualBasePrice || 0}" placeholder="Цена база"></td>` : '';
+renderBaseRow({ tbody, item, idx, section: 'dec', cellsHtml, errors: [], priceErr: false, priceText: fmt(item._price || 0), sumText: fmt(item._sum || 0) }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'dec', item.id, { inputFields: ['n', 'w', 'h', 'qty', 'mk', 'p'], blurSaveFields: ['n', 'w', 'h', 'qty', 'mk', 'p'] }); }); }
 
 function renderOptSection() {
   const tbody = $('tbOpt');
@@ -1177,14 +1534,14 @@ window.addEventListener('beforeunload', (e) => { if (OrderStore._isDirty) { e.pr
 // ============================================================
 // ТЕСТЫ (ИСПРАВЛЕНИЕ 4: все функции определены ДО назначения onclick)
 // ============================================================
-function setupCleanStoreWithOnePol() { OrderStore.state = { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '' }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] } }; OrderStore.history = []; OrderStore.historyIndex = -1; OrderStore._isDirty = false; OrderStore.addItem('pol', { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2100, qty: 1, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', sd: '', alColor: '', pls: '', mold: '', v3d: '', manualBasePrice: 0 }); OrderStore.saveHistory(); }
+function setupCleanStoreWithOnePol() { OrderStore.state = { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '', seller: '', sellerPhone: '', sellerManager: '', buyer: '', buyerPhone: '', buyerAddress: '' }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] } }; OrderStore.history = []; OrderStore.historyIndex = -1; OrderStore._isDirty = false; OrderStore.addItem('pol', { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2100, qty: 1, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', sd: '', alColor: '', pls: '', mold: '', v3d: '', manualBasePrice: 0 }); OrderStore.saveHistory(); }
 
 const TESTS = [
   { name: 'OrderStore: addItem создаёт элемент', run: () => { setupCleanStoreWithOnePol(); return OrderStore.state.items.pol.length === 1 ? 'ok' : 'fail'; } },
   { name: 'OrderStore: removeItem удаляет элемент', run: () => { setupCleanStoreWithOnePol(); const id = OrderStore.state.items.pol[0].id; OrderStore.removeItem('pol', id); return OrderStore.state.items.pol.length === 0 ? 'ok' : 'fail'; } },
   { name: 'OrderStore: undo отменяет изменение', run: () => { setupCleanStoreWithOnePol(); OrderStore.undo(); return OrderStore.state.items.pol.length === 0 ? 'ok' : 'fail'; } },
   { name: 'OrderStore: redo возвращает изменение', run: () => { setupCleanStoreWithOnePol(); OrderStore.undo(); OrderStore.redo(); return OrderStore.state.items.pol.length === 1 ? 'ok' : 'fail'; } },
-  { name: 'OrderStore: serialize/restore', run: () => { setupCleanStoreWithOnePol(); const data = OrderStore.serialize(); OrderStore.state = { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '' }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] } }; OrderStore.history = []; OrderStore.historyIndex = -1; OrderStore._isDirty = false; OrderStore.restore(data); return OrderStore.state.items.pol.length === 1 ? 'ok' : 'fail'; } },
+  { name: 'OrderStore: serialize/restore', run: () => { setupCleanStoreWithOnePol(); const data = OrderStore.serialize(); OrderStore.state = { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '', seller: '', sellerPhone: '', sellerManager: '', buyer: '', buyerPhone: '', buyerAddress: '' }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] } }; OrderStore.history = []; OrderStore.historyIndex = -1; OrderStore._isDirty = false; OrderStore.restore(data); return OrderStore.state.items.pol.length === 1 ? 'ok' : 'fail'; } },
   { name: 'OrderStore: стабильные ID', run: () => { setupCleanStoreWithOnePol(); const id1 = OrderStore.state.items.pol[0].id; OrderStore.renderAll(); const id2 = OrderStore.state.items.pol[0].id; return id1 === id2 ? 'ok' : 'fail'; } },
   { name: 'calcPolPrice: PP SEGMENTI LACCATO 800x2100 = 46700', run: () => { const pol = { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2100, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '' }; const price = calcPolPrice(pol, 'PP', P); return Math.abs(price - 46700) < 1 ? 'ok' : `fail: ${price}`; } },
   { name: 'calcPolPrice: PP SEGMENTI LACCATO 900x2400 = 65380', run: () => { const pol = { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 900, h: 2400, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '' }; const price = calcPolPrice(pol, 'PP', P); return Math.abs(price - 65380) < 100 ? 'ok' : `fail: ${price}`; } },
@@ -1281,20 +1638,53 @@ function renderImgSection() {
   OrderStore.state.items.img.forEach((item, idx) => {
     const tr = document.createElement('tr');
     tr.dataset.id = item.id;
+    const preview = item.imgData ? `<img src="${item.imgData}" style="max-width:80px;max-height:60px;vertical-align:middle">` : '—';
     tr.innerHTML = '<td class="row-num">'+(idx+1)+'</td>' +
-      '<td><input data-field="url" value="'+esc(item.url||'')+'" placeholder="https://..."></td>' +
-      '<td><input data-field="desc" value="'+esc(item.desc||'')+'" placeholder="описание"></td>' +
+      '<td><input type="file" class="img-upload" accept="image/*" style="width:200px;font-size:11px"></td>' +
+      '<td><input data-field="desc" value="'+esc(item.desc||'')+'" placeholder="описание" style="width:200px"></td>' +
+      '<td>'+preview+'</td>' +
       '<td><button class="del" type="button">✕</button></td>';
     tbody.appendChild(tr);
     tr.querySelector('.del').onclick = () => OrderStore.removeItem('img', item.id);
-    ['url','desc'].forEach(field => {
-      const el = tr.querySelector('[data-field="'+field+'"]');
-      if (el) {
-        el.oninput = (e) => OrderStore.updateItem('img', item.id, { [field]: e.target.value });
-        el.onblur = () => OrderStore.saveHistory();
-      }
-    });
+    const fileInput = tr.querySelector('.img-upload');
+    if (fileInput) {
+      fileInput.onchange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            OrderStore.updateItem('img', item.id, { imgData: ev.target.result, fileName: file.name });
+            OrderStore.renderAll();
+          };
+          reader.readAsDataURL(file);
+        }
+      };
+    }
+    const descEl = tr.querySelector('[data-field="desc"]');
+    if (descEl) {
+      descEl.oninput = (e) => OrderStore.updateItem('img', item.id, { desc: e.target.value });
+      descEl.onblur = () => OrderStore.saveHistory();
+    }
   });
+  // Drag & drop зона
+  const dropZone = document.getElementById('imgDropZone');
+  if (dropZone && !dropZone.dataset.bound) {
+    dropZone.dataset.bound = '1';
+    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.style.background = '#fffbe6'; };
+    dropZone.ondragleave = () => { dropZone.style.background = ''; };
+    dropZone.ondrop = (e) => {
+      e.preventDefault();
+      dropZone.style.background = '';
+      const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          OrderStore.addItem('img', { imgData: ev.target.result, fileName: file.name, desc: '' });
+        };
+        reader.readAsDataURL(file);
+      });
+    };
+  }
 }
 
 
@@ -1329,6 +1719,17 @@ function renderMDSection() {
   });
 }
 
+
+// Обработчик чекбокса "Ручной ввод цен"
+$('manualPrice').onchange = (e) => {
+  manualPriceMode = e.target.checked;
+  document.body.classList.toggle('manual-mode', manualPriceMode);
+  OrderStore.renderAll();
+  if (manualPriceMode) { setTimeout(addManualBaseHeader, 100); }
+  else { removeManualBaseHeader(); }
+  OrderStore.recalcAll();
+};
+
 (function init() {
   const saved = localStorage.getItem(PRICE_KEY);
   if (saved) { try { P = JSON.parse(saved); externalPriceLoaded = true; $('priceDate').textContent = P.version || '—'; $('priceSource').innerHTML = ' <span class="price-external">(загружен)</span>'; } catch (e) { console.warn('Ошибка загрузки прайса', e); localStorage.removeItem(PRICE_KEY); } }
@@ -1342,5 +1743,334 @@ function renderMDSection() {
   initSideNav();
 })();
 </script>
+
+<!-- Модальное окно выбора режима печати -->
+<div id="printModeModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:10000;align-items:center;justify-content:center">
+  <div style="background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.3);max-width:500px;text-align:center">
+    <h3 style="margin:0 0 20px;color:#a8763e">Выберите режим печати</h3>
+    <button onclick="printOrder('blank')" style="display:block;width:100%;margin:10px 0;padding:15px;font-size:14px;border:2px solid #a8763e;background:#fff;border-radius:6px;cursor:pointer">
+      📄 <b>Бланк заказа</b><br><small style="color:#666">Альбомный A4, все секции (по умолчанию)</small>
+    </button>
+    <button onclick="printOrder('kp')" style="display:block;width:100%;margin:10px 0;padding:15px;font-size:14px;border:2px solid #3f7a34;background:#fff;border-radius:6px;cursor:pointer">
+      📋 <b>КП для клиента</b><br><small style="color:#666">Книжный A4, шапка + изображения + расчёт + подпись</small>
+    </button>
+    <button onclick="document.getElementById('printModeModal').style.display='none'" style="display:block;width:100%;margin:10px 0;padding:10px;font-size:12px;border:1px solid #ccc;background:#f5f5f5;border-radius:6px;cursor:pointer">Отмена</button>
+  </div>
+</div>
+<script>
+
+function generateKPHTML() {
+  const state = OrderStore.state;
+  const meta = state.meta;
+  const brand = meta.brand === 'PP' ? 'PERFECTO PORTE' : 'ОКЕАН';
+  const discount = meta.discount || 0;
+  
+  let html = '<div style="font-family:Arial,sans-serif;font-size:11pt;line-height:1.4;max-width:800px;margin:0 auto">';
+  
+  // ===== ШАПКА: Продавец/Покупатель + Изображение справа =====
+  html += '<div style="display:flex;gap:20px;margin-bottom:20px">';
+  
+  // Правая часть: Изображение или заглушка
+  const img = state.items.img[0];
+  html += '<div style="width:200px;flex-shrink:0">';
+  if (img && img.imgData) {
+    html += '<img src="' + img.imgData + '" style="width:100%;height:auto;border:1px solid #d9d4c3;border-radius:4px">';
+  } else {
+    // Заглушка — схематичное изображение двери
+    html += '<div style="width:180px;height:260px;border:2px solid #999;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#f9f9f9;margin:0 auto">';
+    html += '<svg width="120" height="200" viewBox="0 0 120 200">';
+    html += '<rect x="10" y="10" width="100" height="180" fill="none" stroke="#666" stroke-width="2"/>';
+    html += '<rect x="25" y="25" width="70" height="150" fill="none" stroke="#999" stroke-width="1"/>';
+    html += '<line x1="60" y1="25" x2="60" y2="175" stroke="#999" stroke-width="1"/>';
+    html += '<circle cx="85" cy="100" r="5" fill="#666"/>';
+    html += '</svg>';
+    html += '</div>';
+  }
+  if (img && img.desc) html += '<p style="margin:5px 0;font-size:9pt;color:#666;text-align:center">' + img.desc + '</p>';
+  html += '</div>';
+  
+  // Левая часть: Продавец/Покупатель
+  html += '<div style="flex:1">';
+  html += '<h1 style="color:#a8763e;margin:0 0 5px;font-size:16pt">' + brand + '</h1>';
+  html += '<p style="margin:5px 0;color:#666;font-size:10pt">Бланк заказа 2026</p>';
+  html += '<p style="margin:5px 0"><b>№ заказа:</b> ' + (meta.orderNum || '—') + '</p>';
+  html += '<p style="margin:5px 0"><b>Дата:</b> ' + (meta.date || '—') + '</p>';
+  html += '<p style="margin:5px 0"><b>Заказчик:</b> ' + (meta.customer || '—') + '</p>';
+  html += '<hr style="margin:10px 0;border:none;border-top:1px solid #d9d4c3">';
+  
+  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">';
+  html += '<div style="border:1px solid #d9d4c3;padding:8px;border-radius:4px">';
+  html += '<h3 style="margin:0 0 5px;color:#a8763e;font-size:11pt">Продавец</h3>';
+  if (meta.seller) html += '<p style="margin:3px 0;font-size:10pt"><b>' + meta.seller + '</b></p>';
+  if (meta.sellerPhone) html += '<p style="margin:3px 0;font-size:10pt">Тел: ' + meta.sellerPhone + '</p>';
+  if (meta.sellerManager) html += '<p style="margin:3px 0;font-size:10pt">Менеджер: ' + meta.sellerManager + '</p>';
+  html += '</div>';
+  html += '<div style="border:1px solid #d9d4c3;padding:8px;border-radius:4px">';
+  html += '<h3 style="margin:0 0 5px;color:#a8763e;font-size:11pt">Покупатель</h3>';
+  if (meta.buyer) html += '<p style="margin:3px 0;font-size:10pt"><b>' + meta.buyer + '</b></p>';
+  if (meta.buyerPhone) html += '<p style="margin:3px 0;font-size:10pt">Тел: ' + meta.buyerPhone + '</p>';
+  if (meta.buyerAddress) html += '<p style="margin:3px 0;font-size:10pt">Адрес: ' + meta.buyerAddress + '</p>';
+  html += '</div>';
+  html += '</div>';
+  html += '</div>';
+  
+  html += '</div>';
+  html += '<hr style="margin:15px 0;border:none;border-top:2px solid #a8763e">';
+  
+  // ===== СОСТАВ ЗАКАЗА =====
+  html += '<h2 style="color:#a8763e;margin:15px 0 10px;font-size:14pt">Состав заказа</h2>';
+  
+  let totalSum = 0;
+  let hasItems = false;
+  
+  // Вспомогательная функция для форматирования описания
+  function formatPolDesc(item) {
+    const parts = [];
+    if (item.coll) parts.push(item.coll);
+    if (item.mod && item.mod !== '—') parts.push(item.mod);
+    if (item.fin) parts.push(item.fin);
+    if (item.col) parts.push(item.col);
+    const size = (item.w || '') + (item.w && item.h ? '*' : '') + (item.h || '') + (item.thick ? '*' + item.thick + ' мм' : '');
+    if (size && size !== '**') parts.push(size);
+    if (item.alEdge) parts.push('AL ' + item.alEdge);
+    if (item.open) {
+      const openNames = { straight: 'прямое открыв', reverse: 'обратное открыв' };
+      parts.push(openNames[item.open] || item.open);
+    }
+    if (item.sd) parts.push(item.sd);
+    return parts.join(' ');
+  }
+  
+  function formatBoxDesc(item) {
+    const parts = [];
+    // Определяем тип: стойка или комплект
+    const bt = item.bt || '';
+    if (bt.includes('STOYKA') || bt.includes('IN')) {
+      parts.push('Стойка короба');
+    } else if (bt.includes('KIT') || bt.includes('COMPLETE')) {
+      parts.push('Комплект короба врезной');
+    } else {
+      parts.push('Короб ' + bt);
+    }
+    if (item.bf) parts.push(item.bf);
+    if (item.bc) parts.push(item.bc);
+    if (item.bh) parts.push(item.bh + ' мм');
+    return parts.join(' ');
+  }
+  
+  function formatNalDesc(item) {
+    const parts = ['Наличник'];
+    if (item.nt) parts.push(item.nt);
+    if (item.nf) parts.push(item.nf);
+    if (item.nc) parts.push(item.nc);
+    if (item.nh) parts.push(item.nh + ' мм');
+    return parts.join(' ');
+  }
+  
+  function formatDobDesc(item) {
+    const parts = ['Добор'];
+    if (item.dt) parts.push(item.dt);
+    if (item.df) parts.push(item.df);
+    if (item.dc) parts.push(item.dc);
+    if (item.dw) parts.push(item.dw + ' мм');
+    if (item.dh) parts.push(item.dh + ' мм');
+    return parts.join(' ');
+  }
+  
+  function formatHWDesc(item) {
+    const name = item.n || '';
+    // Маппинг ключей на читаемые имена
+    const hwNames = {
+      lock_tino: 'Замок TINO',
+      lock_tesla: 'Замок TESLA',
+      cylinder_60_kk: 'Цилиндр 60 KK',
+      cylinder_60_vertochka: 'Цилиндр 60 вертушка',
+      cylinder_70: 'Цилиндр 70 мм',
+      hinge_A: 'Петля A',
+      hinge_H: 'Петля H',
+      hinge_Z: 'Петля Z',
+      hinge_D: 'Петля D',
+      rigel: 'Ригель',
+      autoporog: 'Автопорог'
+    };
+    const color = item.c ? ' (' + item.c + ')' : '';
+    return (hwNames[name] || name) + color;
+  }
+  
+  function formatSysDesc(item) {
+    const type = item.type || '';
+    const sysNames = {
+      sliding_50: 'Раздвижная 50 кг',
+      sliding_80_120: 'Раздвижная 80-120 кг',
+      cascade: 'Каскад',
+      hide_34: 'Hide 34',
+      hide_22: 'Hide 22',
+      twice_180: 'Twice 180',
+      twice_90: 'Twice 90',
+      track_2m: 'Трек 2м',
+      track_3m: 'Трек 3м',
+      track_4m: 'Трек 4м',
+      softclose_40: 'Доводчик до 40 кг',
+      softclose_80_120: 'Доводчик до 80-120 кг'
+    };
+    return sysNames[type] || type;
+  }
+  
+  function formatPanDesc(item) {
+    const parts = ['Панель'];
+    if (item.g) parts.push(item.g);
+    if (item.f) parts.push(item.f);
+    if (item.c) parts.push(item.c);
+    if (item.h && item.w) parts.push(item.h + '*' + item.w + ' мм');
+    return parts.join(' ');
+  }
+  
+  function formatDecDesc(item) {
+    const parts = [];
+    if (item.n) parts.push(item.n);
+    if (item.w && item.h) parts.push(item.w + '*' + item.h);
+    return parts.join(' ');
+  }
+  
+  function formatOptDesc(item) {
+    return item.n || 'Опция';
+  }
+  
+  function formatMDDesc(item) {
+    return item.n || 'Накладка МД';
+  }
+  
+  // Рендер таблицы секции
+  function renderSectionTable(name, items, formatter) {
+    const calculated = items.filter(item => item._price && item._price > 0);
+    if (calculated.length === 0) return '';
+    
+    hasItems = true;
+    let t = '<h3 style="color:#3f7a34;margin:15px 0 8px;font-size:12pt">' + name + '</h3>';
+    t += '<table style="width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:10px">';
+    t += '<thead><tr style="background:#f7f3e7">';
+    t += '<th style="border:1px solid #d9d4c3;padding:4px 6px;text-align:left">№</th>';
+    t += '<th style="border:1px solid #d9d4c3;padding:4px 6px;text-align:left">Позиция</th>';
+    t += '<th style="border:1px solid #d9d4c3;padding:4px 6px;text-align:right;width:60px">Кол-во</th>';
+    t += '<th style="border:1px solid #d9d4c3;padding:4px 6px;text-align:right;width:90px">Цена</th>';
+    t += '<th style="border:1px solid #d9d4c3;padding:4px 6px;text-align:right;width:100px">Сумма</th>';
+    t += '</tr></thead><tbody>';
+    
+    calculated.forEach((item, idx) => {
+      const desc = formatter(item);
+      const price = item._price || 0;
+      const sum = item._sum || 0;
+      totalSum += sum;
+      
+      t += '<tr>';
+      t += '<td style="border:1px solid #d9d4c3;padding:4px 6px">' + (idx + 1) + '</td>';
+      t += '<td style="border:1px solid #d9d4c3;padding:4px 6px">' + desc + '</td>';
+      t += '<td style="border:1px solid #d9d4c3;padding:4px 6px;text-align:right">' + (item.qty || 1) + '</td>';
+      t += '<td style="border:1px solid #d9d4c3;padding:4px 6px;text-align:right">' + Math.round(price).toLocaleString('ru-RU') + ' руб.</td>';
+      t += '<td style="border:1px solid #d9d4c3;padding:4px 6px;text-align:right;font-weight:700">' + Math.round(sum).toLocaleString('ru-RU') + ' руб.</td>';
+      t += '</tr>';
+    });
+    
+    t += '</tbody></table>';
+    return t;
+  }
+  
+  // Рендерим все секции в правильном порядке
+  html += renderSectionTable('1. Дверные полотна', state.items.pol || [], formatPolDesc);
+  html += renderSectionTable('1а. Полотна — Нестандарт', state.items.polNS || [], formatPolDesc);
+  html += renderSectionTable('2. Дверной короб', state.items.box || [], formatBoxDesc);
+  html += renderSectionTable('2а. Короб — Нестандарт', state.items.boxNS || [], formatDecDesc);
+  html += renderSectionTable('3. Наличник', state.items.nal || [], formatNalDesc);
+  html += renderSectionTable('3а. Наличник — Нестандарт', state.items.nalNS || [], formatDecDesc);
+  html += renderSectionTable('4. Добор', state.items.dob || [], formatDobDesc);
+  html += renderSectionTable('4а. Добор — Нестандарт', state.items.dobNS || [], formatDecDesc);
+  html += renderSectionTable('5. Фурнитура', state.items.hw || [], formatHWDesc);
+  html += renderSectionTable('6. Декор', state.items.dec || [], formatDecDesc);
+  html += renderSectionTable('7. Системы', state.items.sys || [], formatSysDesc);
+  html += renderSectionTable('8. Панели', state.items.pan || [], formatPanDesc);
+  html += renderSectionTable('9. Опции', state.items.opt || [], formatOptDesc);
+  html += renderSectionTable('10. Накладка на МД', state.items.md || [], formatMDDesc);
+  
+  if (!hasItems) {
+    html += '<p style="color:#999;font-style:italic">Нет посчитанных позиций. Заполните бланк заказа.</p>';
+  }
+  
+  // ===== ИТОГО =====
+  const finalSum = totalSum * (1 - discount / 100);
+  html += '<div style="margin:25px 0;padding:15px;background:#fdf2d9;border:2px solid #e8cf95;border-radius:4px">';
+  html += '<h3 style="margin:0 0 10px;color:#a8763e">ИТОГО СУММА ЗАКАЗА</h3>';
+  if (discount > 0) {
+    html += '<p style="margin:5px 0">Сумма без скидки: ' + Math.round(totalSum).toLocaleString('ru-RU') + ' руб.</p>';
+  }
+  html += '<p style="margin:5px 0;font-size:14pt;font-weight:700;color:#a8763e">' + Math.round(finalSum).toLocaleString('ru-RU') + ' руб.</p>';
+  if (discount > 0) {
+    html += '<p style="margin:5px 0;font-size:10pt;color:#666">Скидка в том числе: ' + discount + '%</p>';
+  }
+  html += '</div>';
+  
+  // ===== ПОДПИСЬ =====
+  html += '<div style="margin-top:40px;padding-top:15px;border-top:1px solid #000">';
+  html += '<p style="margin:5px 0"><b>Подпись менеджера:</b> _________________________ / _________________________</p>';
+  html += '<p style="margin:5px 0">Дата: _______________</p>';
+  html += '</div>';
+  
+  html += '</div>';
+  return html;
+}
+
+function showPrintMode() { document.getElementById('printModeModal').style.display = 'flex'; }
+function printOrder(mode) {
+  document.getElementById('printModeModal').style.display = 'none';
+  if (mode === 'kp') {
+    const kpContainer = document.createElement('div');
+    kpContainer.id = 'kpPrintContainer';
+    kpContainer.innerHTML = generateKPHTML();
+    kpContainer.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;z-index:9999;overflow:auto;padding:20mm;box-sizing:border-box';
+    document.body.appendChild(kpContainer);
+    document.body.classList.add('print-kp');
+    window.print();
+    setTimeout(() => {
+      document.body.classList.remove('print-kp');
+      kpContainer.remove();
+    }, 1000);
+  } else {
+    window.print();
+  }
+}
+// Отключить старый обработчик если был
+
+// Обработчики полей КП
+['seller', 'sellerPhone', 'sellerManager', 'buyer', 'buyerPhone', 'buyerAddress'].forEach(id => {
+  const el = $(id);
+  if (el) {
+    el.oninput = (e) => { OrderStore.state.meta[id] = e.target.value; };
+    el.onblur = () => OrderStore.saveHistory();
+  }
+});
+
+
+// Обработчики полей Продавец/Покупатель
+['seller', 'sellerPhone', 'sellerManager', 'buyer', 'buyerPhone', 'buyerAddress'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener('input', (e) => {
+      OrderStore.state.meta[id] = e.target.value;
+      OrderStore.setDirty();
+    });
+    el.addEventListener('blur', () => OrderStore.saveHistory());
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('btnPrint');
+  if (btn) {
+    const newBtn = btn.cloneNode(true);
+    btn.parentNode.replaceChild(newBtn, btn);
+  }
+});
+
+
+</script>
+
 </body>
 </html>
