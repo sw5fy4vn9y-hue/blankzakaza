@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Бланк заказа 2026 — Perfecto Porte / Океан (v146.4.1 offline)</title>
+<title>Бланк заказа 2026 — Perfecto Porte / Океан (v146.4.5 offline)</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{--bg:#f3efe6;--card:#fffdf7;--line:#e2dcc9;--ink:#3f3d33;--muted:#8a8672;--green:#3f7a34;--greenbg:#dcecd4;--row:#eef6ea;--amber:#fdf2d9;--amberline:#e8cf95;--amberink:#8a6d1f;--btn:#6f7b4f;--accent:#a8763e;--err:#c0392b;--ok:#27ae60;--warn:#e67e22;--info:#2980b9;--divider:#c9c3b0;--topbar-h:56px;--sidenav-w:220px;--sidebar-w:280px}
@@ -122,7 +122,13 @@ td.cell-price.warn,td.cell-sum.warn{background-color:#fef5e7 !important;color:va
 .toggle-opts{background:none;border:none;color:var(--btn);cursor:pointer;font-size:12px;padding:2px 5px}
 .opts-row{display:table-row}.opts-row.hide{display:none}
 .opts-row td{padding:6px 8px;background:#faf8f3}
-.opts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.opts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px}
+.opts-grid .opt-item.opt-sm{min-width:0}
+.opts-grid .opt-item.opt-sm select{max-width:110px;font-size:11px}
+td select.h, td select[data-field="h"]{min-width:72px}
+td select.w, td select[data-field="w"]{min-width:64px}
+td select.open, td select[data-field="open"]{min-width:90px;max-width:130px}
+
 .opts-grid .opt-item{display:flex;flex-direction:column;gap:3px}
 .opts-grid label{font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:600}
 .recom{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--amber);border:1px solid var(--amberline);border-radius:8px;padding:6px 10px;margin-bottom:10px;font-size:11px;color:var(--amberink)}
@@ -222,7 +228,7 @@ input.has-color-btn { padding-right: 30px !important; }
 <body>
 
 <div class="topbar">
-  <span class="logo">Бланк заказа 2026 · v146.4.1</span>
+  <span class="logo">Бланк заказа 2026 · v146.4.5</span>
   <span class="price-date">прайс <span id="priceDate">17.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
     <div class="dropdown" id="ddCalc">
@@ -306,7 +312,7 @@ input.has-color-btn { padding-right: 30px !important; }
 
 <div class="main">
 <h1>Бланк заказа РР и ОКЕАН</h1>
-<div class="sub">v146.4.1 · Цвета из прайса · Боковая навигация · Ручной ввод · Подсветка итогов · Undo/Redo · Стабильные ID · Ключи * · Явные списки стекла</div>
+<div class="sub">v146.4.5 · Цвета из прайса · Боковая навигация · Ручной ввод · Подсветка итогов · Undo/Redo · Стабильные ID · Ключи * · Явные списки стекла</div>
 <div class="note">⚠️ <b>Проверяйте актуальность Прайса.</b> <a href="#" onclick="alert('Мануал — отдельный файл.');return false">Мануал</a>.</div>
 
 <div class="headgrid">
@@ -343,7 +349,7 @@ input.has-color-btn { padding-right: 30px !important; }
   <button class="btn" id="btnApplySide">Применить сторону</button>
 </div>
 
-<div class="sec empty" id="sec1"><div class="sec-h"><h2>1. Дверное полотно — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addPolItem()">+ Добавить полотно</button></div></div><div class="sec-b"><table><thead><tr><th></th><th>N</th><th>Колл.</th><th>Модель</th><th>Покрытие</th><th>Цвет</th><th>Шир.</th><th>Выс.</th><th>Кол-во</th><th>Откр.</th><th>AL</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPol" data-section-key="pol"></tbody></table></div></div>
+<div class="sec empty" id="sec1"><div class="sec-h"><h2>1. Дверное полотно — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addPolItem()">+ Добавить полотно</button></div></div><div class="sec-b"><table><thead><tr><th></th><th>N</th><th>Колл.</th><th>Модель</th><th>Покрытие</th><th>Цвет</th><th>Шир.</th><th>Выс.</th><th>Кол-во</th><th>Откр.</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPol" data-section-key="pol"></tbody></table></div></div>
 
 <div class="sec empty" id="sec1a"><div class="sec-h"><h2>1а. Полотна — Нестандарт</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('polNS',{n:'',w:'',h:'',alEdge:'',alColor:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Колл./Модель</th><th>Шир.</th><th>Выс.</th><th>AL</th><th>Цвет AL</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPolNS" data-section-key="polNS"></tbody></table></div></div>
 
@@ -361,7 +367,7 @@ input.has-color-btn { padding-right: 30px !important; }
 
 <div class="sec empty" id="sec5"><div class="sec-h"><h2>5. Фурнитура</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('hw',{n:'',c:'chrome',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Наименование</th><th>Цвет</th><th>Кол-во</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbHW" data-section-key="hw"></tbody></table></div></div>
 
-<div class="sec empty" id="sec6"><div class="sec-h"><h2>6. Декор</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('dec',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Наименование</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDec" data-section-key="dec"></tbody></table></div></div>
+<div class="sec empty" id="sec6"><div class="sec-h"><h2>6. Декор</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('dec',{dtype:'',n:'',w:'',col:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Наименование</th><th>Размер</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена базы</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDec" data-section-key="dec"></tbody></table></div></div>
 
 <div class="sec empty" id="sec7"><div class="sec-h"><h2>7. Системы</h2><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('sys',{type:'',area:'',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип системы</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbSys" data-section-key="sys"></tbody></table></div></div>
 
@@ -590,7 +596,7 @@ limits: {
   },
   mdl_no_quarter: { PP: [], OK: ["NB01V","NB12V","MR6","MR9"] },
   quarter_allowed_coll_ok: ["NEBULA","ATLAS","MIRAX","ORION","NORMA","PLANA","VIRGO","NAVA","CARINA","UNICA"],
-  // v146.4.1: SPAZIO/VEGA/PANGEA/SELENA/ASTORIA — без четверти (каталог/Refs)
+  // v146.4.5: SPAZIO/VEGA/PANGEA/SELENA/ASTORIA — без четверти (каталог/Refs)
   al_not_allowed_ok: ["MIRAX","VEGA","VIRGO","PANGEA","SELENA","ASTORIA"],
   al_blind_only_ok: { NAVA: true, CARINA: true, UNICA: true },
   al_not_allowed_pp_coll: ["DIAMANTE"],
@@ -626,7 +632,7 @@ allowed_boxes: {
   PP: { STILISTA: ["ZERO","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","PIANO"], DIAMANTE: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO"], VISTA: ["ZERO","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT"], TESLA: ["ZERO","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT"], LIBERTY: ["ZERO","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT"], VERONA: ["ZERO","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT"], SEGMENTI: ["ZERO","ZERO_IN","ZERO_TOP","ZERO_TOP_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT","TWICE"], PUNTO: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT","TWICE"], KU_KU: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT","TWICE"], LINEA: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT","TWICE"], MODULA: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT","TWICE"], STRATO: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT","TWICE"], PLANA: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT"], SOLO: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT","TWICE"], DINASTIA: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT","TWICE"], SIENA: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT","TWICE"], TOSCANA: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT","TWICE"], STATUS: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT","TWICE"], ETERNA: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT","TWICE"], PALAZZO: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT"], SPAZIO: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT"], DUO: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO","NEO_STOYKA","NEO_KOMPLEKT","UNIO","UNIO_IN","UNIO_STOYKA","UNIO_IN_STOYKA","UNIO_KOMPLEKT","UNIO_IN_KOMPLEKT","TWICE"] },
   OK: { MIRAX: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75","NEO_75_STOYKA","NEO_75_KOMPLEKT"], ATLAS: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75","NEO_75_STOYKA","NEO_75_KOMPLEKT"], VEGA: ["ZERO","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","NEO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75","NEO_75_STOYKA","NEO_75_KOMPLEKT"], ORION: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75","NEO_75_STOYKA","NEO_75_KOMPLEKT"], VIRGO: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75","NEO_75_STOYKA","NEO_75_KOMPLEKT"], NORMA: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75","NEO_75_STOYKA","NEO_75_KOMPLEKT"], NEBULA: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75","NEO_75_STOYKA","NEO_75_KOMPLEKT"], ASTORIA: ["ZERO","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","NEO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75","NEO_75_STOYKA","NEO_75_KOMPLEKT"], UNICA: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75","NEO_75_STOYKA","NEO_75_KOMPLEKT"], SELENA: ["COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","NEO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75","NEO_75_STOYKA","NEO_75_KOMPLEKT"], NAVA: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75","NEO_75_STOYKA","NEO_75_KOMPLEKT"], PANGEA: ["COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","NEO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75","NEO_75_STOYKA","NEO_75_KOMPLEKT"], CARINA: ["ZERO","ZERO_IN","COMPLANAR","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75","NEO_75_STOYKA","NEO_75_KOMPLEKT"], PLANA: ["ZERO","ZERO_IN"] }
 },
-allowed_nals_by_box: { ZERO: ["EVO","EVO_50","EVO_120","EVO_150"], ZERO_IN: ["EVO_IN_50","EVO_IN_120","EVO_IN_150"], ZERO_TOP: ["EVO","EVO_50","EVO_120","EVO_150"], ZERO_TOP_IN: ["EVO_IN_50","EVO_IN_120","EVO_IN_150"], COMPLANAR: ["EVO","EVO_50","EVO_120","EVO_150","AVENUE","AURA","ARIA","POLY"], COMPLANAR_IN: ["EVO","EVO_IN_50","EVO_IN_120","EVO_IN_150","AVENUE_IN","AURA_IN","ARIA_IN","POLY_IN"], COMPLANAR_STOYKA: ["EVO","EVO_50","EVO_120","EVO_150","AVENUE","AURA","ARIA","POLY"], COMPLANAR_KOMPLEKT: ["EVO","EVO_50","EVO_120","EVO_150","AVENUE","AURA","ARIA","POLY"], COMPLANAR_IN_STOYKA: ["EVO","EVO_IN_50","EVO_IN_120","EVO_IN_150"], COMPLANAR_IN_KOMPLEKT: ["EVO","EVO_IN_50","EVO_IN_120","EVO_IN_150"], PIANO: ["EVO","EVO_50","EVO_120","EVO_150","AVENUE","AURA","ARIA","POLY"], NEO: ["MODO","ONDA","GRACIA","LYRA"], NEO_75: ["MODO","ONDA","GRACIA","LYRA"], NEO_STOYKA: ["MODO","ONDA","GRACIA","LYRA"], NEO_KOMPLEKT: ["MODO","ONDA","GRACIA","LYRA"], NEO_75_STOYKA: ["MODO","ONDA","GRACIA","LYRA"], NEO_75_KOMPLEKT: ["MODO","ONDA","GRACIA","LYRA"], TWICE: ["MODO","ONDA","GRACIA","LYRA"], UNIO: ["MODO","ONDA","LYRA","GRACIA"], UNIO_IN: ["MODO","ONDA","LYRA"], UNIO_STOYKA: ["MODO","ONDA","LYRA"], UNIO_KOMPLEKT: ["MODO","ONDA","LYRA"], UNIO_IN_STOYKA: ["MODO","ONDA","LYRA"], UNIO_IN_KOMPLEKT: ["MODO","ONDA","LYRA"] },
+allowed_nals_by_box: { ZERO: ["EVO","EVO_50","EVO_120","EVO_150"], ZERO_IN: ["EVO_IN_50","EVO_IN_120","EVO_IN_150"], ZERO_TOP: ["EVO","EVO_50","EVO_120","EVO_150"], ZERO_TOP_IN: ["EVO_IN_50","EVO_IN_120","EVO_IN_150"], COMPLANAR: ["EVO","EVO_50","EVO_120","EVO_150","AVENUE","AURA","ARIA","POLY"], COMPLANAR_IN: ["EVO","EVO_IN_50","EVO_IN_120","EVO_IN_150","AVENUE_IN","AURA_IN","ARIA_IN","POLY_IN"], COMPLANAR_STOYKA: ["EVO","EVO_50","EVO_120","EVO_150","AVENUE","AURA","ARIA","POLY"], COMPLANAR_KOMPLEKT: ["EVO","EVO_50","EVO_120","EVO_150","AVENUE","AURA","ARIA","POLY"], COMPLANAR_IN_STOYKA: ["EVO","EVO_IN_50","EVO_IN_120","EVO_IN_150"], COMPLANAR_IN_KOMPLEKT: ["EVO","EVO_IN_50","EVO_IN_120","EVO_IN_150"], PIANO: ["EVO","EVO_50","EVO_120","EVO_150","AVENUE","AURA","ARIA","POLY"], NEO: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], NEO_75: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], NEO_STOYKA: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], NEO_KOMPLEKT: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], NEO_75_STOYKA: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], NEO_75_KOMPLEKT: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], TWICE: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], UNIO: ["MODO","ONDA","LYRA","GRACIA"], UNIO_IN: ["MODO","ONDA","LYRA"], UNIO_STOYKA: ["MODO","ONDA","LYRA"], UNIO_KOMPLEKT: ["MODO","ONDA","LYRA"], UNIO_IN_STOYKA: ["MODO","ONDA","LYRA"], UNIO_IN_KOMPLEKT: ["MODO","ONDA","LYRA"] },
 nal_brand_limit: { PP: null, OK: ["EVO","EVO_50","EVO_120","EVO_150","EVO_IN_50","EVO_IN_120","EVO_IN_150","MODO","ONDA","LYRA"] },
 nal_coll_exceptions: { NORMA: { COMPLANAR: ["EVO","EVO_50"], COMPLANAR_IN: ["EVO","EVO_IN_50"] }, NEBULA: { COMPLANAR_IN: ["EVO","EVO_IN_50","EVO_IN_120","EVO_IN_150"] }, SELENA: { COMPLANAR: ["EVO","EVO_50"] } },
 finish_by_coll: {
@@ -720,6 +726,11 @@ al_edge: {
 },
 pogonazh: {
   height_ranges: [{ maxH: 2170, pct: 0 }, { maxH: 2400, pct: 30 }, { maxH: 2700, pct: 50 }, { maxH: 3000, pct: 70 }, { maxH: 3050, pct: 100 }, { maxH: 3500, pct: 120 }],
+  // PP: до 3500 (100/120%); OK: в прайсе до 3000 (70%)
+  height_ranges_by_brand: {
+    PP: [{ maxH: 2170, pct: 0 }, { maxH: 2400, pct: 30 }, { maxH: 2700, pct: 50 }, { maxH: 3000, pct: 70 }, { maxH: 3050, pct: 100 }, { maxH: 3500, pct: 120 }],
+    OK: [{ maxH: 2170, pct: 0 }, { maxH: 2400, pct: 30 }, { maxH: 2700, pct: 50 }, { maxH: 3000, pct: 70 }]
+  },
   nal_width_markup: { "2700": { "50": 0.5, "120": 0.7, "150": 1.0 }, "3000": { "50": 0.7, "120": 0.9, "150": 1.2 } },
   nal_markup: { evo: { 2250: 0, 2400: 30, 2700: 50, 3000: 70, 9999: 50 }, evo_50: { 2700: { 50: 50 }, 3000: { 50: 70 }, 9999: 70 }, evo_120: { 2700: { 120: 70 }, 3000: { 120: 90 }, 9999: 90 }, evo_150: { 2700: { 150: 100 }, 3000: { 150: 120 }, 9999: 120 }, modo: { 2250: 0, 2400: 30, 2700: 50, 9999: 50 }, onda: { 2250: 0, 2400: 30, 2700: 50, 9999: 50 }, gracia: { 2250: 0, 2400: 30, 2700: 50, 9999: 50 }, lyra: { 2250: 0, 2400: 30, 2700: 50, 9999: 50 }, poly: { 2250: 0, 2700: 50, 3000: 70, 9999: 70 }, aria: { 2250: 0, 2700: 50, 3000: 70, 9999: 70 }, avenue: { 2250: 0, 2700: 50, 3000: 70, 9999: 70 }, aura: { 2250: 0, 2700: 50, 3000: 70, 9999: 70 }, other: { 2250: 0, 2400: 30, 2700: 50, 3000: 70, 9999: 50 } },
   PP: { box_zero: { chrome: 16660, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, box_zero_in: { chrome: 16660, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, box_zero_top: { "2500-2600": { chrome: 28320, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, "2650-2750": { chrome: 28320, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, "2800-2900": { chrome: 33310, black: 38100, oro_pallido: 43310, caldo: 43310, cannella: 43310, }, "2950-3050": { chrome: 33310, black: 38100, oro_pallido: 43310, caldo: 43310, cannella: 43310, }, "3100-3200": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, }, "3250-3350": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, }, "3400-3500": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, } }, box_complanar_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_complanar_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_complanar_in_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_complanar_in_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_piano_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_neo_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_neo_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_neo75_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_neo75_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_twice_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_unio_stoyka: { rovere: 5640, laccato: 3780, finewood: 5125, finewood_2: 5640 }, box_unio_komplekt: { rovere: 11280, laccato: 7560, finewood: 10250, finewood_2: 11280 }, box_unio_in_stoyka: { rovere: 5640, laccato: 3780, finewood: 5125, finewood_2: 5640 }, box_unio_in_komplekt: { rovere: 11280, laccato: 7560, finewood: 10250, finewood_2: 11280 }, box_unio_top: { rovere: 2850, laccato: 1920, finewood: 2590, finewood_2: 2850 }, nal_evo: { rovere: 2340, finewood: 2120, finewood_2: 2340, laccato: 2340 }, nal_modo: { rovere: 2150, finewood: 1950, finewood_2: 2150, laccato: 2150 }, nal_onda: { rovere: 2960, laccato: 2960 }, nal_lyra: { rovere: 3040, laccato: 3040 }, nal_gracia: { rovere: 2850, finewood: 2630, finewood_2: 2850, laccato: 2850 }, nal_avenue: { rovere: 2450, finewood: 2230, finewood_2: 2450, laccato: 2450 }, nal_aura: { rovere: 2550, finewood: 2330, finewood_2: 2550, laccato: 2550 }, nal_aria: { rovere: 2650, finewood: 2430, finewood_2: 2650, laccato: 2650 }, nal_poly: { rovere: 2750, finewood: 2530, finewood_2: 2750, laccato: 2750 }, dobor_neo_100: { rovere: 2350, finewood: 2120, finewood_2: 2350, laccato: 2350 }, dobor_neo_140: { rovere: 2870, finewood: 2600, finewood_2: 2870, laccato: 2870 }, dobor_neo_190: { rovere: 3400, finewood: 2960, finewood_2: 3400, laccato: 3400 }, dobor_neo_400: { rovere: 7200, finewood: 6760, finewood_2: 7200, laccato: 7200 }, dobor_neo75_100: { rovere: 2350, finewood: 2120, finewood_2: 2350, laccato: 2350 }, dobor_neo75_140: { rovere: 2870, finewood: 2600, finewood_2: 2870, laccato: 2870 }, dobor_neo75_190: { rovere: 3400, finewood: 2960, finewood_2: 3400, laccato: 3400 }, dobor_neo75_400: { rovere: 7200, finewood: 6760, finewood_2: 7200, laccato: 7200 }, dobor_complanar_100: { rovere: 2350, finewood: 2120, finewood_2: 2350, laccato: 2350 }, dobor_complanar_140: { rovere: 2870, finewood: 2600, finewood_2: 2870, laccato: 2870 }, dobor_complanar_190: { rovere: 3400, finewood: 2960, finewood_2: 3400, laccato: 3400 }, dobor_complanar_400: { rovere: 7200, finewood: 6760, finewood_2: 7200, laccato: 7200 }, dobor_complanar_600: { rovere: 10780, finewood: 10120, finewood_2: 10780, laccato: 10780 }, dobor_complanar_800: { rovere: 14350, finewood: 13480, finewood_2: 14350, laccato: 14350 } },
@@ -764,16 +775,60 @@ const ZERO_ONLY_KOMPLEKT = new Set(['ZERO','ZERO_IN','ZERO_TOP','ZERO_TOP_IN']);
 const TWO_LEAF_BOXES = new Set(['ZERO','ZERO_IN','ZERO_TOP','ZERO_TOP_IN','COMPLANAR','COMPLANAR_IN','COMPLANAR_STOYKA','COMPLANAR_IN_STOYKA','COMPLANAR_KOMPLEKT','COMPLANAR_IN_KOMPLEKT']);
 const FINC = ['rovere','laccato','finewood','finewood_2','color','lignum_oak','lignum_ash','fondo','primer','duo_rl','duo_lr','duo_lf','duo_fl'];
 const PANEL_FINC = ['rovere','laccato','finewood','finewood_2','color','lignum_oak','lignum_ash'];
-const NAL_TYPES = ['EVO','EVO_50','EVO_120','EVO_150','EVO_IN_50','EVO_IN_120','EVO_IN_150','MODO','ONDA','GRACIA','GRACIA_DECO','LYRA','AVENUE','AVENUE_IN','AURA','AURA_IN','ARIA','ARIA_IN','POLY','POLY_IN'];
-const ZERO_COLORS = ['canella', 'oro', 'pallido', 'caldo'];
+const NAL_TYPES = ['EVO','EVO_50','EVO_120','EVO_150','EVO_IN_50','EVO_IN_120','EVO_IN_150','MODO','MODO_120','MODO_150','ONDA','GRACIA','GRACIA_DECO','LYRA','AVENUE','AVENUE_IN','AURA','AURA_IN','ARIA','ARIA_IN','POLY','POLY_IN'];
+const ZERO_COLORS = ['canella', 'oro', 'pallido', 'caldo', 'chrome_anod', 'black_anod'];
 const ZERO_COLOR_NAMES = {
   canella: 'Canella',
   oro: 'Oro',
   pallido: 'Pallido',
-  caldo: 'Caldo'
+  caldo: 'Caldo',
+  chrome_anod: 'Хром анод.',
+  black_anod: 'Чёрный анод.'
 };
+// Единый список для ZERO / ZERO TOP / AL-кромки
+const AL_COLORS = ZERO_COLORS;
+const AL_COLOR_NAMES = ZERO_COLOR_NAMES;
 const AL_EDGE_TYPES = ['straight','quarter'];
-const AL_EDGE_NAMES = { canella: 'Canella', oro: 'Oro', pallido: 'Pallido', caldo: 'Caldo' };
+const AL_EDGE_NAMES = { straight: 'Прямая', quarter: 'Четверть' };
+
+// v146.4.5: декор по Refs Excel — бренд / тип / наименование
+const DECOR_TYPES = ['Сандрик', 'Декор', 'Плинтус', 'Карниз', 'Притворная планка'];
+const DECOR_BY_BRAND = {
+  PP: {
+    'Сандрик': ['Adela', 'Argo', 'Levia', 'Arno', 'Levia Deco'],
+    'Декор': ['Blocco A', 'Base A', 'Blocco B', 'Base B', 'Blocco C', 'Base C', 'Патина Vintage'],
+    'Плинтус': ['Modo', 'Modo light'],
+    'Карниз': ['для раздвижных систем'],
+    'Притворная планка': ['40×9']
+  },
+  OK: {
+    'Сандрик': ['Adela'],
+    'Декор': ['Blocco A', 'Base A', 'Blocco B', 'Base B', 'Blocco C', 'Base C'],
+    'Плинтус': ['Modo', 'Modo light'],
+    'Карниз': ['для раздвижных систем'],
+    'Притворная планка': ['40×9']
+  }
+};
+const SANDRIK_SIZES = ['600', '700', '800', '900', '1250', '1500', '1800', '1900', '2000', '2300'];
+function getDecorNames(brand, dtype) {
+  const map = DECOR_BY_BRAND[brand] || DECOR_BY_BRAND.PP;
+  return (map && map[dtype]) ? map[dtype].slice() : [];
+}
+function calcDecorMarkupPct(item, brand) {
+  // как в Excel Blank: размер сандрика + патина + RAL
+  let pct = 0;
+  const sz = parseFloat(String(item.w || item.size || '').replace(',', '.')) || 0;
+  if (sz >= 1250 && sz < 1900) pct += 50;
+  else if (sz >= 1900 && sz <= 2300) pct += 100;
+  const name = String(item.n || item.name || '');
+  if (/патина/i.test(name)) pct += 10;
+  const col = String(item.col || item.c || '');
+  if (/^RAL/i.test(col) || col === 'RAL' || /NCS/i.test(col)) {
+    pct += (brand === 'OK') ? 30 : 20;
+  }
+  return pct;
+}
+
 const NAL_HEIGHT_GAP = 70;
 const SYS_TYPES = [
   { id:'sliding_50', name:'Раздвижная 50 кг (Telescopic 50)', sysKey:'sliding_50', markup:0 },
@@ -791,6 +846,35 @@ const SYS_TYPES = [
 ];
 const ORDER_KEY = 'order146_3_4';
 const PRICE_KEY = 'price146_3_4';
+
+// Safe storage: работает и в sandbox (без localStorage), и в обычном браузере
+const SafeStore = (() => {
+  let mem = {};
+  let ls = null;
+  try {
+    const t = '__ss_test__';
+    // намеренно window['local'+'Storage'] — не трогать глобальной заменой
+    const raw = window['localStorage'];
+    raw.setItem(t, '1');
+    raw.removeItem(t);
+    ls = raw;
+  } catch (e) {
+    ls = null; // SecurityError в iframe/sandbox
+  }
+  return {
+    getItem(k) {
+      try { return ls ? ls.getItem(k) : (mem[k] ?? null); } catch (e) { return mem[k] ?? null; }
+    },
+    setItem(k, v) {
+      try { if (ls) ls.setItem(k, v); } catch (e) { /* ignore */ }
+      mem[k] = String(v);
+    },
+    removeItem(k) {
+      try { if (ls) ls.removeItem(k); } catch (e) { /* ignore */ }
+      delete mem[k];
+    }
+  };
+})();
 
 let P = JSON.parse(JSON.stringify(BUILTIN_PRICE));
 let externalPriceLoaded = false;
@@ -936,7 +1020,15 @@ const OrderStore = {
         const p = calcOptPrice(item.optId || item.n, brand, polPrice, firstPol.open, +firstPol.h || 0, firstPol.coll, item.qty || 1);
         return (p === 0 && (item.optId || item.n)) ? NaN : p;
       }
-      if (['md','polNS','boxNS','nalNS','dobNS','dec'].includes(section)) return item.p || 0;
+      if (section === 'dec') {
+        // Excel: цена базы × (1 + наценка%/100); наценка: размер/патина/RAL
+        const brand = this.state.meta.brand;
+        if (!item._mkManual) item.mk = calcDecorMarkupPct(item, brand);
+        const base = +item.p || 0;
+        const mk = (+item.mk || 0) / 100;
+        return base * (1 + mk);
+      }
+      if (['md','polNS','boxNS','nalNS','dobNS'].includes(section)) return item.p || 0;
     } catch (e) { console.error(`[OrderStore] Ошибка расчёта ${section} ${item.id}:`, e); return NaN; }
     return 0;
   },
@@ -960,7 +1052,7 @@ function calcPolPriceWithBase(manualBase, pol, brand, priceData) {
   if (gt) { const gv = priceData.glass?.[brand]?.types?.[gt]; if (typeof gv === 'number') mk += gv; }
   if (gp) { const pv = priceData.glass?.[brand]?.patterns?.[gp] || 0; mk += pv; }
   let alEdgePrice = 0;
-  if (alEdge) { alEdgePrice = calcAlEdgePrice(alEdge, alColor, h, priceData); if (thick === '59' && alEdgePrice > 0) alEdgePrice = Math.round(alEdgePrice * 0.75); }
+  const _alType = resolveAlEdgeType({ alEdge, alColor, open }); if (_alType) { alEdgePrice = calcAlEdgePrice(_alType, alColor, h, priceData); if (thick === '59' && alEdgePrice > 0) alEdgePrice = Math.round(alEdgePrice * 0.75); }
   let moldPrice = 0;
   if (brand === 'PP' && pol.coll === 'PLANA' && mold) { const mp = priceData.limits?.plana_moldings?.[pol.mod]; if (mp && mp[mold] !== undefined) moldPrice = mp[mold]; }
   if (brand === 'PP' && pol.coll === 'PLANA') {
@@ -1036,7 +1128,7 @@ function calcPolPrice(pol, brand, priceData) {
   if (gt) { const gv = priceData.glass?.[brand]?.types?.[gt]; if (typeof gv === 'number') mk += gv; }
   if (gp) { const pv = priceData.glass?.[brand]?.patterns?.[gp] || 0; mk += pv; }
   let alEdgePrice = 0;
-  if (alEdge && !isPlanaFixed) { alEdgePrice = calcAlEdgePrice(alEdge, alColor, h, priceData); if (thick === '59' && alEdgePrice > 0) alEdgePrice = Math.round(alEdgePrice * 0.75); }
+  const _alType2 = isPlanaFixed ? '' : resolveAlEdgeType({ alEdge, alColor, open }); if (_alType2) { alEdgePrice = calcAlEdgePrice(_alType2, alColor, h, priceData); if (thick === '59' && alEdgePrice > 0) alEdgePrice = Math.round(alEdgePrice * 0.75); }
   let moldPrice = 0;
   if (brand === 'PP' && coll === 'PLANA' && mold) { const mp = priceData.limits?.plana_moldings?.[mod]; if (mp && mp[mold] !== undefined) moldPrice = mp[mold]; }
   if (brand === 'PP' && coll === 'PLANA') {
@@ -1108,8 +1200,63 @@ function calcDobPrice(dob, brand, priceData) {
   return finalPrice;
 }
 
-function hPctBox(h, boxType, priceData) { const pd = priceData || P; if (h > 3500) return 1.2; const rs = pd.pogonazh?.height_ranges || []; let p = 0; for (const r of rs) { if (h <= r.maxH) { p = r.pct; break; } p = r.pct; } return p / 100; }
-function getNalMarkupPct(nalType, h, width, priceData) { const pd = priceData || P; const nal = String(nalType || '').toLowerCase().replace(/\s+/g, '_'); h = +h || 0; width = +width || 0; const markup = pd.pogonazh?.nal_markup; if (!markup) return 0; const m = markup[nal] || markup.other; if (!m) return 0; if (m[h] && typeof m[h] === 'object' && !Array.isArray(m[h])) return m[h][width] || 0; if (m[h] !== undefined) return m[h]; if (m[9999] !== undefined) return m[9999]; return 0; }
+function hPctBox(h, boxType, priceData, brand) {
+  const pd = priceData || P;
+  const b = brand || (typeof OrderStore !== 'undefined' && OrderStore.state?.meta?.brand) || 'PP';
+  const rs = pd.pogonazh?.height_ranges_by_brand?.[b] || pd.pogonazh?.height_ranges || [];
+  let p = 0;
+  for (const r of rs) {
+    if (h <= r.maxH) { p = r.pct; break; }
+    p = r.pct;
+  }
+  // выше таблицы — последняя ступень
+  return p / 100;
+}
+function getNalMarkupPct(nalType, h, width, priceData) {
+  const pd = priceData || P;
+  const nal = String(nalType || '').toLowerCase().replace(/\s+/g, '_');
+  h = +h || 0;
+  width = +width || 0;
+  // Ширина из типа EVO_50 / EVO_120 / EVO_150 / MODO_120...
+  let wFromType = 0;
+  const wm = nal.match(/(?:evo|modo|poly|avenue|aura|aria)_?(in_)?(\d+)/);
+  if (wm) wFromType = +wm[2] || 0;
+  const wEff = width || wFromType || 0;
+
+  // Таблица nal_width_markup: 2700/3000 × 50/120/150 (EVO и MODO)
+  const wTable = pd.pogonazh?.nal_width_markup;
+  if (wTable && wEff && (nal.includes('evo') || nal.includes('modo'))) {
+    const row = wTable[String(h)] || wTable[h];
+    if (row && row[String(wEff)] !== undefined) {
+      return Math.round(Number(row[String(wEff)]) * 100);
+    }
+  }
+
+  const markup = pd.pogonazh?.nal_markup;
+  if (!markup) return 0;
+  // evo_50 → evo_50; evo_in_50 → try evo_50
+  let m = markup[nal] || markup[nal.replace('_in', '')] || markup.other;
+  if (!m && nal.startsWith('evo')) m = markup.evo;
+  if (!m && nal.startsWith('modo')) m = markup.modo;
+  if (!m) return 0;
+  if (m[h] && typeof m[h] === 'object' && !Array.isArray(m[h])) {
+    return m[h][wEff] || m[h][width] || m[h][wFromType] || 0;
+  }
+  if (m[h] !== undefined && typeof m[h] === 'number') return m[h];
+  // ближайший порог по высоте
+  const keys = Object.keys(m).filter(k => k !== '9999').map(Number).filter(n => !isNaN(n)).sort((a, b) => a - b);
+  let pct = 0;
+  for (const kh of keys) {
+    if (h <= kh) {
+      const v = m[kh];
+      if (typeof v === 'object') return v[wEff] || v[width] || 0;
+      return v || 0;
+    }
+    pct = typeof m[kh] === 'number' ? m[kh] : pct;
+  }
+  if (m[9999] !== undefined) return typeof m[9999] === 'number' ? m[9999] : 0;
+  return pct;
+}
 function getNalAllowedHeights(nalType) { const nal = String(nalType || '').toLowerCase().replace(/\s+/g, '_'); const markup = P.pogonazh?.nal_markup?.[nal] || P.pogonazh?.nal_markup?.other; if (!markup) return [2250, 2400, 2700, 3000]; const heights = Object.keys(markup).filter(k => k !== '9999').map(Number).sort((a, b) => a - b); return heights.length > 0 ? heights : [2250, 2400, 2700, 3000]; }
 function getNalAllowedWidths(nalType) { const nal = String(nalType || '').toLowerCase().replace(/\s+/g, '_'); const markup = P.pogonazh?.nal_markup?.[nal]; if (!markup) return null; const firstKey = Object.keys(markup).find(k => k !== '9999'); if (!firstKey) return null; const firstValue = markup[firstKey]; if (firstValue && typeof firstValue === 'object' && !Array.isArray(firstValue)) return Object.keys(firstValue).map(Number); return null; }
 function getNalHeight(nalType, polH) {
@@ -1138,7 +1285,7 @@ function getAvailableFinishes(coll,brand){
   return [];
 }
 function getModels(coll,brand){return P.models_by_coll?.[brand]?.[coll]||['—']}
-// v146.4.1 воронка Refs: короба / наличники / доборы
+// v146.4.5 воронка Refs: короба / наличники / доборы
 function getAllowedBoxes(brand, coll) {
   const list = P.allowed_boxes?.[brand]?.[coll];
   if (list && list.length) return list.slice();
@@ -1183,7 +1330,40 @@ function getAllowedDobs(bt) {
 
 function getBoxBaseKey(t){ if(t==='ZERO'||t==='ZERO_IN') return 'box_zero'; if(t==='ZERO_TOP'||t==='ZERO_TOP_IN') return 'box_zero_top'; if(t.endsWith('_STOYKA')) return 'box_'+t.toLowerCase(); if(t.endsWith('_KOMPLEKT')) return 'box_'+t.toLowerCase(); return 'box_'+t.toLowerCase()+'_komplekt'; }
 function getPogonazhFinishes(polFinish, kind, brand, priceData) { const pd = priceData || P; const b = brand || OrderStore.state.meta.brand; const pk = pd.pogonazh?.[b] || {}; const pf = new Set(); for (const k in pk) { const v = pk[k]; if (!v || typeof v !== 'object' || Array.isArray(v)) continue; if (k === 'height_ranges' || k === 'nal_width_markup' || k === 'nal_markup') continue; if (kind === 'box' && !k.startsWith('box_')) continue; if (kind === 'nal' && !k.startsWith('nal_')) continue; if (kind === 'dobor' && !k.startsWith('dobor_')) continue; Object.keys(v).forEach(f => pf.add(f)); } const f = (polFinish || '').toLowerCase(); let a; if (f === 'finewood' || f === 'finewood_2') a = ['finewood', 'finewood_2']; else if (f === 'laccato') a = ['laccato']; else if (f === 'rovere') a = ['rovere']; else if (f === 'color') a = ['color']; else if (f === 'lignum_oak' || f === 'lignum') a = ['lignum_oak']; else if (f === 'lignum_ash') a = ['lignum_ash']; else if (f === 'fondo') a = ['fondo']; else if (f === 'primer') a = ['primer']; else if (f.startsWith('duo_')) a = [f]; else a = FINC.slice(); return a.filter(x => pf.has(x)); }
-function calcAlEdgePrice(type, color, height, priceData) { const pd = priceData || P; if (!type || !color || !height) return 0; const ed = pd.al_edge?.[type]; if (!ed) return 0; const h = +height || 0; for (const r in ed) { if (r.startsWith('<=')) { if (h <= parseInt(r.replace('<=', ''))) return ed[r][color] || 0; } else { const [a, b] = r.split('-').map(Number); if (h >= a && h <= b) return ed[r][color] || 0; } } return 0; }
+function mapAlColorKey(color) {
+  // UI id → ключ прайса al_edge
+  const m = {
+    canella: 'cannella', cannella: 'cannella',
+    oro: 'oro_pallido', pallido: 'oro_pallido', oro_pallido: 'oro_pallido',
+    caldo: 'caldo',
+    chrome_anod: 'chrome', chrome: 'chrome',
+    black_anod: 'black', black: 'black'
+  };
+  const k = String(color || '').toLowerCase().trim();
+  return m[k] || k;
+}
+function resolveAlEdgeType(pol) {
+  // v146.4.5: тип AL из открывания (UI alEdge убран). Четверть → quarter, иначе straight.
+  if (!pol.alColor) return '';
+  return (pol.open === 'quarter') ? 'quarter' : 'straight';
+}
+function calcAlEdgePrice(type, color, height, priceData) {
+  const pd = priceData || P;
+  if (!type || !color || !height) return 0;
+  const ed = pd.al_edge?.[type];
+  if (!ed) return 0;
+  const ck = mapAlColorKey(color);
+  const h = +height || 0;
+  for (const r in ed) {
+    if (r.startsWith('<=')) {
+      if (h <= parseInt(r.replace('<=', ''))) return ed[r][ck] || ed[r][color] || 0;
+    } else {
+      const [a, b] = r.split('-').map(Number);
+      if (h >= a && h <= b) return ed[r][ck] || ed[r][color] || 0;
+    }
+  }
+  return 0;
+}
 
 function isGlassAllowed(coll, model, brand) { if (!model || model === '—') return false; const explicit = P.glass_models_explicit?.[brand]?.[coll]; if (explicit && explicit.includes(model)) return true; const ac = P.glass_allowed_coll?.[brand] || []; const am = P.glass_allowed_models?.[brand] || []; if (ac.includes(coll)) { if (/V$/i.test(model)) return true; if (/SLG|SNG/i.test(model)) return true; if (/G\d*$/i.test(model)) return true; if (am.includes(model)) return true; return false; } if (am.includes(model)) return true; return false; }
 function getGlassTypesForColl(coll, brand) { return P.glass_types_by_coll?.[brand]?.[coll] || Object.keys(P.glass?.[brand]?.types || {}); }
@@ -1207,7 +1387,34 @@ function validatePol(pol, brand, priceData) { const errors = []; const { coll, m
   }
   if (!priceData.brand_collections?.[brand]?.includes(coll)) errors.push({ field: 'coll', message: `Коллекция ${coll} не принадлежит бренду ${brand}`, severity: 'error' }); const hLim = priceData.limits?.h_limits_by_coll?.[brand]?.[coll]; if (hLim) { if (hLim.maxH && h > hLim.maxH) errors.push({ field: 'h', message: `max H ${hLim.maxH} для ${coll}`, suggestion: `Уменьшите высоту до ${hLim.maxH} мм`, severity: 'error' }); if (hLim.h275OnlyModels && h === 2750 && !hLim.h275OnlyModels.includes(mod)) errors.push({ field: 'h', message: `${coll}: H275 только для ${hLim.h275OnlyModels.join(',')}`, suggestion: 'Выберите H2700 или H2800', severity: 'error' }); if (hLim.noHByModel?.[mod]?.includes(h)) errors.push({ field: 'h', message: `${mod}: нет H${h}`, severity: 'error' }); } const wLim = priceData.limits?.w_limits_by_coll?.[brand]?.[coll]; if (wLim?.noW?.includes(w)) errors.push({ field: 'w', message: `${coll}: нет W${w}`, severity: 'error' }); if (wLim?.noWByModel?.[mod]?.includes(w)) errors.push({ field: 'w', message: `${mod}: нет W${w}`, severity: 'error' }); if (coll === 'SPAZIO') { const sp = priceData.limits.spazio; if (w < sp.minW || w > sp.maxW) errors.push({ field: 'w', message: `SPAZIO W ${sp.minW}–${sp.maxW}`, severity: 'error' }); if (h < sp.minH || h > sp.maxH) errors.push({ field: 'h', message: `SPAZIO H ${sp.minH}–${sp.maxH}`, severity: 'error' }); } if (thick === '59') { if (brand !== 'PP') errors.push({ field: 'thick', message: '59 только PP', severity: 'error' }); else if (!(priceData.limits?.thick59_collections?.PP || []).includes(coll)) errors.push({ field: 'thick', message: '59: Modula/Plana/Solo/Linea/Strato/Duo', suggestion: 'Выберите толщину 44 мм', severity: 'error' }); else if (open !== 'quarter') errors.push({ field: 'open', message: '59 мм — только с четвертью', suggestion: 'Выберите открывание "Обратное (четверть)"', severity: 'error' }); } if (open === 'quarter') { if (brand === 'OK' && (priceData.limits?.mdl_no_quarter?.OK || []).includes(mod)) errors.push({ field: 'open', message: `Четверть невозможна для ${mod}`, severity: 'error' }); if (brand === 'OK' && !(priceData.limits?.quarter_allowed_coll_ok || []).includes(coll)) errors.push({ field: 'open', message: `Четверть не для ${coll}`, severity: 'error' }); if (brand === 'OK' && coll === 'MIRAX' && !['MR1', 'MR2', 'MR4', 'MR7'].includes(mod)) errors.push({ field: 'open', message: 'MIRAX: четверть только MR1/2/4/7', severity: 'error' }); if (brand === 'OK' && ['NAVA', 'CARINA', 'UNICA'].includes(coll) && /V$/i.test(mod) && mod !== '—') errors.push({ field: 'open', message: `${coll}: четверть только для глухих`, suggestion: 'Выберите глухую модель (без V)', severity: 'error' }); if (brand === 'PP' && (priceData.limits?.quarter_no_glass_coll?.PP || []).includes(coll) && (gt || gp)) errors.push({ field: 'open', message: `${coll}: четверть не со стеклом`, severity: 'error' }); } if (open === 'twice') { if (brand !== 'PP') errors.push({ field: 'open', message: 'Twice только PP', severity: 'error' }); else if (!(priceData.limits?.twice_collections?.PP || []).includes(coll)) errors.push({ field: 'open', message: `Twice: не для ${coll}`, severity: 'error' }); else if (w < 306 || w > 506) errors.push({ field: 'w', message: 'Twice: W 306–506', severity: 'error' }); } if (alEdge) { if (brand === 'OK' && (priceData.limits?.al_not_allowed_ok || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' }); if (brand === 'PP' && (priceData.limits?.al_not_allowed_pp_coll || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' }); } if (brand === 'PP' && coll === 'DUO' && !alEdge) errors.push({ field: 'alEdge', message: 'DUO: обязательна AL', suggestion: 'Выберите тип AL-кромки', severity: 'error' }); if (gt && !isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gt', message: 'Стекло недоступно', suggestion: 'Выберите V-модель или коллекцию из списка остеклённых', severity: 'error' }); if (gp) { if (!isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gp', message: 'Рисунок недоступен', severity: 'error' }); else { const exc = priceData.glass?.[brand]?.exceptions?.[coll]; if (exc && ((exc.noPatternModels?.includes(mod) && exc.patterns?.includes(gp)) || (exc.onlyModels && !exc.onlyModels.includes(mod) && exc.patterns?.includes(gp)))) errors.push({ field: 'gp', message: `Рисунок ${gp} не для ${mod}`, severity: 'error' }); } } if (brand === 'PP' && coll === 'TESLA' && gp === 'MORU' && !(priceData.limits?.tesla_moru_only_models?.PP || []).includes(mod)) errors.push({ field: 'gp', message: 'MORU только для TS1', severity: 'error' }); return errors; }
 function validateBox(box, brand, priceData) { const errors = []; const { bt, bh } = box; if (bt.startsWith('UNIO') && brand !== 'PP') errors.push({ field: 'bt', message: 'UNIO только PP', severity: 'error' }); if ((bt === 'ZERO_TOP' || bt === 'ZERO_TOP_IN') && (bh < 2500 || bh > 3500)) errors.push({ field: 'bh', message: 'ZERO_TOP: высота 2500–3500', severity: 'error' }); return errors; }
-function validateNal(nal, brand, priceData) { const errors = []; const nt = (nal.nt || '').toUpperCase(); const h = +nal.nh || 0; const qty = +nal.qty || 0; if ((nt === 'EVO_120' || nt === 'EVO_150') && qty < 20) errors.push({ field: 'qty', message: nt + ': мин. 20 шт', suggestion: 'Увеличьте количество до 20', severity: 'warning' }); if (nt === 'EVO_50' && h === 3000 && qty < 20) errors.push({ field: 'qty', message: 'EVO_50 H3000: мин. 20 шт', suggestion: 'Увеличьте количество до 20 или выберите другую высоту', severity: 'warning' }); return errors; }
+function validateNal(nal, brand, priceData) {
+  const errors = [];
+  const nt = (nal.nt || '').toUpperCase();
+  const ntL = nt.toLowerCase();
+  const h = +nal.nh || 0;
+  const w = +nal.nw || 0;
+  const qty = +nal.qty || 0;
+  // ширина из типа (EVO_50, MODO_120…)
+  const wFromType = +(ntL.match(/(?:evo|modo).*?(\d+)/) || [])[1] || 0;
+  const wEff = w || wFromType;
+  // * Мин. партия 20 шт — EVO/EVO IN/MODO спец. 50/120/150 при H 2700 и 3000 (прайс OK/PP)
+  const isSpecialH = (h === 2700 || h === 3000);
+  const isSpecialW = [50, 120, 150].includes(wEff);
+  const isEvoModo = ntL.includes('evo') || ntL.includes('modo');
+  if (isEvoModo && isSpecialH && isSpecialW && qty < 20) {
+    errors.push({
+      field: 'qty',
+      message: `${nt}${wEff ? ' ' + wEff : ''} H${h}: мин. партия 20 шт`,
+      suggestion: 'Увеличьте количество до 20',
+      severity: 'warning'
+    });
+  }
+  // legacy checks
+  if ((nt === 'EVO_120' || nt === 'EVO_150' || nt === 'MODO_120' || nt === 'MODO_150') && qty < 20 && !isSpecialH) {
+    errors.push({ field: 'qty', message: nt + ': мин. 20 шт', suggestion: 'Увеличьте количество до 20', severity: 'warning' });
+  }
+  return errors;
+}
 function validateDob(dob, brand, priceData) { const errors = []; if ((dob.dt === 'neo' || dob.dt === 'neo75') && (dob.dw === '600' || dob.dw === '800')) errors.push({ field: 'dw', message: 'NEO: только 100/140/190/400', severity: 'error' }); return errors; }
 function validateNS(item, section) { const errors = []; const h = +item.h || 0, w = +item.w || 0, qty = +item.qty || 0, mk = +item.mk || 0, p = +item.p || 0; if (h < 0 || h > 5000) errors.push({ field: 'h', message: `${section}: высота 0–5000 мм`, severity: 'error' }); if (w < 0 || w > 3000) errors.push({ field: 'w', message: `${section}: ширина 0–3000 мм`, severity: 'error' }); if (qty < 1) errors.push({ field: 'qty', message: `${section}: количество ≥ 1`, severity: 'error' }); if (mk < -50 || mk > 500) errors.push({ field: 'mk', message: `${section}: наценка -50%…+500%`, severity: 'warning' }); if (p < 0 || p > 1000000) errors.push({ field: 'p', message: `${section}: цена 0–1 000 000 ₽`, severity: 'error' }); return errors; }
 function validateImportedJSON(data, type) { if (!data || typeof data !== 'object') return "Файл повреждён или пуст"; if (type === 'order') { if (!data.meta || !data.items) return "Неверная структура заказа"; } else if (type === 'price') { const required = ['limits', 'brand_collections', 'models_by_coll', 'finish_by_coll', 'finish_groups', 'base_prices', 'size_markup', 'glass', 'al_edge', 'pogonazh', 'systems', 'hardware', 'panels']; const missing = required.filter(k => !(k in data)); if (missing.length) return `В прайсе отсутствуют разделы: ${missing.join(', ')}`; if (!data.version) return "В прайсе не указана версия"; } return null; }
@@ -1330,18 +1537,9 @@ function updateDropdownHighlight() { colorDropdownItems.forEach((item, i) => { i
 
 // === СПИСКИ ЦВЕТОВ (правильные — из P.finish_groups) ===
 function getColorList(finish, isALZero = false) {
+  // v146.4.5: единый список ZERO / ZERO TOP / AL
   if (isALZero) {
-    return [
-      { value: 'oro', name: 'Oro' },
-      { value: 'pallido', name: 'Pallido' },
-      { value: 'caldo', name: 'Caldo' },
-      { value: 'chrome', name: 'Хром' },
-      { value: 'black', name: 'Чёрный' },
-      { value: 'brass', name: 'Латунь' },
-      { value: 'bronze', name: 'Бронза' },
-      { value: 'gold', name: 'Золото мат' },
-      { value: 'white', name: 'Белый' }
-    ];
+    return ZERO_COLORS.map(id => ({ value: id, name: ZERO_COLOR_NAMES[id] || id }));
   }
   const key = String(finish || '').trim();
   const candidates = [
@@ -1491,19 +1689,30 @@ function attachColorDropdown(el, getFinishFn, isALZero = false, isHardware = fal
 function attachColorDropdownsInRow(tr, brand, item) {
   if (!tr) return;
   const colEl = tr.querySelector('[data-field="col"]');
-  if (colEl) {
+  if (colEl && colEl.tagName === 'INPUT') {
     attachColorDropdown(colEl, () => {
       return item.fin || (tr.querySelector('[data-field="fin"]') || {}).value || '';
     }, false);
+  }
+  const finEl = tr.querySelector('[data-field="fin"]');
+  if (finEl && colEl && colEl.tagName === 'SELECT' && !finEl.dataset.colorSync) {
+    finEl.dataset.colorSync = '1';
+    finEl.addEventListener('change', () => {
+      const prev = colEl.value;
+      colEl.innerHTML = buildColorOptions(finEl.value || '', prev);
+    });
   }
   const bcEl = tr.querySelector('[data-field="bc"]');
   if (bcEl) {
     const bt = String(item.bt || '');
     const isZero = (typeof ZERO_ONLY_KOMPLEKT !== 'undefined' && ZERO_ONLY_KOMPLEKT.has(bt))
       || /ZERO/i.test(bt);
-    attachColorDropdown(bcEl, () => {
-      return item.bf || item.fin || (tr.querySelector('[data-field="bf"]') || {}).value || 'laccato';
-    }, isZero);
+    // ZERO/ZERO TOP: только нативный <select> с ZERO_COLORS — без доп. иконки и без HW-цветов
+    if (!isZero && bcEl.tagName === 'INPUT') {
+      attachColorDropdown(bcEl, () => {
+        return item.bf || item.fin || (tr.querySelector('[data-field="bf"]') || {}).value || 'laccato';
+      }, false);
+    }
   }
   const ncEl = tr.querySelector('[data-field="nc"]');
   if (ncEl) {
@@ -1528,8 +1737,36 @@ function attachColorDropdownsInRow(tr, brand, item) {
 }
 
 
+function buildColorOptions(fin, selected) {
+  // v146.4.5: нативный select как у «Покрытие»
+  const list = (typeof getColorList === 'function') ? getColorList(fin, false) : [];
+  const items = [];
+  const seen = new Set();
+  list.forEach(x => {
+    const val = String((x && (x.value || x.name || x)) || '').trim();
+    const name = String((x && (x.name || x.value || x)) || val).trim();
+    if (!val) return;
+    const key = val.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    items.push({ val, name });
+  });
+  if (![...seen].some(s => s.includes('ral'))) {
+    items.push({ val: 'RAL/NCS', name: 'RAL/NCS' });
+    seen.add('ral/ncs');
+  }
+  if (selected && !seen.has(String(selected).toLowerCase())) {
+    items.push({ val: selected, name: selected });
+  }
+  let html = `<option value="">—</option>`;
+  items.forEach(({ val, name }) => {
+    const selAttr = (selected && String(selected) === val) ? ' selected' : '';
+    html += `<option value="${esc(val)}"${selAttr}>${esc(name)}</option>`;
+  });
+  return html;
+}
 function buildOpenOptions(c, b) {
-  // v146.4.1 воронка открываний (Refs o_* + каталог)
+  // v146.4.5 воронка открываний (Refs o_* + каталог)
   const ALL = [
     ['straight','Распашное (прямое)'],
     ['quarter','Обратное (четверть)'],
@@ -1593,7 +1830,7 @@ function buildOpenOptions(c, b) {
   return ALL.filter(([id]) => allowed.includes(id)).map(([id,lab]) => opt(id, lab)).join('');
 }
 function updateRecom() { const firstPol = OrderStore.state.items.pol[0]; if (!firstPol) { $('recomBar').innerHTML = '⚠ выберите бренд и укажите высоту 1-го полотна'; $('kitTxt').innerHTML = '<div class="empty">Выберите полотно</div>'; $('kitTxt').classList.add('empty'); return; } const f = { coll: firstPol.coll, h: +firstPol.h || 0, w: +firstPol.w || 0 }; const b = OrderStore.state.meta.brand; if (!b) { $('kitTxt').innerHTML = '<div class="empty">Выберите бренд</div>'; $('kitTxt').classList.add('empty'); return; } const boxes = P.allowed_boxes?.[b]?.[f.coll] || BOXES; const box = boxes[0] || '—'; const nals = P.allowed_nals_by_box?.[box] || []; const nalType = nals[0] || '—'; const dobType = box.startsWith('NEO') ? 'neo' : box.startsWith('COMPLANAR') ? 'complanar' : '—'; const hw = getHardwareHeights(f.h, nalType, dobType, '100'); const isHidden = ZERO_ONLY_KOMPLEKT.has(box); $('recomBar').innerHTML = `Полотно <b>${f.h}</b> → короб <b>${hw.box}</b> · наличник <b>${hw.nal}</b> · добор <b>${hw.dob}</b> · 1-е: <b>${esc(f.coll)}</b> · ${box}`; if (isHidden) { $('kitTxt').innerHTML = `<div class="kit-row"><b>Короб:</b> <b>${box}</b> <span style="color:#999">(без наличника)</span></div><div class="kit-row"><b>Высота короба:</b> ${hw.box} мм</div>`; } else { $('kitTxt').innerHTML = `<div class="kit-row"><b>Короб:</b> <b>${box}</b></div><div class="kit-row"><b>Высота короба:</b> ${hw.box} мм</div><div class="kit-row"><b>Наличник:</b> ${nalType}</div><div class="kit-row"><b>Высота наличника:</b> ${hw.nal || '—'} мм</div>${dobType !== '—' ? `<div class="kit-row"><b>Добор:</b> ${dobType}</div><div class="kit-row"><b>Высота добора:</b> ${hw.dob || '—'} мм</div>` : ''}`; } $('kitTxt').classList.remove('empty'); }
-function applyKit() { const firstPol = OrderStore.state.items.pol[0]; if (!firstPol) return; const b = OrderStore.state.meta.brand; const boxes = P.allowed_boxes?.[b]?.[firstPol.coll] || BOXES; const box = boxes[0]; const polFin = firstPol.fin || (b === 'PP' ? 'laccato' : 'lignum_oak'); const polColor = firstPol.col || ''; const isZero = ZERO_ONLY_KOMPLEKT.has(box); let finMap = isZero ? 'chrome' : polFin.toLowerCase(); if (finMap === 'lignum') finMap = 'lignum_oak'; // v146.4 FIX: передаём тип наличника/добора в getHardwareHeights (как в updateRecom)
+function applyKit() { const firstPol = OrderStore.state.items.pol[0]; if (!firstPol) return; const b = OrderStore.state.meta.brand; const boxes = P.allowed_boxes?.[b]?.[firstPol.coll] || BOXES; const box = boxes[0]; const polFin = firstPol.fin || (b === 'PP' ? 'laccato' : 'lignum_oak'); const polColor = firstPol.col || ''; const isZero = ZERO_ONLY_KOMPLEKT.has(box); let finMap = isZero ? '' : polFin.toLowerCase(); if (finMap === 'lignum') finMap = 'lignum_oak'; // v146.4 FIX: передаём тип наличника/добора в getHardwareHeights (как в updateRecom)
   const nalsForBox = P.allowed_nals_by_box?.[box] || [];
   const nalType = (nalsForBox[0] || 'evo').toLowerCase();
   const dobType = box.startsWith('COMPLANAR') ? 'complanar' : (box === 'NEO_75' ? 'neo75' : 'neo');
@@ -1628,15 +1865,24 @@ function bindFieldHandlers(tr, section, itemId, { selectFields = [], inputFields
     const el = tr.querySelector(`[data-field="${field}"]`);
     if (el) el.onchange = (e) => {
       OrderStore.updateItemWithHistory(section, itemId, { [field]: e.target.value });
-      // v146.4.1: смена короба/коллекции → обновить зависимые списки воронки
+      // v146.4.5: смена короба/коллекции → обновить зависимые списки воронки
       if (section === 'box' && field === 'bt') {
         OrderStore.renderSection('nal');
         OrderStore.renderSection('dob');
       }
-      if (section === 'pol' && (field === 'coll' || field === 'mod')) {
+      if (section === 'pol' && (field === 'coll' || field === 'mod' || field === 'fin')) {
         OrderStore.renderSection('box');
         OrderStore.renderSection('nal');
         OrderStore.renderSection('dob');
+        OrderStore.renderSection('dec');
+      }
+      if (section === 'dec' && (field === 'dtype' || field === 'n' || field === 'w' || field === 'col')) {
+        const it = OrderStore.state.items.dec.find(x => x.id === itemId);
+        if (it && !it._mkManual) {
+          const brand = OrderStore.state.meta.brand;
+          const pct = calcDecorMarkupPct({ ...it, [field]: e.target.value }, brand);
+          it.mk = pct;
+        }
       }
     };
   });
@@ -1650,7 +1896,9 @@ function bindFieldHandlers(tr, section, itemId, { selectFields = [], inputFields
       OrderStore.updateItem(section, itemId, { [field]: isNumeric ? +e.target.value : e.target.value }, { skipRender: true });
     };
     el.onblur = (e) => {
-      OrderStore.updateItem(section, itemId, { [field]: isNumeric ? +e.target.value : e.target.value });
+      const patch = { [field]: isNumeric ? +e.target.value : e.target.value };
+      if (section === 'dec' && field === 'mk') patch._mkManual = true;
+      OrderStore.updateItem(section, itemId, patch);
       OrderStore.saveHistory();
     };
   });
@@ -1693,7 +1941,7 @@ function removeManualBaseHeader() {
 }
 
 
-function renderPolSection() { const tbody = $('tbPol'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; OrderStore.state.items.pol.forEach((item, idx) => { const models = item.coll ? getModels(item.coll, brand) : ['—']; const finishes = item.coll ? getAvailableFinishes(item.coll, brand) : []; const isPlanaPP = (brand === 'PP' && item.coll === 'PLANA'); const errors = OrderStore.getItemErrors('pol', item.id); const priceErr = (isNaN(item._price) || item._price === null) && item.coll && item.fin && !manualPriceMode; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const manualBaseHtml = renderManualBaseCell(item); const cellsHtml = `<td><button class="toggle-opts" type="button">✕</button></td><td><select class="coll" data-field="coll">${opt('', '—')}${sel(P.brand_collections?.[brand] || [], item.coll)}</select></td><td><select class="mod" data-field="mod">${sel(models, item.mod || '—')}</select></td><td><select class="fin" data-field="fin">${opt('', '—')}${sel(finishes, item.fin)}</select></td><td><input class="col" data-field="col" value="${esc(item.col || '')}" placeholder="цвет/RAL/NCS"></td><td><select class="w" data-field="w">${opt('', '—')}${sel(W.map(String), item.w)}</select></td><td><select class="h" data-field="h">${opt('', '—')}${sel(H.map(String), item.h)}</select></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><select class="open" data-field="open">${buildOpenOptions(item.coll || '', brand)}</select></td><td><select class="al-edge" data-field="alEdge">${opt('', '—')}${AL_EDGE_TYPES.map(t => opt(t, AL_EDGE_NAMES[t])).join('')}</select></td><td class="mk cell-mk">${item._mkText || '—'}</td>`; const tr = renderBaseRow({ tbody, item, idx, section: 'pol', cellsHtml, errors, priceErr, priceText, sumText, deleteLabel: 'Удалить полотно', manualBaseInput: manualBaseHtml }); const trOpts = document.createElement('tr'); trOpts.className = 'opts-row'; trOpts.dataset.id = item.id; trOpts.innerHTML = `<td colspan="15"><div class="opts-grid"><div class="opt-item"><label>Стекло</label><select class="gt" data-field="gt">${opt('', '—')}${sel(getGlassTypesForColl(item.coll || '', brand), item.gt)}</select></div><div class="opt-item"><label>Рисунок</label><select class="gp" data-field="gp">${opt('', '—')}${sel(P.glass?.[brand]?.patterns_by_coll?.[item.coll] || [], item.gp)}</select></div><div class="opt-item"><label>Сторона</label><select class="sd" data-field="sd">${opt('', '—')}${opt('R', 'Правая (R)')}${opt('L', 'Левая (L)')}</select></div><div class="opt-item"><label>Толщина</label><select class="thick" data-field="thick">${opt('44', '44 мм')}${opt('59', '59 мм (+20%)')}</select></div><div class="opt-item"><label>Цвет AL</label><select class="al-color" data-field="alColor">${opt('', '—')}${ZERO_COLORS.map(c => opt(c, ZERO_COLOR_NAMES[c])).join('')}</select></div>${isPlanaPP ? `<div class="opt-item"><label>PLS</label><select class="pls" data-field="pls">${opt('', '—')}${opt('1', 'PLS 1 стор. (+50%)')}${opt('2', 'PLS 2 стор. (+100%)')}</select></div><div class="opt-item"><label>Молдинг</label><select class="mold" data-field="mold">${opt('', '—')}${opt('chrome', 'Хром')}${opt('sg_nero', 'Sg Nero')}${opt('sg_oro', 'Sg Oro')}${opt('sg_bronzo', 'Sg Bronzo')}${opt('am_chrome', 'Am Хром')}${opt('am_nero', 'Am Nero')}${opt('am_oro_pallido', 'Am Oro Pallido')}${opt('am_caldo', 'Am Caldo')}${opt('am_cannella', 'Am Cannella')}</select></div><div class="opt-item"><label>3D Vintage</label><select class="v3d" data-field="v3d">${opt('', '—')}${opt('yes', '3D Vintage Nero (+30%)')}</select></div>` : ''}</div></td>`; tbody.appendChild(trOpts); tr.querySelector('.toggle-opts').onclick = (e) => { e.stopPropagation(); trOpts.classList.toggle('hide'); e.target.textContent = trOpts.classList.contains('hide') ? '⚙' : '✕'; }; bindFieldHandlers(tr, 'pol', item.id, { selectFields: ['coll', 'mod', 'fin', 'w', 'h', 'open', 'alEdge', 'gt', 'gp', 'sd', 'thick', 'alColor', 'pls', 'mold', 'v3d'], inputFields: ['col', 'qty', 'manualBasePrice'], blurSaveFields: ['col', 'qty', 'manualBasePrice'] }); const collEl = tr.querySelector('[data-field="coll"]'); if (collEl) { collEl.onchange = (e) => { OrderStore.updateItemWithHistory('pol', item.id, { coll: e.target.value, mod: '—', fin: '' }); }; } attachColorDropdownsInRow(tr, brand, item); }); }
+function renderPolSection() { const tbody = $('tbPol'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; OrderStore.state.items.pol.forEach((item, idx) => { const models = item.coll ? getModels(item.coll, brand) : ['—']; const finishes = item.coll ? getAvailableFinishes(item.coll, brand) : []; const isPlanaPP = (brand === 'PP' && item.coll === 'PLANA'); const errors = OrderStore.getItemErrors('pol', item.id); const priceErr = (isNaN(item._price) || item._price === null) && item.coll && item.fin && !manualPriceMode; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const manualBaseHtml = renderManualBaseCell(item); const cellsHtml = `<td><button class="toggle-opts" type="button">✕</button></td><td><select class="coll" data-field="coll">${opt('', '—')}${sel(P.brand_collections?.[brand] || [], item.coll)}</select></td><td><select class="mod" data-field="mod">${sel(models, item.mod || '—')}</select></td><td><select class="fin" data-field="fin">${opt('', '—')}${sel(finishes, item.fin)}</select></td><td><select class="col" data-field="col">${buildColorOptions(item.fin || '', item.col || '')}</select></td><td><select class="w" data-field="w">${opt('', '—')}${sel(W.map(String), item.w)}</select></td><td><select class="h" data-field="h">${opt('', '—')}${sel(H.map(String), item.h)}</select></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><select class="open" data-field="open">${buildOpenOptions(item.coll || '', brand)}</select></td><td class="mk cell-mk">${item._mkText || '—'}</td>`; const tr = renderBaseRow({ tbody, item, idx, section: 'pol', cellsHtml, errors, priceErr, priceText, sumText, deleteLabel: 'Удалить полотно', manualBaseInput: manualBaseHtml }); const trOpts = document.createElement('tr'); trOpts.className = 'opts-row'; trOpts.dataset.id = item.id; trOpts.innerHTML = `<td colspan="15"><div class="opts-grid"><div class="opt-item"><label>Стекло</label><select class="gt" data-field="gt">${opt('', '—')}${sel(getGlassTypesForColl(item.coll || '', brand), item.gt)}</select></div><div class="opt-item"><label>Рисунок</label><select class="gp" data-field="gp">${opt('', '—')}${sel(P.glass?.[brand]?.patterns_by_coll?.[item.coll] || [], item.gp)}</select></div><div class="opt-item opt-sm"><label>Сторона</label><select class="sd" data-field="sd">${opt('', '—')}${opt('R', 'R')}${opt('L', 'L')}</select></div><div class="opt-item opt-sm"><label>Толщ.</label><select class="thick" data-field="thick">${opt('44', '44')}${opt('59', '59 (+20%)')}</select></div><div class="opt-item opt-sm"><label>Цвет AL</label><select class="al-color" data-field="alColor">${opt('', '—')}${ZERO_COLORS.map(c => opt(c, ZERO_COLOR_NAMES[c])).join('')}</select></div>${isPlanaPP ? `<div class="opt-item"><label>PLS</label><select class="pls" data-field="pls">${opt('', '—')}${opt('1', 'PLS 1 стор. (+50%)')}${opt('2', 'PLS 2 стор. (+100%)')}</select></div><div class="opt-item"><label>Молдинг</label><select class="mold" data-field="mold">${opt('', '—')}${opt('chrome', 'Хром')}${opt('sg_nero', 'Sg Nero')}${opt('sg_oro', 'Sg Oro')}${opt('sg_bronzo', 'Sg Bronzo')}${opt('am_chrome', 'Am Хром')}${opt('am_nero', 'Am Nero')}${opt('am_oro_pallido', 'Am Oro Pallido')}${opt('am_caldo', 'Am Caldo')}${opt('am_cannella', 'Am Cannella')}</select></div><div class="opt-item"><label>3D Vintage</label><select class="v3d" data-field="v3d">${opt('', '—')}${opt('yes', '3D Vintage Nero (+30%)')}</select></div>` : ''}</div></td>`; tbody.appendChild(trOpts); tr.querySelector('.toggle-opts').onclick = (e) => { e.stopPropagation(); trOpts.classList.toggle('hide'); e.target.textContent = trOpts.classList.contains('hide') ? '⚙' : '✕'; }; bindFieldHandlers(tr, 'pol', item.id, { selectFields: ['coll', 'mod', 'fin', 'col', 'w', 'h', 'open', 'alEdge', 'gt', 'gp', 'sd', 'thick', 'alColor', 'pls', 'mold', 'v3d'], inputFields: ['qty', 'manualBasePrice'], blurSaveFields: ['qty', 'manualBasePrice'] }); const collEl = tr.querySelector('[data-field="coll"]'); if (collEl) { collEl.onchange = (e) => { OrderStore.updateItemWithHistory('pol', item.id, { coll: e.target.value, mod: '—', fin: '' }); }; } attachColorDropdownsInRow(tr, brand, item); }); }
 
 function renderPolNSSection() { const tbody = $('tbPolNS'); tbody.innerHTML = ''; OrderStore.state.items.polNS.forEach((item, idx) => { const cellsHtml = `<td><input data-field="n" value="${esc(item.n || '')}"></td><td><input data-field="w" value="${esc(item.w || '')}"></td><td><input data-field="h" value="${esc(item.h || '')}"></td><td><select class="al-edge" data-field="alEdge">${opt('', '—')}${AL_EDGE_TYPES.map(t => opt(t, AL_EDGE_NAMES[t])).join('')}</select></td><td><select class="al-color" data-field="alColor">${opt('', '—')}${ZERO_COLORS.map(c => opt(c, ZERO_COLOR_NAMES[c])).join('')}</select></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><input class="mkp" data-field="mk" type="number" value="${item.mk || 0}">%</td><td><input class="pr" data-field="p" type="number" value="${item.p || 0}"></td>`; renderBaseRow({ tbody, item, idx, section: 'polNS', cellsHtml, errors: [], priceErr: false, priceText: fmt(item._price || 0), sumText: fmt(item._sum || 0) }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'polNS', item.id, { inputFields: ['n', 'w', 'h', 'alEdge', 'alColor', 'qty', 'mk', 'p'], blurSaveFields: ['n', 'w', 'h', 'alEdge', 'alColor', 'qty', 'mk', 'p'] }); }); }
 
@@ -1725,8 +1973,76 @@ function renderSysSection() { const tbody = $('tbSys'); tbody.innerHTML = ''; Or
 
 function renderPanSection() { const tbody = $('tbPan'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; const panGroups = Object.keys(P.panels?.[brand] || {}); OrderStore.state.items.pan.forEach((item, idx) => { const priceErr = (isNaN(item._price) || item._price === null) && item.g && item.f; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const manualBaseHtml = manualPriceMode ? `<td><input class="manual-base" data-field="manualBasePrice" type="number" min="0" step="100" value="${item.manualBasePrice || 0}" placeholder="Цена база"></td>` : ''; const cellsHtml = `<td><select data-field="g">${opt('', '—')}${sel(panGroups, item.g)}</select></td><td><select data-field="f">${opt('', '—')}${sel(PANEL_FINC, item.f)}</select></td><td><input data-field="c" value="${esc(item.c || '')}" placeholder="цвет"></td><td><input type="number" data-field="h" value="${item.h || 2700}"></td><td><input type="number" data-field="w" value="${item.w || 1000}"></td><td class="area">${((+item.h || 2700) * (+item.w || 1000) / 1e6).toFixed(2)}</td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td>`; renderBaseRow({ tbody, item, idx, section: 'pan', cellsHtml, errors: [], priceErr, priceText, sumText, manualBaseInput: manualBaseHtml }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'pan', item.id, { selectFields: ['g', 'f'], inputFields: ['c', 'h', 'w', 'qty', 'manualBasePrice'], blurSaveFields: ['c', 'h', 'w', 'qty', 'manualBasePrice'] }); }); }
 
-function renderDecSection() { const tbody = $('tbDec'); tbody.innerHTML = ''; OrderStore.state.items.dec.forEach((item, idx) => { const cellsHtml = `<td><input data-field="n" value="${esc(item.n || '')}"></td><td><input data-field="w" value="${esc(item.w || '')}"></td><td><input data-field="h" value="${esc(item.h || '')}"></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><input class="mkp" data-field="mk" type="number" value="${item.mk || 0}">%</td><td><input class="pr" data-field="p" type="number" value="${item.p || 0}"></td>`;     const manualBaseHtml = manualPriceMode ? `<td><input class="manual-base" data-field="manualBasePrice" type="number" min="0" step="100" value="${item.manualBasePrice || 0}" placeholder="Цена база"></td>` : '';
-renderBaseRow({ tbody, item, idx, section: 'dec', cellsHtml, errors: [], priceErr: false, priceText: fmt(item._price || 0), sumText: fmt(item._sum || 0) }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'dec', item.id, { inputFields: ['n', 'w', 'h', 'qty', 'mk', 'p'], blurSaveFields: ['n', 'w', 'h', 'qty', 'mk', 'p'] }); }); }
+function renderDecSection() {
+  const tbody = $('tbDec');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  const brand = OrderStore.state.meta.brand || 'PP';
+  // покрытие 1-го полотна → список цветов декора
+  const polFin = (OrderStore.state.items.pol[0] || {}).fin || '';
+  OrderStore.state.items.dec.forEach((item, idx) => {
+    const dtype = item.dtype || item.type || '';
+    const names = getDecorNames(brand, dtype);
+    const nameOpts = opt('', '—') + names.map(n => opt(n, n)).join('');
+    // размер: для сандрика — список, иначе свободный ввод
+    const isSandrik = dtype === 'Сандрик';
+    const sizeCell = isSandrik
+      ? `<select class="w" data-field="w">${opt('', '—')}${sel(SANDRIK_SIZES, String(item.w || ''))}</select>`
+      : `<input class="w" data-field="w" value="${esc(item.w || '')}" placeholder="размер">`;
+    // цвет: native select по покрытию полотна + RAL
+    const colorHtml = `<select class="col" data-field="col">${buildColorOptions(polFin || item.fin || '', item.col || '')}</select>`;
+    const autoMk = calcDecorMarkupPct(item, brand);
+    // если mk не задан вручную — показываем авто
+    const mkVal = (item.mk !== undefined && item.mk !== '' && item._mkManual) ? item.mk : autoMk;
+    const cellsHtml =
+      `<td><select class="dtype" data-field="dtype">${opt('', '—')}${DECOR_TYPES.map(t => opt(t, t)).join('')}</select></td>` +
+      `<td><select class="n" data-field="n">${nameOpts.replace(`value="${esc(item.n || '')}"`, `value="${esc(item.n || '')}" selected`)}</select></td>` +
+      `<td>${sizeCell}</td>` +
+      `<td>${colorHtml}</td>` +
+      `<td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td>` +
+      `<td><input class="mkp" data-field="mk" type="number" value="${mkVal}" title="Авто: размер/патина/RAL">%</td>` +
+      `<td><input class="pr" data-field="p" type="number" value="${item.p || 0}" title="Цена базы по прайсу"></td>`;
+    // selected name properly
+    const nameSelect = `<select class="n" data-field="n">${opt('', '—')}${names.map(n => `<option value="${esc(n)}"${n === (item.n || '') ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+    const cellsHtml2 =
+      `<td><select class="dtype" data-field="dtype">${opt('', '—')}${DECOR_TYPES.map(t => `<option value="${esc(t)}"${t === dtype ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></td>` +
+      `<td>${nameSelect}</td>` +
+      `<td>${sizeCell}</td>` +
+      `<td>${colorHtml}</td>` +
+      `<td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td>` +
+      `<td><input class="mkp" data-field="mk" type="number" value="${mkVal}" title="Авто: размер +50/+100, патина +10, RAL">%</td>` +
+      `<td><input class="pr" data-field="p" type="number" value="${item.p || 0}" title="Цена базы по прайсу"></td>`;
+    // price: base * (1+mk/100)
+    const base = +item.p || 0;
+    const price = base * (1 + (+mkVal || 0) / 100);
+    const sum = price * (+item.qty || 1);
+    item._price = price;
+    item._sum = sum;
+    renderBaseRow({ tbody, item, idx, section: 'dec', cellsHtml: cellsHtml2, errors: [], priceErr: false, priceText: fmt(price), sumText: fmt(sum) });
+    const tr = tbody.lastElementChild;
+    // sync selected dtype
+    const dtEl = tr.querySelector('[data-field="dtype"]');
+    if (dtEl) dtEl.value = dtype;
+    bindFieldHandlers(tr, 'dec', item.id, {
+      selectFields: ['dtype', 'n', 'w', 'col'],
+      inputFields: ['qty', 'mk', 'p', 'w'],
+      blurSaveFields: ['qty', 'mk', 'p', 'w']
+    });
+    // каскад: смена типа → обновить наименования
+    if (dtEl && !dtEl.dataset.decorCascade) {
+      dtEl.dataset.decorCascade = '1';
+      dtEl.addEventListener('change', () => {
+        const newType = dtEl.value;
+        OrderStore.updateItemWithHistory('dec', item.id, { dtype: newType, n: '' });
+        // mk пересчитается при render
+      });
+    }
+  });
+  // пересчёт секции в итоги
+  const secSum = OrderStore.state.items.dec.reduce((s, it) => s + (it._sum || 0), 0);
+  const t6 = $('t6');
+  if (t6) t6.textContent = fmt(secSum);
+}
 
 function renderOptSection() {
   const tbody = $('tbOpt');
@@ -1986,8 +2302,8 @@ $('manualPrice').onchange = (e) => {
 };
 
 (function init() {
-  const saved = localStorage.getItem(PRICE_KEY);
-  if (saved) { try { P = JSON.parse(saved); externalPriceLoaded = true; $('priceDate').textContent = P.version || '—'; $('priceSource').innerHTML = ' <span class="price-external">(загружен)</span>'; } catch (e) { console.warn('Ошибка загрузки прайса', e); localStorage.removeItem(PRICE_KEY); } }
+  const saved = SafeStore.getItem(PRICE_KEY);
+  if (saved) { try { P = JSON.parse(saved); externalPriceLoaded = true; $('priceDate').textContent = P.version || '—'; $('priceSource').innerHTML = ' <span class="price-external">(загружен)</span>'; } catch (e) { console.warn('Ошибка загрузки прайса', e); SafeStore.removeItem(PRICE_KEY); } }
   $('brand').value = 'PP';
   OrderStore.state.meta.brand = 'PP';
   OrderStore.renderAll();
@@ -2056,15 +2372,15 @@ function generateKPHTML() {
   html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">';
   html += '<div style="border:1px solid #d9d4c3;padding:8px;border-radius:4px">';
   html += '<h3 style="margin:0 0 5px;color:#a8763e;font-size:11pt">Продавец</h3>';
-  if (escHtml(meta.seller)) html += '<p style="margin:3px 0;font-size:10pt"><b>' + escHtml(meta.seller) + '</b></p>';
-  if (escHtml(meta.seller)Phone) html += '<p style="margin:3px 0;font-size:10pt">Тел: ' + escHtml(meta.seller)Phone + '</p>';
-  if (escHtml(meta.seller)Manager) html += '<p style="margin:3px 0;font-size:10pt">Менеджер: ' + escHtml(meta.seller)Manager + '</p>';
+  if (meta.seller) html += '<p style="margin:3px 0;font-size:10pt"><b>' + escHtml(meta.seller) + '</b></p>';
+  if (meta.sellerPhone) html += '<p style="margin:3px 0;font-size:10pt">Тел: ' + escHtml(meta.sellerPhone) + '</p>';
+  if (meta.sellerManager) html += '<p style="margin:3px 0;font-size:10pt">Менеджер: ' + escHtml(meta.sellerManager) + '</p>';
   html += '</div>';
   html += '<div style="border:1px solid #d9d4c3;padding:8px;border-radius:4px">';
   html += '<h3 style="margin:0 0 5px;color:#a8763e;font-size:11pt">Покупатель</h3>';
-  if (escHtml(meta.buyer)) html += '<p style="margin:3px 0;font-size:10pt"><b>' + escHtml(meta.buyer) + '</b></p>';
-  if (escHtml(meta.buyer)Phone) html += '<p style="margin:3px 0;font-size:10pt">Тел: ' + escHtml(meta.buyer)Phone + '</p>';
-  if (escHtml(meta.buyer)Address) html += '<p style="margin:3px 0;font-size:10pt">Адрес: ' + escHtml(meta.buyer)Address + '</p>';
+  if (meta.buyer) html += '<p style="margin:3px 0;font-size:10pt"><b>' + escHtml(meta.buyer) + '</b></p>';
+  if (meta.buyerPhone) html += '<p style="margin:3px 0;font-size:10pt">Тел: ' + escHtml(meta.buyerPhone) + '</p>';
+  if (meta.buyerAddress) html += '<p style="margin:3px 0;font-size:10pt">Адрес: ' + escHtml(meta.buyerAddress) + '</p>';
   html += '</div>';
   html += '</div>';
   html += '</div>';
@@ -2378,14 +2694,14 @@ function printOrder(mode) {
 function saveOrderToStorage() {
   try {
     const data = OrderStore.serialize();
-    localStorage.setItem(ORDER_KEY, JSON.stringify(data));
+    SafeStore.setItem(ORDER_KEY, JSON.stringify(data));
     OrderStore.clearDirtyFlag();
     alert('Заказ сохранён локально');
   } catch (e) { alert('Ошибка сохранения: ' + e.message); }
 }
 function loadOrderFromStorage() {
   try {
-    const raw = localStorage.getItem(ORDER_KEY);
+    const raw = SafeStore.getItem(ORDER_KEY);
     if (!raw) { alert('Нет сохранённого заказа'); return; }
     const data = JSON.parse(raw);
     OrderStore.restore(data);
@@ -2447,7 +2763,7 @@ function exportOrderCSV() {
           try {
             const data = JSON.parse(ev.target.result);
             P = data;
-            localStorage.setItem(PRICE_KEY, JSON.stringify(P));
+            SafeStore.setItem(PRICE_KEY, JSON.stringify(P));
             externalPriceLoaded = true;
             $('priceDate').textContent = P.version || '—';
             $('priceSource').innerHTML = ' <span class="price-external">(загружен)</span>';
@@ -2466,7 +2782,7 @@ function exportOrderCSV() {
     resetBtn.dataset.bound1464 = '1';
     resetBtn.onclick = () => {
       P = JSON.parse(JSON.stringify(BUILTIN_PRICE));
-      localStorage.removeItem(PRICE_KEY);
+      SafeStore.removeItem(PRICE_KEY);
       externalPriceLoaded = false;
       $('priceDate').textContent = P.version || '—';
       $('priceSource').innerHTML = '';
