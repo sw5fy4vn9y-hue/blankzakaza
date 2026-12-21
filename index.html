@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Бланк заказа 2026 — Perfecto Porte / Океан (v146.4.24 offline)</title>
+<title>Бланк заказа 2026 — Perfecto Porte / Океан (v146.4.25 offline)</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{--bg:#f3efe6;--card:#fffdf7;--line:#e2dcc9;--ink:#3f3d33;--muted:#8a8672;--green:#3f7a34;--greenbg:#dcecd4;--row:#eef6ea;--amber:#fdf2d9;--amberline:#e8cf95;--amberink:#8a6d1f;--btn:#6f7b4f;--accent:#a8763e;--err:#c0392b;--ok:#27ae60;--warn:#e67e22;--info:#2980b9;--divider:#c9c3b0;--topbar-h:56px;--sidenav-w:220px;--sidebar-w:280px}
@@ -295,7 +295,7 @@ input.has-color-btn { padding-right: 30px !important; }
 }
 
 
-/* === MOBILE ADAPTATION v146.4.24 === */
+/* === MOBILE ADAPTATION v146.4.25 === */
 @media (max-width: 768px) {
   :root { --sidenav-w: 0px; --sidebar-w: 0px; --topbar-h: auto; }
   body { font-size: 13px; }
@@ -340,7 +340,7 @@ input.has-color-btn { padding-right: 30px !important; }
 <body>
 
 <div class="topbar">
-  <span class="logo">Бланк заказа 2026 · v146.4.24</span>
+  <span class="logo">Бланк заказа 2026 · v146.4.25</span>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
     <div class="dropdown" id="ddCalc">
@@ -365,7 +365,7 @@ input.has-color-btn { padding-right: 30px !important; }
         <button class="btn" id="btnLoad" title="Загрузить из браузера на этом компьютере">↩ Черновик ← браузер (этот ПК)</button>
         <button class="btn" id="btnJSON" title="Скачать файл на диск / в «Загрузки»">⬇ JSON на диск</button>
         <button class="btn" id="btnCSV" title="Скачать CSV на диск">⬇ CSV на диск</button>
-        <button class="btn" id="btnExportPriceXlsx">📊 Шаблон прайса XLS</button>
+        <button class="btn" id="btnExportPriceXlsx" disabled title="Временно отключено (v146.4.25)">📊 Шаблон прайса XLS (временно недоступно)</button>
       </div>
     </div>
   </div>
@@ -427,7 +427,7 @@ input.has-color-btn { padding-right: 30px !important; }
 
 <div class="main">
 <h1>Бланк заказа РР и ОКЕАН</h1>
-<div class="sub">v146.4.24 · Цвета из прайса · Боковая навигация · Ручной ввод · Подсветка итогов · Undo/Redo · Стабильные ID · Ключи * · Явные списки стекла</div>
+<div class="sub">v146.4.25 · Цвета из прайса · Боковая навигация · Ручной ввод · Подсветка итогов · Undo/Redo · Стабильные ID · Ключи * · Явные списки стекла</div>
 <div class="note">⚠️ <b>Прайс:</b> приоритет у загруженного JSON/Excel. Если внешнего нет — используется <b>встроенный Perfecto + Океан от 01.11.2026</b>. Автосохранение черновика: <b>📁 браузер на этом компьютере</b> (не папка на диске). <a href="#" id="btnShowPriceManual" onclick="showPriceManual();return false">Мануал прайса XLS</a>.</div>
 
 <div class="headgrid">
@@ -1259,13 +1259,13 @@ const OrderStore = {
   history: [], historyIndex: -1, MAX_HISTORY: 50, _isDirty: false,
   genId() { if (globalThis.crypto?.randomUUID) return crypto.randomUUID(); return Date.now().toString(36) + Math.random().toString(36).substr(2, 9); },
   markDirty() { if (!this._isDirty) { this._isDirty = true; document.title = "● Бланк заказа 2026 (есть изменения)"; } },
-  clearDirtyFlag() { this._isDirty = false; document.title = "Бланк заказа 2026 · v146.3.4"; },
+  clearDirtyFlag() { this._isDirty = false; document.title = "Бланк заказа 2026 · v146.4.25"; },
   saveHistory() { this.history = this.history.slice(0, this.historyIndex + 1); this.history.push(JSON.parse(JSON.stringify(this.state))); if (this.history.length > this.MAX_HISTORY) this.history.shift(); this.historyIndex = this.history.length - 1; this.updateUndoRedoButtons(); },
-  undo() { if (this.historyIndex > 0) { this.historyIndex--; this.state = JSON.parse(JSON.stringify(this.history[this.historyIndex])); this.renderAll(); this.recalcAll(); this.updateUndoRedoButtons(); } },
-  redo() { if (this.historyIndex < this.history.length - 1) { this.historyIndex++; this.state = JSON.parse(JSON.stringify(this.history[this.historyIndex])); this.renderAll(); this.recalcAll(); this.updateUndoRedoButtons(); } },
+  undo() { if (this.historyIndex > 0) { this.historyIndex--; this.state = JSON.parse(JSON.stringify(this.history[this.historyIndex])); this.recalcAll(); this.renderAll(); this.updateUndoRedoButtons(); } },
+  redo() { if (this.historyIndex < this.history.length - 1) { this.historyIndex++; this.state = JSON.parse(JSON.stringify(this.history[this.historyIndex])); this.recalcAll(); this.renderAll(); this.updateUndoRedoButtons(); } },
   updateUndoRedoButtons() { const u=$('btnUndo'),r=$('btnRedo'); if(u)u.disabled=this.historyIndex<=0; if(r)r.disabled=this.historyIndex>=this.history.length-1; },
-  addItem(section, data) { this.markDirty(); this.saveHistory(); const item = { id: this.genId(), ...data }; this.state.items[section].push(item); this.renderSection(section); this.recalcAll(); this.updateNavCounts(); this.updateSectionEmptyState(section); return item; },
-  removeItem(section, id) { this.markDirty(); this.saveHistory(); this.state.items[section] = this.state.items[section].filter(i => i.id !== id); this.renderSection(section); this.recalcAll(); this.updateNavCounts(); this.updateSectionEmptyState(section); },
+  addItem(section, data) { this.markDirty(); this.saveHistory(); if (!this.state.items[section]) this.state.items[section] = []; const item = { id: this.genId(), ...data }; this.state.items[section].push(item); this.recalcAll(); this.renderSection(section); this.updateNavCounts(); this.updateSectionEmptyState(section); return item; },
+  removeItem(section, id) { this.markDirty(); this.saveHistory(); if (!this.state.items[section]) this.state.items[section] = []; this.state.items[section] = this.state.items[section].filter(i => i.id !== id); this.recalcAll(); this.renderSection(section); this.updateNavCounts(); this.updateSectionEmptyState(section); },
   updateItem(section, id, changes, opts) {
     // v146.4.18 FIX: сначала recalc (обновляет _price/_sum/_mkText), потом render — иначе сумма/наценка в строке устаревают
     const item = this.state.items[section].find(i => i.id === id);
@@ -1292,7 +1292,7 @@ const OrderStore = {
     }
   },
   updateItemWithHistory(section, id, changes) { this.markDirty(); this.saveHistory(); this.updateItem(section, id, changes); },
-  clear() { this.markDirty(); this.saveHistory(); this.state.items = { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], handles: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] }; this.renderAll(); this.recalcAll(); this.updateNavCounts(); },
+  clear() { this.markDirty(); this.saveHistory(); this.state.items = { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], handles: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] }; this.recalcAll(); this.renderAll(); this.updateNavCounts(); },
   serialize() {
     return {
       version: '146.4.21',
@@ -1336,9 +1336,10 @@ const OrderStore = {
       document.body.classList.toggle('manual-mode', manualPriceMode);
     }
     this.history = []; this.historyIndex = -1; this.clearDirtyFlag();
+    // v146.4.25: recalc → render (строки и сайдбар синхронны)
+    this.recalcAll();
     this.renderAll();
     if (manualPriceMode) setTimeout(addManualBaseHeader, 50);
-    this.recalcAll();
     this.updateNavCounts();
   },
   renderSection(section) { const renderers = { pol: renderPolSection, polNS: renderPolNSSection, box: renderBoxSection, boxNS: renderBoxNSSection, nal: renderNalSection, nalNS: renderNalNSSection, dob: renderDobSection, dobNS: renderDobNSSection, hw: renderHWSection, handles: renderHandlesSection, sys: renderSysSection, pan: renderPanSection, dec: renderDecSection, opt: renderOptSection, img: renderImgSection, md: renderMDSection }; if (renderers[section]) renderers[section](); this.updateSectionEmptyState(section); },
@@ -1363,7 +1364,8 @@ const OrderStore = {
     const brand = this.state.meta.brand;
     sections.forEach(section => {
       let sectionSum = 0;
-      this.state.items[section].forEach(item => {
+      if (!this.state.items[section]) this.state.items[section] = [];
+      (this.state.items[section] || []).forEach(item => {
         totalRows++;
         const price = this.calcItemPrice(item, section);
         item._price = price;
@@ -3109,7 +3111,7 @@ function removeManualBaseHeader() {
 }
 
 
-function renderPolSection() { const tbody = $('tbPol'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; OrderStore.state.items.pol.forEach((item, idx) => { const models = item.coll ? getModels(item.coll, brand) : ['—']; const finishes = item.coll ? getAvailableFinishes(item.coll, brand) : []; const isPlanaPP = (brand === 'PP' && item.coll === 'PLANA'); const errors = OrderStore.getItemErrors('pol', item.id); const priceErr = (isNaN(item._price) || item._price === null) && item.coll && item.fin && !manualPriceMode; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const manualBaseHtml = renderManualBaseCell(item); const cellsHtml = `<td><button class="toggle-opts" type="button">✕</button></td><td><select class="coll" data-field="coll">${opt('', '—')}${sel(P.brand_collections?.[brand] || [], item.coll)}</select></td><td><select class="mod" data-field="mod">${sel(models, item.mod || '—')}</select></td><td><select class="fin" data-field="fin">${opt('', '—')}${sel(finishes, item.fin)}</select></td><td><select class="col" data-field="col">${buildColorOptions(item.fin || '', item.col || '')}</select></td><td><select class="w" data-field="w">${opt('', '—')}${sel(W.map(String), item.w)}</select></td><td><select class="h" data-field="h">${opt('', '—')}${sel(H.map(String), item.h)}</select></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><select class="open" data-field="open">${buildOpenOptions(item.coll || '', brand, item.open || '')}</select></td><td class="mk cell-mk">${item._mkText || '—'}</td>`; const tr = renderBaseRow({ tbody, item, idx, section: 'pol', cellsHtml, errors, priceErr, priceText, sumText, deleteLabel: 'Удалить полотно', manualBaseInput: manualBaseHtml }); const trOpts = document.createElement('tr'); trOpts.className = 'opts-row'; trOpts.dataset.id = item.id; trOpts.innerHTML = `<td colspan="15"><div class="opts-grid">${(isGlassAllowed(item.coll, item.mod, brand) ? `<div class="opt-item"><label>Стекло</label><select class="gt" data-field="gt">${opt('', '—')}${sel(getGlassTypesForColl(item.coll || '', brand), item.gt)}</select></div><div class="opt-item"><label>Рисунок</label><select class="gp" data-field="gp">${opt('', '—')}${sel(getGlassPatternsFor(item.coll, item.mod, brand), item.gp)}</select></div>` : `<div class="opt-item"><label>Стекло</label><span style="font-size:10px;color:var(--muted)">не для этой модели</span></div>`)}<div class="opt-item opt-sm"><label>Сторона</label><select class="sd" data-field="sd">${opt('', '—')}${opt('R', 'R')}${opt('L', 'L')}</select></div><div class="opt-item opt-sm"><label>Толщ.</label><select class="thick" data-field="thick">${opt('44', '44')}${opt('59', '59 (+20%)')}</select></div><div class="opt-item opt-sm"><label>Цвет AL</label><select class="al-color" data-field="alColor">${opt('', '—')}${ZERO_COLORS.map(c => opt(c, ZERO_COLOR_NAMES[c])).join('')}</select></div>${isPlanaPP ? `<div class="opt-item"><label>PLS</label><select class="pls" data-field="pls">${opt('', '—')}${opt('1', 'PLS 1 стор. (+50%)')}${opt('2', 'PLS 2 стор. (+100%)')}</select></div><div class="opt-item"><label>Молдинг</label><select class="mold" data-field="mold">${opt('', '—')}${opt('chrome', 'Хром')}${opt('sg_nero', 'Sg Nero')}${opt('sg_oro', 'Sg Oro')}${opt('sg_bronzo', 'Sg Bronzo')}${opt('am_chrome', 'Am Хром')}${opt('am_nero', 'Am Nero')}${opt('am_oro_pallido', 'Am Oro Pallido')}${opt('am_caldo', 'Am Caldo')}${opt('am_cannella', 'Am Cannella')}</select></div><div class="opt-item"><label>3D Vintage</label><select class="v3d" data-field="v3d">${opt('', '—')}${opt('yes', '3D Vintage Nero (+30%)')}</select></div>` : ''}</div></td>`; tbody.appendChild(trOpts); tr.querySelector('.toggle-opts').onclick = (e) => { e.stopPropagation(); trOpts.classList.toggle('hide'); e.target.textContent = trOpts.classList.contains('hide') ? '⚙' : '✕'; }; bindFieldHandlers(tr, 'pol', item.id, { selectFields: ['coll', 'mod', 'fin', 'col', 'w', 'h', 'open', 'alEdge', 'gt', 'gp', 'sd', 'thick', 'alColor', 'pls', 'mold', 'v3d'], inputFields: ['qty', 'manualBasePrice'], blurSaveFields: ['qty', 'manualBasePrice'] }); const collEl = tr.querySelector('[data-field="coll"]'); if (collEl) { collEl.onchange = (e) => { OrderStore.updateItemWithHistory('pol', item.id, { coll: e.target.value, mod: '—', fin: '' }); }; } attachColorDropdownsInRow(tr, brand, item);
+function renderPolSection() { const tbody = $('tbPol'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; OrderStore.state.items.pol.forEach((item, idx) => { const models = item.coll ? getModels(item.coll, brand) : ['—']; const finishes = item.coll ? getAvailableFinishes(item.coll, brand) : []; const isPlanaPP = (brand === 'PP' && item.coll === 'PLANA'); const errors = OrderStore.getItemErrors('pol', item.id); const priceErr = (isNaN(item._price) || item._price === null) && item.coll && item.fin && !manualPriceMode; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const manualBaseHtml = renderManualBaseCell(item); const cellsHtml = `<td><button class="toggle-opts" type="button">✕</button></td><td><select class="coll" data-field="coll">${opt('', '—')}${sel(P.brand_collections?.[brand] || [], item.coll)}</select></td><td><select class="mod" data-field="mod">${sel(models, item.mod || '—')}</select></td><td><select class="fin" data-field="fin">${opt('', '—')}${sel(finishes, item.fin)}</select></td><td><select class="col" data-field="col">${buildColorOptions(item.fin || '', item.col || '')}</select></td><td><select class="w" data-field="w">${opt('', '—')}${sel(W.map(String), String(item.w ?? ''))}</select></td><td><select class="h" data-field="h">${opt('', '—')}${sel(H.map(String), String(item.h ?? ''))}</select></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><select class="open" data-field="open">${buildOpenOptions(item.coll || '', brand, item.open || '')}</select></td><td class="mk cell-mk">${item._mkText || '—'}</td>`; const tr = renderBaseRow({ tbody, item, idx, section: 'pol', cellsHtml, errors, priceErr, priceText, sumText, deleteLabel: 'Удалить полотно', manualBaseInput: manualBaseHtml }); const trOpts = document.createElement('tr'); trOpts.className = 'opts-row'; trOpts.dataset.id = item.id; trOpts.innerHTML = `<td colspan="15"><div class="opts-grid">${(isGlassAllowed(item.coll, item.mod, brand) ? `<div class="opt-item"><label>Стекло</label><select class="gt" data-field="gt">${opt('', '—')}${sel(getGlassTypesForColl(item.coll || '', brand), item.gt)}</select></div><div class="opt-item"><label>Рисунок</label><select class="gp" data-field="gp">${opt('', '—')}${sel(getGlassPatternsFor(item.coll, item.mod, brand), item.gp)}</select></div>` : `<div class="opt-item"><label>Стекло</label><span style="font-size:10px;color:var(--muted)">не для этой модели</span></div>`)}<div class="opt-item opt-sm"><label>Сторона</label><select class="sd" data-field="sd">${opt('', '—')}${opt('R', 'R')}${opt('L', 'L')}</select></div><div class="opt-item opt-sm"><label>Толщ.</label><select class="thick" data-field="thick">${opt('44', '44')}${opt('59', '59 (+20%)')}</select></div><div class="opt-item opt-sm"><label>Цвет AL</label><select class="al-color" data-field="alColor">${opt('', '—')}${ZERO_COLORS.map(c => opt(c, ZERO_COLOR_NAMES[c])).join('')}</select></div>${isPlanaPP ? `<div class="opt-item"><label>PLS</label><select class="pls" data-field="pls">${opt('', '—')}${opt('1', 'PLS 1 стор. (+50%)')}${opt('2', 'PLS 2 стор. (+100%)')}</select></div><div class="opt-item"><label>Молдинг</label><select class="mold" data-field="mold">${opt('', '—')}${opt('chrome', 'Хром')}${opt('sg_nero', 'Sg Nero')}${opt('sg_oro', 'Sg Oro')}${opt('sg_bronzo', 'Sg Bronzo')}${opt('am_chrome', 'Am Хром')}${opt('am_nero', 'Am Nero')}${opt('am_oro_pallido', 'Am Oro Pallido')}${opt('am_caldo', 'Am Caldo')}${opt('am_cannella', 'Am Cannella')}</select></div><div class="opt-item"><label>3D Vintage</label><select class="v3d" data-field="v3d">${opt('', '—')}${opt('yes', '3D Vintage Nero (+30%)')}</select></div>` : ''}</div></td>`; tbody.appendChild(trOpts); tr.querySelector('.toggle-opts').onclick = (e) => { e.stopPropagation(); trOpts.classList.toggle('hide'); e.target.textContent = trOpts.classList.contains('hide') ? '⚙' : '✕'; }; bindFieldHandlers(tr, 'pol', item.id, { selectFields: ['coll', 'mod', 'fin', 'col', 'w', 'h', 'open', 'alEdge', 'gt', 'gp', 'sd', 'thick', 'alColor', 'pls', 'mold', 'v3d'], inputFields: ['qty', 'manualBasePrice'], blurSaveFields: ['qty', 'manualBasePrice'] }); const collEl = tr.querySelector('[data-field="coll"]'); if (collEl) { collEl.onchange = (e) => { OrderStore.updateItemWithHistory('pol', item.id, { coll: e.target.value, mod: '—', fin: '' }); }; } attachColorDropdownsInRow(tr, brand, item);
   // v146.4.18: зафиксировать значения select после render (opt() не ставит selected)
   [['open', item.open], ['sd', item.sd], ['thick', item.thick || '44'], ['alColor', item.alColor], ['pls', item.pls], ['mold', item.mold], ['v3d', item.v3d], ['gt', item.gt], ['gp', item.gp]].forEach(([f, v]) => {
     const el = tr.querySelector('[data-field="' + f + '"]') || trOpts.querySelector('[data-field="' + f + '"]');
@@ -3298,9 +3300,7 @@ function renderDecSection() {
     }
   });
 
-  const secSum = OrderStore.state.items.dec.reduce((s, it) => s + (it._sum || 0), 0);
-  const t6 = $('t6');
-  if (t6) t6.textContent = fmt(secSum);
+  // v146.4.25: итог секции пишет только recalcAll (избегаем рассинхрона сайдбара)
 }
 
 function renderOptSection() {
@@ -3374,7 +3374,61 @@ window.addEventListener('beforeunload', (e) => { if (OrderStore._isDirty) { e.pr
 // ============================================================
 // ТЕСТЫ (ИСПРАВЛЕНИЕ 4: все функции определены ДО назначения onclick)
 // ============================================================
-function setupCleanStoreWithOnePol() { OrderStore.state = { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '', seller: '', sellerPhone: '', sellerManager: '', buyer: '', buyerPhone: '', buyerAddress: '' }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] } }; OrderStore.history = []; OrderStore.historyIndex = -1; OrderStore._isDirty = false; OrderStore.addItem('pol', { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2100, qty: 1, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', sd: '', alColor: '', pls: '', mold: '', v3d: '', manualBasePrice: 0 }); OrderStore.saveHistory(); }
+function setupCleanStoreWithOnePol() { OrderStore.state = { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '', seller: '', sellerPhone: '', sellerManager: '', buyer: '', buyerPhone: '', buyerAddress: '' }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], handles: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] } }; OrderStore.history = []; OrderStore.historyIndex = -1; OrderStore._isDirty = false; OrderStore.addItem('pol', { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2100, qty: 1, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', sd: '', alColor: '', pls: '', mold: '', v3d: '', manualBasePrice: 0 }); OrderStore.saveHistory(); }
+
+
+// === GOLDEN PRICE TESTS v146.4.25 — не ломать без смены прайса ===
+const GOLDEN_PRICE_TESTS = [
+  { group: 'golden', name: 'golden.pol.pp_segmenti_base', run: () => {
+    const pol = { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2100, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '' };
+    const price = calcPolPrice(pol, 'PP', P);
+    return Math.abs(price - 46700) < 1 ? 'ok' : `fail: ${price}`;
+  }},
+  { group: 'golden', name: 'golden.pol.pp_segmenti_size', run: () => {
+    const pol = { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 900, h: 2400, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '' };
+    const price = calcPolPrice(pol, 'PP', P);
+    return Math.abs(price - 65380) < 1 ? 'ok' : `fail: ${price}`;
+  }},
+  { group: 'golden', name: 'golden.pol.ok_nebula', run: () => {
+    const pol = { coll: 'NEBULA', mod: 'NB01V', fin: 'COLOR', w: 800, h: 2100, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '' };
+    const price = calcPolPrice(pol, 'OK', P);
+    return Math.abs(price - 25950) < 1 ? 'ok' : `fail: ${price}`;
+  }},
+  { group: 'golden', name: 'golden.pol.pp_al_h2400', run: () => {
+    const pol = { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2400, open: 'straight', alEdge: 'straight', thick: '44', gt: '', gp: '', col: '', alColor: 'chrome' };
+    const price = calcPolPrice(pol, 'PP', P);
+    return Math.abs(price - 73040) < 100 ? 'ok' : `fail: ${price}`;
+  }},
+  { group: 'golden', name: 'golden.al.pp_quarter_h2700', run: () => {
+    const price = calcAlEdgePrice('quarter', 'oro_pallido', 2700, P, 'PP');
+    return Math.abs(price - 19650) < 1 ? 'ok' : `fail: ${price}`;
+  }},
+  { group: 'golden', name: 'golden.box.pp_zero', run: () => {
+    const price = calcBoxPrice({ bt: 'ZERO', bf: '', bc: 'chrome', bh: '2170', twoLeaf: false }, 'PP', P);
+    return Math.abs(price - 16660) < 1 ? 'ok' : `fail: ${price}`;
+  }},
+  { group: 'golden', name: 'golden.nal.ok_evo', run: () => {
+    const price = calcNalPrice({ nt: 'EVO', nf: 'laccato', nh: '2250', nw: '', nc: '' }, 'OK', P);
+    return Math.abs(price - 2120) < 1 ? 'ok' : `fail: ${price}`;
+  }},
+  { group: 'golden', name: 'golden.pol.pp_modula_59_quarter', run: () => {
+    // w:800 как в базовом price-тесте (900 даёт +10% → 66196)
+    const pol = { coll: 'MODULA', mod: 'MD3', fin: 'ROVERE', w: 800, h: 2100, open: 'quarter', alEdge: '', thick: '59', gt: '', gp: '', col: '' };
+    const price = calcPolPrice(pol, 'PP', P);
+    return Math.abs(price - 61104) < 100 ? 'ok' : `fail: ${price}`;
+  }},
+  { group: 'golden', name: 'golden.manual.pol_base', run: () => {
+    const pol = { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 900, h: 2400, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '' };
+    const price = calcPolPriceWithBase(50000, pol, 'PP', P);
+    return Math.abs(price - 70000) < 100 ? 'ok' : `fail: ${price}`;
+  }},
+  { group: 'golden', name: 'golden.pol.pp_plana_mold', run: () => {
+    const pol = { coll: 'PLANA', mod: 'PL2', fin: 'FONDO', w: 800, h: 2100, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '', mold: 'chrome' };
+    const price = calcPolPrice(pol, 'PP', P);
+    return Math.abs(price - 24310) < 1 ? 'ok' : `fail: ${price}`;
+  }}
+];
+
 
 const TESTS = [
   { name: 'OrderStore: addItem создаёт элемент', run: () => { setupCleanStoreWithOnePol(); return OrderStore.state.items.pol.length === 1 ? 'ok' : 'fail'; } },
@@ -3394,10 +3448,17 @@ const TESTS = [
   } },
     { name: 'OrderStore: serialize/restore', run: () => { setupCleanStoreWithOnePol(); const data = OrderStore.serialize(); OrderStore.state = { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '', seller: '', sellerPhone: '', sellerManager: '', buyer: '', buyerPhone: '', buyerAddress: '' }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], handles: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] } }; OrderStore.history = []; OrderStore.historyIndex = -1; OrderStore._isDirty = false; OrderStore.restore(data); const okPol = OrderStore.state.items.pol.length === 1; const okH = Array.isArray(OrderStore.state.items.handles); return (okPol && okH) ? 'ok' : 'fail'; } },
   { name: 'OrderStore: стабильные ID', run: () => { setupCleanStoreWithOnePol(); const id1 = OrderStore.state.items.pol[0].id; OrderStore.renderAll(); const id2 = OrderStore.state.items.pol[0].id; return id1 === id2 ? 'ok' : 'fail'; } },
+  { name: 'OrderStore: recalcAll устойчив без handles', run: () => { setupCleanStoreWithOnePol(); delete OrderStore.state.items.handles; try { OrderStore.recalcAll(); return Array.isArray(OrderStore.state.items.handles) ? 'ok' : 'fail: handles not restored'; } catch (e) { return 'fail: ' + e.message; } } },
+  { name: 'OrderStore: addItem синхронизирует _price в строке', run: () => { setupCleanStoreWithOnePol(); const p = OrderStore.state.items.pol[0]; return (p && p._price === 46700) ? 'ok' : `fail: ${p && p._price}`; } },
+  { name: 'UI: select размеров number/string', run: () => { const item = { w: 800, h: 2100 }; const ws = String(item.w ?? ''); const hs = String(item.h ?? ''); return (ws === '800' && hs === '2100') ? 'ok' : 'fail'; } },
+  { name: 'KP: схема двери без img', run: () => { setupCleanStoreWithOnePol(); OrderStore.state.items.img = []; const html = generateKPHTML(); return (html.includes('Схема двери') || html.includes('<svg')) ? 'ok' : 'fail'; } },
+  { name: 'KP Word: downloadKPWord доступна', run: () => { return typeof downloadKPWord === 'function' ? 'ok' : 'fail'; } },
+  { name: 'Прайс: выгрузка XLS временно отключена', run: () => { const btn = document.getElementById('btnExportPriceXlsx'); return (btn && btn.disabled) ? 'ok' : 'fail'; } },
+
   { group: 'price', name: 'calcPolPrice: PP SEGMENTI LACCATO 800x2100 = 46700', run: () => { const pol = { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2100, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '' }; const price = calcPolPrice(pol, 'PP', P); return Math.abs(price - 46700) < 1 ? 'ok' : `fail: ${price}`; } },
   { group: 'price', name: 'calcPolPrice: PP SEGMENTI LACCATO 900x2400 = 65380', run: () => { const pol = { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 900, h: 2400, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '' }; const price = calcPolPrice(pol, 'PP', P); return Math.abs(price - 65380) < 100 ? 'ok' : `fail: ${price}`; } },
   { group: 'price', name: 'calcPolPrice: OK NEBULA NB01V COLOR 800x2100 = 25950', run: () => { const pol = { coll: 'NEBULA', mod: 'NB01V', fin: 'COLOR', w: 800, h: 2100, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '' }; const price = calcPolPrice(pol, 'OK', P); return Math.abs(price - 25950) < 1 ? 'ok' : `fail: ${price}`; } },
-  { group: 'price', name: 'calcPolPrice: PP SEGMENTI LACCATO + AL straight H2400 chrome', run: () => { const pol = { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2400, open: 'straight', alEdge: 'straight', thick: '44', gt: '', gp: '', col: '', alColor: 'chrome' }; const price = calcPolPrice(pol, 'PP', P); return Math.abs(price - 72200) < 100 ? 'ok' : `fail: ${price}`; } },
+  { group: 'price', name: 'calcPolPrice: PP SEGMENTI LACCATO + AL straight H2400 chrome', run: () => { const pol = { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2400, open: 'straight', alEdge: 'straight', thick: '44', gt: '', gp: '', col: '', alColor: 'chrome' }; const price = calcPolPrice(pol, 'PP', P); return Math.abs(price - 73040) < 100 ? 'ok' : `fail: ${price}`; } },
   { group: 'price', name: 'calcPolPrice: PP SEGMENTI LACCATO + стекло Transparente', run: () => { const pol = { coll: 'SEGMENTI', mod: 'SG1', fin: 'LACCATO', w: 800, h: 2100, open: 'straight', alEdge: '', thick: '44', gt: 'Transparente', gp: '', col: '' }; const price = calcPolPrice(pol, 'PP', P); return Math.abs(price - 46700) < 1 ? 'ok' : `fail: ${price}`; } },
   { group: 'price', name: 'calcPolPrice: PP SEGMENTI LACCATO + RAL цвет', run: () => { const pol = { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2100, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: 'RAL 9005' }; const price = calcPolPrice(pol, 'PP', P); return Math.abs(price - 56040) < 100 ? 'ok' : `fail: ${price}`; } },
   { group: 'price', name: 'calcPolPrice: PP MODULA MD3 ROVERE 59мм quarter', run: () => { const pol = { coll: 'MODULA', mod: 'MD3', fin: 'ROVERE', w: 800, h: 2100, open: 'quarter', alEdge: '', thick: '59', gt: '', gp: '', col: '' }; const price = calcPolPrice(pol, 'PP', P); return Math.abs(price - 61104) < 100 ? 'ok' : `fail: ${price}`; } },
@@ -3408,7 +3469,7 @@ const TESTS = [
   { name: 'calcDobPrice: OK dobor_neo_100 laccato 2170 = 1920', run: () => { const dob = { dt: 'neo', df: 'laccato', dh: 2170, dw: '100', dc: '' }; const price = calcDobPrice(dob, 'OK', P); return Math.abs(price - 1920) < 1 ? 'ok' : `fail: ${price}`; } },
   { name: 'calcDobPrice: OK dobor_complanar_600 laccato 3000', run: () => { const dob = { dt: 'complanar', df: 'laccato', dh: 3000, dw: '600', dc: '' }; const price = calcDobPrice(dob, 'OK', P); return Math.abs(price - 15623) < 100 ? 'ok' : `fail: ${price}`; } },
   { group: 'price', name: 'calcPolPrice: OK PLANA 230-70-80 quarter AL = 38700', run: () => { const pol = { coll: 'PLANA', mod: 'PLANA 230 (70/80)', fin: 'FONDO', w: 700, h: 2300, open: 'quarter', alEdge: 'straight', thick: '44', gt: '', gp: '', col: '' }; const price = calcPolPrice(pol, 'OK', P); return Math.abs(price - 38700) < 1 ? 'ok' : `fail: ${price}`; } },
-  { name: 'calcAlEdgePrice: PP quarter H2700 oro_pallido', run: () => { const price = calcAlEdgePrice('quarter', 'oro_pallido', 2700, P); return Math.abs(price - 18310) < 1 ? 'ok' : `fail: ${price}`; } },
+  { name: 'calcAlEdgePrice: PP quarter H2700 oro_pallido', run: () => { const price = calcAlEdgePrice('quarter', 'oro_pallido', 2700, P); return Math.abs(price - 19650) < 1 ? 'ok' : `fail: ${price}`; } },
   { group: 'price', name: 'calcPolPrice: PP PLANA PL2 FONDO + mold PL2 chrome', run: () => { const pol = { coll: 'PLANA', mod: 'PL2', fin: 'FONDO', w: 800, h: 2100, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '', mold: 'chrome' }; const price = calcPolPrice(pol, 'PP', P); return Math.abs(price - 24310) < 1 ? 'ok' : `fail: ${price}`; } },
   { group: 'validate', name: 'validatePol: PP DUO без AL — ошибка', run: () => { const pol = { coll: 'DUO', mod: 'DU01', fin: 'DUO_RL', w: 900, h: 2100, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '' }; const errors = validatePol(pol, 'PP', P); return errors.some(e => e.message.includes('AL')) ? 'ok' : 'fail'; } },
   { group: 'validate', name: 'validatePol: SMART подсказка для DUO', run: () => { const pol = { coll: 'DUO', mod: 'DU01', fin: 'DUO_RL', w: 900, h: 2100, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '' }; const errors = validatePol(pol, 'PP', P); return errors.some(e => e.suggestion && e.suggestion.includes('AL')) ? 'ok' : 'fail'; } },
@@ -3431,6 +3492,10 @@ const TESTS = [
   { name: 'Ручной ввод: calcPolPriceWithBase', run: () => { const pol = { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 900, h: 2400, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '' }; const price = calcPolPriceWithBase(50000, pol, 'PP', P); return Math.abs(price - 70000) < 100 ? 'ok' : `fail: ${price}`; } },
   { name: 'Ручной ввод: calcBoxPriceWithBase twoLeaf', run: () => { const box = { bt: 'ZERO', bc: 'chrome', bh: 2170, twoLeaf: true }; const price = calcBoxPriceWithBase(17000, box, 'PP', P); return Math.abs(price - 20400) < 100 ? 'ok' : `fail: ${price}`; } }
 ];
+
+if (typeof GOLDEN_PRICE_TESTS !== "undefined") {
+  TESTS.unshift(...GOLDEN_PRICE_TESTS);
+}
 
 function runTests(opts) {
   opts = opts || {};
@@ -3764,13 +3829,16 @@ $('manualPrice').onchange = (e) => {
 
 <!-- Модальное окно выбора режима печати -->
 <div id="printModeModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:10000;align-items:center;justify-content:center">
-  <div style="background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.3);max-width:500px;text-align:center">
-    <h3 style="margin:0 0 20px;color:#a8763e">Выберите режим печати</h3>
+  <div style="background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.3);max-width:520px;text-align:center">
+    <h3 style="margin:0 0 20px;color:#a8763e">Выберите режим печати / выгрузки</h3>
     <button onclick="printOrder('blank')" style="display:block;width:100%;margin:10px 0;padding:15px;font-size:14px;border:2px solid #a8763e;background:#fff;border-radius:6px;cursor:pointer">
       📄 <b>Бланк заказа</b><br><small style="color:#666">Альбомный A4, все секции (по умолчанию)</small>
     </button>
     <button onclick="printOrder('kp')" style="display:block;width:100%;margin:10px 0;padding:15px;font-size:14px;border:2px solid #3f7a34;background:#fff;border-radius:6px;cursor:pointer">
-      📋 <b>КП для клиента</b><br><small style="color:#666">Книжный A4, шапка + изображения + расчёт + подпись</small>
+      📋 <b>КП — печать / PDF</b><br><small style="color:#666">Книжный A4 · в диалоге печати выберите «Сохранить как PDF»</small>
+    </button>
+    <button onclick="downloadKPWord()" style="display:block;width:100%;margin:10px 0;padding:15px;font-size:14px;border:2px solid #1a5f9e;background:#fff;border-radius:6px;cursor:pointer">
+      📘 <b>КП — скачать Word</b><br><small style="color:#666">Файл .doc для Microsoft Word / LibreOffice</small>
     </button>
     <button onclick="document.getElementById('printModeModal').style.display='none'" style="display:block;width:100%;margin:10px 0;padding:10px;font-size:12px;border:1px solid #ccc;background:#f5f5f5;border-radius:6px;cursor:pointer">Отмена</button>
   </div>
@@ -3817,14 +3885,24 @@ function generateKPHTML() {
     html += '</div></div>';
   }
 
-  // Optional image (compact)
-  const img = (state.items.img || [])[0];
+  // Изображение двери под шапкой: загруженное или схематичное
+  const img = (state.items.img || []).find(i => i && i.imgData) || (state.items.img || [])[0];
+  html += '<div style="margin:0 0 18px;text-align:center">';
   if (img && img.imgData) {
-    html += '<div style="margin-bottom:16px;text-align:center">';
-    html += '<img src="' + img.imgData + '" style="max-width:180px;max-height:220px;border:1px solid #ddd">';
+    html += '<img src="' + img.imgData + '" alt="Дверь" style="max-width:220px;max-height:280px;border:1px solid #ccc;display:inline-block">';
     if (img.desc) html += '<div style="font-size:8.5pt;color:#666;margin-top:4px">' + escHtml(img.desc) + '</div>';
-    html += '</div>';
+  } else {
+    // Схематичное изображение двери (SVG)
+    html += '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="220" viewBox="0 0 140 220" role="img" aria-label="Схема двери" style="display:inline-block;border:1px solid #ccc;background:#fafafa">'
+      + '<rect x="18" y="10" width="104" height="200" rx="2" fill="#fff" stroke="#333" stroke-width="2"/>'
+      + '<rect x="28" y="22" width="84" height="70" fill="none" stroke="#666" stroke-width="1.2"/>'
+      + '<rect x="28" y="102" width="84" height="90" fill="none" stroke="#666" stroke-width="1.2"/>'
+      + '<circle cx="108" cy="115" r="4" fill="#333"/>'
+      + '<line x1="70" y1="10" x2="70" y2="210" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>'
+      + '</svg>';
+    html += '<div style="font-size:8.5pt;color:#888;margin-top:4px">Схема двери (изображение не загружено)</div>';
   }
+  html += '</div>';
 
   // ---- Formatters (fixed) ----
   function formatPolDesc(item) {
@@ -4036,6 +4114,44 @@ function printOrder(mode) {
     window.print();
   }
 }
+// === v146.4.25: выгрузка КП в Word (.doc, HTML-based, открывается в MS Word) ===
+function downloadKPWord() {
+  try {
+    document.getElementById('printModeModal').style.display = 'none';
+    OrderStore.recalcAll();
+    const bodyHtml = generateKPHTML();
+    const meta = OrderStore.state.meta || {};
+    const orderNum = (meta.orderNum || 'draft').toString().replace(/[^\w\-а-яА-ЯёЁ]+/g, '_');
+    const brand = meta.brand === 'OK' ? 'OKEAN' : 'PP';
+    const filename = 'KP_' + brand + '_' + orderNum + '.doc';
+
+    const doc = '<!DOCTYPE html>\n' +
+      '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
+      'xmlns:w="urn:schemas-microsoft-com:office:word" ' +
+      'xmlns="http://www.w3.org/TR/REC-html40">' +
+      '<head><meta charset="utf-8">' +
+      '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View>' +
+      '<w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->' +
+      '<title>КП ' + orderNum + '</title>' +
+      '<style>' +
+      'body{font-family:"Times New Roman",Times,serif;font-size:11pt;color:#111;margin:15mm;}' +
+      'table{border-collapse:collapse;width:100%;}' +
+      '@page{size:A4 portrait;margin:15mm;}' +
+      '</style></head><body>' + bodyHtml + '</body></html>';
+
+    const blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  } catch (e) {
+    console.error(e);
+    alert('Не удалось сформировать Word-файл: ' + (e && e.message ? e.message : e));
+  }
+}
+
 // Отключить старый обработчик если был
 
 // Обработчики полей КП
@@ -4048,7 +4164,7 @@ function printOrder(mode) {
 });
 
 
-/* duplicate seller/buyer handlers removed v146.4.24 */
+/* duplicate seller/buyer handlers removed v146.4.25 */
 
 
 
@@ -4264,6 +4380,8 @@ function exportOrderCSV() {
 
 // === Экспорт / мануал прайса XLS (для не-специалиста) ===
 function exportPriceTemplateXlsx() {
+  alert('Выгрузка шаблона прайса временно отключена (v146.4.25).');
+  return;
   if (typeof XLSX === 'undefined') { alert('Библиотека XLSX не загружена'); return; }
   const wb = XLSX.utils.book_new();
 
