@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Бланк заказа 2026 — Perfecto Porte / Океан (v146.4.23 offline)</title>
+<title>Бланк заказа 2026 — Perfecto Porte / Океан (v146.4.24 offline)</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{--bg:#f3efe6;--card:#fffdf7;--line:#e2dcc9;--ink:#3f3d33;--muted:#8a8672;--green:#3f7a34;--greenbg:#dcecd4;--row:#eef6ea;--amber:#fdf2d9;--amberline:#e8cf95;--amberink:#8a6d1f;--btn:#6f7b4f;--accent:#a8763e;--err:#c0392b;--ok:#27ae60;--warn:#e67e22;--info:#2980b9;--divider:#c9c3b0;--topbar-h:56px;--sidenav-w:220px;--sidebar-w:280px}
@@ -226,18 +226,37 @@ td select.open, td select[data-field="open"]{min-width:90px;max-width:130px}
 .manual-base-header{background:#fffbe6 !important;color:#a8763e !important;font-weight:700 !important;min-width:90px !important}
 .opt-type,.opt-fixed{font-size:10px;color:var(--muted);white-space:nowrap}
 
-/* Режим КП для клиента */
-body.print-kp .topbar, body.print-kp .side-nav, body.print-kp .sidebar, 
-body.print-kp .groupops, body.print-kp .sec-actions, body.print-kp .sec-actions-inline,
-body.print-kp .btn, body.print-kp .dropdown { display: none !important; }
-body.print-kp .main { margin: 0 !important; padding: 0 !important; }
-body.print-kp .sec.empty { display: none !important; }
-body.print-kp .sec { break-inside: avoid; }
+/* Режим КП для клиента — показываем только контейнер КП */
+body.print-kp .topbar,
+body.print-kp .side-nav,
+body.print-kp .sidebar,
+body.print-kp .main,
+body.print-kp .groupops,
+body.print-kp .sec-actions,
+body.print-kp .sec-actions-inline,
+body.print-kp .btn,
+body.print-kp .dropdown,
+body.print-kp .note,
+body.print-kp .recom,
+body.print-kp .headgrid,
+body.print-kp .kp-parties { display: none !important; }
+body.print-kp #kpPrintContainer { display: block !important; }
 body.print-kp .kp-signature { display: block !important; margin-top: 40px; padding-top: 20px; border-top: 1px solid #000; }
 .kp-signature { display: none; }
 @media print {
-  body.print-kp { @page { size: A4 portrait; margin: 15mm; } }
+  body.print-kp { @page { size: A4 portrait; margin: 12mm; } }
   body:not(.print-kp) { @page { size: A4 landscape; margin: 10mm; } }
+  body.print-kp .topbar,
+  body.print-kp .side-nav,
+  body.print-kp .sidebar,
+  body.print-kp .main,
+  body.print-kp .groupops,
+  body.print-kp .note,
+  body.print-kp .recom,
+  body.print-kp .headgrid,
+  body.print-kp .kp-parties,
+  body.print-kp #printModeModal { display: none !important; }
+  body.print-kp #kpPrintContainer { display: block !important; position: static !important; width: 100% !important; height: auto !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
 }
 
 
@@ -275,12 +294,53 @@ input.has-color-btn { padding-right: 30px !important; }
   background: #fff3cd !important; border-left: 3px solid #ffc107 !important; font-weight: 600;
 }
 
+
+/* === MOBILE ADAPTATION v146.4.24 === */
+@media (max-width: 768px) {
+  :root { --sidenav-w: 0px; --sidebar-w: 0px; --topbar-h: auto; }
+  body { font-size: 13px; }
+  .topbar {
+    position: sticky; height: auto; flex-wrap: wrap; gap: 6px;
+    padding: 8px 10px; z-index: 200;
+  }
+  .topbar .logo { font-size: 13px; width: 100%; }
+  .topbar-group { border-left: none !important; padding: 0 !important; flex-wrap: wrap; }
+  .topbar .dropdown-btn, .topbar .btn { font-size: 11px; padding: 6px 8px; }
+  .side-nav { display: none !important; }
+  .sidebar {
+    position: static !important; width: 100% !important; height: auto !important;
+    border-left: none; border-top: 1px solid var(--line); order: 2;
+    padding: 10px; max-height: none;
+  }
+  .main { margin-left: 0 !important; margin-right: 0 !important; padding: 10px; }
+  .headgrid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .kp-parties { grid-template-columns: 1fr !important; }
+  .groupops { flex-direction: column; align-items: stretch; gap: 6px; }
+  .groupops select, .groupops .btn { max-width: 100%; width: 100%; }
+  .sec-h { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+  .sec-h h2 { font-size: 13px; }
+  .sec-b { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { font-size: 11px; min-width: 600px; }
+  th, td { padding: 4px 3px; }
+  td select, td input { min-width: 60px; font-size: 12px; }
+  .sidebar-card { margin-bottom: 8px; }
+  .calc-guide .calc-body { max-height: none; }
+  .mbox { width: 96%; padding: 14px; max-height: 90vh; }
+  .note { font-size: 10px; }
+  .recom { font-size: 10px; flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .headgrid { grid-template-columns: 1fr; }
+  .topbar .price-date { display: none; }
+  .autosave-status { max-width: 120px; font-size: 9px; }
+}
+
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <span class="logo">Бланк заказа 2026 · v146.4.23</span>
+  <span class="logo">Бланк заказа 2026 · v146.4.24</span>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
     <div class="dropdown" id="ddCalc">
@@ -367,7 +427,7 @@ input.has-color-btn { padding-right: 30px !important; }
 
 <div class="main">
 <h1>Бланк заказа РР и ОКЕАН</h1>
-<div class="sub">v146.4.13 · Цвета из прайса · Боковая навигация · Ручной ввод · Подсветка итогов · Undo/Redo · Стабильные ID · Ключи * · Явные списки стекла</div>
+<div class="sub">v146.4.24 · Цвета из прайса · Боковая навигация · Ручной ввод · Подсветка итогов · Undo/Redo · Стабильные ID · Ключи * · Явные списки стекла</div>
 <div class="note">⚠️ <b>Прайс:</b> приоритет у загруженного JSON/Excel. Если внешнего нет — используется <b>встроенный Perfecto + Океан от 01.11.2026</b>. Автосохранение черновика: <b>📁 браузер на этом компьютере</b> (не папка на диске). <a href="#" id="btnShowPriceManual" onclick="showPriceManual();return false">Мануал прайса XLS</a>.</div>
 
 <div class="headgrid">
@@ -2377,7 +2437,7 @@ function getSysPrice(type, brand, mod, priceData) {
 }
 
 
-function validatePol(pol, brand, priceData) { const errors = []; const { coll, mod, w, h, thick, open, alEdge, gt, gp } = pol;
+function validatePol(pol, brand, priceData) { const errors = []; const { coll, mod, w, h, thick, open, alEdge, gt, gp } = pol; const alColor = pol.alColor || '';
   // v146.4 FIX: глобальные лимиты бренда
   const brandLim = priceData.limits?.brand?.[brand];
   if (brandLim) {
@@ -2422,7 +2482,7 @@ function validatePol(pol, brand, priceData) { const errors = []; const { coll, m
   const noWM = wLim?.noWByModel?.[mod];
   if (noWM && (noWM.includes(wn) || noWM.includes(String(wn)) || noWM.map(Number).includes(wn))) {
     errors.push({ field: 'w', message: `${mod}: нет W${w}`, severity: 'error' });
-  } if (coll === 'SPAZIO') { const sp = priceData.limits.spazio; if (w < sp.minW || w > sp.maxW) errors.push({ field: 'w', message: `SPAZIO W ${sp.minW}–${sp.maxW}`, severity: 'error' }); if (h < sp.minH || h > sp.maxH) errors.push({ field: 'h', message: `SPAZIO H ${sp.minH}–${sp.maxH}`, severity: 'error' }); } if (thick === '59') { if (brand !== 'PP') errors.push({ field: 'thick', message: '59 только PP', severity: 'error' }); else if (!(priceData.limits?.thick59_collections?.PP || []).includes(coll)) errors.push({ field: 'thick', message: '59: Modula/Plana/Solo/Linea/Strato/Duo', suggestion: 'Выберите толщину 44 мм', severity: 'error' }); else if (open !== 'quarter') errors.push({ field: 'open', message: '59 мм — только с четвертью', suggestion: 'Выберите открывание "Обратное (четверть)"', severity: 'error' }); } if (open === 'quarter') { if (brand === 'OK' && (priceData.limits?.mdl_no_quarter?.OK || []).includes(mod)) errors.push({ field: 'open', message: `Четверть невозможна для ${mod}`, severity: 'error' }); if (brand === 'OK' && !(priceData.limits?.quarter_allowed_coll_ok || []).includes(coll)) errors.push({ field: 'open', message: `Четверть не для ${coll}`, severity: 'error' }); if (brand === 'OK' && coll === 'MIRAX' && !['MR1', 'MR2', 'MR4', 'MR7'].includes(mod)) errors.push({ field: 'open', message: 'MIRAX: четверть только MR1/2/4/7', severity: 'error' }); if (brand === 'OK' && ['NAVA', 'CARINA', 'UNICA'].includes(coll) && /V$/i.test(mod) && mod !== '—') errors.push({ field: 'open', message: `${coll}: четверть только для глухих`, suggestion: 'Выберите глухую модель (без V)', severity: 'error' }); if (brand === 'PP' && (priceData.limits?.quarter_no_glass_coll?.PP || []).includes(coll) && (gt || gp)) errors.push({ field: 'open', message: `${coll}: четверть не со стеклом`, severity: 'error' }); } if (open === 'twice') { if (brand !== 'PP') errors.push({ field: 'open', message: 'Twice только PP', severity: 'error' }); else if (!(priceData.limits?.twice_collections?.PP || []).includes(coll)) errors.push({ field: 'open', message: `Twice: не для ${coll}`, severity: 'error' }); else if (w < 306 || w > 506) errors.push({ field: 'w', message: 'Twice: W 306–506', severity: 'error' }); } if (alEdge) { if (brand === 'OK' && (priceData.limits?.al_not_allowed_ok || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' }); if (brand === 'PP' && (priceData.limits?.al_not_allowed_pp_coll || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' }); } if (brand === 'PP' && coll === 'DUO' && !alEdge) errors.push({ field: 'alEdge', message: 'DUO: обязательна AL', suggestion: 'Выберите тип AL-кромки', severity: 'error' }); if (gt && !isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gt', message: 'Стекло недоступно', suggestion: 'Выберите V-модель или коллекцию из списка остеклённых', severity: 'error' }); if (gp) { if (!isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gp', message: 'Рисунок недоступен', severity: 'error' }); else { const exc = priceData.glass?.[brand]?.exceptions?.[coll]; if (exc && ((exc.noPatternModels?.includes(mod) && exc.patterns?.includes(gp)) || (exc.onlyModels && !exc.onlyModels.includes(mod) && exc.patterns?.includes(gp)))) errors.push({ field: 'gp', message: `Рисунок ${gp} не для ${mod}`, severity: 'error' }); } } if (brand === 'PP' && coll === 'TESLA' && gp === 'MORU' && !(priceData.limits?.tesla_moru_only_models?.PP || []).includes(mod)) errors.push({ field: 'gp', message: 'MORU только для TS1', severity: 'error' }); 
+  } if (coll === 'SPAZIO') { const sp = priceData.limits.spazio; if (w < sp.minW || w > sp.maxW) errors.push({ field: 'w', message: `SPAZIO W ${sp.minW}–${sp.maxW}`, severity: 'error' }); if (h < sp.minH || h > sp.maxH) errors.push({ field: 'h', message: `SPAZIO H ${sp.minH}–${sp.maxH}`, severity: 'error' }); } if (thick === '59') { if (brand !== 'PP') errors.push({ field: 'thick', message: '59 только PP', severity: 'error' }); else if (!(priceData.limits?.thick59_collections?.PP || []).includes(coll)) errors.push({ field: 'thick', message: '59: Modula/Plana/Solo/Linea/Strato/Duo', suggestion: 'Выберите толщину 44 мм', severity: 'error' }); else if (open !== 'quarter') errors.push({ field: 'open', message: '59 мм — только с четвертью', suggestion: 'Выберите открывание "Обратное (четверть)"', severity: 'error' }); } if (open === 'quarter') { if (brand === 'OK' && (priceData.limits?.mdl_no_quarter?.OK || []).includes(mod)) errors.push({ field: 'open', message: `Четверть невозможна для ${mod}`, severity: 'error' }); if (brand === 'OK' && !(priceData.limits?.quarter_allowed_coll_ok || []).includes(coll)) errors.push({ field: 'open', message: `Четверть не для ${coll}`, severity: 'error' }); if (brand === 'OK' && coll === 'MIRAX' && !['MR1', 'MR2', 'MR4', 'MR7'].includes(mod)) errors.push({ field: 'open', message: 'MIRAX: четверть только MR1/2/4/7', severity: 'error' }); if (brand === 'OK' && ['NAVA', 'CARINA', 'UNICA'].includes(coll) && /V$/i.test(mod) && mod !== '—') errors.push({ field: 'open', message: `${coll}: четверть только для глухих`, suggestion: 'Выберите глухую модель (без V)', severity: 'error' }); if (brand === 'PP' && (priceData.limits?.quarter_no_glass_coll?.PP || []).includes(coll) && (gt || gp)) errors.push({ field: 'open', message: `${coll}: четверть не со стеклом`, severity: 'error' }); } if (open === 'twice') { if (brand !== 'PP') errors.push({ field: 'open', message: 'Twice только PP', severity: 'error' }); else if (!(priceData.limits?.twice_collections?.PP || []).includes(coll)) errors.push({ field: 'open', message: `Twice: не для ${coll}`, severity: 'error' }); else if (w < 306 || w > 506) errors.push({ field: 'w', message: 'Twice: W 306–506', severity: 'error' }); } if (alEdge || alColor) { if (brand === 'OK' && (priceData.limits?.al_not_allowed_ok || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' }); if (brand === 'PP' && (priceData.limits?.al_not_allowed_pp_coll || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' }); } const hasAL = !!(alEdge || pol.alColor); if (brand === 'PP' && coll === 'DUO' && !hasAL) errors.push({ field: 'alEdge', message: 'DUO: обязательна AL', suggestion: 'Выберите тип или цвет AL-кромки', severity: 'error' }); if (gt && !isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gt', message: 'Стекло недоступно', suggestion: 'Выберите V-модель или коллекцию из списка остеклённых', severity: 'error' }); if (gp) { if (!isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gp', message: 'Рисунок недоступен', severity: 'error' }); else { const exc = priceData.glass?.[brand]?.exceptions?.[coll]; if (exc && ((exc.noPatternModels?.includes(mod) && exc.patterns?.includes(gp)) || (exc.onlyModels && !exc.onlyModels.includes(mod) && exc.patterns?.includes(gp)))) errors.push({ field: 'gp', message: `Рисунок ${gp} не для ${mod}`, severity: 'error' }); } } if (brand === 'PP' && coll === 'TESLA' && gp === 'MORU' && !(priceData.limits?.tesla_moru_only_models?.PP || []).includes(mod)) errors.push({ field: 'gp', message: 'MORU только для TS1', severity: 'error' }); 
   // Стекло только для остеклённых моделей / full-glass коллекций
   if ((pol.gt || pol.gp) && !isGlassAllowed(coll, mod, brand)) {
     errors.push({ field: 'gt', message: `Стекло недоступно для ${coll} ${mod || ''}`.trim(), suggestion: 'Выберите модель с V/SLG/SNG/G или коллекцию VISTA/TESLA/VEGA…', severity: 'error' });
@@ -3624,7 +3684,7 @@ function renderMDSection() {
       '<td><input data-field="w" value="'+esc(item.w||'')+'" placeholder="Пар.1"></td>' +
       '<td><input data-field="h" value="'+esc(item.h||'')+'" placeholder="Пар.2"></td>' +
       '<td><input class="qty" data-field="qty" type="number" min="1" value="'+(item.qty||1)+'"></td>' +
-      '<td><input class="mkp" data-field="mk" type="number" value="'+(item.mk||-15)+'">%</td>' +
+      '<td><input class="mkp" data-field="mk" type="number" value="'+(item.mk !== undefined && item.mk !== null && item.mk !== '' ? item.mk : -15)+'">%</td>' +
       '<td><input class="pr" data-field="p" type="number" value="'+(item.p||0)+'"></td>' +
       '<td class="sum cell-sum">'+fmt(sumWithDiscount)+'</td>' +
       '<td><button class="del" type="button">✕</button></td>';
@@ -3634,8 +3694,8 @@ function renderMDSection() {
       const el = tr.querySelector('[data-field="'+field+'"]');
       if (el) {
         const isNumeric = ['qty','mk','p'].includes(field);
-        el.oninput = (e) => OrderStore.updateItem('md', item.id, { [field]: isNumeric ? +e.target.value : e.target.value });
-        el.onblur = () => OrderStore.saveHistory();
+        el.oninput = (e) => OrderStore.updateItem('md', item.id, { [field]: isNumeric ? +e.target.value : e.target.value }, { skipRender: true });
+        el.onblur = () => { OrderStore.saveHistory(); OrderStore.recalcAll(); OrderStore.renderAll(); };
       }
     });
   });
@@ -3721,110 +3781,89 @@ function generateKPHTML() {
   const state = OrderStore.state;
   const meta = state.meta;
   const brand = meta.brand === 'PP' ? 'PERFECTO PORTE' : 'ОКЕАН';
-  const discount = meta.discount || 0;
-  
-  let html = '<div style="font-family:Arial,sans-serif;font-size:11pt;line-height:1.4;max-width:800px;margin:0 auto">';
-  
-  // ===== ШАПКА: Продавец/Покупатель + Изображение справа =====
-  html += '<div style="display:flex;gap:20px;margin-bottom:20px">';
-  
-  // Правая часть: Изображение или заглушка
-  const img = state.items.img[0];
-  html += '<div style="width:200px;flex-shrink:0">';
+  const discount = +meta.discount || 0;
+
+  // --- minimalist black/white commercial proposal ---
+  let html = '';
+  html += '<div class="kp-doc" style="font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#111;max-width:720px;margin:0 auto;padding:0">';
+
+  // Header
+  html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid #111">';
+  html += '<div>';
+  html += '<div style="font-size:16pt;font-weight:700;letter-spacing:0.5px">' + escHtml(brand) + '</div>';
+  html += '<div style="font-size:9.5pt;color:#555;margin-top:2px">Коммерческое предложение</div>';
+  html += '</div>';
+  html += '<div style="text-align:right;font-size:9.5pt;color:#333">';
+  html += '<div><b>№</b> ' + escHtml(meta.orderNum || '—') + '</div>';
+  html += '<div><b>Дата</b> ' + escHtml(meta.date || '—') + '</div>';
+  if (meta.customer) html += '<div><b>Заказчик</b> ' + escHtml(meta.customer) + '</div>';
+  html += '</div></div>';
+
+  // Parties
+  const hasSeller = meta.seller || meta.sellerPhone || meta.sellerManager;
+  const hasBuyer = meta.buyer || meta.buyerPhone || meta.buyerAddress;
+  if (hasSeller || hasBuyer) {
+    html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;font-size:9.5pt">';
+    html += '<div>';
+    html += '<div style="font-weight:700;margin-bottom:4px;text-transform:uppercase;font-size:8pt;letter-spacing:0.6px;color:#555">Продавец</div>';
+    if (meta.seller) html += '<div style="font-weight:600">' + escHtml(meta.seller) + '</div>';
+    if (meta.sellerPhone) html += '<div>' + escHtml(meta.sellerPhone) + '</div>';
+    if (meta.sellerManager) html += '<div>' + escHtml(meta.sellerManager) + '</div>';
+    html += '</div><div>';
+    html += '<div style="font-weight:700;margin-bottom:4px;text-transform:uppercase;font-size:8pt;letter-spacing:0.6px;color:#555">Покупатель</div>';
+    if (meta.buyer) html += '<div style="font-weight:600">' + escHtml(meta.buyer) + '</div>';
+    if (meta.buyerPhone) html += '<div>' + escHtml(meta.buyerPhone) + '</div>';
+    if (meta.buyerAddress) html += '<div>' + escHtml(meta.buyerAddress) + '</div>';
+    html += '</div></div>';
+  }
+
+  // Optional image (compact)
+  const img = (state.items.img || [])[0];
   if (img && img.imgData) {
-    html += '<img src="' + img.imgData + '" style="width:100%;height:auto;border:1px solid #d9d4c3;border-radius:4px">';
-  } else {
-    // Заглушка — схематичное изображение двери
-    html += '<div style="width:180px;height:260px;border:2px solid #999;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#f9f9f9;margin:0 auto">';
-    html += '<svg width="120" height="200" viewBox="0 0 120 200">';
-    html += '<rect x="10" y="10" width="100" height="180" fill="none" stroke="#666" stroke-width="2"/>';
-    html += '<rect x="25" y="25" width="70" height="150" fill="none" stroke="#999" stroke-width="1"/>';
-    html += '<line x1="60" y1="25" x2="60" y2="175" stroke="#999" stroke-width="1"/>';
-    html += '<circle cx="85" cy="100" r="5" fill="#666"/>';
-    html += '</svg>';
+    html += '<div style="margin-bottom:16px;text-align:center">';
+    html += '<img src="' + img.imgData + '" style="max-width:180px;max-height:220px;border:1px solid #ddd">';
+    if (img.desc) html += '<div style="font-size:8.5pt;color:#666;margin-top:4px">' + escHtml(img.desc) + '</div>';
     html += '</div>';
   }
-  if (img && escHtml(img.desc)) html += '<p style="margin:5px 0;font-size:9pt;color:#666;text-align:center">' + escHtml(img.desc) + '</p>';
-  html += '</div>';
-  
-  // Левая часть: Продавец/Покупатель
-  html += '<div style="flex:1">';
-  html += '<h1 style="color:#a8763e;margin:0 0 5px;font-size:16pt">' + brand + '</h1>';
-  html += '<p style="margin:5px 0;color:#666;font-size:10pt">Коммерческое предложение</p>';
-  html += '<p style="margin:5px 0"><b>№ заказа:</b> ' + (escHtml(meta.orderNum || '—')) + '</p>';
-  html += '<p style="margin:5px 0"><b>Дата:</b> ' + (escHtml(meta.date || '—')) + '</p>';
-  html += '<p style="margin:5px 0"><b>Заказчик:</b> ' + (escHtml(meta.customer || '—')) + '</p>';
-  html += '<hr style="margin:10px 0;border:none;border-top:1px solid #d9d4c3">';
-  
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">';
-  html += '<div style="border:1px solid #d9d4c3;padding:8px;border-radius:4px">';
-  html += '<h3 style="margin:0 0 5px;color:#a8763e;font-size:11pt">Продавец</h3>';
-  if (meta.seller) html += '<p style="margin:3px 0;font-size:10pt"><b>' + escHtml(meta.seller) + '</b></p>';
-  if (meta.sellerPhone) html += '<p style="margin:3px 0;font-size:10pt">Тел: ' + escHtml(meta.sellerPhone) + '</p>';
-  if (meta.sellerManager) html += '<p style="margin:3px 0;font-size:10pt">Менеджер: ' + escHtml(meta.sellerManager) + '</p>';
-  html += '</div>';
-  html += '<div style="border:1px solid #d9d4c3;padding:8px;border-radius:4px">';
-  html += '<h3 style="margin:0 0 5px;color:#a8763e;font-size:11pt">Покупатель</h3>';
-  if (meta.buyer) html += '<p style="margin:3px 0;font-size:10pt"><b>' + escHtml(meta.buyer) + '</b></p>';
-  if (meta.buyerPhone) html += '<p style="margin:3px 0;font-size:10pt">Тел: ' + escHtml(meta.buyerPhone) + '</p>';
-  if (meta.buyerAddress) html += '<p style="margin:3px 0;font-size:10pt">Адрес: ' + escHtml(meta.buyerAddress) + '</p>';
-  html += '</div>';
-  html += '</div>';
-  html += '</div>';
-  
-  html += '</div>';
-  html += '<hr style="margin:15px 0;border:none;border-top:2px solid #a8763e">';
-  
-  // ===== СОСТАВ ЗАКАЗА =====
-  html += '<h2 style="color:#a8763e;margin:15px 0 10px;font-size:14pt">Состав заказа</h2>';
-  
-  let totalSum = 0;
-  let hasItems = false;
-  
-  // Вспомогательная функция для форматирования описания
+
+  // ---- Formatters (fixed) ----
   function formatPolDesc(item) {
     const parts = [];
     if (item.coll) parts.push(item.coll);
     if (item.mod && item.mod !== '—') parts.push(item.mod);
     if (item.fin) parts.push(item.fin);
     if (item.col) parts.push(item.col);
-    const size = (item.w || '') + (item.w && item.h ? '*' : '') + (item.h || '') + (item.thick ? '*' + item.thick + ' мм' : '');
-    if (size && size !== '**') parts.push(size);
+    const size = [item.w, item.h].filter(Boolean).join('×');
+    if (size) parts.push(size + (item.thick ? '×' + item.thick + ' мм' : ' мм'));
     if (item.alEdge) parts.push('AL ' + item.alEdge);
-    if (item.open) {
-      const openNames = { straight: 'прямое открыв', reverse: 'обратное открыв' };
-      parts.push(openNames[item.open] || item.open);
-    }
+    else if (item.alColor) parts.push('AL ' + item.alColor);
+    const openNames = { straight: 'прямое', reverse: 'обратное', quarter: 'четверть', twice: 'twice' };
+    if (item.open) parts.push(openNames[item.open] || item.open);
     if (item.sd) parts.push(item.sd);
-    return parts.join(' ');
+    if (item.pls) parts.push('PLS ' + item.pls);
+    if (item.mold) parts.push('молдинг ' + item.mold);
+    return parts.join(', ');
   }
-  
   function formatBoxDesc(item) {
     const parts = [];
-    // Определяем тип: стойка или комплект
     const bt = item.bt || '';
-    if (bt.includes('STOYKA') || bt.includes('IN')) {
-      parts.push('Стойка короба');
-    } else if (bt.includes('KIT') || bt.includes('COMPLETE')) {
-      parts.push('Комплект короба врезной');
-    } else {
-      parts.push('Короб ' + bt);
-    }
+    if (/STOYKA/i.test(bt)) parts.push('Стойка короба');
+    else if (/KOMPLEKT|KIT|COMPLETE/i.test(bt)) parts.push('Комплект короба');
+    else if (bt) parts.push('Короб ' + bt);
+    else parts.push('Короб');
     if (item.bf) parts.push(item.bf);
     if (item.bc) parts.push(item.bc);
     if (item.bh) parts.push(item.bh + ' мм');
-    return parts.join(' ');
+    return parts.join(', ');
   }
-  
   function formatNalDesc(item) {
     const parts = ['Наличник'];
     if (item.nt) parts.push(item.nt);
     if (item.nf) parts.push(item.nf);
     if (item.nc) parts.push(item.nc);
     if (item.nh) parts.push(item.nh + ' мм');
-    return parts.join(' ');
+    return parts.join(', ');
   }
-  
   function formatDobDesc(item) {
     const parts = ['Добор'];
     if (item.dt) parts.push(item.dt);
@@ -3832,150 +3871,132 @@ function generateKPHTML() {
     if (item.dc) parts.push(item.dc);
     if (item.dw) parts.push(item.dw + ' мм');
     if (item.dh) parts.push(item.dh + ' мм');
-    return parts.join(' ');
+    return parts.join(', ');
   }
-  
   function formatHWDesc(item) {
     const name = item.n || '';
-    // Маппинг ключей на читаемые имена
-    const hwNames = {
-      lock_tino: 'Замок TINO',
-      lock_tesla: 'Замок TESLA',
-      cylinder_60_kk: 'Цилиндр 60 KK',
-      cylinder_60_vertochka: 'Цилиндр 60 вертушка',
-      cylinder_70: 'Цилиндр 70 мм',
-      hinge_A: 'Петля A',
-      hinge_H: 'Петля H',
-      hinge_Z: 'Петля Z',
-      hinge_D: 'Петля D',
-      rigel: 'Ригель',
-      autoporog: 'Автопорог'
-    };
-    const color = item.c ? ' (' + item.c + ')' : '';
-    return (hwNames[name] || name) + color;
+    const label = (typeof HW_NAMES !== 'undefined' && HW_NAMES[name]) ? HW_NAMES[name] : name;
+    const colorMap = (typeof HW_COLOR_NAMES !== 'undefined') ? HW_COLOR_NAMES : ((typeof HANDLE_COLOR_NAMES !== 'undefined') ? HANDLE_COLOR_NAMES : {});
+    const color = item.c ? (' / ' + (colorMap[item.c] || item.c)) : '';
+    return label + color;
   }
-  
   function formatSysDesc(item) {
     const type = item.type || '';
     const sysNames = {
-      sliding_50: 'Раздвижная 50 кг',
-      sliding_80_120: 'Раздвижная 80-120 кг',
-      cascade: 'Каскад',
-      hide_34: 'Hide 34',
-      hide_22: 'Hide 22',
-      twice_180: 'Twice 180',
-      twice_90: 'Twice 90',
-      track_2m: 'Трек 2м',
-      track_3m: 'Трек 3м',
-      track_4m: 'Трек 4м',
-      softclose_40: 'Доводчик до 40 кг',
-      softclose_80_120: 'Доводчик до 80-120 кг'
+      sliding_50: 'Раздвижная до 50 кг', sliding_80_120: 'Раздвижная 80–120 кг',
+      cascade: 'Каскад', hide_34: 'Hide 34', hide_22: 'Hide 22',
+      twice_180: 'Twice 180°', twice_90: 'Twice 90°',
+      track_2m: 'Трек 2 м', track_3m: 'Трек 3 м', track_4m: 'Трек 4 м',
+      softclose_40: 'Доводчик до 40 кг', softclose_80_120: 'Доводчик 80–120 кг',
+      cornice: 'Карниз'
     };
     let label = sysNames[type] || type;
-    const linked = (typeof getSysLinkedPol === 'function') ? getSysLinkedPol(item) : null;
-    if (linked && linked.mod && linked.mod !== '—') label += ' → ' + (linked.coll ? linked.coll + ' ' : '') + linked.mod;
+    try {
+      const linked = (typeof getSysLinkedPol === 'function') ? getSysLinkedPol(item) : null;
+      if (linked && linked.mod && linked.mod !== '—') label += ' → ' + (linked.coll ? linked.coll + ' ' : '') + linked.mod;
+    } catch (e) {}
     return label;
   }
-  
   function formatPanDesc(item) {
     const parts = ['Панель'];
     if (item.g) parts.push(item.g);
     if (item.f) parts.push(item.f);
     if (item.c) parts.push(item.c);
-    if (item.h && item.w) parts.push(item.h + '*' + item.w + ' мм');
-    return parts.join(' ');
+    if (item.h && item.w) parts.push(item.h + '×' + item.w + ' мм');
+    return parts.join(', ');
   }
-  
   function formatDecDesc(item) {
     const parts = [];
     if (item.n) parts.push(item.n);
-    if (item.w && item.h) parts.push(item.w + '*' + item.h);
-    return parts.join(' ');
+    else if (item.dtype) parts.push(item.dtype);
+    if (item.w && item.h) parts.push(item.w + '×' + item.h);
+    return parts.join(', ') || 'Декор';
   }
-  
   function formatOptDesc(item) {
-    return item.n || 'Опция';
+    if (item.n) return item.n;
+    if (item.optId && typeof findOptById === 'function') {
+      const brandKey = meta.brand || 'PP';
+      const opt = findOptById(brandKey, item.optId);
+      if (opt && opt.name) return opt.name;
+    }
+    return item.optId || 'Опция';
   }
-  
   function formatMDDesc(item) {
     return item.n || 'Накладка МД';
   }
-  
-  // Рендер таблицы секции
+  function formatNSDesc(item) {
+    return item.n || 'Индивидуальный заказ';
+  }
+
+  // Table renderer — clean minimal style
+  let totalSum = 0;
+  let hasItems = false;
   function renderSectionTable(name, items, formatter) {
-    const calculated = items.filter(item => item._price && item._price > 0);
-    if (calculated.length === 0) return '';
-    
+    const calculated = (items || []).filter(it => it._price && it._price > 0);
+    if (!calculated.length) return '';
     hasItems = true;
-    let t = '<h3 style="color:#3f7a34;margin:15px 0 8px;font-size:12pt">' + name + '</h3>';
-    t += '<table style="width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:10px">';
-    t += '<thead><tr style="background:#f7f3e7">';
-    t += '<th style="border:1px solid #d9d4c3;padding:4px 6px;text-align:left">№</th>';
-    t += '<th style="border:1px solid #d9d4c3;padding:4px 6px;text-align:left">Позиция</th>';
-    t += '<th style="border:1px solid #d9d4c3;padding:4px 6px;text-align:right;width:60px">Кол-во</th>';
-    t += '<th style="border:1px solid #d9d4c3;padding:4px 6px;text-align:right;width:90px">Цена</th>';
-    t += '<th style="border:1px solid #d9d4c3;padding:4px 6px;text-align:right;width:100px">Сумма</th>';
+    let t = '<div style="margin:14px 0 6px;font-size:9pt;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#333">' + escHtml(name) + '</div>';
+    t += '<table style="width:100%;border-collapse:collapse;font-size:9.5pt;margin-bottom:4px">';
+    t += '<thead><tr>';
+    t += '<th style="border-bottom:1px solid #111;padding:5px 4px;text-align:left;font-weight:600;font-size:8pt;width:28px">№</th>';
+    t += '<th style="border-bottom:1px solid #111;padding:5px 4px;text-align:left;font-weight:600;font-size:8pt">Позиция</th>';
+    t += '<th style="border-bottom:1px solid #111;padding:5px 4px;text-align:right;font-weight:600;font-size:8pt;width:48px">Кол-во</th>';
+    t += '<th style="border-bottom:1px solid #111;padding:5px 4px;text-align:right;font-weight:600;font-size:8pt;width:80px">Цена</th>';
+    t += '<th style="border-bottom:1px solid #111;padding:5px 4px;text-align:right;font-weight:600;font-size:8pt;width:90px">Сумма</th>';
     t += '</tr></thead><tbody>';
-    
     calculated.forEach((item, idx) => {
-      const desc = formatter(item);
+      const desc = escHtml(formatter(item));
       const price = item._price || 0;
       const sum = item._sum || 0;
       totalSum += sum;
-      
       t += '<tr>';
-      t += '<td style="border:1px solid #d9d4c3;padding:4px 6px">' + (idx + 1) + '</td>';
-      t += '<td style="border:1px solid #d9d4c3;padding:4px 6px">' + desc + '</td>';
-      t += '<td style="border:1px solid #d9d4c3;padding:4px 6px;text-align:right">' + (item.qty || 1) + '</td>';
-      t += '<td style="border:1px solid #d9d4c3;padding:4px 6px;text-align:right">' + Math.round(price).toLocaleString('ru-RU') + ' руб.</td>';
-      t += '<td style="border:1px solid #d9d4c3;padding:4px 6px;text-align:right;font-weight:700">' + Math.round(sum).toLocaleString('ru-RU') + ' руб.</td>';
+      t += '<td style="border-bottom:1px solid #e5e5e5;padding:5px 4px;vertical-align:top">' + (idx + 1) + '</td>';
+      t += '<td style="border-bottom:1px solid #e5e5e5;padding:5px 4px;vertical-align:top">' + desc + '</td>';
+      t += '<td style="border-bottom:1px solid #e5e5e5;padding:5px 4px;text-align:right;vertical-align:top">' + (item.qty || 1) + '</td>';
+      t += '<td style="border-bottom:1px solid #e5e5e5;padding:5px 4px;text-align:right;vertical-align:top">' + Math.round(price).toLocaleString('ru-RU') + '</td>';
+      t += '<td style="border-bottom:1px solid #e5e5e5;padding:5px 4px;text-align:right;font-weight:600;vertical-align:top">' + Math.round(sum).toLocaleString('ru-RU') + '</td>';
       t += '</tr>';
     });
-    
     t += '</tbody></table>';
     return t;
   }
-  
-  // Рендерим все секции в правильном порядке
-  html += renderSectionTable('1. Дверные полотна', state.items.pol || [], formatPolDesc);
-  html += renderSectionTable('1а. Полотна — Индивидуальный заказ', state.items.polNS || [], formatPolDesc);
-  html += renderSectionTable('2. Дверной короб', state.items.box || [], formatBoxDesc);
-  html += renderSectionTable('2а. Короб — Индивидуальный заказ', state.items.boxNS || [], formatDecDesc);
-  html += renderSectionTable('3. Наличник', state.items.nal || [], formatNalDesc);
-  html += renderSectionTable('3а. Наличник — Индивидуальный заказ', state.items.nalNS || [], formatDecDesc);
-  html += renderSectionTable('4. Добор', state.items.dob || [], formatDobDesc);
-  html += renderSectionTable('4а. Добор — Индивидуальный заказ', state.items.dobNS || [], formatDecDesc);
-  html += renderSectionTable('5. Фурнитура', state.items.hw || [], formatHWDesc);
-  html += renderSectionTable('5б. Ручки', state.items.handles || [], formatHWDesc);
-  html += renderSectionTable('6. Декор', state.items.dec || [], formatDecDesc);
-  html += renderSectionTable('7. Системы', state.items.sys || [], formatSysDesc);
-  html += renderSectionTable('8. Панели', state.items.pan || [], formatPanDesc);
-  html += renderSectionTable('9. Опции', state.items.opt || [], formatOptDesc);
-  html += renderSectionTable('10. Накладка на МД', state.items.md || [], formatMDDesc);
-  
+
+  html += renderSectionTable('1. Дверные полотна', state.items.pol, formatPolDesc);
+  html += renderSectionTable('1а. Полотна — инд. заказ', state.items.polNS, formatNSDesc);
+  html += renderSectionTable('1б. Накладка МД', state.items.md, formatMDDesc);
+  html += renderSectionTable('2. Дверной короб', state.items.box, formatBoxDesc);
+  html += renderSectionTable('2а. Короб — инд. заказ', state.items.boxNS, formatNSDesc);
+  html += renderSectionTable('3. Наличник', state.items.nal, formatNalDesc);
+  html += renderSectionTable('3а. Наличник — инд. заказ', state.items.nalNS, formatNSDesc);
+  html += renderSectionTable('4. Добор', state.items.dob, formatDobDesc);
+  html += renderSectionTable('4а. Добор — инд. заказ', state.items.dobNS, formatNSDesc);
+  html += renderSectionTable('5. Фурнитура', state.items.hw, formatHWDesc);
+  html += renderSectionTable('5б. Ручки', state.items.handles, formatHWDesc);
+  html += renderSectionTable('6. Декор', state.items.dec, formatDecDesc);
+  html += renderSectionTable('7. Системы', state.items.sys, formatSysDesc);
+  html += renderSectionTable('8. Панели', state.items.pan, formatPanDesc);
+  html += renderSectionTable('10. Опции', state.items.opt, formatOptDesc);
+
   if (!hasItems) {
-    html += '<p style="color:#999;font-style:italic">Нет посчитанных позиций. Заполните бланк заказа.</p>';
+    html += '<p style="color:#888;font-style:italic;margin:20px 0">Нет посчитанных позиций. Заполните бланк заказа.</p>';
   }
-  
-  // ===== ИТОГО =====
+
+  // Totals
   const finalSum = totalSum * (1 - discount / 100);
-  html += '<div style="margin:25px 0;padding:15px;background:#fdf2d9;border:2px solid #e8cf95;border-radius:4px">';
-  html += '<h3 style="margin:0 0 10px;color:#a8763e">ИТОГО СУММА ЗАКАЗА</h3>';
+  html += '<div style="margin-top:20px;padding-top:12px;border-top:2px solid #111">';
   if (discount > 0) {
-    html += '<p style="margin:5px 0">Сумма без скидки: ' + Math.round(totalSum).toLocaleString('ru-RU') + ' руб.</p>';
+    html += '<div style="display:flex;justify-content:space-between;font-size:9.5pt;margin-bottom:4px"><span>Сумма без скидки</span><span>' + Math.round(totalSum).toLocaleString('ru-RU') + ' ₽</span></div>';
+    html += '<div style="display:flex;justify-content:space-between;font-size:9.5pt;margin-bottom:4px;color:#555"><span>Скидка ' + discount + '%</span><span>−' + Math.round(totalSum * discount / 100).toLocaleString('ru-RU') + ' ₽</span></div>';
   }
-  html += '<p style="margin:5px 0;font-size:14pt;font-weight:700;color:#a8763e">' + Math.round(finalSum).toLocaleString('ru-RU') + ' руб.</p>';
-  if (discount > 0) {
-    html += '<p style="margin:5px 0;font-size:10pt;color:#666">Скидка в том числе: ' + discount + '%</p>';
-  }
+  html += '<div style="display:flex;justify-content:space-between;font-size:13pt;font-weight:700;margin-top:6px"><span>ИТОГО</span><span>' + Math.round(finalSum).toLocaleString('ru-RU') + ' ₽</span></div>';
   html += '</div>';
-  
-  // ===== ПОДПИСЬ =====
-  html += '<div style="margin-top:40px;padding-top:15px;border-top:1px solid #000">';
-  html += '<p style="margin:5px 0"><b>Подпись менеджера:</b> _________________________ / _________________________</p>';
-  html += '<p style="margin:5px 0">Дата: _______________</p>';
+
+  // Signature
+  html += '<div style="margin-top:36px;padding-top:14px;border-top:1px solid #ccc;font-size:9.5pt">';
+  html += '<div style="margin-bottom:8px">Подпись менеджера: _________________ / _________________</div>';
+  html += '<div>Дата: _______________</div>';
   html += '</div>';
-  
+
   html += '</div>';
   return html;
 }
@@ -3984,17 +4005,33 @@ function showPrintMode() { document.getElementById('printModeModal').style.displ
 function printOrder(mode) {
   document.getElementById('printModeModal').style.display = 'none';
   if (mode === 'kp') {
+    // remove previous if any
+    const old = document.getElementById('kpPrintContainer');
+    if (old) old.remove();
     const kpContainer = document.createElement('div');
     kpContainer.id = 'kpPrintContainer';
     kpContainer.innerHTML = generateKPHTML();
-    kpContainer.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;z-index:9999;overflow:auto;padding:20mm;box-sizing:border-box';
+    kpContainer.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;z-index:9999;overflow:auto;padding:16mm 14mm;box-sizing:border-box';
     document.body.appendChild(kpContainer);
     document.body.classList.add('print-kp');
+    // hide workspace completely
+    const main = document.querySelector('.main');
+    const side = document.querySelector('.sidebar');
+    const top = document.querySelector('.topbar');
+    const nav = document.querySelector('.side-nav');
+    if (main) main.style.visibility = 'hidden';
+    if (side) side.style.visibility = 'hidden';
+    if (top) top.style.visibility = 'hidden';
+    if (nav) nav.style.visibility = 'hidden';
     window.print();
     setTimeout(() => {
       document.body.classList.remove('print-kp');
+      if (main) main.style.visibility = '';
+      if (side) side.style.visibility = '';
+      if (top) top.style.visibility = '';
+      if (nav) nav.style.visibility = '';
       kpContainer.remove();
-    }, 1000);
+    }, 800);
   } else {
     window.print();
   }
@@ -4011,17 +4048,7 @@ function printOrder(mode) {
 });
 
 
-// Обработчики полей Продавец/Покупатель
-['seller', 'sellerPhone', 'sellerManager', 'buyer', 'buyerPhone', 'buyerAddress'].forEach(id => {
-  const el = document.getElementById(id);
-  if (el) {
-    el.addEventListener('input', (e) => {
-      OrderStore.state.meta[id] = e.target.value;
-      OrderStore.markDirty();
-    });
-    el.addEventListener('blur', () => OrderStore.saveHistory());
-  }
-});
+/* duplicate seller/buyer handlers removed v146.4.24 */
 
 
 
@@ -4045,11 +4072,11 @@ function printOrder(mode) {
 })();
 
 // Meta fields: orderNum, customer, date, status, discount
-['ordNum','ordCustomer','ordDate','ordStatus','ordDisc'].forEach(id => {
+['ordNum','ordCust','ordDate','ordStatus','ordDisc'].forEach(id => {
   const el = document.getElementById(id);
   if (!el || el.dataset.bound1464) return;
   el.dataset.bound1464 = '1';
-  const metaKey = { ordNum:'orderNum', ordCustomer:'customer', ordDate:'date', ordStatus:'status', ordDisc:'discount' }[id];
+  const metaKey = { ordNum:'orderNum', ordCust:'customer', ordDate:'date', ordStatus:'status', ordDisc:'discount' }[id];
   el.addEventListener('input', (e) => {
     if (metaKey === 'discount') OrderStore.state.meta.discount = +e.target.value || 0;
     else OrderStore.state.meta[metaKey] = e.target.value;
@@ -4201,6 +4228,8 @@ function exportOrderCSV() {
         reader.onload = (ev) => {
           try {
             const data = JSON.parse(ev.target.result);
+            const verr = (typeof validateImportedJSON === 'function') ? validateImportedJSON(data, 'price') : null;
+            if (verr) { alert('Прайс не прошёл проверку:\n' + verr); return; }
             P = data;
             SafeStore.setItem(PRICE_KEY, JSON.stringify(P));
             externalPriceLoaded = true;
@@ -4932,8 +4961,6 @@ function applyGroupField(field, value, targets) {
 function applyGroupColl() {
   const v = document.getElementById('gColl')?.value;
   if (!v) return;
-  applyGroupField('coll', v, ['pol']);
-  // reset model on coll change for each pol handled by update - set mod to first or —
   (OrderStore.state.items.pol || []).forEach(item => {
     OrderStore.updateItemWithHistory('pol', item.id, { coll: v, mod: '—' });
   });
@@ -4965,7 +4992,16 @@ function applyGroupColor() {
   applyGroupField('col', v, ['pol']);
   (OrderStore.state.items.box || []).forEach(item => {
     const isZero = String(item.bt || '').startsWith('ZERO');
-    OrderStore.updateItemWithHistory('box', item.id, isZero ? { bc: v } : { bc: v });
+    if (isZero) {
+      // ZERO uses its own color set; keep existing if already valid, else leave unchanged
+      const zc = (typeof ZERO_COLORS !== 'undefined') ? ZERO_COLORS : [];
+      if (zc.includes(v) || zc.includes(String(v).toLowerCase())) {
+        OrderStore.updateItemWithHistory('box', item.id, { bc: v });
+      }
+      // otherwise skip — do not apply pol color to ZERO
+    } else {
+      OrderStore.updateItemWithHistory('box', item.id, { bc: v });
+    }
   });
   (OrderStore.state.items.nal || []).forEach(item => OrderStore.updateItemWithHistory('nal', item.id, { nc: v }));
   (OrderStore.state.items.dob || []).forEach(item => OrderStore.updateItemWithHistory('dob', item.id, { dc: v }));
