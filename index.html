@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Бланк заказа 2026 — Perfecto Porte / Океан (v146.4.25 offline)</title>
+<title>Бланк заказа 2026 — Perfecto Porte / Океан (v146.4.29 offline (P0 OK + P2 PP classic + pogonazh PP nal/dob; Avenue/Aura/Aria/Poly LACCATO only))</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{--bg:#f3efe6;--card:#fffdf7;--line:#e2dcc9;--ink:#3f3d33;--muted:#8a8672;--green:#3f7a34;--greenbg:#dcecd4;--row:#eef6ea;--amber:#fdf2d9;--amberline:#e8cf95;--amberink:#8a6d1f;--btn:#6f7b4f;--accent:#a8763e;--err:#c0392b;--ok:#27ae60;--warn:#e67e22;--info:#2980b9;--divider:#c9c3b0;--topbar-h:56px;--sidenav-w:220px;--sidebar-w:280px}
@@ -295,7 +295,7 @@ input.has-color-btn { padding-right: 30px !important; }
 }
 
 
-/* === MOBILE ADAPTATION v146.4.25 === */
+/* === MOBILE ADAPTATION v146.4.29 === */
 @media (max-width: 768px) {
   :root { --sidenav-w: 0px; --sidebar-w: 0px; --topbar-h: auto; }
   body { font-size: 13px; }
@@ -340,7 +340,7 @@ input.has-color-btn { padding-right: 30px !important; }
 <body>
 
 <div class="topbar">
-  <span class="logo">Бланк заказа 2026 · v146.4.25</span>
+  <span class="logo">Бланк заказа 2026 · v146.4.29</span>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
     <div class="dropdown" id="ddCalc">
@@ -365,7 +365,7 @@ input.has-color-btn { padding-right: 30px !important; }
         <button class="btn" id="btnLoad" title="Загрузить из браузера на этом компьютере">↩ Черновик ← браузер (этот ПК)</button>
         <button class="btn" id="btnJSON" title="Скачать файл на диск / в «Загрузки»">⬇ JSON на диск</button>
         <button class="btn" id="btnCSV" title="Скачать CSV на диск">⬇ CSV на диск</button>
-        <button class="btn" id="btnExportPriceXlsx" disabled title="Временно отключено (v146.4.25)">📊 Шаблон прайса XLS (временно недоступно)</button>
+        <button class="btn" id="btnExportPriceXlsx" disabled title="Временно отключено (v146.4.29)">📊 Шаблон прайса XLS (временно недоступно)</button>
       </div>
     </div>
   </div>
@@ -382,7 +382,7 @@ input.has-color-btn { padding-right: 30px !important; }
     </div>
   </div>
   <div class="topbar-group">
-    <button class="btn" id="btnPrint" onclick="showPrintMode()">🖨 Печать</button>
+    <button class="btn" id="btnPrint" onclick="showPrintMode()">🖨 Печать / XLS</button>
   </div>
   <div class="topbar-group">
     <div class="dropdown" id="ddDev">
@@ -427,7 +427,7 @@ input.has-color-btn { padding-right: 30px !important; }
 
 <div class="main">
 <h1>Бланк заказа РР и ОКЕАН</h1>
-<div class="sub">v146.4.25 · Цвета из прайса · Боковая навигация · Ручной ввод · Подсветка итогов · Undo/Redo · Стабильные ID · Ключи * · Явные списки стекла</div>
+<div class="sub">v146.4.29 · Цвета из прайса · Боковая навигация · Ручной ввод · Подсветка итогов · Undo/Redo · Стабильные ID · Ключи * · Явные списки стекла</div>
 <div class="note">⚠️ <b>Прайс:</b> приоритет у загруженного JSON/Excel. Если внешнего нет — используется <b>встроенный Perfecto + Океан от 01.11.2026</b>. Автосохранение черновика: <b>📁 браузер на этом компьютере</b> (не папка на диске). <a href="#" id="btnShowPriceManual" onclick="showPriceManual();return false">Мануал прайса XLS</a>.</div>
 
 <div class="headgrid">
@@ -952,9 +952,13 @@ finish_groups: {
   DUO_RL: ["ROVERE+LACCATO"], DUO_LR: ["LACCATO+ROVERE"], DUO_LF: ["LACCATO+FINEWOOD"], DUO_FL: ["FINEWOOD+LACCATO"]
 },
 base_prices: {
-  "PP|SEGMENTI|*|LACCATO": 46700, "PP|DIAMANTE|*|LACCATO": 58220, "PP|STILISTA|*|LACCATO": 46700, "PP|STILISTA|STL01V|LACCATO": 50940,
+  "PP|SEGMENTI|*|LACCATO": 46700, "PP|DIAMANTE|*|LACCATO": 58220, "PP|STILISTA|*|LACCATO": 46700,
+  "PP|STILISTA|STL01V|LACCATO": 50940, "PP|STILISTA|STL02V|LACCATO": 50940,
+  "PP|STILISTA|STL03V|LACCATO": 50940, "PP|STILISTA|STL04V|LACCATO": 50940,
   "PP|PUNTO|*|LACCATO": 46700, "PP|KU_KU|*|LACCATO": 46700,
-  "PP|LINEA|*|LACCATO": 29840, "PP|LINEA|LN6|LACCATO": 34620, "PP|LINEA|LN7|LACCATO": 34620, "PP|LINEA|LN8|LACCATO": 34620, "PP|LINEA|LN13|LACCATO": 34620, "PP|LINEA|LN15|LACCATO": 34620,
+  "PP|LINEA|*|LACCATO": 29840, "PP|LINEA|LN6|LACCATO": 34620, "PP|LINEA|LN7|LACCATO": 34620, "PP|LINEA|LN8|LACCATO": 34620,
+  "PP|LINEA|LN3|LACCATO": 29840, "PP|LINEA|LN4|LACCATO": 29840, "PP|LINEA|LN13|LACCATO": 29840,
+  "PP|LINEA|LN14|LACCATO": 29840, "PP|LINEA|LN15|LACCATO": 29840, "PP|LINEA|LN16|LACCATO": 29840, "PP|LINEA|LN17|LACCATO": 29840,
   "PP|MODULA|*|ROVERE": 48810, "PP|MODULA|*|FINEWOOD": 44370, "PP|MODULA|*|FINEWOOD_2": 48810,
   "PP|MODULA|MD3|ROVERE": 50920, "PP|MODULA|MD3|FINEWOOD": 46290, "PP|MODULA|MD3|FINEWOOD_2": 50920,
   "PP|MODULA|MD7|ROVERE": 50920, "PP|MODULA|MD7|FINEWOOD": 46290, "PP|MODULA|MD7|FINEWOOD_2": 50920,
@@ -963,19 +967,28 @@ base_prices: {
   "PP|PLANA|*|FONDO": 19160, "PP|PLANA|*|ROVERE": 39940, "PP|PLANA|*|LACCATO": 27490, "PP|PLANA|*|FINEWOOD": 36290, "PP|PLANA|*|FINEWOOD_2": 39940,
   "PP|VISTA|*|ROVERE": 43240, "PP|VISTA|*|LACCATO": 35540, "PP|VISTA|*|FINEWOOD": 39310, "PP|VISTA|*|FINEWOOD_2": 43240,
   "PP|TESLA|*|ROVERE": 35390, "PP|TESLA|*|LACCATO": 22530, "PP|TESLA|*|FINEWOOD": 32170, "PP|TESLA|*|FINEWOOD_2": 35390,
-  "PP|SOLO|*|LACCATO": 29840, "PP|SOLO|SL01V|LACCATO": 37040, "PP|SOLO|SLG|LACCATO": 69860, "PP|LIBERTY|*|LACCATO": 44510,
+  "PP|SOLO|*|LACCATO": 29840, "PP|SOLO|SL01|LACCATO": 29840, "PP|SOLO|SL02|LACCATO": 29840, "PP|SOLO|SL032|LACCATO": 29840,
+  "PP|SOLO|SL01V|LACCATO": 37040, "PP|SOLO|SL02V|LACCATO": 37040, "PP|SOLO|SL032V|LACCATO": 37040,
+  "PP|SOLO|SLG|LACCATO": 69860, "PP|LIBERTY|*|LACCATO": 44510, "PP|LIBERTY|LB01|LACCATO": 44510, "PP|LIBERTY|LB02|LACCATO": 44510, "PP|LIBERTY|LB032|LACCATO": 44510,
+  "PP|LIBERTY|LB01V|LACCATO": 44510, "PP|LIBERTY|LB02V|LACCATO": 44510, "PP|LIBERTY|LB032V|LACCATO": 44510,
   "PP|VERONA|VR01|ROVERE": 98400, "PP|VERONA|VR01|LACCATO": 69330, "PP|VERONA|VR02|ROVERE": 89440, "PP|VERONA|VR02|LACCATO": 69330,
   "PP|VERONA|VR021|LACCATO": 76260, "PP|VERONA|VR01V|ROVERE": 89430, "PP|VERONA|VR01V|LACCATO": 73900,
   "PP|VERONA|VR02V|ROVERE": 81300, "PP|VERONA|VR02V|LACCATO": 73900, "PP|VERONA|VR021V|LACCATO": 81300,
-  "PP|SIENA|SN01|LACCATO": 54950, "PP|SIENA|SN02|LACCATO": 54950, "PP|SIENA|SN01V|LACCATO": 61040, "PP|SIENA|SN02V|LACCATO": 61040, "PP|SIENA|SNG|LACCATO": 83230,
+  "PP|SIENA|SN01|LACCATO": 54950, "PP|SIENA|SN02|LACCATO": 54950, "PP|SIENA|SN023|LACCATO": 54950, "PP|SIENA|SN033|LACCATO": 54950,
+  "PP|SIENA|SN01V|LACCATO": 61040, "PP|SIENA|SN02V|LACCATO": 61040, "PP|SIENA|SN023V|LACCATO": 61040, "PP|SIENA|SN033V|LACCATO": 61040,
+  "PP|SIENA|SNG|LACCATO": 83230,
   "PP|TOSCANA|TS01|LACCATO": 33170, "PP|TOSCANA|TS02|LACCATO": 33170, "PP|TOSCANA|TS01V|LACCATO": 33170, "PP|TOSCANA|TS02V|LACCATO": 33170,
-  "PP|TOSCANA|TS032|LACCATO": 33170, "PP|TOSCANA|TS033|LACCATO": 33170, "PP|TOSCANA|TS034|LACCATO": 39350,
+  "PP|TOSCANA|TS032|LACCATO": 33170, "PP|TOSCANA|TS032V|LACCATO": 33170, "PP|TOSCANA|TS033|LACCATO": 33170,
+  "PP|TOSCANA|TS034|LACCATO": 39350, "PP|TOSCANA|TS034V|LACCATO": 39350,
+  "PP|TOSCANA|TS012G|LACCATO": 33170, "PP|TOSCANA|TS02G|LACCATO": 33170,
   "PP|STATUS|ST01|ROVERE": 73750, "PP|STATUS|ST01|LACCATO": 48760, "PP|STATUS|ST02|ROVERE": 73750, "PP|STATUS|ST02|LACCATO": 48760, "PP|STATUS|ST032|ROVERE": 73750, "PP|STATUS|ST032|LACCATO": 48760,
+  "PP|STATUS|ST01V|ROVERE": 73750, "PP|STATUS|ST01V|LACCATO": 48760, "PP|STATUS|ST02V|ROVERE": 73750, "PP|STATUS|ST02V|LACCATO": 48760, "PP|STATUS|ST032V|ROVERE": 73750, "PP|STATUS|ST032V|LACCATO": 48760,
   "PP|DINASTIA|DN01|ROVERE": 107310, "PP|DINASTIA|DN01|LACCATO": 73900, "PP|DINASTIA|DN02|ROVERE": 97560, "PP|DINASTIA|DN02|LACCATO": 73900,
-  "PP|DINASTIA|DN032|ROVERE": 97600, "PP|DINASTIA|DN032|LACCATO": 67220, "PP|DINASTIA|DN01V|ROVERE": 88730, "PP|DINASTIA|DN01V|LACCATO": 67220,
+  "PP|DINASTIA|DN032|ROVERE": 97560, "PP|DINASTIA|DN032|LACCATO": 73900, "PP|DINASTIA|DN01V|ROVERE": 88730, "PP|DINASTIA|DN01V|LACCATO": 67220,
   "PP|DINASTIA|DN02V|ROVERE": 88730, "PP|DINASTIA|DN02V|LACCATO": 67220, "PP|DINASTIA|DN032V|ROVERE": 88730, "PP|DINASTIA|DN032V|LACCATO": 67220,
   "PP|ETERNA|ET01|ROVERE": 57310, "PP|ETERNA|ET02|ROVERE": 57310, "PP|ETERNA|ET01V|ROVERE": 51590, "PP|ETERNA|ET02V|ROVERE": 51590, "PP|ETERNA|ET032|ROVERE": 51590, "PP|ETERNA|ET032V|ROVERE": 51590,
-  "PP|PALAZZO|*|LACCATO": 53640,
+  "PP|PALAZZO|*|LACCATO": 53640, "PP|PALAZZO|PZ01|LACCATO": 53640, "PP|PALAZZO|PZ02|LACCATO": 53640,
+  "PP|PALAZZO|PZ01V|LACCATO": 53640, "PP|PALAZZO|PZ02V|LACCATO": 53640,
   "PP|SPAZIO|*|PRIMER": 43880, "PP|SPAZIO|*|ROVERE": 43880, "PP|SPAZIO|*|LACCATO": 30700, "PP|SPAZIO|*|FINEWOOD": 39890, "PP|SPAZIO|*|FINEWOOD_2": 43880,
   "PP|SPAZIO|UNO|PRIMER": 67750, "PP|SPAZIO|UNO|ROVERE": 67750, "PP|SPAZIO|UNO|LACCATO": 47370, "PP|SPAZIO|UNO|FINEWOOD": 61590, "PP|SPAZIO|UNO|FINEWOOD_2": 67750,
   "OK|NEBULA|NB01V|COLOR": 25950, "OK|NEBULA|NB12V|COLOR": 29850, "OK|NEBULA|NB01|COLOR": 25950, "OK|NEBULA|NB11|COLOR": 25950, "OK|NEBULA|NB12|COLOR": 25950, "OK|NEBULA|NB02|COLOR": 25950,
@@ -987,6 +1000,22 @@ base_prices: {
   "OK|ATLAS|ATL9|COLOR": 24640, "OK|ATLAS|ATL10|COLOR": 24640, "OK|ATLAS|ATL11|COLOR": 24640,
   "OK|MIRAX|*|COLOR": 25950,
   "OK|ORION|*|PRIMER": 18390, "OK|ORION|*|LIGNUM_OAK": 29440, "OK|ORION|*|LIGNUM_ASH": 25100, "OK|ORION|*|FINEWOOD": 26760, "OK|ORION|*|FINEWOOD_2": 29440, "OK|ORION|*|COLOR": 22700,
+  "OK|ORION|OR1P|PRIMER": 18390, "OK|ORION|OR1M|PRIMER": 18390, "OK|ORION|ORM1|PRIMER": 18390,
+  "OK|ORION|OR1P|LIGNUM_OAK": 29440, "OK|ORION|OR1M|LIGNUM_OAK": 29440, "OK|ORION|ORM1|LIGNUM_OAK": 29440,
+  "OK|ORION|OR1P|LIGNUM_ASH": 25100, "OK|ORION|OR1M|LIGNUM_ASH": 25100, "OK|ORION|ORM1|LIGNUM_ASH": 25100,
+  "OK|ORION|OR1P|FINEWOOD": 26760, "OK|ORION|OR1M|FINEWOOD": 26760, "OK|ORION|ORM1|FINEWOOD": 26760,
+  "OK|ORION|OR1P|FINEWOOD_2": 29440, "OK|ORION|OR1M|FINEWOOD_2": 29440, "OK|ORION|ORM1|FINEWOOD_2": 29440,
+  "OK|ORION|OR1P|COLOR": 22700, "OK|ORION|OR1M|COLOR": 22700, "OK|ORION|ORM1|COLOR": 22700,
+  "OK|ORION|OR2|LIGNUM_OAK": 33670, "OK|ORION|OR3|LIGNUM_OAK": 33670, "OK|ORION|OR9|LIGNUM_OAK": 33670,
+  "OK|ORION|OR2|LIGNUM_ASH": 28740, "OK|ORION|OR3|LIGNUM_ASH": 28740, "OK|ORION|OR9|LIGNUM_ASH": 28740,
+  "OK|ORION|OR2|FINEWOOD": 30600, "OK|ORION|OR3|FINEWOOD": 30600, "OK|ORION|OR9|FINEWOOD": 30600,
+  "OK|ORION|OR2|FINEWOOD_2": 33670, "OK|ORION|OR3|FINEWOOD_2": 33670, "OK|ORION|OR9|FINEWOOD_2": 33670,
+  "OK|ORION|OR2|COLOR": 27360, "OK|ORION|OR3|COLOR": 27360, "OK|ORION|OR9|COLOR": 27360,
+  "OK|ORION|OR11|LIGNUM_OAK": 36080, "OK|ORION|OR12|LIGNUM_OAK": 36080,
+  "OK|ORION|OR11|LIGNUM_ASH": 30480, "OK|ORION|OR12|LIGNUM_ASH": 30480,
+  "OK|ORION|OR11|FINEWOOD": 32800, "OK|ORION|OR12|FINEWOOD": 32800,
+  "OK|ORION|OR11|FINEWOOD_2": 36080, "OK|ORION|OR12|FINEWOOD_2": 36080,
+  "OK|ORION|OR11|COLOR": 29030, "OK|ORION|OR12|COLOR": 29030,
   "OK|NORMA|*|FINEWOOD": 33530, "OK|NORMA|*|FINEWOOD_2": 36880,
   "OK|PLANA|200-60|FONDO|straight|noAL": 17580, "OK|PLANA|200-60|FONDO|straight|AL": 29720,
   "OK|PLANA|200-70-80|FONDO|straight|noAL": 17580, "OK|PLANA|200-70-80|FONDO|straight|AL": 29720,
@@ -995,8 +1024,11 @@ base_prices: {
   "OK|PLANA|230-70-80|FONDO|quarter|noAL": 24600, "OK|PLANA|230-70-80|FONDO|quarter|AL": 38700,
   "OK|VEGA|*|LIGNUM_OAK": 34300, "OK|VEGA|*|LIGNUM_ASH": 32740, "OK|VEGA|*|FINEWOOD": 31180, "OK|VEGA|*|FINEWOOD_2": 34300, "OK|VEGA|*|COLOR": 31180,
   "OK|VIRGO|*|COLOR": 25950,
-  "OK|NAVA|*|COLOR": 27570, "OK|NAVA|NV01G|COLOR": 27570, "OK|NAVA|NV02G|COLOR": 27570, "OK|NAVA|NV032|COLOR": 27570,
-  "OK|CARINA|*|COLOR": 23630, "OK|CARINA|CAR01|COLOR": 23630, "OK|CARINA|CAR01V|COLOR": 23630, "OK|CARINA|CAR02|COLOR": 23630, "OK|CARINA|CAR02V|COLOR": 23630, "OK|CARINA|CAR032|COLOR": 23630, "OK|CARINA|CAR032V|COLOR": 23630, "OK|CARINA|CAR033|COLOR": 23630, "OK|CARINA|CAR033V|COLOR": 23630,
+  "OK|NAVA|*|COLOR": 27570, "OK|NAVA|NV01|COLOR": 27570, "OK|NAVA|NV02|COLOR": 27570, "OK|NAVA|NV032|COLOR": 27570,
+  "OK|NAVA|NV01V|COLOR": 27570, "OK|NAVA|NV02V|COLOR": 27570, "OK|NAVA|NV032V|COLOR": 27570,
+  "OK|NAVA|NV01G|COLOR": 35840, "OK|NAVA|NV02G|COLOR": 35840,
+  "OK|CARINA|*|COLOR": 23630, "OK|CARINA|CAR01|COLOR": 23630, "OK|CARINA|CAR02|COLOR": 23630, "OK|CARINA|CAR032|COLOR": 23630, "OK|CARINA|CAR033|COLOR": 23630,
+  "OK|CARINA|CAR01V|COLOR": 26540, "OK|CARINA|CAR02V|COLOR": 26540, "OK|CARINA|CAR032V|COLOR": 26540, "OK|CARINA|CAR033V|COLOR": 26540,
   "OK|UNICA|*|COLOR": 22700, "OK|UNICA|UN02|COLOR": 25650, "OK|UNICA|UN033|COLOR": 33350,
   "OK|PANGEA|*|COLOR": 31180, "OK|PANGEA|PN02|COLOR": 34260,
   "OK|SELENA|*|LIGNUM_OAK": 42820, "OK|SELENA|*|LIGNUM_ASH": 35620, "OK|SELENA|SLN02|LIGNUM_OAK": 38550, "OK|SELENA|SLN02|LIGNUM_ASH": 34510,
@@ -1040,7 +1072,7 @@ pogonazh: {
   },
   nal_width_markup: { "2700": { "50": 0.5, "120": 0.7, "150": 1.0 }, "3000": { "50": 0.7, "120": 0.9, "150": 1.2 } },
   nal_markup: { evo: { 2250: 0, 2400: 30, 2700: 50, 3000: 70, 9999: 50 }, evo_50: { 2700: { 50: 50 }, 3000: { 50: 70 }, 9999: 70 }, evo_120: { 2700: { 120: 70 }, 3000: { 120: 90 }, 9999: 90 }, evo_150: { 2700: { 150: 100 }, 3000: { 150: 120 }, 9999: 120 }, modo: { 2250: 0, 2400: 30, 2700: 50, 9999: 50 }, onda: { 2250: 0, 2400: 30, 2700: 50, 9999: 50 }, gracia: { 2250: 0, 2400: 30, 2700: 50, 9999: 50 }, lyra: { 2250: 0, 2400: 30, 2700: 50, 9999: 50 }, poly: { 2250: 0, 2700: 50, 3000: 70, 9999: 70 }, aria: { 2250: 0, 2700: 50, 3000: 70, 9999: 70 }, avenue: { 2250: 0, 2700: 50, 3000: 70, 9999: 70 }, aura: { 2250: 0, 2700: 50, 3000: 70, 9999: 70 }, other: { 2250: 0, 2400: 30, 2700: 50, 3000: 70, 9999: 50 } },
-  PP: { box_zero: { chrome: 16660, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, box_zero_in: { chrome: 16660, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, box_zero_top: { "2500-2600": { chrome: 28320, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, "2610-2750": { chrome: 28320, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, "2760-2900": { chrome: 33310, black: 38100, oro_pallido: 43310, caldo: 43310, cannella: 43310, }, "2910-3050": { chrome: 33310, black: 38100, oro_pallido: 43310, caldo: 43310, cannella: 43310, }, "3060-3200": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, }, "3210-3350": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, }, "3360-3500": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, } }, box_complanar_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_complanar_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_complanar_in_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_complanar_in_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_piano_komplekt: { rovere: 10260, laccato: 10260, finewood: 10260, finewood_2: 10260, chrome: 10260, black: 10260, cannella: 10260 }, box_neo_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_neo_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_neo75_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_neo75_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_twice_komplekt: { rovere: 14320, laccato: 11950, finewood: 13010, finewood_2: 14320 }, box_unio_stoyka: { rovere: 5640, laccato: 3780, finewood: 5125, finewood_2: 5640 }, box_unio_komplekt: { rovere: 11280, laccato: 7560, finewood: 10250, finewood_2: 11280 }, box_unio_in_stoyka: { rovere: 5640, laccato: 3780, finewood: 5125, finewood_2: 5640 }, box_unio_in_komplekt: { rovere: 11280, laccato: 7560, finewood: 10250, finewood_2: 11280 }, box_unio_top: { rovere: 2850, laccato: 1920, finewood: 2590, finewood_2: 2850 }, nal_evo: { rovere: 2340, finewood: 2120, finewood_2: 2340, laccato: 2340 }, nal_modo: { rovere: 2150, finewood: 1950, finewood_2: 2150, laccato: 2150 }, nal_onda: { rovere: 2960, laccato: 2960 }, nal_lyra: { rovere: 3040, laccato: 3040 }, nal_gracia: { rovere: 2850, finewood: 2630, finewood_2: 2850, laccato: 2850 }, nal_avenue: { rovere: 2450, finewood: 2230, finewood_2: 2450, laccato: 2450 }, nal_aura: { rovere: 2550, finewood: 2330, finewood_2: 2550, laccato: 2550 }, nal_aria: { rovere: 2650, finewood: 2430, finewood_2: 2650, laccato: 2650 }, nal_poly: { rovere: 2750, finewood: 2530, finewood_2: 2750, laccato: 2750 }, dobor_neo_100: { rovere: 2350, finewood: 2120, finewood_2: 2350, laccato: 2350 }, dobor_neo_140: { rovere: 2870, finewood: 2600, finewood_2: 2870, laccato: 2870 }, dobor_neo_190: { rovere: 3400, finewood: 2960, finewood_2: 3400, laccato: 3400 }, dobor_neo_400: { rovere: 7200, finewood: 6760, finewood_2: 7200, laccato: 7200 }, dobor_neo75_100: { rovere: 2350, finewood: 2120, finewood_2: 2350, laccato: 2350 }, dobor_neo75_140: { rovere: 2870, finewood: 2600, finewood_2: 2870, laccato: 2870 }, dobor_neo75_190: { rovere: 3400, finewood: 2960, finewood_2: 3400, laccato: 3400 }, dobor_neo75_400: { rovere: 7200, finewood: 6760, finewood_2: 7200, laccato: 7200 }, dobor_complanar_100: { rovere: 2350, finewood: 2120, finewood_2: 2350, laccato: 2350 }, dobor_complanar_140: { rovere: 2870, finewood: 2600, finewood_2: 2870, laccato: 2870 }, dobor_complanar_190: { rovere: 3400, finewood: 2960, finewood_2: 3400, laccato: 3400 }, dobor_complanar_400: { rovere: 7200, finewood: 6760, finewood_2: 7200, laccato: 7200 }, dobor_complanar_600: { rovere: 10780, finewood: 10120, finewood_2: 10780, laccato: 10780 }, dobor_complanar_800: { rovere: 14350, finewood: 13480, finewood_2: 14350, laccato: 14350 } },
+  PP: { box_zero: { chrome: 16660, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, box_zero_in: { chrome: 16660, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, box_zero_top: { "2500-2600": { chrome: 28320, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, "2610-2750": { chrome: 28320, black: 19050, oro_pallido: 21660, caldo: 21660, cannella: 21660, }, "2760-2900": { chrome: 33310, black: 38100, oro_pallido: 43310, caldo: 43310, cannella: 43310, }, "2910-3050": { chrome: 33310, black: 38100, oro_pallido: 43310, caldo: 43310, cannella: 43310, }, "3060-3200": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, }, "3210-3350": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, }, "3360-3500": { chrome: 36650, black: 41910, oro_pallido: 47640, caldo: 47640, cannella: 47640, } }, box_complanar_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_complanar_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_complanar_in_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_complanar_in_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_piano_komplekt: { rovere: 10260, laccato: 10260, finewood: 10260, finewood_2: 10260, chrome: 10260, black: 10260, cannella: 10260 }, box_neo_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_neo_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_neo75_stoyka: { rovere: 4740, laccato: 3190, finewood: 4310, finewood_2: 4740 }, box_neo75_komplekt: { rovere: 9400, laccato: 6300, finewood: 8540, finewood_2: 9400 }, box_twice_komplekt: { rovere: 14320, laccato: 11950, finewood: 13010, finewood_2: 14320 }, box_unio_stoyka: { rovere: 5640, laccato: 3780, finewood: 5125, finewood_2: 5640 }, box_unio_komplekt: { rovere: 11280, laccato: 7560, finewood: 10250, finewood_2: 11280 }, box_unio_in_stoyka: { rovere: 5640, laccato: 3780, finewood: 5125, finewood_2: 5640 }, box_unio_in_komplekt: { rovere: 11280, laccato: 7560, finewood: 10250, finewood_2: 11280 }, box_unio_top: { rovere: 2850, laccato: 1920, finewood: 2590, finewood_2: 2850 }, nal_evo: { rovere: 3020, finewood: 3020, finewood_2: 3020, laccato: 2040 }, nal_modo: { rovere: 2590, finewood: 2590, finewood_2: 2590, laccato: 1700 }, nal_onda: { rovere: 3480, finewood: 3480, finewood_2: 3480, laccato: 2480 }, nal_lyra: { rovere: 3480, finewood: 3480, finewood_2: 3480, laccato: 2480 }, nal_gracia: { rovere: 3480, finewood: 3480, finewood_2: 3480, laccato: 2480 }, nal_avenue: { laccato: 3250 }, nal_aura: { laccato: 3720 }, nal_aria: { laccato: 3250 }, nal_poly: { laccato: 3720 }, dobor_neo_100: { rovere: 2780, finewood: 2780, finewood_2: 2780, laccato: 2140 }, dobor_neo_140: { rovere: 3390, finewood: 3390, finewood_2: 3390, laccato: 2540 }, dobor_neo_190: { rovere: 4050, finewood: 4050, finewood_2: 4050, laccato: 2920 }, dobor_neo_400: { rovere: 10250, finewood: 10250, finewood_2: 10250, laccato: 7170 }, dobor_neo75_100: { rovere: 2780, finewood: 2780, finewood_2: 2780, laccato: 2140 }, dobor_neo75_140: { rovere: 3390, finewood: 3390, finewood_2: 3390, laccato: 2540 }, dobor_neo75_190: { rovere: 4050, finewood: 4050, finewood_2: 4050, laccato: 2920 }, dobor_neo75_400: { rovere: 10250, finewood: 10250, finewood_2: 10250, laccato: 7170 }, dobor_complanar_100: { rovere: 2780, finewood: 2780, finewood_2: 2780, laccato: 2140 }, dobor_complanar_140: { rovere: 3390, finewood: 3390, finewood_2: 3390, laccato: 2540 }, dobor_complanar_190: { rovere: 4050, finewood: 4050, finewood_2: 4050, laccato: 2920 }, dobor_complanar_400: { rovere: 10250, finewood: 10250, finewood_2: 10250, laccato: 7170 }, dobor_complanar_600: { rovere: 11710, finewood: 11710, finewood_2: 11710, laccato: 10640 }, dobor_complanar_800: { rovere: 15600, finewood: 15600, finewood_2: 15600, laccato: 14180 } },
   OK: { box_zero: { chrome: 15280, black: 17480, oro_pallido: 19860, caldo: 19860, cannella: 19860, }, box_zero_in: { chrome: 15280, black: 17480, oro_pallido: 19860, caldo: 19860, cannella: 19860, }, box_complanar_stoyka: { lignum_oak: 3980, lignum_ash: 3330, finewood: 3190, finewood_2: 3510, color: 2910 }, box_complanar_komplekt: { lignum_oak: 7920, lignum_ash: 6640, finewood: 6320, finewood_2: 6960, color: 5810 }, box_complanar_in_stoyka: { lignum_oak: 3980, lignum_ash: 3330, finewood: 3190, finewood_2: 3510, color: 2910 }, box_complanar_in_komplekt: { lignum_oak: 7920, lignum_ash: 6640, finewood: 6320, finewood_2: 6960, color: 5810 }, box_neo_stoyka: { lignum_oak: 3340, lignum_ash: 3060, finewood: 2910, finewood_2: 3210, color: 2640 }, box_neo_komplekt: { lignum_oak: 6680, lignum_ash: 6110, finewood: 5810, finewood_2: 6400, color: 5270 }, box_neo75_stoyka: { lignum_oak: 3340, lignum_ash: 3060, finewood: 2910, finewood_2: 3210, color: 2640 }, box_neo75_komplekt: { lignum_oak: 6680, lignum_ash: 6110, finewood: 5810, finewood_2: 6400, color: 5270 }, nal_evo: { lignum_oak: 2340, lignum_ash: 2150, finewood: 2120, finewood_2: 2340, color: 1850, laccato: 2120 }, nal_modo: { lignum_oak: 2150, lignum_ash: 1820, finewood: 1950, finewood_2: 2150, color: 1570, laccato: 1950 }, nal_onda: { lignum_oak: 2960, lignum_ash: 2470, color: 2130 }, nal_lyra: { lignum_oak: 3040, lignum_ash: 2620, color: 2260 }, dobor_neo_100: { lignum_oak: 2350, lignum_ash: 2020, finewood: 2120, finewood_2: 2350, color: 1590, laccato: 1920 }, dobor_neo_140: { lignum_oak: 2870, lignum_ash: 2480, finewood: 2600, finewood_2: 2870, color: 1970, laccato: 2360 }, dobor_neo_190: { lignum_oak: 3400, lignum_ash: 2820, finewood: 2960, finewood_2: 3400, color: 2230, laccato: 2680 }, dobor_neo_400: { lignum_oak: 7200, lignum_ash: 6450, finewood: 6760, finewood_2: 7200, color: 5580, laccato: 6150 }, dobor_neo75_100: { lignum_oak: 2350, lignum_ash: 2020, finewood: 2120, finewood_2: 2350, color: 1590, laccato: 1920 }, dobor_neo75_140: { lignum_oak: 2870, lignum_ash: 2480, finewood: 2600, finewood_2: 2870, color: 1970, laccato: 2360 }, dobor_neo75_190: { lignum_oak: 3400, lignum_ash: 2820, finewood: 2960, finewood_2: 3400, color: 2230, laccato: 2680 }, dobor_neo75_400: { lignum_oak: 7200, lignum_ash: 6450, finewood: 6760, finewood_2: 7200, color: 5580, laccato: 6150 }, dobor_complanar_100: { lignum_oak: 2350, lignum_ash: 2020, finewood: 2120, finewood_2: 2350, color: 1590, laccato: 1920 }, dobor_complanar_140: { lignum_oak: 2870, lignum_ash: 2480, finewood: 2600, finewood_2: 2870, color: 1970, laccato: 2360 }, dobor_complanar_190: { lignum_oak: 3400, lignum_ash: 2820, finewood: 2960, finewood_2: 3400, color: 2230, laccato: 2680 }, dobor_complanar_400: { lignum_oak: 7200, lignum_ash: 6450, finewood: 6760, finewood_2: 7200, color: 5580, laccato: 6150 }, dobor_complanar_600: { lignum_oak: 10780, lignum_ash: 9660, finewood: 10120, finewood_2: 10780, color: 8360, laccato: 9190 }, dobor_complanar_800: { lignum_oak: 14350, lignum_ash: 12870, finewood: 13480, finewood_2: 14350, color: 11130, laccato: 12250 } }
 },
 systems: { PP: { sliding_50: 9160, sliding_80_120: 12350, cascade: 46850, hide_34: 82290, hide_22: 82290, twice_180: 78920, twice_90: 85310, track_2m: 8930, track_3m: 13390, track_4m: 17290, softclose_40: 8210, softclose_80_120: 9540, twice_hardware: 16780 }, OK: { sliding_50: 8400, sliding_80_120: 11320, cascade: 40640, hide_34: 75470, hide_22: 75470, twice_180: 0, twice_90: 0, track_2m: 7810, track_3m: 11690, track_4m: 15090, softclose_40: 7170, softclose_80_120: 8320 } },
@@ -1259,7 +1291,7 @@ const OrderStore = {
   history: [], historyIndex: -1, MAX_HISTORY: 50, _isDirty: false,
   genId() { if (globalThis.crypto?.randomUUID) return crypto.randomUUID(); return Date.now().toString(36) + Math.random().toString(36).substr(2, 9); },
   markDirty() { if (!this._isDirty) { this._isDirty = true; document.title = "● Бланк заказа 2026 (есть изменения)"; } },
-  clearDirtyFlag() { this._isDirty = false; document.title = "Бланк заказа 2026 · v146.4.25"; },
+  clearDirtyFlag() { this._isDirty = false; document.title = "Бланк заказа 2026 · v146.4.29"; },
   saveHistory() { this.history = this.history.slice(0, this.historyIndex + 1); this.history.push(JSON.parse(JSON.stringify(this.state))); if (this.history.length > this.MAX_HISTORY) this.history.shift(); this.historyIndex = this.history.length - 1; this.updateUndoRedoButtons(); },
   undo() { if (this.historyIndex > 0) { this.historyIndex--; this.state = JSON.parse(JSON.stringify(this.history[this.historyIndex])); this.recalcAll(); this.renderAll(); this.updateUndoRedoButtons(); } },
   redo() { if (this.historyIndex < this.history.length - 1) { this.historyIndex++; this.state = JSON.parse(JSON.stringify(this.history[this.historyIndex])); this.recalcAll(); this.renderAll(); this.updateUndoRedoButtons(); } },
@@ -1336,7 +1368,7 @@ const OrderStore = {
       document.body.classList.toggle('manual-mode', manualPriceMode);
     }
     this.history = []; this.historyIndex = -1; this.clearDirtyFlag();
-    // v146.4.25: recalc → render (строки и сайдбар синхронны)
+    // v146.4.29: recalc → render (строки и сайдбар синхронны)
     this.recalcAll();
     this.renderAll();
     if (manualPriceMode) setTimeout(addManualBaseHeader, 50);
@@ -2218,7 +2250,55 @@ function getBoxBaseKey(t){
   if (u.endsWith('_STOYKA') || u.endsWith('_KOMPLEKT')) return 'box_' + key;
   return 'box_' + key + '_komplekt';
 }
-function getPogonazhFinishes(polFinish, kind, brand, priceData) { const pd = priceData || P; const b = brand || OrderStore.state.meta.brand; const pk = pd.pogonazh?.[b] || {}; const pf = new Set(); for (const k in pk) { const v = pk[k]; if (!v || typeof v !== 'object' || Array.isArray(v)) continue; if (k === 'height_ranges' || k === 'nal_width_markup' || k === 'nal_markup') continue; if (kind === 'box' && !k.startsWith('box_')) continue; if (kind === 'nal' && !k.startsWith('nal_')) continue; if (kind === 'dobor' && !k.startsWith('dobor_')) continue; Object.keys(v).forEach(f => pf.add(f)); } const f = (polFinish || '').toLowerCase(); let a; if (f === 'finewood' || f === 'finewood_2') a = ['finewood', 'finewood_2']; else if (f === 'laccato') a = ['laccato']; else if (f === 'rovere') a = ['rovere']; else if (f === 'color') a = ['color']; else if (f === 'lignum_oak' || f === 'lignum') a = ['lignum_oak']; else if (f === 'lignum_ash') a = ['lignum_ash']; else if (f === 'fondo') a = ['fondo']; else if (f === 'primer') a = ['primer']; else if (f.startsWith('duo_')) a = [f]; else a = FINC.slice(); return a.filter(x => pf.has(x)); }
+function getPogonazhFinishes(polFinish, kind, brand, priceData, typeKey) {
+  const pd = priceData || P;
+  const b = brand || OrderStore.state.meta.brand;
+  const pk = pd.pogonazh?.[b] || {};
+  const pf = new Set();
+  // Если задан конкретный тип (nt/bt/dt) — берём отделки только с его прайс-ключа
+  let typePrefix = null;
+  if (typeKey) {
+    const t = String(typeKey).toLowerCase().replace(/_in$/i, '').replace(/_\d+$/g, '');
+    if (kind === 'nal') typePrefix = 'nal_' + t;
+    else if (kind === 'box') typePrefix = null; // box keys сложнее (box_zero / box_complanar_stoyka) — оставляем общий набор
+    else if (kind === 'dobor') typePrefix = null;
+  }
+  for (const k in pk) {
+    const v = pk[k];
+    if (!v || typeof v !== 'object' || Array.isArray(v)) continue;
+    if (k === 'height_ranges' || k === 'nal_width_markup' || k === 'nal_markup' || k === 'height_ranges_by_brand') continue;
+    if (kind === 'box' && !k.startsWith('box_')) continue;
+    if (kind === 'nal' && !k.startsWith('nal_')) continue;
+    if (kind === 'dobor' && !k.startsWith('dobor_')) continue;
+    if (typePrefix && k !== typePrefix && !k.startsWith(typePrefix + '_')) continue;
+    Object.keys(v).forEach(f => {
+      if (typeof v[f] === 'number') pf.add(f);
+    });
+  }
+  // PP: Avenue / Aura / Aria / Poly — только LACCATO (прайс)
+  if (kind === 'nal' && b === 'PP' && typeKey) {
+    const t = String(typeKey).toUpperCase().replace(/_IN$/i, '');
+    if (['AVENUE', 'AURA', 'ARIA', 'POLY'].includes(t)) {
+      return pf.has('laccato') ? ['laccato'] : [];
+    }
+  }
+  const f = (polFinish || '').toLowerCase();
+  let a;
+  if (f === 'finewood' || f === 'finewood_2') a = ['finewood', 'finewood_2'];
+  else if (f === 'laccato') a = ['laccato'];
+  else if (f === 'rovere') a = ['rovere'];
+  else if (f === 'color') a = ['color'];
+  else if (f === 'lignum_oak' || f === 'lignum') a = ['lignum_oak'];
+  else if (f === 'lignum_ash') a = ['lignum_ash'];
+  else if (f === 'fondo') a = ['fondo'];
+  else if (f === 'primer') a = ['primer'];
+  else if (f.startsWith('duo_')) a = [f];
+  else a = FINC.slice();
+  const filtered = a.filter(x => pf.has(x));
+  // если пересечение пустое, но у типа есть цены — показать доступные (напр. pol=rovere, nt=AVENUE → laccato)
+  if (!filtered.length && pf.size) return Array.from(pf);
+  return filtered;
+}
 function mapAlColorKey(color) {
   // UI id → ключ прайса al_edge
   const m = {
@@ -2484,7 +2564,11 @@ function validatePol(pol, brand, priceData) { const errors = []; const { coll, m
   const noWM = wLim?.noWByModel?.[mod];
   if (noWM && (noWM.includes(wn) || noWM.includes(String(wn)) || noWM.map(Number).includes(wn))) {
     errors.push({ field: 'w', message: `${mod}: нет W${w}`, severity: 'error' });
-  } if (coll === 'SPAZIO') { const sp = priceData.limits.spazio; if (w < sp.minW || w > sp.maxW) errors.push({ field: 'w', message: `SPAZIO W ${sp.minW}–${sp.maxW}`, severity: 'error' }); if (h < sp.minH || h > sp.maxH) errors.push({ field: 'h', message: `SPAZIO H ${sp.minH}–${sp.maxH}`, severity: 'error' }); } if (thick === '59') { if (brand !== 'PP') errors.push({ field: 'thick', message: '59 только PP', severity: 'error' }); else if (!(priceData.limits?.thick59_collections?.PP || []).includes(coll)) errors.push({ field: 'thick', message: '59: Modula/Plana/Solo/Linea/Strato/Duo', suggestion: 'Выберите толщину 44 мм', severity: 'error' }); else if (open !== 'quarter') errors.push({ field: 'open', message: '59 мм — только с четвертью', suggestion: 'Выберите открывание "Обратное (четверть)"', severity: 'error' }); } if (open === 'quarter') { if (brand === 'OK' && (priceData.limits?.mdl_no_quarter?.OK || []).includes(mod)) errors.push({ field: 'open', message: `Четверть невозможна для ${mod}`, severity: 'error' }); if (brand === 'OK' && !(priceData.limits?.quarter_allowed_coll_ok || []).includes(coll)) errors.push({ field: 'open', message: `Четверть не для ${coll}`, severity: 'error' }); if (brand === 'OK' && coll === 'MIRAX' && !['MR1', 'MR2', 'MR4', 'MR7'].includes(mod)) errors.push({ field: 'open', message: 'MIRAX: четверть только MR1/2/4/7', severity: 'error' }); if (brand === 'OK' && ['NAVA', 'CARINA', 'UNICA'].includes(coll) && /V$/i.test(mod) && mod !== '—') errors.push({ field: 'open', message: `${coll}: четверть только для глухих`, suggestion: 'Выберите глухую модель (без V)', severity: 'error' }); if (brand === 'PP' && (priceData.limits?.quarter_no_glass_coll?.PP || []).includes(coll) && (gt || gp)) errors.push({ field: 'open', message: `${coll}: четверть не со стеклом`, severity: 'error' }); } if (open === 'twice') { if (brand !== 'PP') errors.push({ field: 'open', message: 'Twice только PP', severity: 'error' }); else if (!(priceData.limits?.twice_collections?.PP || []).includes(coll)) errors.push({ field: 'open', message: `Twice: не для ${coll}`, severity: 'error' }); else if (w < 306 || w > 506) errors.push({ field: 'w', message: 'Twice: W 306–506', severity: 'error' }); } if (alEdge || alColor) { if (brand === 'OK' && (priceData.limits?.al_not_allowed_ok || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' }); if (brand === 'PP' && (priceData.limits?.al_not_allowed_pp_coll || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' }); } const hasAL = !!(alEdge || pol.alColor); if (brand === 'PP' && coll === 'DUO' && !hasAL) errors.push({ field: 'alEdge', message: 'DUO: обязательна AL', suggestion: 'Выберите тип или цвет AL-кромки', severity: 'error' }); if (gt && !isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gt', message: 'Стекло недоступно', suggestion: 'Выберите V-модель или коллекцию из списка остеклённых', severity: 'error' }); if (gp) { if (!isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gp', message: 'Рисунок недоступен', severity: 'error' }); else { const exc = priceData.glass?.[brand]?.exceptions?.[coll]; if (exc && ((exc.noPatternModels?.includes(mod) && exc.patterns?.includes(gp)) || (exc.onlyModels && !exc.onlyModels.includes(mod) && exc.patterns?.includes(gp)))) errors.push({ field: 'gp', message: `Рисунок ${gp} не для ${mod}`, severity: 'error' }); } } if (brand === 'PP' && coll === 'TESLA' && gp === 'MORU' && !(priceData.limits?.tesla_moru_only_models?.PP || []).includes(mod)) errors.push({ field: 'gp', message: 'MORU только для TS1', severity: 'error' }); 
+  } if (coll === 'SPAZIO') { const sp = priceData.limits.spazio; if (w < sp.minW || w > sp.maxW) errors.push({ field: 'w', message: `SPAZIO W ${sp.minW}–${sp.maxW}`, severity: 'error' }); if (h < sp.minH || h > sp.maxH) errors.push({ field: 'h', message: `SPAZIO H ${sp.minH}–${sp.maxH}`, severity: 'error' }); } if (thick === '59') { if (brand !== 'PP') errors.push({ field: 'thick', message: '59 только PP', severity: 'error' }); else if (!(priceData.limits?.thick59_collections?.PP || []).includes(coll)) errors.push({ field: 'thick', message: '59: Modula/Plana/Solo/Linea/Strato/Duo', suggestion: 'Выберите толщину 44 мм', severity: 'error' }); else if (open !== 'quarter') errors.push({ field: 'open', message: '59 мм — только с четвертью', suggestion: 'Выберите открывание "Обратное (четверть)"', severity: 'error' }); } if (open === 'quarter') { if (brand === 'OK' && (priceData.limits?.mdl_no_quarter?.OK || []).includes(mod)) errors.push({ field: 'open', message: `Четверть невозможна для ${mod}`, severity: 'error' }); if (brand === 'OK' && !(priceData.limits?.quarter_allowed_coll_ok || []).includes(coll)) errors.push({ field: 'open', message: `Четверть не для ${coll}`, severity: 'error' }); if (brand === 'OK' && coll === 'MIRAX' && !['MR1', 'MR2', 'MR4', 'MR7'].includes(mod)) errors.push({ field: 'open', message: 'MIRAX: четверть только MR1/2/4/7', severity: 'error' }); if (brand === 'OK' && ['NAVA', 'CARINA', 'UNICA'].includes(coll) && /V$/i.test(mod) && mod !== '—') errors.push({ field: 'open', message: `${coll}: четверть только для глухих`, suggestion: 'Выберите глухую модель (без V)', severity: 'error' }); if (brand === 'PP' && (priceData.limits?.quarter_no_glass_coll?.PP || []).includes(coll) && (gt || gp)) errors.push({ field: 'open', message: `${coll}: четверть не со стеклом`, severity: 'error' }); } if (open === 'twice') { if (brand !== 'PP') errors.push({ field: 'open', message: 'Twice только PP', severity: 'error' }); else if (!(priceData.limits?.twice_collections?.PP || []).includes(coll)) errors.push({ field: 'open', message: `Twice: не для ${coll}`, severity: 'error' }); else if (w < 306 || w > 506) errors.push({ field: 'w', message: 'Twice: W 306–506', severity: 'error' }); } if (alEdge || alColor) { if (brand === 'OK' && (priceData.limits?.al_not_allowed_ok || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' }); if (brand === 'PP' && (priceData.limits?.al_not_allowed_pp_coll || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' });
+  if (brand === 'OK' && priceData.limits?.al_blind_only_ok?.[coll] && mod && /V$|G$/i.test(String(mod))) {
+    errors.push({ field: 'alEdge', message: `AL для ${coll} только на глухих полотнах (не ${mod})`, severity: 'error' });
+  }
+} const hasAL = !!(alEdge || pol.alColor); if (brand === 'PP' && coll === 'DUO' && !hasAL) errors.push({ field: 'alEdge', message: 'DUO: обязательна AL', suggestion: 'Выберите тип или цвет AL-кромки', severity: 'error' }); if (gt && !isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gt', message: 'Стекло недоступно', suggestion: 'Выберите V-модель или коллекцию из списка остеклённых', severity: 'error' }); if (gp) { if (!isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gp', message: 'Рисунок недоступен', severity: 'error' }); else { const exc = priceData.glass?.[brand]?.exceptions?.[coll]; if (exc && ((exc.noPatternModels?.includes(mod) && exc.patterns?.includes(gp)) || (exc.onlyModels && !exc.onlyModels.includes(mod) && exc.patterns?.includes(gp)))) errors.push({ field: 'gp', message: `Рисунок ${gp} не для ${mod}`, severity: 'error' }); } } if (brand === 'PP' && coll === 'TESLA' && gp === 'MORU' && !(priceData.limits?.tesla_moru_only_models?.PP || []).includes(mod)) errors.push({ field: 'gp', message: 'MORU только для TS1', severity: 'error' }); 
   // Стекло только для остеклённых моделей / full-glass коллекций
   if ((pol.gt || pol.gp) && !isGlassAllowed(coll, mod, brand)) {
     errors.push({ field: 'gt', message: `Стекло недоступно для ${coll} ${mod || ''}`.trim(), suggestion: 'Выберите модель с V/SLG/SNG/G или коллекцию VISTA/TESLA/VEGA…', severity: 'error' });
@@ -3131,7 +3215,7 @@ function renderBoxSection() { const tbody = $('tbBox'); tbody.innerHTML = ''; co
 
 function renderBoxNSSection() { const tbody = $('tbBoxNS'); tbody.innerHTML = ''; OrderStore.state.items.boxNS.forEach((item, idx) => { const cellsHtml = `<td><input data-field="n" value="${esc(item.n || '')}"></td><td><input data-field="h" value="${esc(item.h || '')}"></td><td><input data-field="c" value="${esc(item.c || '')}"></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><input class="mkp" data-field="mk" type="number" value="${item.mk || 0}">%</td><td><input class="pr" data-field="p" type="number" value="${item.p || 0}"></td>`; renderBaseRow({ tbody, item, idx, section: 'boxNS', cellsHtml, errors: [], priceErr: false, priceText: fmt(item._price || 0), sumText: fmt(item._sum || 0) }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'boxNS', item.id, { inputFields: ['n', 'h', 'c', 'qty', 'mk', 'p'], blurSaveFields: ['n', 'h', 'c', 'qty', 'mk', 'p'] }); }); }
 
-function renderNalSection() { const tbody = $('tbNal'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; const polFin = OrderStore.state.items.pol[0]?.fin || ''; OrderStore.state.items.nal.forEach((item, idx) => { const allowedFin = getPogonazhFinishes(polFin, 'nal', brand, P); const initialHeights = getNalAllowedHeights(item.nt); const initialWidths = getNalAllowedWidths(item.nt); const errors = OrderStore.getItemErrors('nal', item.id); const priceErr = (isNaN(item._price) || item._price === null) && item.nt && item.nf && !manualPriceMode; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const manualBaseHtml = renderManualBaseCell(item); const widthCell = initialWidths ? `<td><select class="nw" data-field="nw">${opt('', '—')}${sel(initialWidths, item.nw)}</select></td>` : `<td style="color:#999;font-size:10px">стандарт</td>`;
+function renderNalSection() { const tbody = $('tbNal'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; const polFin = OrderStore.state.items.pol[0]?.fin || ''; OrderStore.state.items.nal.forEach((item, idx) => { const allowedFin = getPogonazhFinishes(polFin, 'nal', brand, P, item.nt); const initialHeights = getNalAllowedHeights(item.nt); const initialWidths = getNalAllowedWidths(item.nt); const errors = OrderStore.getItemErrors('nal', item.id); const priceErr = (isNaN(item._price) || item._price === null) && item.nt && item.nf && !manualPriceMode; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const manualBaseHtml = renderManualBaseCell(item); const widthCell = initialWidths ? `<td><select class="nw" data-field="nw">${opt('', '—')}${sel(initialWidths, item.nw)}</select></td>` : `<td style="color:#999;font-size:10px">стандарт</td>`;
   const _boxForNal = (OrderStore.state.items.box[0] || {}).bt || '';
   const _nalList0 = getAllowedNals(_boxForNal, brand, getPrimaryColl());
   const _nalList = (item.nt && _nalList0.length && !_nalList0.includes(item.nt)) ? [item.nt, ..._nalList0] : (_nalList0.length ? _nalList0 : (isZeroBox(_boxForNal) ? [] : NAL_TYPES));
@@ -3300,7 +3384,7 @@ function renderDecSection() {
     }
   });
 
-  // v146.4.25: итог секции пишет только recalcAll (избегаем рассинхрона сайдбара)
+  // v146.4.29: итог секции пишет только recalcAll (избегаем рассинхрона сайдбара)
 }
 
 function renderOptSection() {
@@ -3377,7 +3461,7 @@ window.addEventListener('beforeunload', (e) => { if (OrderStore._isDirty) { e.pr
 function setupCleanStoreWithOnePol() { OrderStore.state = { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '', seller: '', sellerPhone: '', sellerManager: '', buyer: '', buyerPhone: '', buyerAddress: '' }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], handles: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] } }; OrderStore.history = []; OrderStore.historyIndex = -1; OrderStore._isDirty = false; OrderStore.addItem('pol', { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2100, qty: 1, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', sd: '', alColor: '', pls: '', mold: '', v3d: '', manualBasePrice: 0 }); OrderStore.saveHistory(); }
 
 
-// === GOLDEN PRICE TESTS v146.4.25 — не ломать без смены прайса ===
+// === GOLDEN PRICE TESTS v146.4.29 — не ломать без смены прайса ===
 const GOLDEN_PRICE_TESTS = [
   { group: 'golden', name: 'golden.pol.pp_segmenti_base', run: () => {
     const pol = { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2100, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', col: '' };
@@ -3832,7 +3916,10 @@ $('manualPrice').onchange = (e) => {
   <div style="background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.3);max-width:520px;text-align:center">
     <h3 style="margin:0 0 20px;color:#a8763e">Выберите режим печати / выгрузки</h3>
     <button onclick="printOrder('blank')" style="display:block;width:100%;margin:10px 0;padding:15px;font-size:14px;border:2px solid #a8763e;background:#fff;border-radius:6px;cursor:pointer">
-      📄 <b>Бланк заказа</b><br><small style="color:#666">Альбомный A4, все секции (по умолчанию)</small>
+      📄 <b>Бланк заказа</b><br><small style="color:#666">в PDF · Альбомный A4, все секции (в диалоге печати выберите «Сохранить как PDF»)</small>
+    </button>
+    <button onclick="downloadOrderXlsx()" style="display:block;width:100%;margin:10px 0;padding:15px;font-size:14px;border:2px solid #6f7b4f;background:#fff;border-radius:6px;cursor:pointer">
+      📊 <b>Сохранить Бланк заказа XLS</b><br><small style="color:#666">Excel-файл заказа: позиции, цены, суммы, мета</small>
     </button>
     <button onclick="printOrder('kp')" style="display:block;width:100%;margin:10px 0;padding:15px;font-size:14px;border:2px solid #3f7a34;background:#fff;border-radius:6px;cursor:pointer">
       📋 <b>КП — печать / PDF</b><br><small style="color:#666">Книжный A4 · в диалоге печати выберите «Сохранить как PDF»</small>
@@ -4114,7 +4201,7 @@ function printOrder(mode) {
     window.print();
   }
 }
-// === v146.4.25: выгрузка КП в Word (.doc, HTML-based, открывается в MS Word) ===
+// === v146.4.29: выгрузка КП в Word (.doc, HTML-based, открывается в MS Word) ===
 function downloadKPWord() {
   try {
     document.getElementById('printModeModal').style.display = 'none';
@@ -4164,7 +4251,7 @@ function downloadKPWord() {
 });
 
 
-/* duplicate seller/buyer handlers removed v146.4.25 */
+/* duplicate seller/buyer handlers removed v146.4.29 */
 
 
 
@@ -4299,6 +4386,68 @@ function downloadOrderJSON() {
   a.click();
   URL.revokeObjectURL(a.href);
 }
+
+/** v146.4.29: выгрузка бланка заказа в XLSX */
+function downloadOrderXlsx() {
+  try {
+    document.getElementById('printModeModal').style.display = 'none';
+    if (typeof XLSX === 'undefined') { alert('Библиотека XLSX не загружена'); return; }
+    OrderStore.recalcAll();
+    const state = OrderStore.state;
+    const meta = state.meta || {};
+    const brand = meta.brand || '';
+    const orderNum = meta.orderNum || meta.number || 'draft';
+    const wb = XLSX.utils.book_new();
+
+    // Лист МЕТА
+    const metaRows = [
+      ['Бланк заказа', 'v146.4.29'],
+      ['Дата прайса', (document.getElementById('priceDate') || {}).textContent || '01.11.2026'],
+      ['Бренд', brand],
+      ['Номер заказа', orderNum],
+      ['Клиент', meta.client || meta.customer || ''],
+      ['Объект', meta.object || meta.site || ''],
+      ['Менеджер', meta.manager || ''],
+      ['Комментарий', meta.comment || ''],
+      ['Итого', state.totals?.grand ?? state.totals?.sum ?? '']
+    ];
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(metaRows), 'МЕТА');
+
+    // Листы по секциям
+    const secTitles = {
+      pol: 'ПОЛОТНА', box: 'КОРОБА', nal: 'НАЛИЧНИКИ', dob: 'ДОБОРЫ',
+      hw: 'ФУРНИТУРА', handles: 'РУЧКИ', sys: 'СИСТЕМЫ', md: 'НАКЛАДКИ_МД', opt: 'ОПЦИИ'
+    };
+    const allRows = [['section', 'id', 'coll', 'mod', 'fin', 'col', 'w', 'h', 'open', 'alEdge', 'qty', 'price', 'sum', 'json']];
+    Object.keys(secTitles).forEach(sec => {
+      const items = state.items?.[sec] || [];
+      if (!items.length) return;
+      const rows = [['id', 'coll', 'mod', 'fin', 'col', 'w', 'h', 'open', 'alEdge', 'type', 'name', 'qty', 'price', 'sum']];
+      items.forEach(it => {
+        rows.push([
+          it.id || '', it.coll || '', it.mod || '', it.fin || it.bf || it.nf || it.df || '',
+          it.col || it.bc || it.nc || it.dc || it.c || '',
+          it.w || it.bw || it.nw || it.dw || '', it.h || it.bh || it.nh || it.dh || '',
+          it.open || '', it.alEdge || '', it.type || it.bt || it.nt || it.dt || it.n || '',
+          it.n || it.name || '', it.qty || 1, it._price || 0, it._sum || 0
+        ]);
+        allRows.push([sec, it.id || '', it.coll || '', it.mod || '', it.fin || '', it.col || '',
+          it.w || '', it.h || '', it.open || '', it.alEdge || '', it.qty || 1, it._price || 0, it._sum || 0,
+          JSON.stringify(it).slice(0, 32000)]);
+      });
+      const name = secTitles[sec].slice(0, 31);
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), name);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(allRows), 'ВСЕ_ПОЗИЦИИ');
+
+    const fname = 'Бланк_заказа_' + String(orderNum).replace(/[^\w\-]+/g, '_') + '.xlsx';
+    XLSX.writeFile(wb, fname);
+  } catch (e) {
+    console.error(e);
+    alert('Ошибка выгрузки XLS: ' + (e && e.message ? e.message : e));
+  }
+}
+
 function exportOrderCSV() {
   const rows = [['section','id','desc','qty','price','sum']];
   const state = OrderStore.state;
@@ -4380,7 +4529,7 @@ function exportOrderCSV() {
 
 // === Экспорт / мануал прайса XLS (для не-специалиста) ===
 function exportPriceTemplateXlsx() {
-  alert('Выгрузка шаблона прайса временно отключена (v146.4.25).');
+  alert('Выгрузка шаблона прайса временно отключена (v146.4.29).');
   return;
   if (typeof XLSX === 'undefined') { alert('Библиотека XLSX не загружена'); return; }
   const wb = XLSX.utils.book_new();
@@ -5035,7 +5184,7 @@ function refreshGroupSelects() {
   const gColor = document.getElementById('gColor');
   if (gColl) {
     const cur = gColl.value;
-    gColl.innerHTML = '<option value="">— коллекция —</option>' + colls.map(c => `<option value="${c}">${c}</option>`).join('');
+    gColl.innerHTML = '<option value="">— коллекция —</option>' + colls.map(c => `<option value="${c}">${c === 'KU_KU' ? 'KU-KU' : c}</option>`).join('');
     if (cur) gColl.value = cur;
   }
   if (gMod) {
