@@ -371,17 +371,6 @@ input.has-color-btn { padding-right: 30px !important; }
   <span class="logo">Бланк заказа 2026 · v146.4.29</span>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
-    <div class="dropdown" id="ddCalc">
-      <button class="dropdown-btn" onclick="toggleDropdown('ddCalc')">⚙ Расчет <span class="arrow">▼</span></button>
-      <div class="dropdown-content">
-        <button class="btn on" id="btnGuide">✦ Комплект</button>
-        <button class="btn" id="btnPlain">☰ Обычный</button>
-        <button class="btn" id="btnRecalc">↻ Пересчитать</button>
-        <button class="btn warn" id="btnClear">Очистить</button>
-      </div>
-    </div>
-  </div>
-  <div class="topbar-group">
     <button class="btn undo" id="btnUndo" disabled>↶</button>
     <button class="btn undo" id="btnRedo" disabled>↷</button>
   </div>
@@ -3970,8 +3959,7 @@ function renderOptSection() {
   });
 };
 
-$('btnGuide').onclick = () => { $('btnGuide').classList.add('on'); $('btnPlain').classList.remove('on'); };
-$('btnPlain').onclick = () => { $('btnPlain').classList.add('on'); $('btnGuide').classList.remove('on'); };
+{ const g=$('btnGuide'), p=$('btnPlain'); if(g&&p){ g.onclick=()=>{g.classList.add('on');p.classList.remove('on');}; p.onclick=()=>{p.classList.add('on');g.classList.remove('on');}; } }
 document.addEventListener('keydown', e => { if (e.ctrlKey && e.key === 's') { e.preventDefault(); $('btnSave').click(); } if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); OrderStore.recalcAll(); } });
 window.addEventListener('beforeunload', (e) => { if (OrderStore._isDirty) { e.preventDefault(); e.returnValue = 'У вас есть несохранённые изменения.'; return e.returnValue; } });
 
@@ -6421,31 +6409,113 @@ const fillTypes=()=>{const cur=g('opType').value, l=types(g('opColl').value); g(
 g('opColl').addEventListener('change',()=>{fillTypes();show();});
 const show=()=>{setGaps();g('opOut').textContent=read().msg;};
 modal.addEventListener('input',show); modal.addEventListener('change',show);
-window.openKitOpeningModal=()=>{modal.style.display='flex';gapMode='';g('opColl').replaceChildren(...colls().map(c=>new Option(c,c)));fillTypes();g('opName').value=g('opW').value=g('opH').value=g('opT').value='';show();g('opName').focus();return '';};
+window.openKitOpeningModal=()=>{
+  if(!modal){ alert('Модалка комплекта не найдена'); return ''; }
+  modal.style.display='flex';
+  gapMode='';
+  try{
+    const collEl=g('opColl');
+    if(collEl) collEl.replaceChildren(...colls().map(c=>new Option(c,c)));
+    fillTypes();
+    ['opName','opW','opH','opT'].forEach(id=>{ const el=g(id); if(el) el.value=''; });
+    show();
+    const nameEl=g('opName'); if(nameEl) nameEl.focus();
+  }catch(e){ console.error('openKitOpeningModal', e); }
+  return '';
+};
 const create=()=>{const n=safeStr(g('opName').value.trim()); if(!n){alert('Укажите название комплекта');return '';} _registerKitName(n); modal.style.display='none'; return n;};
 g('opNo').onclick=()=>modal.style.display='none';
-g('opSkip').onclick=create;
+g('opSkip').onclick=()=>{
+  const n=create(); if(!n) return;
+  if(!OrderStore.state.items.pol.some(p=>p.kit===n)) addPolItem();
+  OrderStore.state.items.pol.filter(p=>p.kit===n).forEach(p=>{ if(!p.kit) OrderStore.updateItem('pol',p.id,{kit:n},{skipRender:true}); });
+  try{ OrderStore.recalcAll(); OrderStore.renderAll(); }catch(e){}
+  refreshKitFilterUI();
+  const polSec=document.getElementById('sec1');
+  if(polSec){ polSec.classList.add('shown'); polSec.classList.remove('folded','empty','kit-empty'); polSec.scrollIntoView({block:'center',behavior:'smooth'}); }
+};
 g('opOk').onclick=()=>{
   const r=read(); if(!r.ok){alert(r.msg);return;}
   const n=create(); if(!n) return;
   addH(r.h);
   if(!OrderStore.state.items.pol.some(p=>p.kit===n)) addPolItem();
-  OrderStore.state.items.pol.filter(p=>p.kit===n).forEach(p=>OrderStore.updateItem('pol',p.id,{coll:g('opColl').value},{skipRender:true}));
+  OrderStore.state.items.pol.filter(p=>p.kit===n).forEach(p=>OrderStore.updateItem('pol',p.id,{coll:g('opColl').value, kit:n},{skipRender:true}));
   applyOpeningSizesToKit(r,n);
-  Object.assign(OrderStore.state.meta.kitOpenings[n],{wall:+g('opT').value,info:r.msg,...(gapMode?{a:+g('opA').value,b1:+g('opB1').value,b2:+g('opB2').value}:{})}); OrderStore.saveHistory();
+  if(!OrderStore.state.meta.kitOpenings) OrderStore.state.meta.kitOpenings={};
+  Object.assign(OrderStore.state.meta.kitOpenings[n],{wall:+g('opT').value,info:r.msg,...(gapMode?{a:+g('opA').value,b1:+g('opB1').value,b2:+g('opB2').value}:{})});
+  OrderStore.saveHistory();
+  try{ OrderStore.recalcAll(); OrderStore.renderAll(); }catch(e){}
+  refreshKitFilterUI();
+  const polSec=document.getElementById('sec1');
+  if(polSec){
+    polSec.classList.add('shown');
+    polSec.classList.remove('folded','empty','kit-empty');
+    const fb=polSec.querySelector('.fold');
+    if(fb){ fb.textContent='▾ Свернуть'; fb.setAttribute('aria-expanded','true'); }
+    setTimeout(()=>polSec.scrollIntoView({block:'center',behavior:'smooth'}),60);
+  }
 };
 function addH(h){ if(h&&!H.includes(+h)){H.push(+h);H.sort((a,b)=>a-b);} }
 // Виден только активный комплект; его строки стоят первыми, чтобы каскады брали свою дверь
 window.refreshKitFilterUI=function(){
-  const sel=g('activeKit'), names=getRegisteredKits(), cur=sel.value;
-  sel.innerHTML='<option value=""></option>'; names.forEach(n=>sel.add(new Option(n,n))); sel.value=names.includes(cur)?cur:'';
+  const sel=g('activeKit');
+  if(!sel) return;
+  const names=getRegisteredKits(), cur=sel.value;
+  sel.innerHTML='<option value="">— все / без комплекта —</option>';
+  names.forEach(n=>sel.add(new Option(n,n)));
+  sel.add(new Option('+ Новый комплект…','__new__'));
+  sel.value=(cur && cur!=='__new__' && names.includes(cur))?cur:'';
   renderNavKitsList();
-  const act=sel.value, items=OrderStore.state.items; let moved=false, newH=false;
+  const act=sel.value && sel.value!=='__new__' ? sel.value : '';
+  const items=OrderStore.state.items;
+  let moved=false, newH=false;
   (items.pol||[]).forEach(p=>{if(p.h&&!H.includes(+p.h)){addH(p.h);newH=true;}});
-  if(act) Object.values(items).forEach(l=>{const before=l.map(x=>x.id).join();l.sort((a,b)=>(b.kit===act)-(a.kit===act));if(before!==l.map(x=>x.id).join())moved=true;});
-  if(moved||newH){OrderStore.renderAll();return;}
-  const byId=new Map(Object.values(items).flat().map(x=>[x.id,x.kit||'']));
-  document.querySelectorAll('tbody[data-section-key]').forEach(tb=>{let hide=false;[...tb.rows].forEach(tr=>{if(byId.has(tr.dataset.id))hide=!!act&&byId.get(tr.dataset.id)!==act;tr.style.display=hide?'none':'';tr.style.opacity=tr.style.outline='';});});
+  if(act) Object.values(items).forEach(l=>{
+    if(!Array.isArray(l)) return;
+    const before=l.map(x=>x.id).join();
+    l.sort((a,b)=>(b.kit===act)-(a.kit===act));
+    if(before!==l.map(x=>x.id).join()) moved=true;
+  });
+  // всегда перерисовываем при смене порядка/высот, но НЕ выходим — фильтр строк обязателен
+  if(moved||newH){ try{ OrderStore.renderAll(); }catch(e){} }
+  const byId=new Map();
+  Object.values(items).forEach(list=>{
+    (list||[]).forEach(x=>{ if(x&&x.id) byId.set(x.id, x.kit||''); });
+  });
+  document.querySelectorAll('tbody[data-section-key]').forEach(tb=>{
+    [...tb.rows].forEach(tr=>{
+      if(!tr.dataset.id) return;
+      if(!byId.has(tr.dataset.id)){ tr.style.display=''; return; }
+      const hide=!!act && byId.get(tr.dataset.id)!==act;
+      tr.style.display=hide?'none':'';
+      tr.style.opacity='';
+      tr.style.outline='';
+    });
+  });
+  // раскрыть секции, где есть видимые строки выбранного комплекта
+  document.querySelectorAll('.sec').forEach(sec=>{
+    const rows=[...sec.querySelectorAll('tbody tr[data-id]')];
+    const hasVisible=rows.some(r=>r.style.display!=='none');
+    const hasAny=rows.length>0;
+    if(hasVisible){
+      sec.classList.remove('folded');
+      sec.classList.remove('empty');
+      sec.classList.remove('kit-empty');
+      sec.classList.add('shown');
+      const b=sec.querySelector('.fold');
+      if(b){ b.textContent='▾ Свернуть'; b.setAttribute('aria-expanded','true'); }
+    } else if(hasAny && act){
+      // строки есть, но все чужие — секция пуста для этого комплекта
+      sec.classList.add('kit-empty');
+    } else if(!hasAny){
+      sec.classList.remove('kit-empty');
+    }
+  });
+  try{
+    const markEl=document.querySelector('#viewBar b');
+    if(markEl) markEl.textContent=act?'📦 Сейчас редактируется комплект: '+act:'📦 Показаны все комплекты';
+    document.body.classList.toggle('kit-on',!!act);
+  }catch(e){}
 };
 document.querySelectorAll('tbody[data-section-key]').forEach(tb=>{const hr=tb.closest('table').tHead?.rows[0];if(!hr||tb.id==='tbImg'||hr.querySelector('.kit-header'))return;const price=[...hr.cells].find(c=>c.textContent.trim().startsWith('Цена'));if(!price)return;const th=document.createElement('th');th.textContent='Комплект';th.className='kit-header';hr.insertBefore(th,price);});
 g('btnNavNewKit').onclick=()=>openKitOpeningModal();
@@ -6548,6 +6618,152 @@ add('КП: картинка один раз и в своём комплекте'
 add('КП: без цены прочерк',()=>{fresh();addPolItem();return generateKPHTML().includes('>—</td>');});
 add('КП: DOCX содержит комплекты',()=>{two();const d=packDocx(generateKPHTML(),new Map()), t=new TextDecoder().decode(d);return d[0]===80&&d[1]===75&&t.includes('word/document.xml')&&t.includes('Спальня')&&t.includes('<w:tbl>');});
 add('библиотека XLSX загружена',()=>typeof XLSX==='object'&&typeof XLSX.writeFile==='function');
+})();
+</script>
+<style>
+body.kit-on select[data-field=kit]{background:#ffe066;border:2px solid #e0a800;color:#222;font-weight:700}
+#viewBar{position:sticky;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;margin:0 0 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+body.kit-on #viewBar{background:#ffe066;border-color:#e0a800;color:#222}
+#viewBar b{font-size:14px;margin-right:auto}
+.sec .fold{margin-right:6px;min-width:112px}
+.sec.empty .fold{visibility:hidden}
+@media screen{.sec.folded .sec-b{display:none!important}}
+@media print{#viewBar,.fold{display:none!important}}
+</style>
+<script>
+(function(){
+const secs=[...document.querySelectorAll('.sec')], KEY='foldedSections';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(secs.filter(x=>x.classList.contains('folded')).map(x=>x.id)));}catch(e){}};
+const set=(sec,fold)=>{sec.classList.toggle('folded',fold);const b=sec.querySelector('.fold');if(b){b.textContent=fold?'▸ Развернуть':'▾ Свернуть';b.setAttribute('aria-expanded',!fold);}};
+let stored=[];try{stored=JSON.parse(localStorage.getItem(KEY))||[];}catch(e){}
+secs.forEach(sec=>{
+  const h=sec.querySelector('.sec-h'); if(!h) return;
+  const b=document.createElement('button');b.type='button';b.className='btn fold';
+  b.onclick=e=>{e.stopPropagation();set(sec,!sec.classList.contains('folded'));save();};
+  h.insertBefore(b,h.querySelector('.sec-actions-inline'));
+  set(sec,stored.includes(sec.id));
+  h.addEventListener('click',e=>{if(e.target.closest('.add-inline')){set(sec,false);save();}},true);
+});
+const bar=document.createElement('div');bar.id='viewBar';
+bar.innerHTML='<b></b><button type="button" class="btn">▸ Свернуть все</button><button type="button" class="btn">▾ Развернуть все</button>';
+if(secs[0]&&secs[0].parentNode) secs[0].parentNode.insertBefore(bar,secs[0]);
+const [c,o]=bar.querySelectorAll('button');
+if(c) c.onclick=()=>{secs.forEach(x=>set(x,true));save();};
+if(o) o.onclick=()=>{secs.forEach(x=>set(x,false));save();};
+const top=document.querySelector('.topbar');
+const place=()=>{const fixed=/fixed|sticky/.test(getComputedStyle(top).position);bar.style.top=(fixed?Math.max(...[top,...top.querySelectorAll('button')].map(x=>x.getBoundingClientRect().bottom)):0)+4+'px';};
+new ResizeObserver(place).observe(top);place();
+const mark=()=>{const k=document.getElementById('activeKit').value;document.body.classList.toggle('kit-on',!!k);bar.querySelector('b').textContent=k?'📦 Сейчас редактируется комплект: '+k:'📦 Показаны все комплекты';};
+const inner=window.refreshKitFilterUI;
+window.refreshKitFilterUI=function(){inner.apply(this,arguments);mark();};
+mark();
+})();
+</script>
+<style>
+/* 1. названия разделов и панель в одну строку */
+@media (min-width:1101px) and (max-width:1400px){
+ .side-nav .nav-label,.side-nav .nav-count,.side-nav .nav-header,.side-nav .nav-progress{display:revert}
+ .side-nav .nav-item{padding:8px 10px;justify-content:flex-start;gap:6px}}
+@media (min-width:769px){
+ .topbar{height:auto!important;min-height:56px;gap:6px;padding-left:10px;padding-right:10px}
+ .topbar-group{margin:0!important;padding-left:4px!important;gap:4px}
+ .topbar .btn,.topbar .dropdown-btn{white-space:nowrap;padding:5px 8px}
+ .topbar .logo{white-space:nowrap;font-size:14px}}
+@media (min-width:1101px){.topbar,.topbar-group{flex-wrap:nowrap!important}}
+@media (max-width:1700px){.topbar .price-date{display:none}}
+@media (max-width:1400px){#autosaveStatus{display:none}}
+@media (min-width:1101px) and (max-width:1400px){:root{--sidenav-w:178px!important}.main{margin-left:178px!important}}
+#sec9:not(.shown){display:none!important}
+/* 2–4 */
+.fold-box{margin:0 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.fold-box>summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:13px}
+.fold-box>:not(summary){margin:0 8px 8px}
+.note:not(.open){display:none!important}
+#noteBtn{margin-left:8px;vertical-align:middle;font-size:12px}
+.sec.empty:not(.shown),.sec.kit-empty:not(.shown){display:none!important}
+#heroDoor,#heroList{display:block;width:100%;margin:0 0 10px;padding:16px 18px;font-size:16px;font-weight:600;border:1px solid transparent;border-radius:12px;cursor:pointer;text-align:left;line-height:1.3;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:none;transition:background .15s ease,border-color .15s ease,color .15s ease,opacity .15s ease}
+#heroDoor{background:rgba(107,140,174,.38);color:#2c3e50;border-color:rgba(107,140,174,.35)}
+#heroDoor:hover{background:rgba(107,140,174,.52);border-color:rgba(107,140,174,.5)}
+#heroList{background:rgba(90,154,150,.38);color:#243b3a;border-color:rgba(90,154,150,.35)}
+#heroList:hover{background:rgba(90,154,150,.52);border-color:rgba(90,154,150,.5)}
+#heroActions{margin:0 0 12px}
+body.mode-kits #heroList{display:none!important}
+body.mode-list #heroDoor{display:none!important}
+#heroModeReset{display:none;margin:0 0 10px;padding:6px 10px;font-size:12px;font-weight:600;border-radius:8px;border:1px dashed rgba(80,100,120,.35);background:rgba(120,140,160,.12);color:#3a4a5a;cursor:pointer}
+body.mode-kits #heroModeReset,body.mode-list #heroModeReset{display:inline-block}
+#addSecList[hidden]{display:none!important}
+#addSec > .btn{font-weight:700;border:1px solid rgba(90,154,150,.55)!important;background:rgba(90,154,150,.22)!important;color:#1f3d3b!important;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+#addSec > .btn:hover{background:rgba(90,154,150,.34)!important}
+#addSecList .btn{font-weight:600;border:1px solid rgba(107,140,174,.45)!important;background:rgba(107,140,174,.18)!important;color:#243447!important}
+#addSecList .btn:hover{background:rgba(107,140,174,.30)!important}
+@media (min-width:1101px) and (max-width:1600px){:root{--sidebar-w:236px!important}.main{margin-right:236px!important;padding:10px!important}.sidebar{width:236px!important}
+ .sec-b table th,.sec-b table td{padding-left:2px!important;padding-right:2px!important}.sec-b table select{max-width:78px}.sec-b table select[data-field=coll]{max-width:96px}.sec-b table select[data-field=kit]{max-width:80px}.sec-b table input[data-field=qty]{width:44px!important}}
+#addSec{margin:8px 0 28px;padding:10px;border:1px dashed rgba(90,154,150,.35);border-radius:10px;background:rgba(90,154,150,.06)}#addSecList{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media print{#heroDoor,#heroList,#heroActions,#addSec,#noteBtn{display:none!important}}
+</style>
+<script>
+(function(){
+const main=document.querySelector('.main'), secs=[...document.querySelectorAll('.sec')];
+const wrap=(el,title)=>{if(!el)return;const d=document.createElement('details');d.className='fold-box';d.innerHTML='<summary>'+title+'</summary>';el.before(d);d.append(el);};
+wrap(document.querySelector('.kp-parties'),'Продавец и покупатель');
+wrap(document.querySelector('.groupops'),'Групповые операции');
+const note=main.querySelector('.note'), h1=main.querySelector('h1');
+if(note&&h1){const b=document.createElement('button');b.type='button';b.id='noteBtn';b.className='btn';b.textContent='ⓘ Прайс';b.setAttribute('aria-expanded','false');b.onclick=()=>b.setAttribute('aria-expanded',note.classList.toggle('open'));h1.append(b);}
+const heroActions=document.createElement('div');heroActions.id='heroActions';
+const hero=document.createElement('button');hero.type='button';hero.id='heroDoor';hero.textContent='Расчет Комплектами: + добавить дверь';
+const heroList=document.createElement('button');heroList.type='button';heroList.id='heroList';heroList.textContent='Расчет по списку: +Добавить раздел';
+const heroReset=document.createElement('button');heroReset.type='button';heroReset.id='heroModeReset';heroReset.textContent='← Показать оба режима расчёта';
+heroActions.append(hero,heroList,heroReset);
+const vb=document.getElementById('viewBar');
+if(vb) vb.before(heroActions); else if(secs[0]) secs[0].before(heroActions);
+
+const setCalcMode=(mode)=>{
+  document.body.classList.remove('mode-kits','mode-list');
+  if(mode==='kits'||mode==='list') document.body.classList.add('mode-'+mode);
+  try{ sessionStorage.setItem('calcMode', mode||''); }catch(e){}
+};
+try{
+  const saved=sessionStorage.getItem('calcMode');
+  if(saved==='kits'||saved==='list') setCalcMode(saved);
+}catch(e){}
+heroReset.onclick=()=>setCalcMode('');
+
+const add=document.createElement('div');add.id='addSec';
+add.innerHTML='<button type="button" class="btn" aria-expanded="false">Добавить раздел: комплектующие</button><div id="addSecList" hidden></div>';
+if(secs.length) secs[secs.length-1].after(add);
+const [btn,list]=add.children;
+const hidden=x=>(x.classList.contains('empty')||x.classList.contains('kit-empty'))&&!x.classList.contains('shown');
+const show=sec=>{sec.classList.add('shown');sec.classList.remove('folded');sec.classList.remove('empty');sec.classList.remove('kit-empty');const fb=sec.querySelector('.fold');if(fb){fb.textContent='▾ Свернуть';fb.setAttribute('aria-expanded','true');}};
+const openAddSecList=()=>{
+  list.hidden=false;
+  btn.setAttribute('aria-expanded','true');
+  heroList.setAttribute('aria-expanded','true');
+  list.replaceChildren(...secs.filter(hidden).map(sec=>{
+    const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=sec.querySelector('h2')?.textContent||sec.id;
+    b.onclick=()=>{show(sec);list.hidden=true;btn.setAttribute('aria-expanded','false');heroList.setAttribute('aria-expanded','false');sec.querySelector('.add-inline')?.click();setTimeout(()=>sec.scrollIntoView({block:'center'}),50);};return b;})
+  );
+  add.scrollIntoView({block:'center',behavior:'smooth'});
+};
+btn.onclick=()=>{ if(list.hidden) openAddSecList(); else { list.hidden=true; btn.setAttribute('aria-expanded','false'); heroList.setAttribute('aria-expanded','false'); } };
+
+hero.onclick=()=>{
+  setCalcMode('kits');
+  openKitOpeningModal();
+};
+heroList.onclick=()=>{
+  setCalcMode('list');
+  openAddSecList();
+};
+
+document.addEventListener('click',e=>{const n=e.target.closest('.nav-item[data-target]');const sec=n&&document.getElementById(n.dataset.target);if(sec&&sec.classList.contains('sec'))show(sec);},true);
+let queued=false;
+const update=()=>{queued=false;
+  secs.forEach(x=>{const rows=[...x.querySelectorAll('tbody tr[data-id]')];x.classList.toggle('kit-empty',rows.length>0&&rows.every(r=>r.style.display==='none'));
+    if([...x.querySelectorAll('textarea')].some(t=>t.value.trim()))x.classList.add('shown');});
+  if(heroActions) heroActions.style.display='';
+};
+new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(update);}}).observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
+update();
 })();
 </script>
 </body>
