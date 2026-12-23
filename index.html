@@ -887,7 +887,7 @@ const HANDLE_COLOR_NAMES = {
 const BUILTIN_PRICE = {
 version: "01.11.2026-PP-OK-matrix",
 limits: {
-  brand: { PP: { maxH: 3500, maxW: 1000 }, OK: { maxH: 2700, maxW: 1000 } },
+  brand: { PP: { maxH: 3500, maxW: 1000 }, OK: { maxH: 2700, maxW: 950 } }, // factory: OK W1000 запрет
   spazio: { minW: 600, maxW: 1200, minH: 1800, maxH: 3000 },
   thick59_collections: { PP: ["MODULA","PLANA","SOLO","LINEA","STRATO","DUO"], OK: [] },
   thick59_pct: { PP: 0.20, OK: 0 },
@@ -900,12 +900,12 @@ limits: {
   two_leaf_pct: { PP: 0.20, OK: 0.20 },
   frame_markup: 0.80,
   h_limits_by_coll: {
-    PP: { DIAMANTE: { maxH: 2400 }, VERONA: { maxH: 2350 }, SIENA: { maxH: 2700 }, DINASTIA: { maxH: 2350 }, STATUS: { maxH: 2950, h275OnlyModels: ["ST01","ST02","ST032"] }, ETERNA: { maxH: 2350 }, LIBERTY: { maxH: 2350 }, VISTA: { maxH: 2350 }, TESLA: { maxH: 2350, pricePerM2: true }, MODULA: { noHByModel: { MD3:[2750,2800,2900], MD7:[2750,2800,2900] } } },
+    PP: { DIAMANTE: { maxH: 2400 }, STILISTA: { maxH: 2700 }, VERONA: { maxH: 2350 }, SIENA: { maxH: 2700 }, DINASTIA: { maxH: 2700 }, STATUS: { maxH: 2950, h275OnlyModels: ["ST01","ST02","ST032"], h280plusModels: ["ST01","ST02","ST032"] }, ETERNA: { maxH: 2350 }, LIBERTY: { maxH: 2350 }, VISTA: { maxH: 2350 }, TESLA: { maxH: 2350, pricePerM2: true }, SPAZIO: { pricePerM2: true }, MODULA: { noHByModel: { MD3:[2750,2800,2850,2900,2950], MD7:[2750,2800,2850,2900,2950] } }, TOSCANA: { maxH: 2950, h245plusModels: ["TS01","TS01G","TS012G","TS02","TS02G","TS032","TS033","TS034"] } },
     OK: { PANGEA: { maxH: 2350 }, SELENA: { maxH: 2350 }, ASTORIA: { maxH: 2350 }, NEBULA: { maxH: 2700, h245plusModels: ["NB01","NB11","NB12","NB02"], vMaxH: 2400 }, NAVA: { maxH: 2700, h245plusModels: ["NV01","NV02","NV032"] }, CARINA: { maxH: 2700, h245plusModels: ["CAR01","CAR02","CAR032","CAR033"] }, UNICA: { maxH: 2700, h245plusModels: ["UN01","UN02","UN032","UN033"] } }
   },
   w_limits_by_coll: {
-    PP: { SEGMENTI: { noW: [450] }, VERONA: { noW: [450,500,550] }, SIENA: { noW: [450,500,550] }, DINASTIA: { noW: [450,500,550] }, STATUS: { noW: [450,500,550] }, PUNTO: { noWByModel: { PN6: [400,450] } }, STRATO: { noWByModel: { STR11:[400,450,500,550], STR12:[400,450,500,550], STR22:[400,450,500,550], STR23:[400,450,500,550] } }, TOSCANA: { noWByModel: { TS033:[400,450,500], TS034:[400,450,500] } } },
-    OK: { NEBULA: { noWByModel: { NB12: [400,550], NB01V: [400,450], NB12V: [400,550] } } }
+    PP: { SEGMENTI: { noW: [450] }, DIAMANTE: { noW: [450,500,550] }, STILISTA: { noW: [450,500,550] }, KU_KU: { noW: [450,500,550] }, PALAZZO: { noW: [450,500,550] }, VERONA: { noW: [450,500,550] }, SIENA: { noW: [450,500,550] }, DINASTIA: { noW: [450,500,550] }, STATUS: { noW: [450,500,550] }, PUNTO: { noWByModel: { PN6: [400,450] } }, STRATO: { noWByModel: { STR11:[400,450,500,550], STR12:[400,450,500,550], STR22:[400,450,500,550], STR23:[400,450,500,550] } }, TOSCANA: { noWByModel: { TS033:[400,450,500], TS034:[400,450,500] } } },
+    OK: { NEBULA: { noWByModel: { NB12: [400,450,500,550], NB01V: [400,450,500,550], NB12V: [400,450,500,550] } } }
   },
   mdl_no_quarter: { PP: [], OK: ["NB01V","NB12V","MR6","MR9"] },
   quarter_allowed_coll_ok: ["NEBULA","ATLAS","MIRAX","ORION","NORMA","PLANA","VIRGO","NAVA","CARINA","UNICA"],
@@ -931,7 +931,7 @@ brand_collections: {
   OK: ["MIRAX","ATLAS","VEGA","ORION","VIRGO","NORMA","NEBULA","ASTORIA","UNICA","SELENA","NAVA","PANGEA","CARINA","PLANA"]
 },
 models_by_coll: {
-  PP: { SEGMENTI: ["—","SG1","SG2","SG3","SG4","SG5","SG6"], STILISTA: ["—","STL01","STL01V","STL02","STL02V","STL03","STL03V","STL04","STL04V","STL05"], DIAMANTE: ["—","DM1","DM2","DM3"], PUNTO: ["—","PN1","PN2","PN3","PN4","PN5","PN6","PN7"], KU_KU: ["—","KU1","KU2","KU3","KU4","KU5"], LINEA: ["—","LN3","LN4","LN6","LN7","LN8","LN13","LN14","LN15","LN16","LN17"], MODULA: ["—","MD3","MD4","MD5","MD7","MD12"], STRATO: ["—","STR1","STR3","STR7","STR8","STR11","STR12","STR21","STR22","STR23"], PLANA: ["—","PL1","PL2","PL3","PL5","PL9","PL1P","PLS"], VISTA: ["—","VS1","VS3","VS4","VS5","VS6"], TESLA: ["—","TS1","TS3","TS6","TS11","TS12","TS13"], SOLO: ["—","SL01","SL01V","SL02","SL02V","SL032","SL032V","SLG"], LIBERTY: ["—","LB01","LB01V","LB02","LB02V","LB032","LB032V"], VERONA: ["—","VR01","VR01V","VR02","VR02V","VR021","VR021V"], SIENA: ["—","SN01","SN01V","SN02","SN02V","SN023","SN023V","SN033","SN033V","SNG"], TOSCANA: ["—","TS01","TS01V","TS012G","TS02","TS02V","TS02G","TS032","TS032V","TS033","TS034","TS034V"], STATUS: ["—","ST01","ST01V","ST02","ST02V","ST032","ST032V"], DINASTIA: ["—","DN01","DN01V","DN02","DN02V","DN032","DN032V"], ETERNA: ["—","ET01","ET01V","ET02","ET02V","ET032","ET032V"], PALAZZO: ["—","PZ01","PZ01V","PZ02","PZ02V"], SPAZIO: ["—","UNO","DUE","TRE"], DUO: ["—","DU01","DU02","DU03"] },
+  PP: { SEGMENTI: ["—","SG1","SG2","SG3","SG4","SG5","SG6"], STILISTA: ["—","STL01","STL01V","STL02","STL02V","STL03","STL03V","STL04","STL04V","STL05"], DIAMANTE: ["—","DM1","DM2","DM3"], PUNTO: ["—","PN1","PN2","PN3","PN4","PN5","PN6","PN7"], KU_KU: ["—","KU1","KU2","KU3","KU4","KU5"], LINEA: ["—","LN3","LN4","LN6","LN7","LN8","LN13","LN14","LN15","LN16","LN17"], MODULA: ["—","MD3","MD4","MD5","MD7","MD12"], STRATO: ["—","STR1","STR3","STR7","STR8","STR11","STR12","STR21","STR22","STR23"], PLANA: ["—","PL1","PL2","PL3","PL5","PL9","PL1P","PLS"], VISTA: ["—","VS1","VS3","VS4","VS5","VS6"], TESLA: ["—","TS1","TS3","TS6","TS11","TS12","TS13"], SOLO: ["—","SL01","SL01V","SL02","SL02V","SL032","SL032V","SLG"], LIBERTY: ["—","LB01","LB01V","LB02","LB02V","LB032","LB032V"], VERONA: ["—","VR01","VR01V","VR02","VR02V","VR021","VR021V"], SIENA: ["—","SN01","SN01V","SN02","SN02V","SN023","SN023V","SN033","SN033V","SNG"], TOSCANA: ["—","TS01","TS01V","TS01G","TS012G","TS02","TS02V","TS02G","TS032","TS032V","TS033","TS034","TS034V"], STATUS: ["—","ST01","ST01V","ST02","ST02V","ST032","ST032V"], DINASTIA: ["—","DN01","DN01V","DN02","DN02V","DN032","DN032V"], ETERNA: ["—","ET01","ET01V","ET02","ET02V","ET032","ET032V"], PALAZZO: ["—","PZ01","PZ01V","PZ02","PZ02V"], SPAZIO: ["—","UNO","DUE","TRE"], DUO: ["—","DU01","DU02","DU03"] },
   OK: { MIRAX: ["—","MR1","MR2","MR4","MR6","MR7","MR9"], ATLAS: ["—","ATL3","ATL4","ATL5","ATL6","ATL7","ATL9","ATL10","ATL11"], VEGA: ["—","VG1","VG2","VG3","VG4"], ORION: ["—","OR1P","OR1M","OR2","OR3","OR9","OR11","OR12","ORM1"], VIRGO: ["—","VRG1","VRG2","VRG3"], NORMA: ["—","NR2","NR3","NR4","NR7"], NEBULA: ["—","NB01","NB01V","NB02","NB11","NB12","NB12V"], ASTORIA: ["—","AST01","AST01V","AST02","AST02V","AST03","AST03V"], UNICA: ["—","UN01","UN01V","UN01G","UN02","UN02V","UN02G","UN032","UN032V","UN033"], SELENA: ["—","SLN01","SLN01V","SLN02","SLN02V","SLN03","SLN03V","SLN032","SLN032V"], NAVA: ["—","NV01","NV01V","NV01G","NV02","NV02V","NV02G","NV032","NV032V"], PANGEA: ["—","PN01","PN01S","PN02","PN02S","PN021S"], CARINA: ["—","CAR01","CAR01V","CAR02","CAR02V","CAR032","CAR032V","CAR033","CAR033V"], PLANA: ["—","PLANA 200 (60)","PLANA 200 (70/80)","PLANA 230 (70/80)"] }
 },
 glass_allowed_coll: { PP: ["VISTA","TESLA","SPAZIO","SOLO","LIBERTY","VERONA","SIENA","TOSCANA","STATUS","DINASTIA","ETERNA","STILISTA","SEGMENTI"], OK: ["VEGA","NEBULA","NAVA","CARINA","UNICA","SELENA","ASTORIA","PANGEA"] },
@@ -1021,7 +1021,7 @@ base_prices: {
   "PP|STATUS|ST01|ROVERE": 73750, "PP|STATUS|ST01|LACCATO": 48760, "PP|STATUS|ST02|ROVERE": 73750, "PP|STATUS|ST02|LACCATO": 48760, "PP|STATUS|ST032|ROVERE": 73750, "PP|STATUS|ST032|LACCATO": 48760,
   "PP|STATUS|ST01V|ROVERE": 73750, "PP|STATUS|ST01V|LACCATO": 48760, "PP|STATUS|ST02V|ROVERE": 73750, "PP|STATUS|ST02V|LACCATO": 48760, "PP|STATUS|ST032V|ROVERE": 73750, "PP|STATUS|ST032V|LACCATO": 48760,
   "PP|DINASTIA|DN01|ROVERE": 107310, "PP|DINASTIA|DN01|LACCATO": 73900, "PP|DINASTIA|DN02|ROVERE": 97560, "PP|DINASTIA|DN02|LACCATO": 73900,
-  "PP|DINASTIA|DN032|ROVERE": 97560, "PP|DINASTIA|DN032|LACCATO": 73900, "PP|DINASTIA|DN01V|ROVERE": 88730, "PP|DINASTIA|DN01V|LACCATO": 67220,
+  "PP|DINASTIA|DN032|ROVERE": 97560, "PP|DINASTIA|DN032|LACCATO": 73900, "PP|DINASTIA|DN01V|ROVERE": 97600, "PP|DINASTIA|DN01V|LACCATO": 67220,
   "PP|DINASTIA|DN02V|ROVERE": 88730, "PP|DINASTIA|DN02V|LACCATO": 67220, "PP|DINASTIA|DN032V|ROVERE": 88730, "PP|DINASTIA|DN032V|LACCATO": 67220,
   "PP|ETERNA|ET01|ROVERE": 57310, "PP|ETERNA|ET02|ROVERE": 57310, "PP|ETERNA|ET01V|ROVERE": 51590, "PP|ETERNA|ET02V|ROVERE": 51590, "PP|ETERNA|ET032|ROVERE": 51590, "PP|ETERNA|ET032V|ROVERE": 51590,
   "PP|PALAZZO|*|LACCATO": 53640, "PP|PALAZZO|PZ01|LACCATO": 53640, "PP|PALAZZO|PZ02|LACCATO": 53640,
@@ -1184,7 +1184,7 @@ hardware: {
     sliding_handle_rect: { default: 4080, brass: 4080, chrome: 4080, bronze: 4080, black: 4080 }
   }
 },
-panels: { PP: { PL1: { rovere: 17270, laccato: 13090, finewood: 15690, finewood_2: 17270 }, PL2: { rovere: 18590, laccato: 14180, finewood: 16880, finewood_2: 18590 }, VERONA: { rovere: 49090, laccato: 36240 }, STATUS: { rovere: 38620, laccato: 25500 }, MODULA: { rovere: 23920, finewood: 21740, finewood_2: 23920 }, SEGMENTI: { laccato: 22980 }, "3D_VINTAGE": { rovere: 22610, laccato: 20510, finewood_2: 22610 }, TOSCANA: { laccato: 15690 } }, OK: { "Orion гладкая": { lignum_oak: 13150, lignum_ash: 11710, laccato: 11150, finewood: 12270, finewood_2: 12270, color: 11150 }, "Atlas": { lignum_oak: 14420, lignum_ash: 12690, color: 12080 }, "Orion": { lignum_oak: 14420, lignum_ash: 12690, laccato: 12080, finewood: 13290, color: 12080 }, "Mirax": { color: 12080 }, "Nava/Carina/Unica": { color: 11610 }, "Norma": { finewood: 13940, finewood_2: 15330 } } }
+panels: { PP: { PL1: { rovere: 17270, laccato: 13090, finewood: 15690, finewood_2: 17270 }, PL2: { rovere: 18590, laccato: 14180, finewood: 16880, finewood_2: 18590 }, VERONA: { rovere: 49090, laccato: 36240 }, STATUS: { rovere: 38620, laccato: 25500 }, MODULA: { rovere: 23920, finewood: 21740, finewood_2: 23920 }, SEGMENTI: { laccato: 22980 }, "3D_VINTAGE": { noce_americano: 22610, finewood: 20510, finewood_2: 22610 }, TOSCANA: { laccato: 15690 } }, OK: { "Orion гладкая": { lignum_oak: 13150, lignum_ash: 11710, finewood: 11150, finewood_2: 12270, color: 11150 }, "Atlas": { lignum_oak: 14420, lignum_ash: 12690, color: 12080 }, "Orion": { lignum_oak: 14420, lignum_ash: 12690, finewood: 12080, finewood_2: 13290, color: 12080 }, "Mirax": { color: 12080 }, "Nava/Carina/Unica": { color: 11610 }, "Norma": { finewood: 13940, finewood_2: 15330 } } }
 };
 
 const W = [400,450,500,550,600,650,700,750,800,850,900,950,1000,1100,1200];
@@ -1201,7 +1201,7 @@ const BOX_LABELS = {
 };
 const BOXES = ['ZERO','ZERO_IN','ZERO_TOP','ZERO_TOP_IN','COMPLANAR_STOYKA','COMPLANAR_IN_STOYKA','COMPLANAR_KOMPLEKT','COMPLANAR_IN_KOMPLEKT','PIANO','NEO_STOYKA','NEO_KOMPLEKT','NEO_75_STOYKA','NEO_75_KOMPLEKT','UNIO_STOYKA','UNIO_IN_STOYKA','UNIO_KOMPLEKT','UNIO_IN_KOMPLEKT','TWICE'];
 const ZERO_ONLY_KOMPLEKT = new Set(['ZERO','ZERO_IN','ZERO_TOP','ZERO_TOP_IN']);
-const TWO_LEAF_BOXES = new Set(['ZERO','ZERO_IN','ZERO_TOP','ZERO_TOP_IN','COMPLANAR','COMPLANAR_IN','COMPLANAR_STOYKA','COMPLANAR_IN_STOYKA','COMPLANAR_KOMPLEKT','COMPLANAR_IN_KOMPLEKT']);
+const TWO_LEAF_BOXES = new Set(['ZERO','ZERO_IN','ZERO_TOP','ZERO_TOP_IN']); // A05 audit: 20% only for ZERO family per Excel
 const FINC = ['rovere','laccato','finewood','finewood_2','color','lignum_oak','lignum_ash','fondo','primer','duo_rl','duo_lr','duo_lf','duo_fl'];
 const PANEL_FINC = ['rovere','laccato','finewood','finewood_2','color','lignum_oak','lignum_ash'];
 const NAL_TYPES = ['EVO','EVO_50','EVO_120','EVO_150','EVO_IN_50','EVO_IN_120','EVO_IN_150','MODO','MODO_120','MODO_150','ONDA','GRACIA','GRACIA_DECO','LYRA','AVENUE','AVENUE_IN','AURA','AURA_IN','ARIA','ARIA_IN','POLY','POLY_IN'];
@@ -1764,6 +1764,11 @@ const OrderStore = {
       if (section === 'nal') { const p = calcNalPrice(item, brand, P); return p === 0 && item.nt && item.nf ? NaN : p; }
       if (section === 'dob') { const p = calcDobPrice(item, brand, P); return p === 0 && item.dt && item.df ? NaN : p; }
       if (section === 'hw' || section === 'handles') {
+        // A01 audit: twice_hardware хранится в systems, не в hardware
+        if (item.n === 'twice_hardware' || item.type === 'twice_hardware') {
+          const pSys = P.systems?.[brand]?.twice_hardware;
+          return (typeof pSys === 'number' && pSys > 0) ? pSys : NaN;
+        }
         // v146.4 FIX: цена фурнитуры/ручек зависит от цвета
         const hwEntry = P.hardware?.[brand]?.[item.n];
         let p = 0;
@@ -2077,14 +2082,19 @@ function calcPolPrice(pol, brand, priceData) {
   // v146.4.18: ключи size_markup — строки; нормализуем w/h
   const wKey = String(+w || w || '');
   const hKey = String(+h || h || '');
-  if (sm.w && sm.w[wKey] != null) mk += sm.w[wKey];
-  if (sm.h && sm.h[hKey] != null) mk += sm.h[hKey];
-  // PLANA TOP special height markups (override/add when defined)
+  // A03 audit: TESLA/SPAZIO (pricePerM2) — без общих size_markup; цена за м²
+  const isPerM2Early = priceData.limits?.h_limits_by_coll?.[brand]?.[coll]?.pricePerM2 === true || coll === 'SPAZIO' || coll === 'TESLA';
+  // A02 audit: PLANA TOP — специальная надбавка ВМЕСТО обычной h, не вдобавок
+  let planaTopApplied = false;
   if (brand === 'PP' && (coll === 'PLANA' || String(coll).toUpperCase().includes('PLANA'))) {
     const pth = priceData.limits?.plana_top_h || [];
     for (const band of pth) {
-      if (+h >= band.min && +h <= band.max) { mk += band.pct; break; }
+      if (+h >= band.min && +h <= band.max) { mk += band.pct; planaTopApplied = true; break; }
     }
+  }
+  if (!isPerM2Early) {
+    if (sm.w && sm.w[wKey] != null) mk += sm.w[wKey];
+    if (!planaTopApplied && sm.h && sm.h[hKey] != null) mk += sm.h[hKey];
   }
   if (thick === '59') mk += priceData.limits?.thick59_pct?.[brand] || 0;
   if (open === 'quarter') { const is59 = thick === '59' && priceData.limits?.quarter_59_included?.[brand]; if (!is59) mk += priceData.limits?.quarter_pct?.[brand] || 0; }
@@ -2908,7 +2918,7 @@ const MODEL_MATRIX_ALIASES = {
   'PN1': 'PU1', 'PN2': 'PU2', 'PN3': 'PU3', 'PN4': 'PU4', 'PN5': 'PU5', 'PN6': 'PU6', 'PN7': 'PU7',
   'LB032': 'LB32', 'LB032V': 'LB32V',
   'VR021V': 'VR21V',
-  'LN7': 'LN07', 'PL1P': 'PL1', 'DN01': 'DN031', 'DN01V': 'DN031V'
+  'LN7': 'LN07', 'PL1P': 'PL1', 'DN01': 'DN031', 'DN01V': 'DN031V', 'OR1M': 'OR1P', 'ORM1': 'OR1P'
 };
 
 function resolveModelMatrixKey(mod, brand, priceData) {
@@ -3027,7 +3037,9 @@ function validatePol(pol, brand, priceData) { const errors = []; const { coll, m
   const hn = +h, wn = +w;
   if (hLim) {
     if (hLim.maxH && hn > +hLim.maxH) errors.push({ field: 'h', message: `max H ${hLim.maxH} для ${coll}`, suggestion: `Уменьшите высоту до ${hLim.maxH} мм`, severity: 'error' });
-    if (hLim.h275OnlyModels && hn === 2750 && !hLim.h275OnlyModels.includes(mod)) errors.push({ field: 'h', message: `${coll}: H275 только для ${hLim.h275OnlyModels.join(',')}`, suggestion: 'Выберите H2700 или H2800', severity: 'error' });
+    if (hLim.h275OnlyModels && hn === 2750 && !hLim.h275OnlyModels.includes(mod)) errors.push({ field: 'h', message: `${coll}: H275 только для ${hLim.h275OnlyModels.join(',')}`, suggestion: 'Выберите допустимую модель или H≤2700', severity: 'error' });
+    // A14: STATUS H2800–2950 только для перечисленных моделей
+    if (hLim.h280plusModels && hn >= 2800 && !hLim.h280plusModels.includes(mod)) errors.push({ field: 'h', message: `${coll}: H≥2800 только для ${hLim.h280plusModels.join(',')}`, severity: 'error' });
     // FIX: сравнение чисел, не строк (select даёт string)
     const noH = hLim.noHByModel?.[mod];
     if (noH && (noH.includes(hn) || noH.includes(String(hn)) || noH.map(Number).includes(hn))) {
@@ -3041,11 +3053,14 @@ function validatePol(pol, brand, priceData) { const errors = []; const { coll, m
   const noWM = wLim?.noWByModel?.[mod];
   if (noWM && (noWM.includes(wn) || noWM.includes(String(wn)) || noWM.map(Number).includes(wn))) {
     errors.push({ field: 'w', message: `${mod}: нет W${w}`, severity: 'error' });
-  } if (coll === 'SPAZIO') { const sp = priceData.limits.spazio; if (w < sp.minW || w > sp.maxW) errors.push({ field: 'w', message: `SPAZIO W ${sp.minW}–${sp.maxW}`, severity: 'error' }); if (h < sp.minH || h > sp.maxH) errors.push({ field: 'h', message: `SPAZIO H ${sp.minH}–${sp.maxH}`, severity: 'error' }); } if (thick === '59') { if (brand !== 'PP') errors.push({ field: 'thick', message: '59 только PP', severity: 'error' }); else if (!(priceData.limits?.thick59_collections?.PP || []).includes(coll)) errors.push({ field: 'thick', message: '59: Modula/Plana/Solo/Linea/Strato/Duo', suggestion: 'Выберите толщину 44 мм', severity: 'error' }); else if (open !== 'quarter') errors.push({ field: 'open', message: '59 мм — только с четвертью', suggestion: 'Выберите открывание "Обратное (четверть)"', severity: 'error' }); } if (open === 'quarter') { if (brand === 'OK' && (priceData.limits?.mdl_no_quarter?.OK || []).includes(mod)) errors.push({ field: 'open', message: `Четверть невозможна для ${mod}`, severity: 'error' }); if (brand === 'OK' && !(priceData.limits?.quarter_allowed_coll_ok || []).includes(coll)) errors.push({ field: 'open', message: `Четверть не для ${coll}`, severity: 'error' }); if (brand === 'OK' && coll === 'MIRAX' && !['MR1', 'MR2', 'MR4', 'MR7'].includes(mod)) errors.push({ field: 'open', message: 'MIRAX: четверть только MR1/2/4/7', severity: 'error' }); if (brand === 'OK' && ['NAVA', 'CARINA', 'UNICA'].includes(coll) && /V$/i.test(mod) && mod !== '—') errors.push({ field: 'open', message: `${coll}: четверть только для глухих`, suggestion: 'Выберите глухую модель (без V)', severity: 'error' }); if (brand === 'PP' && (priceData.limits?.quarter_no_glass_coll?.PP || []).includes(coll) && (gt || gp)) errors.push({ field: 'open', message: `${coll}: четверть не со стеклом`, severity: 'error' }); } if (open === 'twice') { if (brand !== 'PP') errors.push({ field: 'open', message: 'Twice только PP', severity: 'error' }); else if (!(priceData.limits?.twice_collections?.PP || []).includes(coll)) errors.push({ field: 'open', message: `Twice: не для ${coll}`, severity: 'error' }); else if (w < 306 || w > 506) errors.push({ field: 'w', message: 'Twice: W 306–506', severity: 'error' }); } if (alEdge || alColor) { if (brand === 'OK' && (priceData.limits?.al_not_allowed_ok || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' }); if (brand === 'PP' && (priceData.limits?.al_not_allowed_pp_coll || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' });
+  } if (coll === 'SPAZIO') { const sp = priceData.limits.spazio; if (w < sp.minW || w > sp.maxW) errors.push({ field: 'w', message: `SPAZIO W ${sp.minW}–${sp.maxW}`, severity: 'error' }); if (h < sp.minH || h > sp.maxH) errors.push({ field: 'h', message: `SPAZIO H ${sp.minH}–${sp.maxH}`, severity: 'error' }); } if (thick === '59') { if (brand !== 'PP') errors.push({ field: 'thick', message: '59 только PP', severity: 'error' }); else if (!(priceData.limits?.thick59_collections?.PP || []).includes(coll)) errors.push({ field: 'thick', message: '59: Modula/Plana/Solo/Linea/Strato/Duo', suggestion: 'Выберите толщину 44 мм', severity: 'error' }); else if (open !== 'quarter') errors.push({ field: 'open', message: '59 мм — только с четвертью', suggestion: 'Выберите открывание "Обратное (четверть)"', severity: 'error' }); } if (open === 'quarter') { if (brand === 'OK' && (priceData.limits?.mdl_no_quarter?.OK || []).includes(mod)) errors.push({ field: 'open', message: `Четверть невозможна для ${mod}`, severity: 'error' }); if (brand === 'OK' && !(priceData.limits?.quarter_allowed_coll_ok || []).includes(coll)) errors.push({ field: 'open', message: `Четверть не для ${coll}`, severity: 'error' }); if (brand === 'OK' && coll === 'MIRAX' && !['MR1', 'MR2', 'MR4', 'MR7'].includes(mod)) errors.push({ field: 'open', message: 'MIRAX: четверть только MR1/2/4/7', severity: 'error' }); if (brand === 'OK' && ['NAVA', 'CARINA', 'UNICA'].includes(coll) && /V$/i.test(mod) && mod !== '—') errors.push({ field: 'open', message: `${coll}: четверть только для глухих`, suggestion: 'Выберите глухую модель (без V)', severity: 'error' }); if (brand === 'PP' && (priceData.limits?.quarter_no_glass_coll?.PP || []).includes(coll) && (gt || gp)) errors.push({ field: 'open', message: `${coll}: четверть не со стеклом`, severity: 'error' }); } if (open === 'twice') { if (brand !== 'PP') errors.push({ field: 'open', message: 'Twice только PP', severity: 'error' }); else if (!(priceData.limits?.twice_collections?.PP || []).includes(coll)) errors.push({ field: 'open', message: `Twice: не для ${coll}`, severity: 'error' }); else if (w < 306 || w > 506) errors.push({ field: 'w', message: 'Twice: допустимы пары 306+306 / 356+356 / 456+356 (W 306–506)', severity: 'error' }); } if (alEdge || alColor) { if (brand === 'OK' && (priceData.limits?.al_not_allowed_ok || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' }); if (brand === 'PP' && (priceData.limits?.al_not_allowed_pp_coll || []).includes(coll)) errors.push({ field: 'alEdge', message: `AL не применяется для ${coll}`, severity: 'error' });
   if (brand === 'OK' && priceData.limits?.al_blind_only_ok?.[coll] && mod && /V$|G$/i.test(String(mod))) {
     errors.push({ field: 'alEdge', message: `AL для ${coll} только на глухих полотнах (не ${mod})`, severity: 'error' });
   }
-} const hasAL = !!(alEdge || pol.alColor); if (brand === 'PP' && coll === 'DUO' && !hasAL) errors.push({ field: 'alEdge', message: 'DUO: обязательна AL', suggestion: 'Выберите тип или цвет AL-кромки', severity: 'error' }); if (gt && !isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gt', message: 'Стекло недоступно', suggestion: 'Выберите V-модель или коллекцию из списка остеклённых', severity: 'error' }); if (gp) { if (!isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gp', message: 'Рисунок недоступен', severity: 'error' }); else { const exc = priceData.glass?.[brand]?.exceptions?.[coll]; if (exc && ((exc.noPatternModels?.includes(mod) && exc.patterns?.includes(gp)) || (exc.onlyModels && !exc.onlyModels.includes(mod) && exc.patterns?.includes(gp)))) errors.push({ field: 'gp', message: `Рисунок ${gp} не для ${mod}`, severity: 'error' }); } } if (brand === 'PP' && coll === 'TESLA' && gp === 'MORU' && !(priceData.limits?.tesla_moru_only_models?.PP || []).includes(mod)) errors.push({ field: 'gp', message: 'MORU только для TS1', severity: 'error' }); 
+} const hasAL = !!(alEdge || pol.alColor);
+  // A04 audit: AL-кромка считается только при выборе цвета — иначе цена 0
+  if (alEdge && !alColor) errors.push({ field: 'alColor', message: 'AL-кромка: укажите цвет (иначе цена не попадёт в расчёт)', severity: 'error' });
+  if (brand === 'PP' && coll === 'DUO' && !hasAL) errors.push({ field: 'alEdge', message: 'DUO: обязательна AL', suggestion: 'Выберите тип или цвет AL-кромки', severity: 'error' }); if (gt && !isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gt', message: 'Стекло недоступно', suggestion: 'Выберите V-модель или коллекцию из списка остеклённых', severity: 'error' }); if (gp) { if (!isGlassAllowed(coll, mod, brand)) errors.push({ field: 'gp', message: 'Рисунок недоступен', severity: 'error' }); else { const exc = priceData.glass?.[brand]?.exceptions?.[coll]; if (exc && ((exc.noPatternModels?.includes(mod) && exc.patterns?.includes(gp)) || (exc.onlyModels && !exc.onlyModels.includes(mod) && exc.patterns?.includes(gp)))) errors.push({ field: 'gp', message: `Рисунок ${gp} не для ${mod}`, severity: 'error' }); } } if (brand === 'PP' && coll === 'TESLA' && gp === 'MORU' && !(priceData.limits?.tesla_moru_only_models?.PP || []).includes(mod)) errors.push({ field: 'gp', message: 'MORU только для TS1', severity: 'error' }); 
   // Стекло только для остеклённых моделей / full-glass коллекций
   if ((pol.gt || pol.gp) && !isGlassAllowed(coll, mod, brand)) {
     errors.push({ field: 'gt', message: `Стекло недоступно для ${coll} ${mod || ''}`.trim(), suggestion: 'Выберите модель с V/SLG/SNG/G или коллекцию VISTA/TESLA/VEGA…', severity: 'error' });
@@ -5300,21 +5315,44 @@ function escHtml(s) {
 // ============================================================
 // ГРУППОВЫЕ НАСТРОЙКИ + РАСЧЕТ СТОИМОСТИ (прайс)
 // ============================================================
+
+/** Рекомендация кол-ва петель по фабричной таблице (скрин + уточнение):
+ * Глухие / со стеклом: H≤2250 → 2; 2300–2450 → 3; 2500–2950 → 4
+ * С зеркалом: H≤2300 → 3; 2350–2950 → 4
+ * +1 при шумоизоляции (sound)
+ * Минимум 2.
+ */
+function recommendHingeQty(pol) {
+  const h = +pol?.h || 2100;
+  const hasMirror = !!(pol?.v3d === 'yes' || pol?.v3d === true || /specchio|mirror|зеркал/i.test(String(pol?.gt || '') + String(pol?.gp || '') + String(pol?.pls || '')));
+  const hasSound = !!(pol?.sound || pol?.sd === 'sound' || /sound|шум/i.test(String(pol?.opt || '')));
+  let qty;
+  if (hasMirror) {
+    qty = h <= 2300 ? 3 : 4;
+  } else {
+    if (h <= 2250) qty = 2;
+    else if (h <= 2450) qty = 3;
+    else qty = 4;
+  }
+  if (hasSound) qty += 1;
+  return Math.max(2, qty);
+}
+
 const CALC_SCENARIOS = [
   {
     id: 'pp_complanar', brand: 'PP',
     title: 'Расчет стоимости Полотна с системой компланар обратного открывания',
-    formula: 'Комплект = Полотно + 10% + стоевая короба COMPLANAR + наличники компланар + добор компланар + петли H (2–3 шт) + замок',
+    formula: 'Комплект = Полотно + 10% + стоевая короба COMPLANAR IN + наличник EVO IN (1 сторона) + добор + петли H (по высоте) + замок',
     sections: ['pol', 'box', 'nal', 'dob', 'hw'],
     items: [
       { name: 'Полотно', markup: 0.10, note: 'К цене полотна +10% (четверть / обратное открывание)', section: 'pol', open: 'quarter' },
-      { name: 'Стоевая короба компланар', markup: 0, section: 'box', bt: 'COMPLANAR_STOYKA' },
-      { name: 'Наличники компланар', markup: 0, section: 'nal', nt: 'COMPLANAR' },
+      { name: 'Стоевая короба COMPLANAR IN', markup: 0, section: 'box', bt: 'COMPLANAR_IN_STOYKA' },
+      { name: 'Наличник EVO IN (только 1-я сторона двери)', markup: 0, section: 'nal', nt: 'EVO_IN_50', qty: 1 },
       { name: 'Добор компланар', markup: 0, section: 'dob', dt: 'complanar', dw: '100' },
-      { name: 'Петли H', markup: 0, section: 'hw', type: 'hinge_H', qty: 2 },
+      { name: 'Петли H', markup: 0, section: 'hw', type: 'hinge_H', qty: 0, note: 'qty по высоте/зеркалу' },
       { name: 'Замок', markup: 0, section: 'hw', type: 'lock_tino', qty: 1 }
     ],
-    notes: []
+    notes: ['Наличник IN — только для 1-й стороны двери', 'Кол-во петель H: см. recommendHingeQty()']
   },
   {
     id: 'pp_zero', brand: 'PP',
@@ -5325,10 +5363,10 @@ const CALC_SCENARIOS = [
       { name: 'Полотно', markup: 0.10, section: 'pol', open: 'quarter', alEdge: 'quarter' },
       { name: 'Скрытый короб ZERO', markup: 0, section: 'box', bt: 'ZERO' },
       { name: 'Алюминиевая кромка', markup: 0, section: 'pol', note: 'AL в опциях полотна' },
-      { name: 'Петли H', markup: 0, section: 'hw', type: 'hinge_H', qty: 2 },
+      { name: 'Петли H', markup: 0, section: 'hw', type: 'hinge_H', qty: 0, note: 'qty по высоте' },
       { name: 'Замок', markup: 0, section: 'hw', type: 'lock_tino', qty: 1 }
     ],
-    notes: []
+    notes: ['Кол-во петель H: recommendHingeQty()']
   },
   {
     id: 'pp_plana_pls', brand: 'PP',
@@ -5375,7 +5413,7 @@ const CALC_SCENARIOS = [
       { name: 'Полотно', markup: 0, section: 'pol', open: 'twice' },
       { name: 'Система Twice 180', markup: 0, section: 'sys', type: 'twice_180' },
       { name: 'Фурнитура Twice', markup: 0, section: 'hw', type: 'twice_hardware' },
-      { name: 'Короб Twice/Complanar', markup: 0, section: 'box', bt: 'COMPLANAR_STOYKA' }
+      { name: 'Короб Twice', markup: 0, section: 'box', bt: 'TWICE' }
     ],
     notes: []
   },
@@ -5406,9 +5444,10 @@ const CALC_SCENARIOS = [
       { name: 'Полотно', markup: 0, section: 'pol' },
       { name: 'Каскад', markup: 0, section: 'sys', type: 'cascade' },
       { name: 'Трек 3м', markup: 0, section: 'sys', type: 'track_3m' },
-      { name: 'Добор', markup: 0, section: 'dob', dt: 'complanar', dw: '140' }
+      { name: 'Добор', markup: 0, section: 'dob', dt: 'complanar', dw: '140' },
+      { name: 'Ручка раздвижная', markup: 0, section: 'handles', type: 'sliding_handle' }
     ],
-    notes: ['Каскад = 3 комплекта раздвижной 50 кг + 1 комплект Каскад — sliding_50 не добавлять отдельно', 'Карниз/доводчик/ручки — по необходимости']
+    notes: ['Каскад = 3 комплекта раздвижной 50 кг + 1 комплект Каскад — sliding_50 не добавлять отдельно', 'Доводчик — по необходимости; ручка добавлена по формуле Excel']
   },
   {
     id: 'pp_hide', brand: 'PP',
@@ -5425,17 +5464,17 @@ const CALC_SCENARIOS = [
   {
     id: 'ok_complanar', brand: 'OK',
     title: 'Расчет стоимости Полотна с системой компланар обратного открывания',
-    formula: 'Комплект = Полотно + 30% + стоевая короба COMPLANAR + наличники + добор + петли H + замок',
+    formula: 'Комплект = Полотно + 30% + стоевая короба COMPLANAR IN + наличник EVO IN (1 сторона) + добор + петли H (по высоте) + замок',
     sections: ['pol', 'box', 'nal', 'dob', 'hw'],
     items: [
-      { name: 'Полотно', markup: 0.30, section: 'pol', open: 'quarter' },
-      { name: 'Стоевая короба компланар', markup: 0, section: 'box', bt: 'COMPLANAR_STOYKA' },
-      { name: 'Наличники компланар', markup: 0, section: 'nal', nt: 'COMPLANAR' },
+      { name: 'Полотно', markup: 0.30, note: 'К цене полотна +30%', section: 'pol', open: 'quarter' },
+      { name: 'Стоевая короба COMPLANAR IN', markup: 0, section: 'box', bt: 'COMPLANAR_IN_STOYKA' },
+      { name: 'Наличник EVO IN (только 1-я сторона двери)', markup: 0, section: 'nal', nt: 'EVO_IN_50', qty: 1 },
       { name: 'Добор компланар', markup: 0, section: 'dob', dt: 'complanar', dw: '100' },
-      { name: 'Петли H', markup: 0, section: 'hw', type: 'hinge_H', qty: 2 },
+      { name: 'Петли H', markup: 0, section: 'hw', type: 'hinge_H', qty: 0, note: 'qty по высоте/зеркалу' },
       { name: 'Замок', markup: 0, section: 'hw', type: 'lock_tino', qty: 1 }
     ],
-    notes: []
+    notes: ['Наличник IN — только для 1-й стороны двери', 'Кол-во петель H: см. recommendHingeQty()']
   },
   {
     id: 'ok_zero', brand: 'OK',
@@ -5445,7 +5484,7 @@ const CALC_SCENARIOS = [
     items: [
       { name: 'Полотно', markup: 0.30, section: 'pol', open: 'quarter', alEdge: 'quarter' },
       { name: 'Скрытый короб', markup: 0, section: 'box', bt: 'ZERO' },
-      { name: 'Петли H', markup: 0, section: 'hw', type: 'hinge_H', qty: 2 },
+      { name: 'Петли H', markup: 0, section: 'hw', type: 'hinge_H', qty: 0 },
       { name: 'Замок', markup: 0, section: 'hw', type: 'lock_tino', qty: 1 }
     ],
     notes: []
@@ -5501,9 +5540,10 @@ const CALC_SCENARIOS = [
       { name: 'Полотно', markup: 0, section: 'pol' },
       { name: 'Каскад', markup: 0, section: 'sys', type: 'cascade', note: 'цена включает 3 комплекта раздвижной до 50 кг' },
       { name: 'Трек 3м', markup: 0, section: 'sys', type: 'track_3m' },
-      { name: 'Добор', markup: 0, section: 'dob', dt: 'complanar', dw: '140' }
+      { name: 'Добор', markup: 0, section: 'dob', dt: 'complanar', dw: '140' },
+      { name: 'Ручка раздвижная', markup: 0, section: 'handles', type: 'sliding_handle' }
     ],
-    notes: ['Каскад = 3 комплекта раздвижной 50 кг + 1 комплект Каскад — не добавлять sliding_50 отдельно', 'Карниз/доводчик/ручки — по необходимости']
+    notes: ['Каскад = 3 комплекта раздвижной 50 кг + 1 комплект Каскад — не добавлять sliding_50 отдельно', 'Доводчик — по необходимости; ручка добавлена по формуле Excel']
   }
 ];
 
@@ -5734,7 +5774,14 @@ function applyCalcScenario(id) {
       return;
     }
     if (sec === 'hw') {
-      OrderStore.addItem('hw', tag({ n: it.type || it.n || 'lock_tino', c: it.color || it.c || 'chrome', qty: it.qty || 1, manualBasePrice: 0 }));
+      {
+      let hq = it.qty || 1;
+      const hwName = it.type || it.n || 'lock_tino';
+      if ((hwName === 'hinge_H' || hwName === 'hinge_A' || hwName === 'hinge_Z') && (!it.qty || it.qty === 0)) {
+        hq = recommendHingeQty(firstPol);
+      }
+      OrderStore.addItem('hw', tag({ n: hwName, c: it.color || it.c || 'chrome', qty: hq, manualBasePrice: 0 }));
+    }
       return;
     }
     if (sec === 'handles') {
@@ -6064,6 +6111,11 @@ function validateCalcKit(scenarioId) {
     if (countType(sys, 'sliding_50') >= 3) {
       warnings.push({ code: 'DOUBLE_SLIDING', message: 'Отдельные sliding_50 — возможное двойное начисление с Каскадом' });
     }
+    // A06 audit: Excel formula includes handles for Cascade
+    const handles = items.handles || [];
+    if (!handles.length) {
+      warnings.push({ code: 'NO_HANDLE', message: 'Каскад: в формуле Excel указаны ручки — добавьте ручку раздвижной системы' });
+    }
   }
   if (id.includes('_hide')) {
     if (!hasType(sys, 'hide_22') && !hasType(sys, 'hide_34')) {
@@ -6304,8 +6356,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 <style>#navKitsList{max-height:28vh;overflow:auto}#totalsCard .totals{max-height:42vh;overflow:auto}#totalsCard .trow.fin{position:sticky;bottom:0;background:#fffdf8}
-#kitOpeningModal .op{background:var(--card,#fff);color:#222;padding:18px;border-radius:10px;width:min(420px,92vw);max-height:90vh;overflow:auto}
-#kitOpeningModal .op label{display:block;margin:8px 0;font-size:12px}#kitOpeningModal .op input,#kitOpeningModal .op select{width:100%;box-sizing:border-box;padding:6px}</style>
+</style>
 <script>
 (function(){
 // [название, припуски проёма к полотну: ширина мин/макс, высота мин/макс; короб: +Ш, +В; мин. стена для добора] — техкаталог PP
@@ -6334,31 +6385,43 @@ function calc(o){
   if(o.W>1100) return {ok:false,msg:'⚠ Проём шире 1100 мм: необходим расчет двухстворчатой двери'};
   const fit=(list,v,lo,hi,std)=>{const c=list.filter(x=>x+lo<=v&&v<=x+hi); return c.filter(x=>std.includes(x)).pop()||c.pop()||list.filter(x=>x+lo<=v).pop();};
   const r=rules(o.coll), noW=(r.w.noW||[]);
-  const w=fit(W.filter(x=>!noW.includes(x)),o.W,wl,wh,[550,600,700,800,900]); let h,boxH;
+  const zTop=o.type==='zero'||o.type==='zeroin', gap=zTop||noTop, a=o.a??20, b1=o.b1||0, b2=o.b2||0, H0=zTop?o.H-(a-20):o.H;
+  if(gap&&(a<5||a>20)) warn.push('зазор a вне диапазона 5–20 мм');
+  const w=fit(W.filter(x=>!noW.includes(x)&&x<=(P.limits.brand?.[r.brand]?.maxW||1200)),o.W,wl,wh,[550,600,700,800,900]); let h,boxH;
   if(noTop){ h=Math.round((o.H-5-o.a)/5)*5; boxH=Math.ceil((o.H+o.b1+o.b2)/5)*5; }
-  else { h=fit([...H].sort((x,y)=>x-y),o.H,hl,hh,[1900,2000,2100,2200,2300,2400]); boxH=h+bh; }
+  else { h=fit([...H].sort((x,y)=>x-y),H0,hl,hh,[1900,2000,2100,2200,2300,2400]); boxH=h+bh+(zTop?b1+b2:0); }
   if(!w||!h||h<1900&&!noTop) return {ok:false,msg:'Проём меньше минимального для этого типа погонажа'};
   if(h>r.maxH) return {ok:false,msg:'⚠ Нужно полотно высотой '+h+' мм, а для '+o.coll+' максимум '+r.maxH+' мм'};
   if(r.brand==='OK'&&h>=2450&&r.hl.h245plusModels) warn.push('от 2450 только модели '+r.hl.h245plusModels.join(', '));
   const wMax=w+(o.type==='comp'&&w===550?135:wh);
   if(o.W>wMax) warn.push('по ширине зазор больше допуска (до '+wMax+' мм)');
-  if(!noTop&&o.H>h+hh) warn.push('по высоте зазор больше допуска (до '+(h+hh)+' мм)');
+  if(!noTop&&H0>h+hh) warn.push('по высоте зазор больше допуска (до '+(h+hh)+' мм)');
   let dob='';
   if(dmin&&o.T){ const lim={85:[160,200,250,460],71:[160,200,250,460],87:[172,212,262,472],82:[167,207,257,467]}[dmin], n=lim.findIndex(x=>o.T<=x); dob='; добор: '+(o.T<dmin?'не по таблице (тонкая стена)':n<0?'вне таблицы':['100','140','190','400'][n]+' мм'); }
-  return {ok:true,w,h,system:o.type,_openingW:o.W,_openingH:o.H,msg:tName(o.type)+': полотно '+w+'×'+h+', короб '+(w+bw)+'×'+boxH+dob+(warn.length?'. ⚠ '+warn.join('; '):'')};
+  return {ok:true,w,h,system:o.type,_openingW:o.W,_openingH:o.H,msg:tName(o.type)+': полотно '+w+'×'+h+', короб '+(w+bw)+'×'+boxH+(gap?' (a='+a+', b1='+b1+', b2='+b2+')':'')+dob+(warn.length?'. ⚠ '+warn.join('; '):'')};
 }
 window.calcOpening=calc;
 const modal=document.getElementById('kitOpeningModal'), g=id=>document.getElementById(id);
 const num=(id,l,v='')=>'<label>'+l+'<input id="'+id+'" type="number" min="0" value="'+v+'"></label>';
-modal.innerHTML='<div class="op"><h3>Новый комплект двери</h3><label>Название<input id="opName"></label>'+num('opW','Проём: ширина, мм')+num('opH','Проём: высота, мм')+num('opT','Толщина стены, мм')
-+'<label>Коллекция<select id="opColl"></select></label><label>Тип погонажа<select id="opType"></select></label><div id="opExtra">'+num('opA','Зазор снизу a, мм',10)+num('opB1','Запас короба b1, мм',30)+num('opB2','Запас короба b2, мм',50)
-+'</div><p id="opOut" style="font-size:12px;font-weight:600"></p><button class="btn on" id="opOk">Создать и подобрать</button> <button class="btn" id="opSkip">Без проёма</button> <button class="btn" id="opNo">Отмена</button></div>';
+const fld=(l,c,full)=>'<div class="f" style="margin-bottom:8px'+(full?';grid-column:1/-1':'')+'"><label>'+l+'</label>'+c+'</div>';
+const inp=(id,v='',ph='')=>'<input id="'+id+'" type="number" min="0" value="'+v+'" placeholder="'+ph+'" style="width:100%">';
+modal.innerHTML='<div class="modal-card" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-width:420px;width:92%;max-height:92vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.18)">'
++'<h3 style="margin:0 0 10px;font-size:15px;color:var(--accent)">Новый комплект двери</h3>'
++fld('Название','<input id="opName" placeholder="Кухня, Спальня…" style="width:100%">')
++'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:8px">'+fld('Проём ширина, мм',inp('opW','','900'))+fld('Проём высота, мм',inp('opH','','2100'))+fld('Толщина стены, мм',inp('opT'),true)+'</div>'
++fld('Коллекция','<select id="opColl" style="width:100%"></select>')+fld('Тип погонажа','<select id="opType" style="width:100%"></select>')
++'<div id="opExtra" style="display:none;border:1px dashed var(--line);border-radius:8px;padding:8px 8px 0;margin-bottom:8px">'+fld('Зазор снизу a, мм (5–20)',inp('opA'))+'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:8px">'+fld('Запас снизу b1, мм',inp('opB1'))+fld('Запас сверху b2, мм',inp('opB2'))+'</div></div>'
++'<div id="opOut" style="font-size:12px;color:var(--muted);min-height:36px;margin-bottom:10px;padding:6px 8px;background:var(--row);border-radius:6px"></div>'
++'<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn" id="opNo">Отмена</button><button type="button" class="btn" id="opSkip">Без проёма</button><button type="button" class="btn on" id="opOk">Создать и подставить</button></div></div>';
+// значения зазоров по умолчанию: с перемычкой — по каталогу, без перемычки — по бланку заказа
+let gapMode='';
+const setGaps=()=>{const t=g('opType').value, m=!t.startsWith('zero')?'':t.endsWith('f')?'free':'top'; g('opExtra').style.display=m?'':'none'; if(m&&m!==gapMode){[g('opA').value,g('opB1').value,g('opB2').value]=m==='free'?[10,30,50]:[20,0,0];} gapMode=m;};
 const read=()=>calc({coll:g('opColl').value,type:g('opType').value,W:+g('opW').value,H:+g('opH').value,T:+g('opT').value,a:+g('opA').value,b1:+g('opB1').value,b2:+g('opB2').value});
 const fillTypes=()=>{const cur=g('opType').value, l=types(g('opColl').value); g('opType').replaceChildren(...l.map(k=>new Option(tName(k),k))); if(l.includes(cur)) g('opType').value=cur;};
 g('opColl').addEventListener('change',()=>{fillTypes();show();});
-const show=()=>{g('opExtra').style.display=g('opType').value.endsWith('f')?'':'none';g('opOut').textContent=read().msg;};
+const show=()=>{setGaps();g('opOut').textContent=read().msg;};
 modal.addEventListener('input',show); modal.addEventListener('change',show);
-window.openKitOpeningModal=()=>{modal.style.display='flex';g('opColl').replaceChildren(...colls().map(c=>new Option(c,c)));fillTypes();g('opName').value=g('opW').value=g('opH').value=g('opT').value='';show();g('opName').focus();return '';};
+window.openKitOpeningModal=()=>{modal.style.display='flex';gapMode='';g('opColl').replaceChildren(...colls().map(c=>new Option(c,c)));fillTypes();g('opName').value=g('opW').value=g('opH').value=g('opT').value='';show();g('opName').focus();return '';};
 const create=()=>{const n=safeStr(g('opName').value.trim()); if(!n){alert('Укажите название комплекта');return '';} _registerKitName(n); modal.style.display='none'; return n;};
 g('opNo').onclick=()=>modal.style.display='none';
 g('opSkip').onclick=create;
@@ -6369,7 +6432,7 @@ g('opOk').onclick=()=>{
   if(!OrderStore.state.items.pol.some(p=>p.kit===n)) addPolItem();
   OrderStore.state.items.pol.filter(p=>p.kit===n).forEach(p=>OrderStore.updateItem('pol',p.id,{coll:g('opColl').value},{skipRender:true}));
   applyOpeningSizesToKit(r,n);
-  Object.assign(OrderStore.state.meta.kitOpenings[n],{wall:+g('opT').value,info:r.msg}); OrderStore.saveHistory();
+  Object.assign(OrderStore.state.meta.kitOpenings[n],{wall:+g('opT').value,info:r.msg,...(gapMode?{a:+g('opA').value,b1:+g('opB1').value,b2:+g('opB2').value}:{})}); OrderStore.saveHistory();
 };
 function addH(h){ if(h&&!H.includes(+h)){H.push(+h);H.sort((a,b)=>a-b);} }
 // Виден только активный комплект; его строки стоят первыми, чтобы каскады брали свою дверь
@@ -6467,7 +6530,7 @@ const run0=window.runTests;
 window.runTests=function(o){const keep={state:OrderStore.state,history:OrderStore.history,i:OrderStore.historyIndex,kit:document.getElementById('activeKit').value};
   try{return run0(o);}finally{OrderStore.state=keep.state;OrderStore.history=keep.history;OrderStore.historyIndex=keep.i;document.getElementById('activeKit').value=keep.kit;OrderStore.recalcAll();OrderStore.renderAll();}};
 const fresh=(brand='PP')=>{setupCleanStoreWithOnePol();OrderStore.state.meta.brand=brand;OrderStore.state.items.pol=[];document.getElementById('activeKit').value='';};
-const q=(type,W,H,T=0,coll='SEGMENTI')=>calcOpening({type,W,H,T,coll,a:10,b1:30,b2:50});
+const q=(type,W,H,T=0,coll='SEGMENTI')=>calcOpening({type,W,H,T,coll,a:type.endsWith('f')?10:20,b1:type.endsWith('f')?30:0,b2:type.endsWith('f')?50:0});
 const add=(name,fn)=>TESTS.push({group:'v2',name,run:()=>fn()?'ok':'fail'});
 [['neo',880,2050,800,2000],['neo',920,2070,800,2000],['comp',890,2060,800,2000],['comp',940,2100,800,2000],['compin',900,2070,800,2000],['compin',945,2090,800,2000],['piano',990,2120,800,2000],['pianoin',977,2103,800,2000],['zero',920,2115,800,2000],['zeroin',900,2075,800,2000]]
  .forEach(([t,W,H,w,h])=>add('проём '+t+' '+W+'×'+H,()=>{fresh();const r=q(t,W,H);return r.w===w&&r.h===h;}));
@@ -6485,6 +6548,101 @@ add('КП: картинка один раз и в своём комплекте'
 add('КП: без цены прочерк',()=>{fresh();addPolItem();return generateKPHTML().includes('>—</td>');});
 add('КП: DOCX содержит комплекты',()=>{two();const d=packDocx(generateKPHTML(),new Map()), t=new TextDecoder().decode(d);return d[0]===80&&d[1]===75&&t.includes('word/document.xml')&&t.includes('Спальня')&&t.includes('<w:tbl>');});
 add('библиотека XLSX загружена',()=>typeof XLSX==='object'&&typeof XLSX.writeFile==='function');
+})();
+</script>
+<style>
+body.kit-on select[data-field=kit]{background:#ffe066;border:2px solid #e0a800;color:#222;font-weight:700}
+#viewBar{position:sticky;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;margin:0 0 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+body.kit-on #viewBar{background:#ffe066;border-color:#e0a800;color:#222}
+#viewBar b{font-size:14px;margin-right:auto}
+.sec .fold{margin-right:6px;min-width:112px}
+.sec.empty .fold{visibility:hidden}
+@media screen{.sec.folded .sec-b{display:none!important}}
+@media print{#viewBar,.fold{display:none!important}}
+</style>
+<script>
+(function(){
+const secs=[...document.querySelectorAll('.sec')], KEY='foldedSections';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(secs.filter(x=>x.classList.contains('folded')).map(x=>x.id)));}catch(e){}};
+const set=(sec,fold)=>{sec.classList.toggle('folded',fold);const b=sec.querySelector('.fold');b.textContent=fold?'▸ Развернуть':'▾ Свернуть';b.setAttribute('aria-expanded',!fold);};
+let stored=[];try{stored=JSON.parse(localStorage.getItem(KEY))||[];}catch(e){}
+secs.forEach(sec=>{
+  const h=sec.querySelector('.sec-h'); if(!h) return;
+  const b=document.createElement('button');b.type='button';b.className='btn fold';
+  b.onclick=e=>{e.stopPropagation();set(sec,!sec.classList.contains('folded'));save();};
+  h.insertBefore(b,h.querySelector('.sec-actions-inline'));
+  set(sec,stored.includes(sec.id));
+  h.addEventListener('click',e=>{if(e.target.closest('.add-inline')){set(sec,false);save();}},true);
+});
+const bar=document.createElement('div');bar.id='viewBar';
+bar.innerHTML='<b></b><button type="button" class="btn">▸ Свернуть все</button><button type="button" class="btn">▾ Развернуть все</button>';
+secs[0].parentNode.insertBefore(bar,secs[0]);
+const [c,o]=bar.querySelectorAll('button');
+c.onclick=()=>{secs.forEach(x=>set(x,true));save();}; o.onclick=()=>{secs.forEach(x=>set(x,false));save();};
+const top=document.querySelector('.topbar');
+const place=()=>{const fixed=/fixed|sticky/.test(getComputedStyle(top).position);bar.style.top=(fixed?Math.max(...[top,...top.querySelectorAll('button')].map(x=>x.getBoundingClientRect().bottom)):0)+4+'px';};
+new ResizeObserver(place).observe(top);place();
+const mark=()=>{const k=document.getElementById('activeKit').value;document.body.classList.toggle('kit-on',!!k);bar.querySelector('b').textContent=k?'📦 Сейчас редактируется комплект: '+k:'📦 Показаны все комплекты';};
+const inner=window.refreshKitFilterUI;
+window.refreshKitFilterUI=function(){inner.apply(this,arguments);mark();};
+mark();
+})();
+</script>
+<style>
+/* 1. названия разделов и панель в одну строку */
+@media (min-width:1101px) and (max-width:1400px){
+ .side-nav .nav-label,.side-nav .nav-count,.side-nav .nav-header,.side-nav .nav-progress{display:revert}
+ .side-nav .nav-item{padding:8px 10px;justify-content:flex-start;gap:6px}}
+@media (min-width:769px){
+ .topbar{height:auto!important;min-height:56px;gap:6px;padding-left:10px;padding-right:10px}
+ .topbar-group{margin:0!important;padding-left:4px!important;gap:4px}
+ .topbar .btn,.topbar .dropdown-btn{white-space:nowrap;padding:5px 8px}
+ .topbar .logo{white-space:nowrap;font-size:14px}}
+@media (min-width:1101px){.topbar,.topbar-group{flex-wrap:nowrap!important}}
+@media (max-width:1700px){.topbar .price-date{display:none}}
+@media (max-width:1400px){#autosaveStatus{display:none}}
+@media (min-width:1101px) and (max-width:1400px){:root{--sidenav-w:178px!important}.main{margin-left:178px!important}}
+#sec9:not(.shown){display:none!important}
+/* 2–4 */
+.fold-box{margin:0 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.fold-box>summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:13px}
+.fold-box>:not(summary){margin:0 8px 8px}
+.note:not(.open){display:none!important}
+#noteBtn{margin-left:8px;vertical-align:middle;font-size:12px}
+.sec.empty:not(.shown),.sec.kit-empty:not(.shown){display:none!important}
+#heroDoor{display:block;width:100%;margin:0 0 12px;padding:18px;font-size:18px;font-weight:700;border:0;border-radius:12px;background:var(--accent);color:#fff;cursor:pointer}
+#addSecList[hidden]{display:none!important}
+@media (min-width:1101px) and (max-width:1600px){:root{--sidebar-w:236px!important}.main{margin-right:236px!important;padding:10px!important}.sidebar{width:236px!important}
+ .sec-b table th,.sec-b table td{padding-left:2px!important;padding-right:2px!important}.sec-b table select{max-width:78px}.sec-b table select[data-field=coll]{max-width:96px}.sec-b table select[data-field=kit]{max-width:80px}.sec-b table input[data-field=qty]{width:44px!important}}
+#addSec{margin:4px 0 24px}#addSecList{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media print{#heroDoor,#addSec,#noteBtn{display:none!important}}
+</style>
+<script>
+(function(){
+const main=document.querySelector('.main'), secs=[...document.querySelectorAll('.sec')];
+const wrap=(el,title)=>{if(!el)return;const d=document.createElement('details');d.className='fold-box';d.innerHTML='<summary>'+title+'</summary>';el.before(d);d.append(el);};
+wrap(document.querySelector('.kp-parties'),'Продавец и покупатель');
+wrap(document.querySelector('.groupops'),'Групповые операции');
+const note=main.querySelector('.note'), h1=main.querySelector('h1');
+if(note&&h1){const b=document.createElement('button');b.type='button';b.id='noteBtn';b.className='btn';b.textContent='ⓘ Прайс';b.setAttribute('aria-expanded','false');b.onclick=()=>b.setAttribute('aria-expanded',note.classList.toggle('open'));h1.append(b);}
+const hero=document.createElement('button');hero.type='button';hero.id='heroDoor';hero.textContent='+ Добавить дверь';hero.onclick=()=>openKitOpeningModal();
+document.getElementById('viewBar').before(hero);
+const add=document.createElement('div');add.id='addSec';add.innerHTML='<button type="button" class="btn" aria-expanded="false">+ Добавить раздел</button><div id="addSecList" hidden></div>';
+secs[secs.length-1].after(add);
+const [btn,list]=add.children;
+const hidden=x=>(x.classList.contains('empty')||x.classList.contains('kit-empty'))&&!x.classList.contains('shown');
+const show=sec=>{sec.classList.add('shown');sec.classList.remove('folded');};
+btn.onclick=()=>{list.hidden=!list.hidden;btn.setAttribute('aria-expanded',!list.hidden);list.replaceChildren(...secs.filter(hidden).map(sec=>{
+  const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=sec.querySelector('h2')?.textContent||sec.id;
+  b.onclick=()=>{show(sec);list.hidden=true;sec.querySelector('.add-inline')?.click();setTimeout(()=>sec.scrollIntoView({block:'center'}),50);};return b;}));};
+document.addEventListener('click',e=>{const n=e.target.closest('.nav-item[data-target]');const sec=n&&document.getElementById(n.dataset.target);if(sec&&sec.classList.contains('sec'))show(sec);},true);
+let queued=false;
+const update=()=>{queued=false;
+  secs.forEach(x=>{const rows=[...x.querySelectorAll('tbody tr[data-id]')];x.classList.toggle('kit-empty',rows.length>0&&rows.every(r=>r.style.display==='none'));
+    if([...x.querySelectorAll('textarea')].some(t=>t.value.trim()))x.classList.add('shown');});
+  const none=!Object.values(OrderStore.state.items).some(l=>l.length); hero.style.display=none?'':'none';};
+new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(update);}}).observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
+update();
 })();
 </script>
 </body>
