@@ -17,7 +17,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 
 </script>
 <style>
-:root{--bg:#f3efe6;--card:#fffdf7;--line:#e2dcc9;--ink:#3f3d33;--muted:#8a8672;--green:#3f7a34;--greenbg:#dcecd4;--row:#eef6ea;--amber:#fdf2d9;--amberline:#e8cf95;--amberink:#8a6d1f;--btn:#6f7b4f;--accent:#a8763e;--err:#c0392b;--ok:#27ae60;--warn:#e67e22;--info:#2980b9;--divider:#c9c3b0;--topbar-h:56px;--sidenav-w:220px;--sidebar-w:280px}
+:root{--bg:#f3efe6;--card:#fffdf7;--line:#e2dcc9;--ink:#3f3d33;--muted:#8a8672;--green:#3f7a34;--greenbg:#dcecd4;--row:#eef6ea;--amber:#fdf2d9;--amberline:#e8cf95;--amberink:#8a6d1f;--btn:#6f7b4f;--accent:#a8763e;--err:#c0392b;--ok:#27ae60;--warn:#e67e22;--info:#2980b9;--divider:#c9c3b0;--topbar-h:56px;--sidenav-w:220px;--sidebar-w:260px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
 .topbar{position:fixed;top:0;left:0;right:0;height:var(--topbar-h);background:var(--card);border-bottom:1px solid var(--line);padding:8px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:200}
@@ -29,15 +29,46 @@ body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg)
 .manual-price-toggle{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;cursor:pointer;padding:6px 10px;border:2px solid var(--accent);border-radius:8px;background:#fff8f0;color:var(--accent);white-space:nowrap}
 .manual-price-toggle input{width:16px;height:16px;accent-color:var(--accent)}
 body.manual-mode .manual-price-toggle{background:#a8763e;color:#fff;border-color:#8a5a28}
-.nav-kits{border-top:1px solid var(--line);margin-top:10px;padding:10px 12px 14px}
-.nav-kits-title{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px}
-.nav-kit-item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;margin:3px 0;border-radius:6px;cursor:pointer;font-size:12px;border:1px solid transparent}
-.nav-kit-item:hover{background:var(--amber)}
-.nav-kit-item.active{background:var(--amber);border-color:var(--amberline)}
-.nav-kit-item .kit-sum{font-weight:600;color:var(--ink);white-space:nowrap}
-.nav-kit-item .kit-name{overflow:hidden;text-overflow:ellipsis}
-.nav-kit-actions{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
-.nav-kit-actions .btn{font-size:11px;padding:4px 8px}
+.nav-kits{display:none;border:2px solid var(--amberline);border-radius:10px;margin:0 0 12px;padding:12px 12px 14px;background:linear-gradient(180deg,#fff9ec 0%,#fffdf7 100%);box-shadow:0 2px 8px rgba(168,118,62,.12)}
+body.mode-kits .nav-kits{display:block}
+
+/* Компактная левая навигация */
+:root{--sidenav-w:168px}
+.side-nav{padding:6px 0}
+.side-nav .nav-header{padding:4px 8px 6px;font-size:11px;margin-bottom:2px}
+.side-nav .nav-group-label{padding:6px 8px 1px;font-size:9px}
+.side-nav .nav-item{padding:4px 8px;font-size:11px;gap:4px}
+.side-nav .nav-icon{width:16px;font-size:10px}
+.side-nav .nav-count{font-size:10px;padding:0 5px;min-width:16px}
+.side-nav .nav-progress{padding:6px 8px;margin-top:6px;font-size:11px}
+.main{margin-left:var(--sidenav-w)}
+/* Итоги: имя + сумма в одну строку без переноса */
+#totalsCard .trow{gap:6px;align-items:baseline;font-size:11px}
+#totalsCard .trow>span:first-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:6px}
+#totalsCard .trow>span:last-child{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+#totalsCard .totals{overflow-x:hidden}
+/* Комплекты — свой скролл */
+#navKitsList{max-height:22vh;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+body.mode-kits .nav-kits{display:block}
+
+.nav-kits-title{font-size:12px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.nav-kits-title::before{content:'📦';font-size:14px}
+#navKitsList{max-height:28vh;overflow-y:auto;overflow-x:hidden;padding-right:2px;margin:4px 0 6px;scrollbar-width:thin}
+#navKitsList::-webkit-scrollbar{width:5px}
+#navKitsList::-webkit-scrollbar-thumb{background:var(--amberline);border-radius:3px}
+.nav-kit-item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;margin:4px 0;border-radius:8px;cursor:pointer;font-size:12px;border:1px solid var(--line);background:var(--card);transition:background .12s,border-color .12s,box-shadow .12s}
+.nav-kit-item:hover{background:var(--amber);border-color:var(--amberline)}
+.nav-kit-item.active{background:var(--amber);border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent);font-weight:700}
+.nav-kit-item .kit-sum{font-weight:700;color:var(--accent);white-space:nowrap;font-size:12px}
+.nav-kit-item .kit-name{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.nav-kit-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.nav-kit-actions .btn{font-size:11px;padding:5px 10px;font-weight:600}
+.trow.trow-group{border-bottom:none;padding:8px 4px 2px;margin-top:4px}
+.trow.trow-group .tg{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.kit-totals-block .kit-tot{margin:0 0 8px;padding:6px 8px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.kit-totals-block .kit-tot-name{font-weight:700;color:var(--accent);margin-bottom:4px}
+.kit-totals-block .kit-tot-row{display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:1px 0;color:var(--ink)}
+.kit-totals-block .kit-tot-sum{font-weight:700;margin-top:4px;padding-top:4px;border-top:1px dashed var(--line);display:flex;justify-content:space-between}
 .kit-select{min-width:90px;max-width:120px;font-size:11px;padding:2px 4px}
 td.kit-cell,th.kit-header{min-width:100px}
 
@@ -62,6 +93,7 @@ td.kit-cell,th.kit-header{min-width:100px}
 .side-nav{position:fixed;top:var(--topbar-h);left:0;width:var(--sidenav-w);height:calc(100vh - var(--topbar-h));background:var(--card);border-right:1px solid var(--line);overflow-y:auto;z-index:90;padding:10px 0}
 .side-nav::-webkit-scrollbar{width:6px}
 .side-nav::-webkit-scrollbar-thumb{background:var(--divider);border-radius:3px}
+.side-nav .nav-group-label{padding:10px 12px 2px;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
 .side-nav .nav-header{padding:6px 12px 10px;font-weight:700;color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--line);margin-bottom:6px}
 .side-nav .nav-item{display:flex;align-items:center;gap:6px;padding:7px 12px;cursor:pointer;border-left:3px solid transparent;transition:all .15s;font-size:12px;color:var(--ink);background:none;border-right:none;border-top:none;border-bottom:none;width:100%;text-align:left}
 .side-nav .nav-item:hover{background:var(--greenbg)}
@@ -420,25 +452,32 @@ input.has-color-btn { padding-right: 30px !important; }
 
 <nav class="side-nav" id="sideNav">
   <div class="nav-header">📋 Разделы</div>
-  <button class="nav-item" data-target="sec1" title="1. Дверное полотно — АВТО"><span class="nav-icon">1.</span><span class="nav-label">Полотна</span><span class="nav-count" data-count="pol">0</span><span class="nav-error"></span></button>
-  <button class="nav-item nav-indiv" data-target="sec1a" title="1а. Полотна — Индивидуальный заказ"><span class="nav-icon">1а.</span><span class="nav-label">Инд. заказ</span><span class="nav-count" data-count="polNS">0</span></button>
-  <button class="nav-item" data-target="sec2" title="2. Короб — АВТО"><span class="nav-icon">2.</span><span class="nav-label">Короб</span><span class="nav-count" data-count="box">0</span><span class="nav-error"></span></button>
-  <button class="nav-item nav-indiv" data-target="sec2a" title="2а. Короб — Индивидуальный заказ"><span class="nav-icon">2а.</span><span class="nav-label">Инд. заказ</span><span class="nav-count" data-count="boxNS">0</span></button>
-  <button class="nav-item" data-target="sec3" title="3. Наличник — АВТО"><span class="nav-icon">3.</span><span class="nav-label">Наличник</span><span class="nav-count" data-count="nal">0</span><span class="nav-error"></span></button>
-  <button class="nav-item nav-indiv" data-target="sec3a" title="3а. Наличник — Индивидуальный заказ"><span class="nav-icon">3а.</span><span class="nav-label">Инд. заказ</span><span class="nav-count" data-count="nalNS">0</span></button>
-  <button class="nav-item" data-target="sec4" title="4. Добор — АВТО"><span class="nav-icon">4.</span><span class="nav-label">Добор</span><span class="nav-count" data-count="dob">0</span><span class="nav-error"></span></button>
-  <button class="nav-item nav-indiv" data-target="sec4a" title="4а. Добор — Индивидуальный заказ"><span class="nav-icon">4а.</span><span class="nav-label">Инд. заказ</span><span class="nav-count" data-count="dobNS">0</span></button>
-  <button class="nav-item" data-target="sec5" title="5. Фурнитура"><span class="nav-icon">5.</span><span class="nav-label">Фурнитура</span><span class="nav-count" data-count="hw">0</span></button>
-  <button class="nav-item" data-target="sec5b" title="5б. Ручки"><span class="nav-icon">5б</span><span class="nav-label">Ручки</span><span class="nav-count" data-count="handles">0</span></button>
-  <button class="nav-item" data-target="sec6" title="6. Декор"><span class="nav-icon">6.</span><span class="nav-label">Декор</span><span class="nav-count" data-count="dec">0</span></button>
-  <button class="nav-item" data-target="sec7" title="7. Системы открывания"><span class="nav-icon">7.</span><span class="nav-label">Системы</span><span class="nav-count" data-count="sys">0</span></button>
-  <button class="nav-item" data-target="sec1b" title="1б. Накладка на МД (−15%)"><span class="nav-icon">1б.</span><span class="nav-label">Накладка МД</span><span class="nav-count" data-count="md">0</span></button>
-  <button class="nav-item" data-target="sec8" title="8. Стеновые панели"><span class="nav-icon">8.</span><span class="nav-label">Панели</span><span class="nav-count" data-count="pan">0</span></button>
-  <button class="nav-item" data-target="sec10" title="10. Доп. опции"><span class="nav-icon">10.</span><span class="nav-label">Опции</span><span class="nav-count" data-count="opt">0</span></button>
-  <button class="nav-item" data-target="sec11" title="11. Изображения"><span class="nav-icon">11.</span><span class="nav-label">Изображения</span><span class="nav-count" data-count="img">0</span></button>
-  <button class="nav-item" data-target="sec9" title="9. Примечание"><span class="nav-icon">9.</span><span class="nav-label">Примечание</span></button>
+  <div class="nav-group-label">Базовый состав</div>
+  <button class="nav-item" data-target="sec1" title="Дверное полотно — АВТО"><span class="nav-icon">•</span><span class="nav-label">Полотна</span><span class="nav-count" data-count="pol">0</span><span class="nav-error"></span></button>
+  <button class="nav-item" data-target="sec2" title="Короб — АВТО"><span class="nav-icon">•</span><span class="nav-label">Короб</span><span class="nav-count" data-count="box">0</span><span class="nav-error"></span></button>
+  <button class="nav-item" data-target="sec3" title="Наличник — АВТО"><span class="nav-icon">•</span><span class="nav-label">Наличник</span><span class="nav-count" data-count="nal">0</span><span class="nav-error"></span></button>
+  <button class="nav-item" data-target="sec4" title="Добор — АВТО"><span class="nav-icon">•</span><span class="nav-label">Добор</span><span class="nav-count" data-count="dob">0</span><span class="nav-error"></span></button>
+  <div class="nav-group-label">1) Фурнитура</div>
+  <button class="nav-item" data-target="sec5" title="Фурнитура"><span class="nav-icon">1</span><span class="nav-label">Фурнитура</span><span class="nav-count" data-count="hw">0</span></button>
+  <button class="nav-item" data-target="sec5b" title="Ручки"><span class="nav-icon">1</span><span class="nav-label">Ручки</span><span class="nav-count" data-count="handles">0</span></button>
+  <div class="nav-group-label">2) Декор</div>
+  <button class="nav-item" data-target="sec6" title="Декор"><span class="nav-icon">2</span><span class="nav-label">Декор</span><span class="nav-count" data-count="dec">0</span></button>
+  <div class="nav-group-label">3) Панели и накладки</div>
+  <button class="nav-item" data-target="sec8" title="Стеновые панели"><span class="nav-icon">3</span><span class="nav-label">Панели</span><span class="nav-count" data-count="pan">0</span></button>
+  <button class="nav-item" data-target="sec1b" title="Накладка на МД (−15%)"><span class="nav-icon">3</span><span class="nav-label">Накладка МД</span><span class="nav-count" data-count="md">0</span></button>
+  <div class="nav-group-label">4) Системы</div>
+  <button class="nav-item" data-target="sec7" title="Системы открывания"><span class="nav-icon">4</span><span class="nav-label">Системы</span><span class="nav-count" data-count="sys">0</span></button>
+  <div class="nav-group-label">5) Опции</div>
+  <button class="nav-item" data-target="sec10" title="Доп. опции"><span class="nav-icon">5</span><span class="nav-label">Опции</span><span class="nav-count" data-count="opt">0</span></button>
+  <div class="nav-group-label">6) Индивидуальный заказ</div>
+  <button class="nav-item nav-indiv" data-target="sec1a" title="Полотна — Индивидуальный заказ"><span class="nav-icon">6</span><span class="nav-label">Инд. полотна</span><span class="nav-count" data-count="polNS">0</span></button>
+  <button class="nav-item nav-indiv" data-target="sec2a" title="Короб — Индивидуальный заказ"><span class="nav-icon">6</span><span class="nav-label">Инд. короб</span><span class="nav-count" data-count="boxNS">0</span></button>
+  <button class="nav-item nav-indiv" data-target="sec3a" title="Наличник — Индивидуальный заказ"><span class="nav-icon">6</span><span class="nav-label">Инд. наличник</span><span class="nav-count" data-count="nalNS">0</span></button>
+  <button class="nav-item nav-indiv" data-target="sec4a" title="Добор — Индивидуальный заказ"><span class="nav-icon">6</span><span class="nav-label">Инд. добор</span><span class="nav-count" data-count="dobNS">0</span></button>
+  <div class="nav-group-label">7) Создание КП</div>
+  <button class="nav-item" data-target="sec11" title="Изображения для КП"><span class="nav-icon">7</span><span class="nav-label">Изображения</span><span class="nav-count" data-count="img">0</span></button>
+  <button class="nav-item" data-target="sec9" title="Примечание"><span class="nav-icon">7</span><span class="nav-label">Примечание</span></button>
   <div class="nav-progress"><div>Заполнено: <span id="fillPctNav">0%</span></div><div class="progress-bar"><span id="progressBar" style="width:0%"></span></div></div>
-  
 </nav>
 
 <div class="main">
@@ -512,44 +551,44 @@ input.has-color-btn { padding-right: 30px !important; }
   <button class="btn" id="btnApplySide">Применить</button>
 </div>
 
-<div class="sec empty" id="sec1"><div class="sec-h"><h2>1. Дверное полотно — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addPolItem()">+ Добавить полотно</button></div></div><div class="sec-b"><table><thead><tr><th></th><th>N</th><th>Колл.</th><th>Модель</th><th>Покрытие</th><th>Цвет</th><th>Шир.</th><th>Выс.</th><th>Кол-во</th><th>Откр.</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPol" data-section-key="pol"></tbody></table></div></div>
+<div class="sec empty" id="sec1"><div class="sec-h"><h2>Полотно — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addPolItem()">+ Добавить полотно</button></div></div><div class="sec-b"><table><thead><tr><th></th><th>N</th><th>Колл.</th><th>Модель</th><th>Покрытие</th><th>Цвет</th><th>Шир.</th><th>Выс.</th><th>Кол-во</th><th>Откр.</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPol" data-section-key="pol"></tbody></table></div></div>
 
-<div class="sec empty indiv-sec" id="sec1a"><div class="sec-h"><h2>1а. Полотна — Индивидуальный заказ</h2><span class="badge indiv">инд. заказ</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('polNS',{n:'',w:'',h:'',alEdge:'',alColor:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Колл./Модель</th><th>Шир.</th><th>Выс.</th><th>AL</th><th>Цвет AL</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPolNS" data-section-key="polNS"></tbody></table></div></div>
+<div class="sec empty indiv-sec" id="sec1a"><div class="sec-h"><h2>Полотна — Индивидуальный заказ</h2><span class="badge indiv">инд. заказ</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('polNS',{n:'',w:'',h:'',alEdge:'',alColor:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Колл./Модель</th><th>Шир.</th><th>Выс.</th><th>AL</th><th>Цвет AL</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPolNS" data-section-key="polNS"></tbody></table></div></div>
 
-<div class="sec empty" id="sec2"><div class="sec-h"><h2>2. Короб — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addBoxItem()">+ Добавить короб</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип короба</th><th>Покрытие</th><th>Цвет</th><th>Высота</th><th>Кол-во</th><th>2-ств.</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbBox" data-section-key="box"></tbody></table></div></div>
+<div class="sec empty" id="sec2"><div class="sec-h"><h2>Короб — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addBoxItem()">+ Добавить короб</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип короба</th><th>Покрытие</th><th>Цвет</th><th>Высота</th><th>Кол-во</th><th>2-ств.</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbBox" data-section-key="box"></tbody></table></div></div>
 
-<div class="sec empty indiv-sec" id="sec2a"><div class="sec-h"><h2>2а. Короб — Индивидуальный заказ</h2><span class="badge indiv">инд. заказ</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('boxNS',{n:'',h:'',c:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbBoxNS" data-section-key="boxNS"></tbody></table></div></div>
+<div class="sec empty indiv-sec" id="sec2a"><div class="sec-h"><h2>Короб — Индивидуальный заказ</h2><span class="badge indiv">инд. заказ</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('boxNS',{n:'',h:'',c:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbBoxNS" data-section-key="boxNS"></tbody></table></div></div>
 
-<div class="sec empty" id="sec3"><div class="sec-h"><h2>3. Наличник — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addNalItem()">+ Добавить наличник</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Покрытие</th><th>Цвет</th><th>Высота</th><th>Шир.</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbNal" data-section-key="nal"></tbody></table></div></div>
+<div class="sec empty" id="sec3"><div class="sec-h"><h2>Наличник — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addNalItem()">+ Добавить наличник</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Покрытие</th><th>Цвет</th><th>Высота</th><th>Шир.</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbNal" data-section-key="nal"></tbody></table></div></div>
 
-<div class="sec empty indiv-sec" id="sec3a"><div class="sec-h"><h2>3а. Наличник — Индивидуальный заказ</h2><span class="badge indiv">инд. заказ</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('nalNS',{n:'',h:'',c:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbNalNS" data-section-key="nalNS"></tbody></table></div></div>
+<div class="sec empty indiv-sec" id="sec3a"><div class="sec-h"><h2>Наличник — Индивидуальный заказ</h2><span class="badge indiv">инд. заказ</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('nalNS',{n:'',h:'',c:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbNalNS" data-section-key="nalNS"></tbody></table></div></div>
 
-<div class="sec empty" id="sec4"><div class="sec-h"><h2>4. Добор — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addDobItem()">+ Добавить добор</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Покрытие</th><th>Цвет</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDob" data-section-key="dob"></tbody></table></div></div>
+<div class="sec empty" id="sec4"><div class="sec-h"><h2>Добор — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addDobItem()">+ Добавить добор</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Покрытие</th><th>Цвет</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDob" data-section-key="dob"></tbody></table></div></div>
 
-<div class="sec empty indiv-sec" id="sec4a"><div class="sec-h"><h2>4а. Добор — Индивидуальный заказ</h2><span class="badge indiv">инд. заказ</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('dobNS',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDobNS" data-section-key="dobNS"></tbody></table></div></div>
+<div class="sec empty indiv-sec" id="sec4a"><div class="sec-h"><h2>Добор — Индивидуальный заказ</h2><span class="badge indiv">инд. заказ</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('dobNS',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDobNS" data-section-key="dobNS"></tbody></table></div></div>
 
-<div class="sec empty" id="sec5"><div class="sec-h"><h2>5. Фурнитура</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('hw',{n:'',c:'chrome',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Наименование</th><th>Цвет</th><th>Кол-во</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbHW" data-section-key="hw"></tbody></table></div></div>
-<div class="sec empty" id="sec5b"><div class="sec-h"><h2>5б. Ручки</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('handles',{n:'',c:'chrome',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Модель ручки / накладки</th><th>Цвет</th><th>Кол-во</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbHandles" data-section-key="handles"></tbody></table></div></div>
+<div class="sec empty" id="sec5"><div class="sec-h"><h2>1) Фурнитура</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('hw',{n:'',c:'chrome',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Наименование</th><th>Цвет</th><th>Кол-во</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbHW" data-section-key="hw"></tbody></table></div></div>
+<div class="sec empty" id="sec5b"><div class="sec-h"><h2>1) Ручки</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('handles',{n:'',c:'chrome',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Модель ручки / накладки</th><th>Цвет</th><th>Кол-во</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbHandles" data-section-key="handles"></tbody></table></div></div>
 
-<div class="sec empty" id="sec6"><div class="sec-h"><h2>6. Декор</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('dec',{dtype:'',n:'',w:'',fin:'',col:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Наименование</th><th>Размер</th><th>Покрытие</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена базы</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDec" data-section-key="dec"></tbody></table></div></div>
+<div class="sec empty" id="sec6"><div class="sec-h"><h2>2) Декор</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('dec',{dtype:'',n:'',w:'',fin:'',col:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Наименование</th><th>Размер</th><th>Покрытие</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена базы</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDec" data-section-key="dec"></tbody></table></div></div>
 
-<div class="sec empty" id="sec7"><div class="sec-h"><h2>7. Системы</h2><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('sys',{type:'',polId:'',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип системы</th><th>Полотно</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbSys" data-section-key="sys"></tbody></table></div></div>
+<div class="sec empty" id="sec7"><div class="sec-h"><h2>4) Системы</h2><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('sys',{type:'',polId:'',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип системы</th><th>Полотно</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbSys" data-section-key="sys"></tbody></table></div></div>
 
-<div class="sec empty" id="sec1b"><div class="sec-h"><h2>1б. Накладка на МД</h2><span class="badge">−15%</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('md',{n:'',w:'',h:'',qty:1,mk:-15,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Колл./Модель</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма (−15%)</th><th></th></tr></thead><tbody id="tbMD" data-section-key="md"></tbody></table></div></div>
+<div class="sec empty" id="sec1b"><div class="sec-h"><h2>3) Накладка на МД</h2><span class="badge">−15%</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('md',{n:'',w:'',h:'',qty:1,mk:-15,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Колл./Модель</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма (−15%)</th><th></th></tr></thead><tbody id="tbMD" data-section-key="md"></tbody></table></div></div>
 
-<div class="sec empty" id="sec8"><div class="sec-h"><h2>8. Панели ≥ 0,5 м²</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('pan',{g:'',f:'',c:'',h:2700,w:1000,qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Группа</th><th>Покрытие</th><th>Цвет</th><th>Выс.</th><th>Шир.</th><th>Площадь м²</th><th>Кол-во</th><th class="cell-price">Цена/м²</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPan" data-section-key="panel"></tbody></table></div></div>
+<div class="sec empty" id="sec8"><div class="sec-h"><h2>3) Панели ≥ 0,5 м²</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('pan',{g:'',f:'',c:'',h:2700,w:1000,qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Группа</th><th>Покрытие</th><th>Цвет</th><th>Выс.</th><th>Шир.</th><th>Площадь м²</th><th>Кол-во</th><th class="cell-price">Цена/м²</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPan" data-section-key="panel"></tbody></table></div></div>
 
-<div class="sec empty" id="sec10"><div class="sec-h"><h2>10. Опции</h2><span class="badge hand">свободный ввод</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('opt',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Опция</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbOpt" data-section-key="opt"></tbody></table></div></div>
+<div class="sec empty" id="sec10"><div class="sec-h"><h2>5) Опции</h2><span class="badge hand">свободный ввод</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('opt',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Опция</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbOpt" data-section-key="opt"></tbody></table></div></div>
 
-<div class="sec empty" id="sec11"><div class="sec-h"><h2>11. Изображения для КП</h2><span class="badge hand">файл / ссылка</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('img',{url:'',desc:'',section:'header',imgData:''})">+ Добавить</button></div></div><div class="sec-b"><div id="imgDropZone" style="border:2px dashed #ccc;padding:12px;text-align:center;margin:8px 0;border-radius:8px;font-size:12px;color:#666">📎 Перетащите изображения сюда — раздел «Шапка КП» по умолчанию</div><table><thead><tr><th>N</th><th>Раздел КП</th><th>Файл</th><th>Ссылка URL</th><th>Описание</th><th>Превью</th><th></th></tr></thead>
+<div class="sec empty" id="sec11"><div class="sec-h"><h2>7) Изображения для КП</h2><span class="badge hand">файл / ссылка</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('img',{url:'',desc:'',section:'header',imgData:''})">+ Добавить</button></div></div><div class="sec-b"><div id="imgDropZone" style="border:2px dashed #ccc;padding:12px;text-align:center;margin:8px 0;border-radius:8px;font-size:12px;color:#666">📎 Перетащите изображения сюда — раздел «Шапка КП» по умолчанию</div><table><thead><tr><th>N</th><th>Раздел КП</th><th>Файл</th><th>Ссылка URL</th><th>Описание</th><th>Превью</th><th></th></tr></thead>
 <tbody id="tbImg" data-section-key="img"></tbody></table></div></div>
 
-<div class="sec" id="sec9"><div class="sec-h"><h2>9. Примечание</h2></div><div class="sec-b"><textarea id="note" rows="3" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;font-size:12px"></textarea></div></div>
+<div class="sec" id="sec9"><div class="sec-h"><h2>7) Примечание</h2></div><div class="sec-b"><textarea id="note" rows="3" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;font-size:12px"></textarea></div></div>
 </div>
 
 <div class="sidebar">
   <div class="sidebar-card nav-kits" id="navKits">
-    <div class="nav-kits-title">📦 Комплекты двери</div>
+    <div class="nav-kits-title">Комплекты двери</div>
     <select id="activeKit" style="display:none"></select><div id="navKitsList"><div style="font-size:11px;color:var(--muted)">Нет комплектов — создайте ниже</div></div>
     <div class="nav-kit-actions">
       <button type="button" class="btn on" id="btnNavNewKit">+ Комплект</button>
@@ -559,25 +598,38 @@ input.has-color-btn { padding-right: 30px !important; }
   </div>
 <div class="sidebar-card" id="totalsCard"><h3>💰 Итоги заказа</h3>
     <div class="fill">Скидка: <span id="discPct">0</span>%</div>
-    <div class="totals">
-      <div class="trow" data-section="pol"><span>1. Полотна</span><span id="t1">0 ₽</span></div>
-      <div class="trow indiv-trow" data-section="polNS"><span>1а. Инд. заказ</span><span id="t1a">0 ₽</span></div>
-      <div class="trow" data-section="md"><span>1б. Накладка МД</span><span id="t1b">0 ₽</span></div>
-      <div class="trow" data-section="box"><span>2. Короб</span><span id="t2">0 ₽</span></div>
-      <div class="trow indiv-trow" data-section="boxNS"><span>2а. Инд. заказ</span><span id="t2a">0 ₽</span></div>
-      <div class="trow" data-section="nal"><span>3. Наличник</span><span id="t3">0 ₽</span></div>
-      <div class="trow indiv-trow" data-section="nalNS"><span>3а. Инд. заказ</span><span id="t3a">0 ₽</span></div>
-      <div class="trow" data-section="dob"><span>4. Добор</span><span id="t4">0 ₽</span></div>
-      <div class="trow indiv-trow" data-section="dobNS"><span>4а. Инд. заказ</span><span id="t4a">0 ₽</span></div>
-      <div class="trow" data-section="hw"><span>5. Фурнитура</span><span id="t5">0 ₽</span></div>
-      <div class="trow" data-section="handles"><span>5б. Ручки</span><span id="t5b">0 ₽</span></div>
-      <div class="trow" data-section="dec"><span>6. Декор</span><span id="t6">0 ₽</span></div>
-      <div class="trow" data-section="sys"><span>7. Системы</span><span id="t7">0 ₽</span></div>
-      <div class="trow" data-section="pan"><span>8. Панели</span><span id="t8">0 ₽</span></div>
-      <div class="trow" data-section="opt"><span>10. Опции</span><span id="t10">0 ₽</span></div>
-      <div class="trow"><span>Подытог</span><span id="tSub">0 ₽</span></div>
-      <div class="trow"><span>Скидка</span><span id="tDisc">−0 ₽</span></div>
-      <div class="trow fin"><span>ИТОГО</span><span id="tAll">0 ₽</span></div>
+    <div class="totals" id="totalsRows">
+      <div id="kitTotalsBlock" class="kit-totals-block" style="display:none">
+        <div class="trow trow-group"><span class="tg">По комплектам</span><span></span></div>
+        <div id="kitTotalsList"></div>
+      </div>
+      <div id="sectionTotalsBlock">
+      <div class="trow trow-group sec-group" data-group="core"><span class="tg">Базовый состав</span><span></span></div>
+      <div class="trow" data-section="pol"><span>Полотна</span><span id="t1">0&nbsp;₽</span></div>
+      <div class="trow" data-section="box"><span>Короб</span><span id="t2">0&nbsp;₽</span></div>
+      <div class="trow" data-section="nal"><span>Наличник</span><span id="t3">0&nbsp;₽</span></div>
+      <div class="trow" data-section="dob"><span>Добор</span><span id="t4">0&nbsp;₽</span></div>
+      <div class="trow trow-group sec-group" data-group="hw"><span class="tg">1) Фурнитура</span><span></span></div>
+      <div class="trow" data-section="hw"><span>Фурнитура</span><span id="t5">0&nbsp;₽</span></div>
+      <div class="trow" data-section="handles"><span>Ручки</span><span id="t5b">0&nbsp;₽</span></div>
+      <div class="trow trow-group sec-group" data-group="dec"><span class="tg">2) Декор</span><span></span></div>
+      <div class="trow" data-section="dec"><span>Декор</span><span id="t6">0&nbsp;₽</span></div>
+      <div class="trow trow-group sec-group" data-group="pan"><span class="tg">3) Панели и накладки</span><span></span></div>
+      <div class="trow" data-section="pan"><span>Панели</span><span id="t8">0&nbsp;₽</span></div>
+      <div class="trow" data-section="md"><span>Накладка МД</span><span id="t1b">0&nbsp;₽</span></div>
+      <div class="trow trow-group sec-group" data-group="sys"><span class="tg">4) Системы</span><span></span></div>
+      <div class="trow" data-section="sys"><span>Системы</span><span id="t7">0&nbsp;₽</span></div>
+      <div class="trow trow-group sec-group" data-group="opt"><span class="tg">5) Опции</span><span></span></div>
+      <div class="trow" data-section="opt"><span>Опции</span><span id="t10">0&nbsp;₽</span></div>
+      <div class="trow trow-group sec-group" data-group="indiv"><span class="tg">6) Индивидуальный заказ</span><span></span></div>
+      <div class="trow indiv-trow" data-section="polNS"><span>Инд. полотна</span><span id="t1a">0&nbsp;₽</span></div>
+      <div class="trow indiv-trow" data-section="boxNS"><span>Инд. короб</span><span id="t2a">0&nbsp;₽</span></div>
+      <div class="trow indiv-trow" data-section="nalNS"><span>Инд. наличник</span><span id="t3a">0&nbsp;₽</span></div>
+      <div class="trow indiv-trow" data-section="dobNS"><span>Инд. добор</span><span id="t4a">0&nbsp;₽</span></div>
+      </div>
+      <div class="trow"><span>Подытог</span><span id="tSub">0&nbsp;₽</span></div>
+      <div class="trow"><span>Скидка</span><span id="tDisc">−0&nbsp;₽</span></div>
+      <div class="trow fin"><span>ИТОГО</span><span id="tAll">0&nbsp;₽</span></div>
     </div>
   </div>
   
@@ -1314,6 +1366,60 @@ function sumByKit(kitName) {
   });
   return s;
 }
+
+const KIT_SECTION_LABELS = {
+  pol: 'Полотна', polNS: 'Инд. полотна', box: 'Короб', boxNS: 'Инд. короб',
+  nal: 'Наличник', nalNS: 'Инд. наличник', dob: 'Добор', dobNS: 'Инд. добор',
+  hw: 'Фурнитура', handles: 'Ручки', dec: 'Декор', sys: 'Системы',
+  pan: 'Панели', md: 'Накладка МД', opt: 'Опции'
+};
+function sumByKitSections(kitName) {
+  const out = {};
+  const items = (OrderStore && OrderStore.state && OrderStore.state.items) || {};
+  Object.keys(items).forEach(sec => {
+    if (sec === 'img') return;
+    (items[sec] || []).forEach(it => {
+      const k = (it && it.kit) ? String(it.kit).trim() : '';
+      if (kitName === '' ? !k : k === kitName) {
+        const v = +it._sum;
+        if (!isNaN(v) && v) out[sec] = (out[sec] || 0) + v;
+      }
+    });
+  });
+  return out;
+}
+function renderKitTotalsBlock() {
+  const block = document.getElementById('kitTotalsBlock');
+  const list = document.getElementById('kitTotalsList');
+  if (!block || !list) return;
+  const kitsMode = document.body.classList.contains('mode-kits');
+  // В режиме комплектов — показываем разбивку по комплектам внутри «Итоги»
+  // В режиме списка — скрываем
+  if (!kitsMode) { block.style.display = 'none'; list.innerHTML = ''; return; }
+  const names = (typeof getRegisteredKits === 'function') ? getRegisteredKits() : [];
+  const disc = +(OrderStore.state.meta.discount || 0) || 0;
+  if (!names.length) {
+    block.style.display = 'none';
+    list.innerHTML = '';
+    return;
+  }
+  block.style.display = 'block';
+  list.innerHTML = names.map(n => {
+    const parts = sumByKitSections(n);
+    const keys = Object.keys(parts).filter(k => parts[k] > 0);
+    const raw = keys.reduce((s, k) => s + parts[k], 0);
+    const after = raw * (1 - disc / 100);
+    const rows = keys.map(k =>
+      '<div class="trow" style="padding-left:10px"><span>' + (KIT_SECTION_LABELS[k] || k) + '</span><span>' +
+      Math.round(parts[k]).toLocaleString('ru-RU') + '&nbsp;₽</span></div>'
+    ).join('');
+    return '<div class="trow trow-group"><span class="tg">' + n.replace(/</g,'&lt;') + '</span><span></span></div>' +
+      (rows || '<div class="trow" style="padding-left:10px"><span style="color:var(--muted)">нет позиций</span><span></span></div>') +
+      '<div class="trow" style="font-weight:700"><span>Итого' + (disc ? ' (−' + disc + '%)' : '') + '</span><span>' +
+      Math.round(after).toLocaleString('ru-RU') + '&nbsp;₽</span></div>';
+  }).join('');
+}
+
 function kitOptionsHtml(selected) {
   const cur = selected || '';
   const names = getRegisteredKits();
@@ -1672,23 +1778,56 @@ const OrderStore = {
     const ids = { pol: 't1', polNS: 't1a', box: 't2', boxNS: 't2a', nal: 't3', nalNS: 't3a', dob: 't4', dobNS: 't4a', hw: 't5', handles: 't5b', sys: 't7', pan: 't8', dec: 't6', opt: 't10', md: 't1b' };
     let totalRows = 0, filledRows = 0;
     const brand = this.state.meta.brand;
+    const kitsMode = document.body.classList.contains('mode-kits');
+    const sectionSums = {};
     sections.forEach(section => {
       let sectionSum = 0;
+      let sectionSumKits = 0; // только позиции с привязкой к комплекту
       if (!this.state.items[section]) this.state.items[section] = [];
       (this.state.items[section] || []).forEach(item => {
         totalRows++;
         const price = this.calcItemPrice(item, section);
         item._price = price;
         item._sum = (isNaN(price) || price === null) ? 0 : price * (item.qty || 1);
-        // v146.4.18: −15% для МД уже в calcItemPrice (через mk), дублировать 0.85 нельзя
-        // v146.4.18: заполняем текст наценок для колонки «Наценка»
         try { item._mkText = buildMkText(item, section, brand, P); } catch (e) { item._mkText = '—'; }
         sectionSum += item._sum;
+        const hasKit = !!(item.kit && String(item.kit).trim());
+        if (hasKit) sectionSumKits += item._sum;
         if (item._sum > 0) filledRows++;
       });
-      sub += sectionSum;
-      if (ids[section]) $(ids[section]).textContent = fmt(sectionSum);
+      // В режиме комплектов в итог попадают только позиции, привязанные к комплекту
+      const shown = kitsMode ? sectionSumKits : sectionSum;
+      sectionSums[section] = shown;
+      sub += shown;
+      if (ids[section]) {
+        const el = $(ids[section]);
+        if (el) el.textContent = fmt(shown);
+      }
     });
+    // Видимость строк итогов: в режиме комплектов — только разделы с суммой > 0 (привязанные)
+    try {
+      const secBlock = document.getElementById('sectionTotalsBlock');
+      if (secBlock) {
+        // в режиме комплектов секционные строки скрываем — разбивка идёт «По комплектам»
+        secBlock.style.display = kitsMode ? 'none' : '';
+      }
+      if (!kitsMode) {
+        document.querySelectorAll('#totalsRows .trow[data-section]').forEach(row => {
+          const sec = row.getAttribute('data-section');
+          const v = sectionSums[sec] || 0;
+          row.style.display = v > 0 ? '' : 'none';
+        });
+        document.querySelectorAll('#totalsRows .sec-group').forEach(g => {
+          let next = g.nextElementSibling;
+          let any = false;
+          while (next && !next.classList.contains('trow-group') && next.id !== 'kitTotalsBlock') {
+            if (next.classList.contains('trow') && next.style.display !== 'none' && next.dataset.section) any = true;
+            next = next.nextElementSibling;
+          }
+          g.style.display = any ? '' : 'none';
+        });
+      }
+    } catch (e) {}
     $('tSub').textContent = fmt(sub);
     const dp = +$('ordDisc').value || 0;
     const da = sub * dp / 100;
@@ -1699,6 +1838,8 @@ const OrderStore = {
     $('fillPctNav').textContent = pct + '%';
     $('progressBar').style.width = pct + '%';
     updateNavErrors();
+    try { if (typeof renderKitTotalsBlock === 'function') renderKitTotalsBlock(); } catch (e) {}
+    try { if (typeof renderNavKitsList === 'function') renderNavKitsList(); } catch (e) {}
   },
   calcItemPrice(item, section) {
     const brand = this.state.meta.brand;
@@ -3663,9 +3804,24 @@ function renderBaseRow({ tbody, item, idx, section, cellsHtml, errors, priceErr,
   const tr = document.createElement('tr');
   tr.dataset.id = item.id;
   const manualBaseHtml = manualBaseInput || '';
-  // Колонка «Комплект» — выпадающий список (динамический)
+  const isNS = /NS$/.test(section);
+  // Колонка «Комплект» — перед Ценой/Суммой (для NS цена — ручной input data-field=p внутри cellsHtml)
   const kitHtml = (section === 'img') ? '' : (`<td class="kit-cell"><select class="kit-select" data-field="kit" title="Комплект двери">${kitOptionsHtml(item.kit || '')}</select></td>`);
-  tr.innerHTML = `<td class="row-num">${idx + 1}</td>${cellsHtml}${kitHtml}${manualBaseHtml}<td class="price cell-price ${priceErr ? 'err' : ''}" title="${priceErr ? '⚠ Не найдена цена!' : ''}"><span class="price-auto">${priceText}</span></td><td class="sum cell-sum ${priceErr ? 'err' : ''}">${sumText}</td><td><button class="del" type="button" aria-label="${deleteLabel || 'Удалить'}">✕</button></td>`;
+  let bodyCells = cellsHtml;
+  let priceHtml;
+  if (isNS) {
+    // cellsHtml для NS заканчивается полем p (цена). Вставляем Комплект ПЕРЕД ним.
+    const pRe = /(<td[^>]*>\s*<input[^>]*data-field="p"[^>]*>\s*<\/td>)\s*$/i;
+    if (pRe.test(bodyCells)) {
+      bodyCells = bodyCells.replace(pRe, kitHtml + '$1');
+      priceHtml = ''; // цена уже в cellsHtml
+    } else {
+      priceHtml = kitHtml + `<td class="price cell-price"><input class="pr" data-field="p" type="number" value="${item.p || 0}"></td>`;
+    }
+  } else {
+    priceHtml = kitHtml + manualBaseHtml + `<td class="price cell-price ${priceErr ? 'err' : ''}" title="${priceErr ? '⚠ Не найдена цена!' : ''}"><span class="price-auto">${priceText}</span></td>`;
+  }
+  tr.innerHTML = `<td class="row-num">${idx + 1}</td>${bodyCells}${isNS ? '' : ''}${priceHtml}<td class="sum cell-sum ${priceErr ? 'err' : ''}">${sumText}</td><td><button class="del" type="button" aria-label="${deleteLabel || 'Удалить'}">✕</button></td>`;
   tbody.appendChild(tr);
   const kitSel = tr.querySelector('select[data-field="kit"]');
   if (kitSel) {
@@ -3770,13 +3926,16 @@ function renderManualBaseCell(item) {
 function addKitAndManualHeaders() {
   const ids = ['tbPol', 'tbPolNS', 'tbBox', 'tbBoxNS', 'tbNal', 'tbNalNS', 'tbDob', 'tbDobNS', 'tbHW', 'tbHandles', 'tbSys', 'tbPan', 'tbDec', 'tbMD', 'tbOpt'];
   ids.forEach(tbId => {
-    const thead = document.querySelector('#' + tbId + ' thead tr');
+    // thead — сосед tbody, не потомок: ищем через closest('table')
+    const tb = document.getElementById(tbId);
+    if (!tb) return;
+    const thead = tb.closest('table')?.tHead?.rows?.[0];
     if (!thead) return;
     if (!thead.querySelector('.kit-header')) {
       const th = document.createElement('th');
       th.className = 'kit-header';
       th.textContent = 'Комплект';
-      const priceTh = thead.querySelector('.cell-price');
+      const priceTh = thead.querySelector('.cell-price') || [...thead.cells].find(c => /^Цена/.test((c.textContent||'').trim()));
       if (priceTh) thead.insertBefore(th, priceTh);
       else {
         const del = thead.querySelector('th:last-child');
@@ -3788,7 +3947,7 @@ function addKitAndManualHeaders() {
       const th = document.createElement('th');
       th.className = 'manual-base-header';
       th.textContent = 'Цена база';
-      const priceTh = thead.querySelector('.cell-price');
+      const priceTh = thead.querySelector('.cell-price') || [...thead.cells].find(c => /^Цена/.test((c.textContent||'').trim()));
       if (priceTh) thead.insertBefore(th, priceTh);
     }
   });
@@ -4379,17 +4538,21 @@ document.addEventListener('click', (e) => {
 // === renderImgSection: раздел 11 "Изображения" ===
 const IMG_SECTION_OPTS = [
   { v: 'header', t: 'Шапка КП (общее)' },
-  { v: 'pol', t: '1. Полотна' },
-  { v: 'box', t: '2. Короб' },
-  { v: 'nal', t: '3. Наличник' },
-  { v: 'dob', t: '4. Добор' },
-  { v: 'hw', t: '5. Фурнитура' },
-  { v: 'handles', t: '5б. Ручки' },
-  { v: 'dec', t: '6. Декор' },
-  { v: 'sys', t: '7. Системы' },
-  { v: 'pan', t: '8. Панели' },
-  { v: 'opt', t: '10. Опции' },
-  { v: 'md', t: '1б. Накладка МД' }
+  { v: 'pol', t: 'Базовый · Полотна' },
+  { v: 'box', t: 'Базовый · Короб' },
+  { v: 'nal', t: 'Базовый · Наличник' },
+  { v: 'dob', t: 'Базовый · Добор' },
+  { v: 'hw', t: '1) Фурнитура' },
+  { v: 'handles', t: '1) Ручки' },
+  { v: 'dec', t: '2) Декор' },
+  { v: 'pan', t: '3) Панели' },
+  { v: 'md', t: '3) Накладка МД' },
+  { v: 'sys', t: '4) Системы' },
+  { v: 'opt', t: '5) Опции' },
+  { v: 'polNS', t: '6) Инд. полотна' },
+  { v: 'boxNS', t: '6) Инд. короб' },
+  { v: 'nalNS', t: '6) Инд. наличник' },
+  { v: 'dobNS', t: '6) Инд. добор' }
 ];
 function imgSrcOf(item) {
   if (!item) return '';
@@ -6442,7 +6605,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 
 
-<style>#navKitsList{max-height:28vh;overflow:auto}#totalsCard .totals{max-height:42vh;overflow:auto}#totalsCard .trow.fin{position:sticky;bottom:0;background:#fffdf8}
+<style>#totalsCard .totals{max-height:42vh;overflow:auto}#totalsCard .trow.fin{position:sticky;bottom:0;background:#fffdf8}
 </style>
 <script>
 (function(){
@@ -6627,7 +6790,7 @@ window.refreshKitFilterUI=function(){
     document.body.classList.toggle('kit-on',!!act);
   }catch(e){}
 };
-document.querySelectorAll('tbody[data-section-key]').forEach(tb=>{const hr=tb.closest('table').tHead?.rows[0];if(!hr||tb.id==='tbImg'||hr.querySelector('.kit-header'))return;const price=[...hr.cells].find(c=>c.textContent.trim().startsWith('Цена'));if(!price)return;const th=document.createElement('th');th.textContent='Комплект';th.className='kit-header';hr.insertBefore(th,price);});
+document.querySelectorAll('tbody[data-section-key]').forEach(tb=>{const hr=tb.closest('table').tHead?.rows[0];if(!hr||tb.id==='tbImg'||hr.querySelector('.kit-header'))return;const price=hr.querySelector('.cell-price')||[...hr.cells].find(c=>/^Цена/.test(c.textContent.trim()));if(!price)return;const th=document.createElement('th');th.textContent='Комплект';th.className='kit-header';hr.insertBefore(th,price);});
 g('btnNavNewKit').onclick=()=>openKitOpeningModal();
 refreshKitFilterUI();
 })();
@@ -6982,6 +7145,8 @@ const setCalcMode=(mode)=>{
   document.body.classList.remove('mode-kits','mode-list');
   if(mode==='kits'||mode==='list') document.body.classList.add('mode-'+mode);
   try{ sessionStorage.setItem('calcMode', mode||''); }catch(e){}
+  try{ if (typeof OrderStore !== 'undefined' && OrderStore.recalcAll) OrderStore.recalcAll(); }catch(e){}
+  try{ if (typeof renderKitTotalsBlock === 'function') renderKitTotalsBlock(); }catch(e){}
   placeLayout();
 
   document.querySelectorAll('.theme-block.open').forEach(b=>{
