@@ -2486,6 +2486,105 @@ function applyOpeningSizesToKit(result, kitName) {
   OrderStore.markDirty();
 }
 
+
+/**
+ * После создания комплекта заполняет Полотно/Короб/Наличник/Добор (АВТО)
+ * с привязкой к размерам проёма/полотна и высотам погонажа.
+ */
+function seedKitCoreSections(kitName, result, opts) {
+  if (!OrderStore) return;
+  opts = opts || {};
+  const kit = String(kitName || '').trim();
+  if (!kit) return;
+  const brand = OrderStore.state.meta.brand || 'PP';
+  const sys = String(opts.system || (result && result.system) || 'comp').toLowerCase();
+  const wall = +(opts.wall || 0);
+  const coll = opts.coll || '';
+  const polW = (result && result.w) || 800;
+  const polH = (result && result.h) || 2100;
+
+  let bt = 'COMPLANAR_STOYKA';
+  let nt = 'EVO';
+  let dt = 'complanar';
+  let needNal = true;
+  let needDob = true;
+  if (sys.startsWith('zero')) {
+    bt = sys.includes('in') ? 'ZERO_IN' : 'ZERO';
+    needNal = false;
+    needDob = false;
+  } else if (sys === 'neo') {
+    bt = 'NEO_STOYKA'; nt = 'MODO'; dt = 'neo';
+  } else if (sys === 'comp' || sys === 'complanar') {
+    bt = 'COMPLANAR_STOYKA'; nt = 'EVO'; dt = 'complanar';
+  } else if (sys === 'compin') {
+    bt = 'COMPLANAR_IN_STOYKA'; nt = 'EVO'; dt = 'complanar';
+  } else if (sys === 'piano' || sys === 'pianoin') {
+    bt = 'PIANO'; nt = 'EVO'; dt = 'complanar';
+  }
+
+  let dw = '100';
+  if (needDob && wall > 0) {
+    const dmin = (sys === 'neo') ? 85 : 71;
+    const lim = [160, 200, 250, 460];
+    const widths = ['100', '140', '190', '400'];
+    const n = lim.findIndex(x => wall <= x);
+    if (wall < dmin) dw = '100';
+    else if (n < 0) dw = '400';
+    else dw = widths[n] || '100';
+  }
+
+  let pols = (OrderStore.state.items.pol || []).filter(p => String(p.kit || '').trim() === kit);
+  if (!pols.length) {
+    const base = (typeof defaultPolItem === 'function') ? defaultPolItem() : { coll: '', mod: '—', fin: '', w: polW, h: polH, qty: 1 };
+    OrderStore.addItem('pol', Object.assign({}, base, { kit, coll: coll || base.coll, w: polW, h: polH, qty: 1 }));
+    pols = (OrderStore.state.items.pol || []).filter(p => String(p.kit || '').trim() === kit);
+  } else {
+    pols.forEach(p => {
+      const patch = { w: polW, h: polH };
+      if (coll) patch.coll = coll;
+      OrderStore.updateItem('pol', p.id, patch, { skipRender: true });
+    });
+  }
+  const pol = pols[0];
+  const polFin = (pol && pol.fin) || (brand === 'PP' ? 'laccato' : 'lignum_oak');
+  const polCol = (pol && pol.col) || '';
+  const finLow = String(polFin).toLowerCase();
+  const hasKitItem = (sec) => (OrderStore.state.items[sec] || []).some(it => String(it.kit || '').trim() === kit);
+  const tag = (o) => Object.assign({}, o, { kit });
+
+  if (!hasKitItem('box')) {
+    const isZero = String(bt).startsWith('ZERO');
+    let bh;
+    if (isZero) bh = String(polH);
+    else {
+      const kind = /NEO/i.test(bt) ? 'neo' : 'complanar';
+      bh = String((typeof getPogonazhLengthForPol === 'function' ? getPogonazhLengthForPol(polH, kind) : null) || 2170);
+    }
+    OrderStore.addItem('box', tag({
+      bt, bf: isZero ? '' : finLow, bc: isZero ? (polCol || 'chrome') : polCol,
+      bh, qty: 1, twoLeaf: false, manualBasePrice: 0
+    }));
+  }
+  if (needNal && !hasKitItem('nal')) {
+    let nalKind = 'nal_evo';
+    const ntLow = String(nt).toLowerCase();
+    if (ntLow.includes('modo')) nalKind = 'nal_modo';
+    const nh = String((typeof getPogonazhLengthForPol === 'function' ? getPogonazhLengthForPol(polH, nalKind) : null) || 2250);
+    OrderStore.addItem('nal', tag({ nt, nf: finLow, nc: polCol, nh, nw: '', qty: 1, manualBasePrice: 0 }));
+  }
+  if (needDob && !hasKitItem('dob')) {
+    const dh = String((typeof getDobHeight === 'function' ? getDobHeight(dt, dw, polH) : null)
+      || (typeof getPogonazhLengthForPol === 'function' ? getPogonazhLengthForPol(polH, dt === 'neo' ? 'dob_neo' : 'dob_comp', { width: +dw }) : null)
+      || 2170);
+    OrderStore.addItem('dob', tag({ dt, df: finLow, dc: polCol, dw: String(dw), dh, qty: 1, manualBasePrice: 0 }));
+  }
+  try { OrderStore.recalcAll(); OrderStore.renderAll(); OrderStore.markDirty(); } catch (e) {}
+  if (typeof revealCoreAutoSections === 'function') {
+    try { revealCoreAutoSections({ expand: true }); } catch (e2) {}
+  }
+}
+window.seedKitCoreSections = seedKitCoreSections;
+
 function getPogonazhLengthForPol(polH, kind, opts) {
   // kind: 'neo'|'dob_neo'|'complanar'|'dob_comp'|'nal_evo'|'nal_aura'|'nal_modo'|'nal_poly'
   const h = +polH || 0;
@@ -6429,8 +6528,14 @@ g('opSkip').onclick=()=>{
   const n=create(); if(!n) return;
   if(!OrderStore.state.items.pol.some(p=>p.kit===n)) addPolItem();
   OrderStore.state.items.pol.filter(p=>p.kit===n).forEach(p=>{ if(!p.kit) OrderStore.updateItem('pol',p.id,{kit:n},{skipRender:true}); });
+  try {
+    if (typeof seedKitCoreSections === 'function') {
+      seedKitCoreSections(n, { ok: true, w: 800, h: 2100, system: 'comp' }, { system: 'comp', wall: 0 });
+    }
+  } catch (e) { console.error(e); }
   try{ OrderStore.recalcAll(); OrderStore.renderAll(); }catch(e){}
   refreshKitFilterUI();
+  if (typeof revealCoreAutoSections === 'function') revealCoreAutoSections({ expand: true });
   const polSec=document.getElementById('sec1');
   if(polSec){ polSec.classList.add('shown'); polSec.classList.remove('folded','empty','kit-empty'); polSec.scrollIntoView({block:'center',behavior:'smooth'}); }
 };
@@ -6441,6 +6546,11 @@ g('opOk').onclick=()=>{
   if(!OrderStore.state.items.pol.some(p=>p.kit===n)) addPolItem();
   OrderStore.state.items.pol.filter(p=>p.kit===n).forEach(p=>OrderStore.updateItem('pol',p.id,{coll:g('opColl').value, kit:n},{skipRender:true}));
   applyOpeningSizesToKit(r,n);
+  try {
+    if (typeof seedKitCoreSections === 'function') {
+      seedKitCoreSections(n, r, { system: r.system || (g('opType') && g('opType').value), wall: +((g('opT')&&g('opT').value)||0), coll: (g('opColl')&&g('opColl').value)||'' });
+    }
+  } catch (e) { console.error(e); }
   if(!OrderStore.state.meta.kitOpenings) OrderStore.state.meta.kitOpenings={};
   Object.assign(OrderStore.state.meta.kitOpenings[n],{wall:+g('opT').value,info:r.msg,...(gapMode?{a:+g('opA').value,b1:+g('opB1').value,b2:+g('opB2').value}:{})});
   OrderStore.saveHistory();
@@ -6681,6 +6791,7 @@ mark();
 .note:not(.open){display:none!important}
 #noteBtn{margin-left:8px;vertical-align:middle;font-size:12px}
 .sec.empty:not(.shown),.sec.kit-empty:not(.shown){display:none!important}
+/* --- Режимы: старт = только 2 кнопки; после выбора — core + блоки --- */
 #heroDoor,#heroList{display:block;width:100%;margin:0 0 10px;padding:16px 18px;font-size:16px;font-weight:600;border:1px solid transparent;border-radius:12px;cursor:pointer;text-align:left;line-height:1.3;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:none;transition:background .15s ease,border-color .15s ease,color .15s ease,opacity .15s ease}
 #heroDoor{background:rgba(107,140,174,.38);color:#2c3e50;border-color:rgba(107,140,174,.35)}
 #heroDoor:hover{background:rgba(107,140,174,.52);border-color:rgba(107,140,174,.5)}
@@ -6691,79 +6802,237 @@ body.mode-kits #heroList{display:none!important}
 body.mode-list #heroDoor{display:none!important}
 #heroModeReset{display:none;margin:0 0 10px;padding:6px 10px;font-size:12px;font-weight:600;border-radius:8px;border:1px dashed rgba(80,100,120,.35);background:rgba(120,140,160,.12);color:#3a4a5a;cursor:pointer}
 body.mode-kits #heroModeReset,body.mode-list #heroModeReset{display:inline-block}
+
+/* СТАРТ: без режима — под кнопками пусто */
+body:not(.mode-kits):not(.mode-list) .sec{display:none!important}
+body:not(.mode-kits):not(.mode-list) #viewBar{display:none!important}
+body:not(.mode-kits):not(.mode-list) #themeBlocks{display:none!important}
+body:not(.mode-kits):not(.mode-list) #coreAutoWrap{display:none!important}
+body:not(.mode-kits):not(.mode-list) #addSec{display:none!important}
+
+#coreAutoWrap{display:none;margin:0 0 12px}
+body.mode-kits #coreAutoWrap,body.mode-list #coreAutoWrap{display:block}
+#coreAutoWrap .core-label{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px;letter-spacing:.02em}
+
+#themeBlocks{display:none;margin:12px 0 20px;flex-direction:column;gap:10px}
+body.mode-kits #themeBlocks,body.mode-list #themeBlocks{display:flex}
+.theme-block{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.theme-block>button.theme-btn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;font-size:15px;font-weight:700;border:0;background:rgba(107,140,174,.14);color:#243447;cursor:pointer;text-align:left}
+.theme-block>button.theme-btn:hover{background:rgba(107,140,174,.26)}
+.theme-block.open>button.theme-btn{background:rgba(107,140,174,.32);border-bottom:1px solid var(--line)}
+.theme-block .theme-body{display:none;padding:8px;background:rgba(250,248,243,.6)}
+.theme-block.open .theme-body{display:block}
+.theme-block .theme-body .sec{margin:8px 0}
+.theme-block.kp-block .theme-actions{display:flex;flex-wrap:wrap;gap:8px;padding:8px 4px 4px}
+body.mode-kits .sec.theme-hosted:not(.theme-visible),
+body.mode-list .sec.theme-hosted:not(.theme-visible){display:none!important}
+
+/* viewBar только в режиме комплектов, над блоками */
+body.mode-list #viewBar{display:none!important}
+body.mode-kits #viewBar{display:flex!important}
+
+body.mode-kits #addSec,body.mode-list #addSec{display:none!important}
 #addSecList[hidden]{display:none!important}
-#addSec > .btn{font-weight:700;border:1px solid rgba(90,154,150,.55)!important;background:rgba(90,154,150,.22)!important;color:#1f3d3b!important;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-#addSec > .btn:hover{background:rgba(90,154,150,.34)!important}
-#addSecList .btn{font-weight:600;border:1px solid rgba(107,140,174,.45)!important;background:rgba(107,140,174,.18)!important;color:#243447!important}
-#addSecList .btn:hover{background:rgba(107,140,174,.30)!important}
+#addSec{margin:8px 0 28px;padding:10px;border:1px dashed rgba(90,154,150,.35);border-radius:10px;background:rgba(90,154,150,.06)}
+#addSecList{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
 @media (min-width:1101px) and (max-width:1600px){:root{--sidebar-w:236px!important}.main{margin-right:236px!important;padding:10px!important}.sidebar{width:236px!important}
  .sec-b table th,.sec-b table td{padding-left:2px!important;padding-right:2px!important}.sec-b table select{max-width:78px}.sec-b table select[data-field=coll]{max-width:96px}.sec-b table select[data-field=kit]{max-width:80px}.sec-b table input[data-field=qty]{width:44px!important}}
-#addSec{margin:8px 0 28px;padding:10px;border:1px dashed rgba(90,154,150,.35);border-radius:10px;background:rgba(90,154,150,.06)}#addSecList{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-@media print{#heroDoor,#heroList,#heroActions,#addSec,#noteBtn{display:none!important}}
+@media print{#heroDoor,#heroList,#heroActions,#addSec,#noteBtn,#themeBlocks,#viewBar{display:none!important}}
 </style>
 <script>
 (function(){
-const main=document.querySelector('.main'), secs=[...document.querySelectorAll('.sec')];
+const main=document.querySelector('.main');
+const secs=[...document.querySelectorAll('.sec')];
 const wrap=(el,title)=>{if(!el)return;const d=document.createElement('details');d.className='fold-box';d.innerHTML='<summary>'+title+'</summary>';el.before(d);d.append(el);};
 wrap(document.querySelector('.kp-parties'),'Продавец и покупатель');
 wrap(document.querySelector('.groupops'),'Групповые операции');
 const note=main.querySelector('.note'), h1=main.querySelector('h1');
-if(note&&h1){const b=document.createElement('button');b.type='button';b.id='noteBtn';b.className='btn';b.textContent='ⓘ Прайс';b.setAttribute('aria-expanded','false');b.onclick=()=>b.setAttribute('aria-expanded',note.classList.toggle('open'));h1.append(b);}
+if(note&&h1){
+  const b=document.createElement('button');b.type='button';b.id='noteBtn';b.className='btn';
+  b.textContent='ⓘ Прайс';b.setAttribute('aria-expanded','false');
+  b.onclick=()=>b.setAttribute('aria-expanded',note.classList.toggle('open'));
+  h1.append(b);
+}
+
+const CORE_IDS=['sec1','sec2','sec3','sec4'];
+const THEME_DEFS=[
+  { id:'tb-hw', title:'1) ФУРНИТУРА', secs:['sec5','sec5b'] },
+  { id:'tb-dec', title:'2) ДЕКОР', secs:['sec6'] },
+  { id:'tb-pan', title:'3) ПАНЕЛИ И НАКЛАДКИ', secs:['sec8','sec1b'] },
+  { id:'tb-sys', title:'4) СИСТЕМЫ', secs:['sec7'] },
+  { id:'tb-opt', title:'5) ОПЦИИ', secs:['sec10'] },
+  { id:'tb-indiv', title:'6) ИНДИВИДУАЛЬНЫЙ ЗАКАЗ', secs:['sec1a','sec2a','sec3a','sec4a'] },
+  { id:'tb-kp', title:'7) СОЗДАНИЕ КП', secs:['sec11','sec9'], kp:true }
+];
+
+function showSec(sec, expand){
+  if(!sec) return;
+  sec.classList.add('shown');
+  sec.classList.remove('empty','kit-empty');
+  if(expand){
+    sec.classList.remove('folded');
+    const fb=sec.querySelector('.fold');
+    if(fb){ fb.textContent='▾ Свернуть'; fb.setAttribute('aria-expanded','true'); }
+  } else {
+    sec.classList.add('folded');
+    const fb=sec.querySelector('.fold');
+    if(fb){ fb.textContent='▸ Развернуть'; fb.setAttribute('aria-expanded','false'); }
+  }
+}
+
+window.revealCoreAutoSections=function(opts){
+  opts=opts||{};
+  const expand=!!opts.expand;
+  CORE_IDS.forEach(id=>{
+    const sec=document.getElementById(id);
+    if(!sec) return;
+    sec.classList.add('core-ready');
+    showSec(sec, expand);
+  });
+};
+
+// Hero — две кнопки режима
 const heroActions=document.createElement('div');heroActions.id='heroActions';
-const hero=document.createElement('button');hero.type='button';hero.id='heroDoor';hero.textContent='Расчет Комплектами: + добавить дверь';
-const heroList=document.createElement('button');heroList.type='button';heroList.id='heroList';heroList.textContent='Расчет по списку: +Добавить раздел';
-const heroReset=document.createElement('button');heroReset.type='button';heroReset.id='heroModeReset';heroReset.textContent='← Показать оба режима расчёта';
+const hero=document.createElement('button');hero.type='button';hero.id='heroDoor';
+hero.textContent='Расчет Комплектами: + добавить дверь';
+const heroList=document.createElement('button');heroList.type='button';heroList.id='heroList';
+heroList.textContent='Расчет по списку';
+const heroReset=document.createElement('button');heroReset.type='button';heroReset.id='heroModeReset';
+heroReset.textContent='← Показать оба режима расчёта';
 heroActions.append(hero,heroList,heroReset);
-const vb=document.getElementById('viewBar');
-if(vb) vb.before(heroActions); else if(secs[0]) secs[0].before(heroActions);
+
+let vb=document.getElementById('viewBar');
+if(vb) vb.before(heroActions);
+else if(secs[0]) secs[0].before(heroActions);
+else main.prepend(heroActions);
+
+// Core wrap
+const coreWrap=document.createElement('div');
+coreWrap.id='coreAutoWrap';
+coreWrap.innerHTML='<div class="core-label">БАЗОВЫЙ СОСТАВ (Полотно / Короб / Наличник / Добор — АВТО)</div>';
+CORE_IDS.forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) coreWrap.appendChild(el);
+});
+
+// Theme blocks
+const themeHost=document.createElement('div');
+themeHost.id='themeBlocks';
+THEME_DEFS.forEach(def=>{
+  const block=document.createElement('div');
+  block.className='theme-block'+(def.kp?' kp-block':'');
+  block.id=def.id;
+  const btn=document.createElement('button');
+  btn.type='button'; btn.className='theme-btn';
+  btn.innerHTML='<span>'+def.title+'</span><span class="theme-chev">▸</span>';
+  const body=document.createElement('div'); body.className='theme-body';
+  def.secs.forEach(sid=>{
+    const sec=document.getElementById(sid);
+    if(sec){ sec.classList.add('theme-hosted'); body.appendChild(sec); }
+  });
+  if(def.kp){
+    const actions=document.createElement('div'); actions.className='theme-actions';
+    const bDoc=document.createElement('button'); bDoc.type='button'; bDoc.className='btn on';
+    bDoc.textContent='Сохранить КП DOCX';
+    bDoc.onclick=()=>{ if(typeof downloadKPWord==='function') downloadKPWord(); else if(typeof showPrintMode==='function') showPrintMode(); };
+    const bPdf=document.createElement('button'); bPdf.type='button'; bPdf.className='btn';
+    bPdf.textContent='Сохранить КП PDF';
+    bPdf.onclick=()=>{ if(typeof showPrintMode==='function') showPrintMode(); };
+    actions.append(bDoc,bPdf); body.appendChild(actions);
+  }
+  btn.onclick=()=>{
+    const open=!block.classList.contains('open');
+    block.classList.toggle('open', open);
+    btn.querySelector('.theme-chev').textContent=open?'▾':'▸';
+    def.secs.forEach(sid=>{
+      const sec=document.getElementById(sid);
+      if(!sec) return;
+      if(open){
+        sec.classList.add('theme-visible','shown');
+        sec.classList.remove('empty','kit-empty','folded');
+        const fb=sec.querySelector('.fold');
+        if(fb){ fb.textContent='▾ Свернуть'; fb.setAttribute('aria-expanded','true'); }
+      } else {
+        sec.classList.remove('theme-visible');
+      }
+    });
+  };
+  block.append(btn, body);
+  themeHost.appendChild(block);
+});
+
+function placeLayout(){
+  const bar=document.getElementById('viewBar');
+  // порядок: heroActions → viewBar → coreAutoWrap → themeBlocks
+  if(bar && heroActions.nextSibling!==bar){
+    heroActions.parentNode.insertBefore(bar, heroActions.nextSibling);
+  }
+  const after=bar||heroActions;
+  if(after.nextSibling!==coreWrap){
+    after.parentNode.insertBefore(coreWrap, after.nextSibling);
+  }
+  if(coreWrap.nextSibling!==themeHost){
+    coreWrap.parentNode.insertBefore(themeHost, coreWrap.nextSibling);
+  }
+}
+placeLayout();
 
 const setCalcMode=(mode)=>{
   document.body.classList.remove('mode-kits','mode-list');
   if(mode==='kits'||mode==='list') document.body.classList.add('mode-'+mode);
   try{ sessionStorage.setItem('calcMode', mode||''); }catch(e){}
+  placeLayout();
+
+  document.querySelectorAll('.theme-block.open').forEach(b=>{
+    b.classList.remove('open');
+    const ch=b.querySelector('.theme-chev'); if(ch) ch.textContent='▸';
+  });
+  document.querySelectorAll('.sec.theme-hosted').forEach(s=>s.classList.remove('theme-visible'));
+
+  if(mode==='list'){
+    revealCoreAutoSections({ expand:false });
+  } else if(mode==='kits'){
+    const hasPol=(typeof OrderStore!=='undefined') && (OrderStore.state.items.pol||[]).length>0;
+    if(hasPol) revealCoreAutoSections({ expand:true });
+    try{
+      const bar=document.getElementById('viewBar');
+      const mark=bar&&bar.querySelector('b');
+      const k=(document.getElementById('activeKit')||{}).value||'';
+      if(mark) mark.textContent=k?'📦 Сейчас редактируется комплект: '+k:'📦 Показаны все комплекты';
+    }catch(e){}
+  }
 };
+window.setCalcMode=setCalcMode;
+
 try{
   const saved=sessionStorage.getItem('calcMode');
   if(saved==='kits'||saved==='list') setCalcMode(saved);
-}catch(e){}
+  else placeLayout();
+}catch(e){ placeLayout(); }
+
 heroReset.onclick=()=>setCalcMode('');
+hero.onclick=()=>{ setCalcMode('kits'); if(typeof openKitOpeningModal==='function') openKitOpeningModal(); };
+heroList.onclick=()=>{ setCalcMode('list'); };
 
-const add=document.createElement('div');add.id='addSec';
-add.innerHTML='<button type="button" class="btn" aria-expanded="false">Добавить раздел: комплектующие</button><div id="addSecList" hidden></div>';
-if(secs.length) secs[secs.length-1].after(add);
-const [btn,list]=add.children;
-const hidden=x=>(x.classList.contains('empty')||x.classList.contains('kit-empty'))&&!x.classList.contains('shown');
-const show=sec=>{sec.classList.add('shown');sec.classList.remove('folded');sec.classList.remove('empty');sec.classList.remove('kit-empty');const fb=sec.querySelector('.fold');if(fb){fb.textContent='▾ Свернуть';fb.setAttribute('aria-expanded','true');}};
-const openAddSecList=()=>{
-  list.hidden=false;
-  btn.setAttribute('aria-expanded','true');
-  heroList.setAttribute('aria-expanded','true');
-  list.replaceChildren(...secs.filter(hidden).map(sec=>{
-    const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=sec.querySelector('h2')?.textContent||sec.id;
-    b.onclick=()=>{show(sec);list.hidden=true;btn.setAttribute('aria-expanded','false');heroList.setAttribute('aria-expanded','false');sec.querySelector('.add-inline')?.click();setTimeout(()=>sec.scrollIntoView({block:'center'}),50);};return b;})
-  );
-  add.scrollIntoView({block:'center',behavior:'smooth'});
-};
-btn.onclick=()=>{ if(list.hidden) openAddSecList(); else { list.hidden=true; btn.setAttribute('aria-expanded','false'); heroList.setAttribute('aria-expanded','false'); } };
+document.addEventListener('click',e=>{
+  const n=e.target.closest('.nav-item[data-target]');
+  const sec=n&&document.getElementById(n.dataset.target);
+  if(sec&&sec.classList.contains('sec')){
+    const block=sec.closest('.theme-block');
+    if(block && !block.classList.contains('open')){
+      const tb=block.querySelector('.theme-btn');
+      if(tb) tb.click();
+    }
+    showSec(sec, true);
+    sec.classList.add('theme-visible');
+  }
+},true);
 
-hero.onclick=()=>{
-  setCalcMode('kits');
-  openKitOpeningModal();
-};
-heroList.onclick=()=>{
-  setCalcMode('list');
-  openAddSecList();
-};
-
-document.addEventListener('click',e=>{const n=e.target.closest('.nav-item[data-target]');const sec=n&&document.getElementById(n.dataset.target);if(sec&&sec.classList.contains('sec'))show(sec);},true);
-let queued=false;
-const update=()=>{queued=false;
-  secs.forEach(x=>{const rows=[...x.querySelectorAll('tbody tr[data-id]')];x.classList.toggle('kit-empty',rows.length>0&&rows.every(r=>r.style.display==='none'));
-    if([...x.querySelectorAll('textarea')].some(t=>t.value.trim()))x.classList.add('shown');});
-  if(heroActions) heroActions.style.display='';
-};
-new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(update);}}).observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
-update();
+const mo=new MutationObserver(()=>{ if(document.getElementById('viewBar')) placeLayout(); });
+mo.observe(main,{childList:true,subtree:true});
+setTimeout(placeLayout, 100);
+setTimeout(placeLayout, 500);
 })();
 </script>
 </body>
