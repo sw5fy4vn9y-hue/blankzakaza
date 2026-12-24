@@ -208,7 +208,7 @@ td select.open, td select[data-field="open"]{min-width:90px;max-width:130px}
 
 .opts-grid .opt-item{display:flex;flex-direction:column;gap:3px}
 .opts-grid label{font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:600}
-.recom{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--amber);border:1px solid var(--amberline);border-radius:8px;padding:6px 10px;margin-bottom:10px;font-size:12px;color:var(--amberink)}
+.recom{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:#fff3cd;border:2px solid #e0a800;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px;font-weight:600;color:#7a5a12;box-shadow:0 1px 4px rgba(168,118,62,.18)}
 #totalsCard,#calcGuideCard{margin-top:0}
 .groupops{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#eef2e6;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:10px}
 .errline{color:var(--err);font-size:11px;margin-top:2px}
@@ -354,43 +354,261 @@ input.has-color-btn { padding-right: 30px !important; }
 
 
 /* === MOBILE ADAPTATION v146.4.29 === */
+/* ===== MOBILE ===== */
+.mob-nav-btn,.mob-tot-btn,.mob-nav-backdrop{display:none}
 @media (max-width: 768px) {
   :root { --sidenav-w: 0px; --sidebar-w: 0px; --topbar-h: auto; }
-  body { font-size: 13px; }
+  html, body { overflow-x: hidden; max-width: 100vw; }
+  body { font-size: 14px; -webkit-text-size-adjust: 100%; padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   .topbar {
-    position: sticky; height: auto; flex-wrap: wrap; gap: 6px;
-    padding: 8px 10px; z-index: 200;
+    position: sticky; top: 0; height: auto; flex-wrap: wrap; gap: 6px;
+    padding: 8px 10px; padding-top: calc(8px + env(safe-area-inset-top, 0px));
+    z-index: 200; align-items: center;
   }
-  .topbar .logo { font-size: 13px; width: 100%; }
-  .topbar-group { border-left: none !important; padding: 0 !important; flex-wrap: wrap; }
-  .topbar .dropdown-btn, .topbar .btn { font-size: 11px; padding: 6px 8px; }
-  .side-nav { display: none !important; }
+  .topbar .logo { font-size: 13px; flex: 1 1 auto; min-width: 0; }
+  .topbar .price-date { display: none; }
+  .topbar-group { border-left: none !important; padding: 0 !important; flex-wrap: wrap; gap: 4px; margin: 0 !important; }
+  .topbar .dropdown-btn, .topbar .btn { font-size: 12px; padding: 8px 10px; min-height: 36px; }
+  .autosave-status { display: none !important; }
+  .manual-price-toggle span { font-size: 11px; }
+  #ddDev { display: none; }
+
+  /* hamburger + totals quick buttons */
+  .mob-nav-btn, .mob-tot-btn {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    min-width: 40px; min-height: 40px; padding: 8px 10px; font-size: 16px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--card);
+    cursor: pointer; color: var(--ink); font-weight: 700;
+  }
+  .mob-nav-btn:active, .mob-tot-btn:active { background: var(--greenbg); }
+  .mob-nav-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4);
+    z-index: 240; backdrop-filter: blur(2px);
+  }
+  body.mob-nav-open .mob-nav-backdrop { display: block; }
+  body.mob-nav-open { overflow: hidden; }
+
+  /* side-nav as drawer */
+  .side-nav {
+    display: block !important;
+    position: fixed !important;
+    top: 0; left: 0; bottom: 0;
+    width: min(86vw, 300px) !important;
+    height: 100% !important;
+    max-height: 100vh !important;
+    z-index: 250 !important;
+    transform: translateX(-105%);
+    transition: transform .22s ease;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 0 20px !important;
+    box-shadow: 4px 0 24px rgba(0,0,0,.18);
+    background: var(--card) !important;
+  }
+  body.mob-nav-open .side-nav { transform: translateX(0); }
+  .side-nav .nav-label, .side-nav .nav-count, .side-nav .nav-error,
+  .side-nav .nav-header, .side-nav .nav-progress, .side-nav .nav-group-label {
+    display: revert !important;
+  }
+  .side-nav .nav-item {
+    padding: 12px 14px !important; justify-content: flex-start !important;
+    font-size: 14px !important; gap: 8px !important; min-height: 44px;
+  }
+  .side-nav .nav-icon { width: 22px !important; font-size: 13px !important; }
+
+  /* main full width */
+  .main {
+    margin-left: 0 !important; margin-right: 0 !important;
+    padding: 10px; padding-bottom: 24px; width: 100%; max-width: 100vw;
+    box-sizing: border-box;
+  }
+  h1 { font-size: 16px; }
+  .recom {
+    font-size: 13px !important; flex-direction: column; align-items: flex-start;
+    padding: 12px !important; line-height: 1.4;
+  }
+  .headgrid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kp-parties { grid-template-columns: 1fr !important; }
+  .groupops { flex-direction: column; align-items: stretch; gap: 8px; }
+  .groupops select, .groupops .btn { max-width: 100%; width: 100%; min-height: 40px; }
+
+  /* sections & tables → card layout */
+  .sec-h { flex-wrap: wrap; gap: 6px; padding: 10px; }
+  .sec-h h2 { font-size: 14px; }
+  .sec-b {
+    overflow-x: visible !important;
+    -webkit-overflow-scrolling: auto;
+  }
+  .sec-b::after { display: none !important; content: none !important; }
+
+  .sec-b table {
+    width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    font-size: 13px;
+  }
+  .sec-b thead { display: none !important; }
+  .sec-b tbody { display: block; width: 100%; }
+  .sec-b tbody tr[data-id],
+  .sec-b tbody tr:not(.opts-row) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .sec-b tbody tr.opts-row {
+    display: block;
+    width: 100%;
+    margin: -6px 0 12px;
+    padding: 8px 10px;
+    background: #f7f4ec;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+  }
+  .sec-b tbody tr.opts-row td {
+    display: block !important;
+    width: 100% !important;
+    border: none !important;
+    padding: 4px 0 !important;
+  }
+  .sec-b tbody tr.opts-row td::before { display: none !important; }
+
+  .sec-b td {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 8px 0 !important;
+    border: none !important;
+    border-bottom: 1px dashed rgba(201,195,176,.7) !important;
+    white-space: normal !important;
+    min-width: 0 !important;
+  }
+  .sec-b td:last-child { border-bottom: none !important; }
+  .sec-b td::before {
+    content: attr(data-label);
+    flex: 0 0 36%;
+    max-width: 42%;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    line-height: 1.2;
+  }
+  .sec-b td.card-actions,
+  .sec-b td.card-nolabel {
+    justify-content: flex-end;
+    border-bottom: none !important;
+    padding-top: 10px !important;
+  }
+  .sec-b td.card-actions::before,
+  .sec-b td.card-nolabel::before { display: none !important; content: none !important; }
+
+  .sec-b td > select,
+  .sec-b td > input,
+  .sec-b td > span,
+  .sec-b td > label,
+  .sec-b td > button,
+  .sec-b td > .price-auto {
+    flex: 1 1 auto;
+    min-width: 0 !important;
+    max-width: 100%;
+    width: auto !important;
+  }
+  .sec-b td select,
+  .sec-b td input {
+    font-size: 14px !important;
+    min-height: 40px;
+    padding: 8px 10px !important;
+    border-radius: 8px;
+  }
+  .sec-b td select:focus,
+  .sec-b td input:focus {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-shadow: 0 0 0 2px rgba(168,118,62,.25);
+  }
+  .sec-b td.cell-price,
+  .sec-b td.cell-sum,
+  .sec-b td.price,
+  .sec-b td.sum {
+    font-weight: 700;
+  }
+  .sec-b td.row-num::before { content: '№'; }
+  .sec-b .del {
+    min-width: 40px; min-height: 40px;
+    border-radius: 10px;
+  }
+  .sec-b .toggle-opts {
+    min-width: 40px; min-height: 40px;
+  }
+  .btn, button.btn { min-height: 40px; }
+  .btn.add-inline { min-height: 36px; padding: 8px 12px; }
+  .fold { min-height: 36px; }
+
+  /* hero / modes */
+  #heroDoor, #heroList {
+    font-size: 15px !important; padding: 16px !important; min-height: 52px;
+  }
+  #viewBar { flex-direction: column; align-items: stretch !important; gap: 8px; }
+  #viewBar .btn { width: 100%; }
+  .theme-block > button.theme-btn { padding: 14px; font-size: 14px; min-height: 48px; }
+
+  /* sidebar: stacked under content; totals also sticky bottom strip */
   .sidebar {
     position: static !important; width: 100% !important; height: auto !important;
-    border-left: none; border-top: 1px solid var(--line); order: 2;
-    padding: 10px; max-height: none;
+    border-left: none; border-top: 1px solid var(--line);
+    padding: 10px; max-height: none; background: var(--bg);
   }
-  .main { margin-left: 0 !important; margin-right: 0 !important; padding: 10px; }
-  .headgrid { grid-template-columns: 1fr 1fr; gap: 6px; }
-  .kp-parties { grid-template-columns: 1fr !important; }
-  .groupops { flex-direction: column; align-items: stretch; gap: 6px; }
-  .groupops select, .groupops .btn { max-width: 100%; width: 100%; }
-  .sec-h { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
-  .sec-h h2 { font-size: 13px; }
-  .sec-b { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table { font-size: 11px; min-width: 600px; }
-  th, td { padding: 4px 3px; }
-  td select, td input { min-width: 60px; font-size: 12px; }
-  .sidebar-card { margin-bottom: 8px; }
+  .sidebar-card { margin-bottom: 10px; }
   .calc-guide .calc-body { max-height: none; }
-  .mbox { width: 96%; padding: 14px; max-height: 90vh; }
-  .note { font-size: 10px; }
-  .recom { font-size: 10px; flex-direction: column; align-items: flex-start; }
+  .mbox, .modal-card { width: 96% !important; max-width: 96vw !important; padding: 14px; max-height: 90vh; }
+  .modal-overlay { padding: 10px; align-items: flex-start !important; padding-top: 8vh; }
+  .note { font-size: 11px; }
+  .dropdown-content {
+    position: fixed !important; left: 8px !important; right: 8px !important;
+    top: auto !important; width: auto !important; min-width: 0 !important;
+    max-height: 60vh; overflow: auto;
+  }
+
+  /* sticky mobile totals bar */
+  .mob-totals-bar {
+    display: flex !important;
+    position: fixed; left: 0; right: 0; bottom: 0;
+    z-index: 230;
+    background: #fffdf8;
+    border-top: 2px solid var(--amberline);
+    box-shadow: 0 -4px 16px rgba(0,0,0,.12);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    align-items: center; gap: 10px;
+    font-size: 13px;
+  }
+  .mob-totals-bar .mob-tot-label { color: var(--muted); font-size: 11px; text-transform: uppercase; font-weight: 700; }
+  .mob-totals-bar .mob-tot-sum { font-size: 16px; font-weight: 800; color: var(--accent); margin-left: auto; font-variant-numeric: tabular-nums; }
+  .mob-totals-bar .mob-tot-open {
+    border: 1px solid var(--line); background: var(--card); border-radius: 8px;
+    padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer; min-height: 36px;
+  }
 }
 @media (max-width: 480px) {
   .headgrid { grid-template-columns: 1fr; }
-  .topbar .price-date { display: none; }
-  .autosave-status { max-width: 120px; font-size: 9px; }
+  .topbar .logo { font-size: 12px; }
+  .sec-b table { min-width: 0 !important; }
+  #heroDoor, #heroList { font-size: 14px !important; }
+  .recom { font-size: 12px !important; }
+  .sec-b td::before { flex-basis: 34%; font-size: 10px; }
+}
+@media (min-width: 769px) {
+  .mob-nav-btn, .mob-tot-btn, .mob-nav-backdrop, .mob-totals-bar { display: none !important; }
+  body.mob-nav-open .side-nav { transform: none; }
 }
 
 
@@ -398,8 +616,10 @@ input.has-color-btn { padding-right: 30px !important; }
 </style>
 </head>
 <body>
+<div class="mob-nav-backdrop" id="mobNavBackdrop" aria-hidden="true"></div>
 
 <div class="topbar">
+  <button type="button" class="mob-nav-btn" id="mobNavBtn" aria-label="Меню разделов" title="Разделы">☰</button>
   <span class="logo">Бланк заказа 2026 · v146.4.29</span>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
@@ -508,7 +728,7 @@ input.has-color-btn { padding-right: 30px !important; }
       </div>
 </div>
 
-<div class="recom" id="recomBar">⚠ выберите бренд и укажите высоту 1-го полотна</div>
+<div class="recom" id="recomBar">⚠ Шаг 1: Выберите Бренд. Шаг 2: Выберите «Тип расчёта»</div>
 <div class="groupops">
   <b>Групповые:</b>
   <span class="g-label">Колл.</span>
@@ -1438,7 +1658,7 @@ function renderKitTotalsBlock() {
 function kitOptionsHtml(selected) {
   const cur = selected || '';
   const names = getRegisteredKits();
-  let h = '<option value="">— нет —</option>';
+  let h = '<option value="">— без комплекта —</option>';
   names.forEach(n => {
     h += '<option value="' + String(n).replace(/"/g, '&quot;') + '"' + (n === cur ? ' selected' : '') + '>' + n + '</option>';
   });
@@ -1494,6 +1714,7 @@ function refreshKitFilterUI() {
   }
   renderNavKitsList();
   const filter = getActiveKitName();
+  const kitsMode = document.body.classList.contains('mode-kits');
   document.querySelectorAll('tbody[data-section-key] tr').forEach(tr => {
     const id = tr.dataset.id;
     if (!id) return;
@@ -1503,7 +1724,8 @@ function refreshKitFilterUI() {
       const it = (items[sec] || []).find(x => x.id === id);
       if (it) { kit = (it.kit || '').trim(); break; }
     }
-    if (!filter) { tr.style.opacity = ''; tr.style.outline = ''; }
+    // Подсветка строк — только в режиме комплектов при выбранном активном комплекте
+    if (!kitsMode || !filter) { tr.style.opacity = ''; tr.style.outline = ''; }
     else if (kit === filter) { tr.style.opacity = '1'; tr.style.outline = '2px solid #a8763e'; }
     else { tr.style.opacity = '0.35'; tr.style.outline = ''; }
   });
@@ -2681,6 +2903,9 @@ function seedKitCoreSections(kitName, result, opts) {
   const sys = String(opts.system || (result && result.system) || 'comp').toLowerCase();
   const wall = +(opts.wall || 0);
   const coll = opts.coll || '';
+  const finOpt = opts.fin || '';
+  const colOpt = opts.col || '';
+  const openOpt = opts.open || '';
   const polW = (result && result.w) || 800;
   const polH = (result && result.h) || 2100;
 
@@ -2716,19 +2941,29 @@ function seedKitCoreSections(kitName, result, opts) {
 
   let pols = (OrderStore.state.items.pol || []).filter(p => String(p.kit || '').trim() === kit);
   if (!pols.length) {
-    const base = (typeof defaultPolItem === 'function') ? defaultPolItem() : { coll: '', mod: '—', fin: '', w: polW, h: polH, qty: 1 };
-    OrderStore.addItem('pol', Object.assign({}, base, { kit, coll: coll || base.coll, w: polW, h: polH, qty: 1 }));
+    const base = (typeof defaultPolItem === 'function') ? defaultPolItem() : { coll: '', mod: '—', fin: '', w: polW, h: polH, qty: 1, open: 'straight' };
+    OrderStore.addItem('pol', Object.assign({}, base, {
+      kit,
+      coll: coll || base.coll,
+      fin: finOpt || base.fin || '',
+      col: colOpt || base.col || '',
+      open: openOpt || base.open || 'straight',
+      w: polW, h: polH, qty: 1
+    }));
     pols = (OrderStore.state.items.pol || []).filter(p => String(p.kit || '').trim() === kit);
   } else {
     pols.forEach(p => {
       const patch = { w: polW, h: polH };
       if (coll) patch.coll = coll;
+      if (finOpt) patch.fin = finOpt;
+      if (colOpt) patch.col = colOpt;
+      if (openOpt) patch.open = openOpt;
       OrderStore.updateItem('pol', p.id, patch, { skipRender: true });
     });
   }
   const pol = pols[0];
-  const polFin = (pol && pol.fin) || (brand === 'PP' ? 'laccato' : 'lignum_oak');
-  const polCol = (pol && pol.col) || '';
+  const polFin = finOpt || (pol && pol.fin) || (brand === 'PP' ? 'laccato' : 'lignum_oak');
+  const polCol = colOpt || (pol && pol.col) || '';
   const finLow = String(polFin).toLowerCase();
   const hasKitItem = (sec) => (OrderStore.state.items[sec] || []).some(it => String(it.kit || '').trim() === kit);
   const tag = (o) => Object.assign({}, o, { kit });
@@ -2745,6 +2980,14 @@ function seedKitCoreSections(kitName, result, opts) {
       bt, bf: isZero ? '' : finLow, bc: isZero ? (polCol || 'chrome') : polCol,
       bh, qty: 1, twoLeaf: false, manualBasePrice: 0
     }));
+  } else if (finOpt || colOpt) {
+    (OrderStore.state.items.box || []).filter(it => String(it.kit || '').trim() === kit).forEach(it => {
+      const isZero = String(it.bt || '').startsWith('ZERO');
+      const patch = {};
+      if (finOpt && !isZero) patch.bf = finLow;
+      if (colOpt) patch.bc = isZero ? (polCol || 'chrome') : polCol;
+      if (Object.keys(patch).length) OrderStore.updateItem('box', it.id, patch, { skipRender: true });
+    });
   }
   if (needNal && !hasKitItem('nal')) {
     let nalKind = 'nal_evo';
@@ -2752,12 +2995,26 @@ function seedKitCoreSections(kitName, result, opts) {
     if (ntLow.includes('modo')) nalKind = 'nal_modo';
     const nh = String((typeof getPogonazhLengthForPol === 'function' ? getPogonazhLengthForPol(polH, nalKind) : null) || 2250);
     OrderStore.addItem('nal', tag({ nt, nf: finLow, nc: polCol, nh, nw: '', qty: 1, manualBasePrice: 0 }));
+  } else if (needNal && (finOpt || colOpt)) {
+    (OrderStore.state.items.nal || []).filter(it => String(it.kit || '').trim() === kit).forEach(it => {
+      const patch = {};
+      if (finOpt) patch.nf = finLow;
+      if (colOpt) patch.nc = polCol;
+      if (Object.keys(patch).length) OrderStore.updateItem('nal', it.id, patch, { skipRender: true });
+    });
   }
   if (needDob && !hasKitItem('dob')) {
     const dh = String((typeof getDobHeight === 'function' ? getDobHeight(dt, dw, polH) : null)
       || (typeof getPogonazhLengthForPol === 'function' ? getPogonazhLengthForPol(polH, dt === 'neo' ? 'dob_neo' : 'dob_comp', { width: +dw }) : null)
       || 2170);
     OrderStore.addItem('dob', tag({ dt, df: finLow, dc: polCol, dw: String(dw), dh, qty: 1, manualBasePrice: 0 }));
+  } else if (needDob && (finOpt || colOpt)) {
+    (OrderStore.state.items.dob || []).filter(it => String(it.kit || '').trim() === kit).forEach(it => {
+      const patch = {};
+      if (finOpt) patch.df = finLow;
+      if (colOpt) patch.dc = polCol;
+      if (Object.keys(patch).length) OrderStore.updateItem('dob', it.id, patch, { skipRender: true });
+    });
   }
   try { OrderStore.recalcAll(); OrderStore.renderAll(); OrderStore.markDirty(); } catch (e) {}
   if (typeof revealCoreAutoSections === 'function') {
@@ -3686,6 +3943,7 @@ function attachColorDropdownsInRow(tr, brand, item) {
     });
   };
   wireFinColor('fin', 'col');
+  wireFinColor('f', 'c'); // панели: покрытие → цвет
   const _btNow = (tr.querySelector('[data-field="bt"]') || {}).value || '';
   const _isZeroRow = (typeof ZERO_ONLY_KOMPLEKT !== 'undefined' && ZERO_ONLY_KOMPLEKT.has(_btNow)) || /ZERO/i.test(_btNow);
   if (!_isZeroRow) wireFinColor('bf', 'bc');
@@ -3823,13 +4081,13 @@ function updateRecom() {
   if (!bar) return;
   const firstPol = OrderStore.state.items.pol[0];
   if (!firstPol) {
-    bar.innerHTML = '⚠ выберите бренд и укажите высоту 1-го полотна';
+    bar.innerHTML = '⚠ Шаг 1: Выберите Бренд. Шаг 2: Выберите «Тип расчёта»';
     return;
   }
   const f = { coll: firstPol.coll, h: +firstPol.h || 0, w: +firstPol.w || 0 };
   const b = OrderStore.state.meta.brand;
   if (!b) {
-    bar.innerHTML = '⚠ выберите бренд';
+    bar.innerHTML = '⚠ Шаг 1: Выберите Бренд';
     return;
   }
   const boxes = P.allowed_boxes?.[b]?.[f.coll] || BOXES;
@@ -3859,7 +4117,9 @@ function renderBaseRow({ tbody, item, idx, section, cellsHtml, errors, priceErr,
   const manualBaseHtml = manualBaseInput || '';
   const isNS = /NS$/.test(section);
   // Колонка «Комплект» — перед Ценой/Суммой (для NS цена — ручной input data-field=p внутри cellsHtml)
-  const kitHtml = (section === 'img') ? '' : (`<td class="kit-cell"><select class="kit-select" data-field="kit" title="Комплект двери">${kitOptionsHtml(item.kit || '')}</select></td>`);
+  const _kitVal = (item.kit || '').trim();
+  const _kitTitle = _kitVal ? ('Комплект двери: ' + _kitVal) : 'без комплекта';
+  const kitHtml = (section === 'img') ? '' : (`<td class="kit-cell"><select class="kit-select" data-field="kit" title="${_kitTitle.replace(/"/g, '&quot;')}">${kitOptionsHtml(item.kit || '')}</select></td>`);
   let bodyCells = cellsHtml;
   let priceHtml;
   if (isNS) {
@@ -4113,7 +4373,51 @@ function renderSysSection() {
   });
 }
 
-function renderPanSection() { const tbody = $('tbPan'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; const panGroups = Object.keys(P.panels?.[brand] || {}); OrderStore.state.items.pan.forEach((item, idx) => { const priceErr = (isNaN(item._price) || item._price === null) && item.g && item.f; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const manualBaseHtml = manualPriceMode ? `<td><input class="manual-base" data-field="manualBasePrice" type="number" min="0" step="100" value="${item.manualBasePrice || 0}" placeholder="Цена база"></td>` : ''; const cellsHtml = `<td><select data-field="g">${opt('', '—')}${sel(panGroups, item.g)}</select></td><td><select data-field="f">${opt('', '—')}${sel(PANEL_FINC, item.f)}</select></td><td><input data-field="c" value="${esc(item.c || '')}" placeholder="цвет"></td><td><input type="number" data-field="h" value="${item.h || 2700}"></td><td><input type="number" data-field="w" value="${item.w || 1000}"></td><td class="area">${((+item.h || 2700) * (+item.w || 1000) / 1e6).toFixed(2)}</td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td>`; renderBaseRow({ tbody, item, idx, section: 'pan', cellsHtml, errors: [], priceErr, priceText, sumText, manualBaseInput: manualBaseHtml }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'pan', item.id, { selectFields: ['g', 'f'], inputFields: ['c', 'h', 'w', 'qty', 'manualBasePrice'], blurSaveFields: ['c', 'h', 'w', 'qty', 'manualBasePrice'] }); }); }
+function renderPanSection() {
+  const tbody = $('tbPan');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  const brand = OrderStore.state.meta.brand;
+  const panGroups = Object.keys(P.panels?.[brand] || {});
+  OrderStore.state.items.pan.forEach((item, idx) => {
+    const priceErr = (isNaN(item._price) || item._price === null) && item.g && item.f;
+    const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ');
+    const manualBaseHtml = manualPriceMode
+      ? `<td><input class="manual-base" data-field="manualBasePrice" type="number" min="0" step="100" value="${item.manualBasePrice || 0}" placeholder="Цена база"></td>`
+      : '';
+    // Цвет — select по цветам выбранного покрытия (f), как у полотна/короба
+    const colorHtml = `<td><select class="col" data-field="c">${buildColorOptions(item.f || '', item.c || '')}</select></td>`;
+    const cellsHtml =
+      `<td><select data-field="g">${opt('', '—')}${sel(panGroups, item.g)}</select></td>` +
+      `<td><select data-field="f">${opt('', '—')}${sel(PANEL_FINC, item.f)}</select></td>` +
+      colorHtml +
+      `<td><input type="number" data-field="h" value="${item.h || 2700}"></td>` +
+      `<td><input type="number" data-field="w" value="${item.w || 1000}"></td>` +
+      `<td class="area">${((+item.h || 2700) * (+item.w || 1000) / 1e6).toFixed(2)}</td>` +
+      `<td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td>`;
+    renderBaseRow({ tbody, item, idx, section: 'pan', cellsHtml, errors: [], priceErr, priceText, sumText, manualBaseInput: manualBaseHtml });
+    const tr = tbody.lastElementChild;
+    bindFieldHandlers(tr, 'pan', item.id, {
+      selectFields: ['g', 'f', 'c'],
+      inputFields: ['h', 'w', 'qty', 'manualBasePrice'],
+      blurSaveFields: ['h', 'w', 'qty', 'manualBasePrice']
+    });
+    // при смене покрытия — обновить список цветов
+    if (typeof attachColorDropdownsInRow === 'function') {
+      attachColorDropdownsInRow(tr, brand, item);
+    } else {
+      const finEl = tr.querySelector('[data-field="f"]');
+      const colEl = tr.querySelector('[data-field="c"]');
+      if (finEl && colEl && colEl.tagName === 'SELECT' && !finEl.dataset.colorSync_c) {
+        finEl.dataset.colorSync_c = '1';
+        finEl.addEventListener('change', () => {
+          const prev = colEl.value;
+          colEl.innerHTML = buildColorOptions(finEl.value || '', prev);
+        });
+      }
+    }
+  });
+}
 
 function renderDecSection() {
   const tbody = $('tbDec');
@@ -4242,7 +4546,7 @@ function renderOptSection() {
       '<td class="opt-type">'+(optType === 'pct' ? optValue : '—')+'</td>' +
       '<td class="opt-fixed">'+(optType === 'fixed' ? optValue : '—')+'</td>' +
       '<td><input class="qty" data-field="qty" type="number" min="1" value="'+(item.qty||1)+'" title="'+(opt && opt.packRange ? 'Число упаковок' : 'Количество')+'"></td>' +
-      '<td class="kit-cell"><select class="kit-select" data-field="kit">'+kitOptionsHtml(item.kit||'')+'</select></td>' +
+      '<td class="kit-cell"><select class="kit-select" data-field="kit" title="'+(item.kit?('Комплект двери: '+String(item.kit).replace(/"/g,'&quot;')):'без комплекта')+'">'+kitOptionsHtml(item.kit||'')+'</select></td>' +
       '<td class="price cell-price">'+(calcPrice ? fmt(calcPrice) : (isNaN(unit) ? '⚠' : '0'))+'</td>' +
       '<td class="sum cell-sum">'+(sum ? fmt(sum) : '0')+'</td>' +
       '<td><button class="del" type="button">✕</button></td>';
@@ -4701,7 +5005,7 @@ function renderMDSection() {
       '<td><input data-field="h" value="'+esc(item.h||'')+'" placeholder="Пар.2"></td>' +
       '<td><input class="qty" data-field="qty" type="number" min="1" value="'+(item.qty||1)+'"></td>' +
       '<td><input class="mkp" data-field="mk" type="number" value="'+(item.mk !== undefined && item.mk !== null && item.mk !== '' ? item.mk : -15)+'">%</td>' +
-      '<td class="kit-cell"><select class="kit-select" data-field="kit">'+kitOptionsHtml(item.kit||'')+'</select></td>' +
+      '<td class="kit-cell"><select class="kit-select" data-field="kit" title="'+(item.kit?('Комплект двери: '+String(item.kit).replace(/"/g,'&quot;')):'без комплекта')+'">'+kitOptionsHtml(item.kit||'')+'</select></td>' +
       '<td class="price cell-price"><input class="pr" data-field="p" type="number" value="'+(item.p||0)+'"></td>' +
       '<td class="sum cell-sum">'+fmt(sumWithDiscount)+'</td>' +
       '<td><button class="del" type="button">✕</button></td>';
@@ -6717,6 +7021,11 @@ modal.innerHTML='<div class="modal-card" style="background:var(--card);border:1p
 +fld('Название','<input id="opName" placeholder="Кухня, Спальня…" style="width:100%">')
 +'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:8px">'+fld('Проём ширина, мм',inp('opW','','900'))+fld('Проём высота, мм',inp('opH','','2100'))+fld('Толщина стены, мм',inp('opT'),true)+'</div>'
 +fld('Коллекция','<select id="opColl" style="width:100%"></select>')+fld('Тип погонажа','<select id="opType" style="width:100%"></select>')
++'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:8px">'
++fld('Покрытие','<select id="opFin" style="width:100%"></select>')
++fld('Цвет','<select id="opCol" style="width:100%"></select>')
++'</div>'
++fld('Тип открывания','<select id="opOpen" style="width:100%"><option value="straight">Распашное (прямое)</option><option value="quarter">Обратное (четверть)</option></select>')
 +'<div id="opExtra" style="display:none;border:1px dashed var(--line);border-radius:8px;padding:8px 8px 0;margin-bottom:8px">'+fld('Зазор снизу a, мм (5–20)',inp('opA'))+'<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:8px">'+fld('Запас снизу b1, мм',inp('opB1'))+fld('Запас сверху b2, мм',inp('opB2'))+'</div></div>'
 +'<div id="opOut" style="font-size:12px;color:var(--muted);min-height:36px;margin-bottom:10px;padding:6px 8px;background:var(--row);border-radius:6px"></div>'
 +'<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn" id="opNo">Отмена</button><button type="button" class="btn" id="opSkip">Без проёма</button><button type="button" class="btn on" id="opOk">Создать и подставить</button></div></div>';
@@ -6725,7 +7034,40 @@ let gapMode='';
 const setGaps=()=>{const t=g('opType').value, m=!t.startsWith('zero')?'':t.endsWith('f')?'free':'top'; g('opExtra').style.display=m?'':'none'; if(m&&m!==gapMode){[g('opA').value,g('opB1').value,g('opB2').value]=m==='free'?[10,30,50]:[20,0,0];} gapMode=m;};
 const read=()=>calc({coll:g('opColl').value,type:g('opType').value,W:+g('opW').value,H:+g('opH').value,T:+g('opT').value,a:+g('opA').value,b1:+g('opB1').value,b2:+g('opB2').value});
 const fillTypes=()=>{const cur=g('opType').value, l=types(g('opColl').value); g('opType').replaceChildren(...l.map(k=>new Option(tName(k),k))); if(l.includes(cur)) g('opType').value=cur;};
-g('opColl').addEventListener('change',()=>{fillTypes();show();});
+const fillFinishes=()=>{
+  const coll=g('opColl').value, brandVal=brand(), finEl=g('opFin'), colEl=g('opCol');
+  if(!finEl) return;
+  const list=(typeof getAvailableFinishes==='function')?getAvailableFinishes(coll,brandVal):[];
+  const prev=finEl.value;
+  finEl.replaceChildren(new Option('\u2014 покрытие \u2014',''), ...list.map(f=>new Option(f,f)));
+  if(list.includes(prev)) finEl.value=prev;
+  else if(list.length) finEl.value=list[0];
+  fillColors();
+};
+const fillColors=()=>{
+  const finEl=g('opFin'), colEl=g('opCol');
+  if(!colEl) return;
+  const prev=colEl.value;
+  const html=(typeof buildColorOptions==='function')?buildColorOptions(finEl?finEl.value:'', prev):'<option value="">\u2014</option>';
+  colEl.innerHTML=html;
+  if(prev && [...colEl.options].some(o=>o.value===prev)) colEl.value=prev;
+};
+const fillOpens=()=>{
+  const openEl=g('opOpen'); if(!openEl) return;
+  const coll=g('opColl').value, brandVal=brand(), prev=openEl.value||'straight';
+  if(typeof buildOpenOptions==='function'){
+    openEl.innerHTML=buildOpenOptions(coll, brandVal, prev);
+    const keep=new Set(['straight','quarter']);
+    [...openEl.options].forEach(o=>{ if(o.value && !keep.has(o.value)) o.remove(); });
+    if(![...openEl.options].some(o=>o.value===prev)) openEl.value='straight';
+    else openEl.value=prev;
+  } else {
+    openEl.innerHTML='<option value="straight">Распашное (прямое)</option><option value="quarter">Обратное (четверть)</option>';
+    openEl.value=prev;
+  }
+};
+g('opColl').addEventListener('change',()=>{fillTypes();fillFinishes();fillOpens();show();});
+g('opFin').addEventListener('change',()=>{fillColors();});
 const show=()=>{setGaps();g('opOut').textContent=read().msg;};
 modal.addEventListener('input',show); modal.addEventListener('change',show);
 window.openKitOpeningModal=()=>{
@@ -6736,6 +7078,8 @@ window.openKitOpeningModal=()=>{
     const collEl=g('opColl');
     if(collEl) collEl.replaceChildren(...colls().map(c=>new Option(c,c)));
     fillTypes();
+    fillFinishes();
+    fillOpens();
     ['opName','opW','opH','opT'].forEach(id=>{ const el=g(id); if(el) el.value=''; });
     show();
     const nameEl=g('opName'); if(nameEl) nameEl.focus();
@@ -6744,13 +7088,20 @@ window.openKitOpeningModal=()=>{
 };
 const create=()=>{const n=safeStr(g('opName').value.trim()); if(!n){alert('Укажите название комплекта');return '';} _registerKitName(n); modal.style.display='none'; return n;};
 g('opNo').onclick=()=>modal.style.display='none';
+const modalCriteria=()=>({
+  coll:(g('opColl')&&g('opColl').value)||'',
+  fin:(g('opFin')&&g('opFin').value)||'',
+  col:(g('opCol')&&g('opCol').value)||'',
+  open:(g('opOpen')&&g('opOpen').value)||'straight'
+});
 g('opSkip').onclick=()=>{
   const n=create(); if(!n) return;
+  const cr=modalCriteria();
   if(!OrderStore.state.items.pol.some(p=>p.kit===n)) addPolItem();
   OrderStore.state.items.pol.filter(p=>p.kit===n).forEach(p=>{ if(!p.kit) OrderStore.updateItem('pol',p.id,{kit:n},{skipRender:true}); });
   try {
     if (typeof seedKitCoreSections === 'function') {
-      seedKitCoreSections(n, { ok: true, w: 800, h: 2100, system: 'comp' }, { system: 'comp', wall: 0 });
+      seedKitCoreSections(n, { ok: true, w: 800, h: 2100, system: 'comp' }, { system: 'comp', wall: 0, coll: cr.coll, fin: cr.fin, col: cr.col, open: cr.open });
     }
   } catch (e) { console.error(e); }
   try{ OrderStore.recalcAll(); OrderStore.renderAll(); }catch(e){}
@@ -6762,17 +7113,18 @@ g('opSkip').onclick=()=>{
 g('opOk').onclick=()=>{
   const r=read(); if(!r.ok){alert(r.msg);return;}
   const n=create(); if(!n) return;
+  const cr=modalCriteria();
   addH(r.h);
   if(!OrderStore.state.items.pol.some(p=>p.kit===n)) addPolItem();
-  OrderStore.state.items.pol.filter(p=>p.kit===n).forEach(p=>OrderStore.updateItem('pol',p.id,{coll:g('opColl').value, kit:n},{skipRender:true}));
+  OrderStore.state.items.pol.filter(p=>p.kit===n).forEach(p=>OrderStore.updateItem('pol',p.id,{coll:cr.coll, kit:n, fin:cr.fin||p.fin, col:cr.col||p.col, open:cr.open||p.open},{skipRender:true}));
   applyOpeningSizesToKit(r,n);
   try {
     if (typeof seedKitCoreSections === 'function') {
-      seedKitCoreSections(n, r, { system: r.system || (g('opType') && g('opType').value), wall: +((g('opT')&&g('opT').value)||0), coll: (g('opColl')&&g('opColl').value)||'' });
+      seedKitCoreSections(n, r, { system: r.system || (g('opType') && g('opType').value), wall: +((g('opT')&&g('opT').value)||0), coll: cr.coll, fin: cr.fin, col: cr.col, open: cr.open });
     }
   } catch (e) { console.error(e); }
   if(!OrderStore.state.meta.kitOpenings) OrderStore.state.meta.kitOpenings={};
-  Object.assign(OrderStore.state.meta.kitOpenings[n],{wall:+g('opT').value,info:r.msg,...(gapMode?{a:+g('opA').value,b1:+g('opB1').value,b2:+g('opB2').value}:{})});
+  Object.assign(OrderStore.state.meta.kitOpenings[n],{wall:+g('opT').value,info:r.msg,fin:cr.fin,col:cr.col,open:cr.open,...(gapMode?{a:+g('opA').value,b1:+g('opB1').value,b2:+g('opB2').value}:{})});
   OrderStore.saveHistory();
   try{ OrderStore.recalcAll(); OrderStore.renderAll(); }catch(e){}
   refreshKitFilterUI();
@@ -6844,7 +7196,16 @@ window.refreshKitFilterUI=function(){
   try{
     const markEl=document.querySelector('#viewBar b');
     if(markEl) markEl.textContent=act?'📦 Сейчас редактируется комплект: '+act:'📦 Показаны все комплекты';
-    document.body.classList.toggle('kit-on',!!act);
+    // kit-on (жёлтая подсветка селектов/панели) — только в режиме комплектов
+    const kitsMode=document.body.classList.contains('mode-kits');
+    document.body.classList.toggle('kit-on', !!(kitsMode && act));
+    // в режиме списка — сбрасываем визуальное выделение строк «без комплекта»
+    if(!kitsMode){
+      document.querySelectorAll('tbody[data-section-key] tr').forEach(tr=>{
+        tr.style.opacity='';
+        tr.style.outline='';
+      });
+    }
   }catch(e){}
 };
 document.querySelectorAll('tbody[data-section-key]').forEach(tb=>{const hr=tb.closest('table').tHead?.rows[0];if(!hr||tb.id==='tbImg'||hr.querySelector('.kit-header'))return;const price=hr.querySelector('.cell-price')||[...hr.cells].find(c=>/^Цена/.test(c.textContent.trim()));if(!price)return;const th=document.createElement('th');th.textContent='Комплект';th.className='kit-header';hr.insertBefore(th,price);});
@@ -6951,9 +7312,10 @@ add('библиотека XLSX загружена',()=>typeof XLSX==='object'&&t
 })();
 </script>
 <style>
-body.kit-on select[data-field=kit]{background:#ffe066;border:2px solid #e0a800;color:#222;font-weight:700}
+/* Подсветка комплектов — только в режиме «Расчёт комплектами» */
+body.mode-kits.kit-on select[data-field=kit]{background:#ffe066;border:2px solid #e0a800;color:#222;font-weight:700}
 #viewBar{position:sticky;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;margin:0 0 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
-body.kit-on #viewBar{background:#ffe066;border-color:#e0a800;color:#222}
+body.mode-kits.kit-on #viewBar{background:#ffe066;border-color:#e0a800;color:#222}
 #viewBar b{font-size:14px;margin-right:auto}
 .sec .fold{margin-right:6px;min-width:112px}
 .sec.empty .fold{visibility:hidden}
@@ -6983,7 +7345,7 @@ if(o) o.onclick=()=>{secs.forEach(x=>set(x,false));save();};
 const top=document.querySelector('.topbar');
 const place=()=>{const fixed=/fixed|sticky/.test(getComputedStyle(top).position);bar.style.top=(fixed?Math.max(...[top,...top.querySelectorAll('button')].map(x=>x.getBoundingClientRect().bottom)):0)+4+'px';};
 new ResizeObserver(place).observe(top);place();
-const mark=()=>{const k=document.getElementById('activeKit').value;document.body.classList.toggle('kit-on',!!k);bar.querySelector('b').textContent=k?'📦 Сейчас редактируется комплект: '+k:'📦 Показаны все комплекты';};
+const mark=()=>{const k=document.getElementById('activeKit').value;const kitsMode=document.body.classList.contains('mode-kits');document.body.classList.toggle('kit-on',!!(kitsMode&&k));bar.querySelector('b').textContent=k?'📦 Сейчас редактируется комплект: '+k:'📦 Показаны все комплекты';};
 const inner=window.refreshKitFilterUI;
 window.refreshKitFilterUI=function(){inner.apply(this,arguments);mark();};
 mark();
@@ -7201,9 +7563,12 @@ placeLayout();
 const setCalcMode=(mode)=>{
   document.body.classList.remove('mode-kits','mode-list');
   if(mode==='kits'||mode==='list') document.body.classList.add('mode-'+mode);
+  // подсветка комплектов только в mode-kits
+  if(mode!=='kits') document.body.classList.remove('kit-on');
   try{ sessionStorage.setItem('calcMode', mode||''); }catch(e){}
   try{ if (typeof OrderStore !== 'undefined' && OrderStore.recalcAll) OrderStore.recalcAll(); }catch(e){}
   try{ if (typeof renderKitTotalsBlock === 'function') renderKitTotalsBlock(); }catch(e){}
+  try{ if (typeof refreshKitFilterUI === 'function') refreshKitFilterUI(); }catch(e){}
   placeLayout();
 
   document.querySelectorAll('.theme-block.open').forEach(b=>{
@@ -7255,6 +7620,132 @@ const mo=new MutationObserver(()=>{ if(document.getElementById('viewBar')) place
 mo.observe(main,{childList:true,subtree:true});
 setTimeout(placeLayout, 100);
 setTimeout(placeLayout, 500);
+})();
+</script>
+
+<script>
+(function(){
+  const btn = document.getElementById('mobNavBtn');
+  const backdrop = document.getElementById('mobNavBackdrop');
+  const nav = document.getElementById('sideNav');
+  const closeNav = () => document.body.classList.remove('mob-nav-open');
+  const openNav = () => document.body.classList.add('mob-nav-open');
+  if (btn) btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    document.body.classList.toggle('mob-nav-open');
+  });
+  if (backdrop) backdrop.addEventListener('click', closeNav);
+  if (nav) {
+    nav.addEventListener('click', (e) => {
+      const item = e.target.closest('.nav-item[data-target]');
+      if (item && window.matchMedia('(max-width: 768px)').matches) closeNav();
+    });
+  }
+  // sticky totals bar
+  let bar = document.getElementById('mobTotalsBar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'mobTotalsBar';
+    bar.className = 'mob-totals-bar';
+    bar.innerHTML = '<div><div class="mob-tot-label">Итого</div></div><div class="mob-tot-sum" id="mobTotSum">—</div><button type="button" class="mob-tot-open" id="mobTotOpen">Детали</button>';
+    document.body.appendChild(bar);
+  }
+  const syncTot = () => {
+    const src = document.getElementById('tAll');
+    const el = document.getElementById('mobTotSum');
+    if (src && el) el.textContent = src.textContent || '—';
+  };
+  const openTot = document.getElementById('mobTotOpen');
+  if (openTot) openTot.addEventListener('click', () => {
+    const card = document.getElementById('totalsCard');
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      card.style.outline = '2px solid #e0a800';
+      setTimeout(() => { card.style.outline = ''; }, 1200);
+    }
+  });
+  // observe totals text changes
+  const tAll = document.getElementById('tAll');
+  if (tAll && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncTot).observe(tAll, { childList: true, characterData: true, subtree: true });
+  }
+  syncTot();
+  setInterval(syncTot, 1500);
+  window.addEventListener('resize', () => {
+    if (!window.matchMedia('(max-width: 768px)').matches) closeNav();
+  });
+})();
+</script>
+
+<script>
+(function(){
+  function stampCardLabels(){
+    document.querySelectorAll('.sec-b table').forEach(table=>{
+      const heads = [...table.querySelectorAll('thead th')].map(th=>{
+        let t = (th.textContent || '').replace(/\s+/g,' ').trim();
+        if(/^Цена/.test(t)) t = 'Цена';
+        if(/^Сумма/.test(t)) t = 'Сумма';
+        return t;
+      });
+      table.querySelectorAll('tbody tr').forEach(tr=>{
+        if(tr.classList.contains('opts-row')) return;
+        const cells = [...tr.children].filter(c=>c.tagName==='TD');
+        cells.forEach((td,i)=>{
+          const label = heads[i] || '';
+          const hasControl = td.querySelector('select,input,button,textarea');
+          const isAction = !label || td.querySelector('.del,.toggle-opts') && !td.querySelector('select,input[data-field]');
+          if(!label){
+            td.removeAttribute('data-label');
+            td.classList.add('card-nolabel');
+          } else {
+            td.setAttribute('data-label', label);
+            td.classList.remove('card-nolabel');
+          }
+          // empty first/last action cells without meaningful header
+          if((i===0 || i===cells.length-1) && (!label || label==='N' && td.querySelector('.toggle-opts,.del'))){
+            if(td.querySelector('.toggle-opts,.del') && !td.querySelector('select,input[data-field]')){
+              td.classList.add('card-actions');
+            }
+          }
+        });
+      });
+    });
+  }
+  window.stampCardLabels = stampCardLabels;
+
+  // hook renderAll
+  function hookRender(){
+    if(typeof OrderStore==='undefined' || !OrderStore.renderAll || OrderStore._cardLabelsHooked) return false;
+    const prev = OrderStore.renderAll.bind(OrderStore);
+    OrderStore.renderAll = function(){
+      const r = prev();
+      try{ stampCardLabels(); }catch(e){}
+      return r;
+    };
+    OrderStore._cardLabelsHooked = true;
+    return true;
+  }
+  if(!hookRender()){
+    const t = setInterval(()=>{ if(hookRender()) clearInterval(t); }, 200);
+    setTimeout(()=>clearInterval(t), 15000);
+  }
+  // initial + after DOM mutations in sections
+  const run = ()=>stampCardLabels();
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  setTimeout(run, 500);
+  setTimeout(run, 1500);
+  try{
+    const main = document.querySelector('.main');
+    if(main && typeof MutationObserver!=='undefined'){
+      let scheduled=false;
+      new MutationObserver(()=>{
+        if(scheduled) return;
+        scheduled=true;
+        requestAnimationFrame(()=>{ scheduled=false; stampCardLabels(); });
+      }).observe(main,{childList:true,subtree:true});
+    }
+  }catch(e){}
 })();
 </script>
 </body>
