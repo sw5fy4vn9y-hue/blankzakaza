@@ -619,7 +619,7 @@ input.has-color-btn { padding-right: 30px !important; }
 <div class="mob-nav-backdrop" id="mobNavBackdrop" aria-hidden="true"></div>
 
 <div class="topbar">
-  <button type="button" class="mob-nav-btn" id="mobNavBtn" aria-label="Меню разделов" title="Разделы">☰</button>
+  <button type="button" class="mob-nav-btn" id="mobNavBtn" data-tour-id="mob-nav" aria-label="Меню разделов" title="Разделы">☰</button>
   <span class="logo">Бланк заказа 2026 · v146.4.29</span>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
@@ -630,10 +630,10 @@ input.has-color-btn { padding-right: 30px !important; }
     <div class="dropdown" id="ddFile">
       <button class="dropdown-btn" onclick="toggleDropdown('ddFile')">💾 Файл <span class="arrow">▼</span></button>
       <div class="dropdown-content">
-        <button class="btn" id="btnSave" title="Сохранить в браузер на этом компьютере">💾 Черновик → браузер (этот ПК)</button>
+        <button class="btn" id="btnSave" data-tour-id="export-draft" title="Сохранить в браузер на этом компьютере">💾 Черновик → браузер (этот ПК)</button>
         <button class="btn" id="btnLoad" title="Загрузить из браузера на этом компьютере">↩ Черновик ← браузер (этот ПК)</button>
-        <button class="btn" id="btnJSON" title="Скачать файл на диск / в «Загрузки»">⬇ JSON на диск</button>
-        <button class="btn" id="btnCSV" title="Скачать CSV на диск">⬇ CSV на диск</button>
+        <button class="btn" id="btnJSON" data-tour-id="export-json" title="Скачать файл на диск / в «Загрузки»">⬇ JSON на диск</button>
+        <button class="btn" id="btnCSV" data-tour-id="export-csv" title="Скачать CSV на диск">⬇ CSV на диск</button>
         <button class="btn" id="btnExportPriceXlsx" disabled title="Временно отключено (v146.4.29)">📊 Шаблон прайса XLS (временно недоступно)</button>
       </div>
     </div>
@@ -652,10 +652,11 @@ input.has-color-btn { padding-right: 30px !important; }
   </div>
   <div class="topbar-group" style="margin-left:auto">
     <label id="manualPriceLabel" class="manual-price-toggle" title="Введите базовую цену вручную. Наценки (размер/RAL/стекло/AL/четверть/twice/59мм/молдинг) считаются автоматически.">
-      <input type="checkbox" id="manualPrice">
+      <input type="checkbox" id="manualPrice" data-tour-id="manual-price">
       <span>✎ Ручной ввод цен</span>
     </label>
-    <button class="btn" id="btnPrint" onclick="showPrintMode()">🖨 Печать / XLS</button>
+    <button class="btn" id="btnTour" type="button" title="Обучающий гид" data-tour-id="tour-btn">🎓 Обучение</button>
+    <button class="btn" id="btnPrint" data-tour-id="print" onclick="showPrintMode()">🖨 Печать / XLS</button>
   </div>
   <div class="topbar-group">
     <div class="dropdown" id="ddDev">
@@ -670,7 +671,7 @@ input.has-color-btn { padding-right: 30px !important; }
   </div>
 </div>
 
-<nav class="side-nav" id="sideNav">
+<nav class="side-nav" id="sideNav" data-tour-id="nav">
   <div class="nav-header">📋 Разделы</div>
   <div class="nav-group-label">Базовый состав</div>
   <button class="nav-item" data-target="sec1" title="Дверное полотно — АВТО"><span class="nav-icon">•</span><span class="nav-label">Полотна</span><span class="nav-count" data-count="pol">0</span><span class="nav-error"></span></button>
@@ -706,12 +707,12 @@ input.has-color-btn { padding-right: 30px !important; }
 <div class="note">⚠️ <b>Прайс:</b> приоритет у загруженного JSON/Excel. Если внешнего нет — используется <b>встроенный Perfecto + Океан от 01.11.2026</b>. Автосохранение черновика: <b>📁 браузер на этом компьютере</b> (не папка на диске). <a href="#" id="btnShowPriceManual" onclick="showPriceManual();return false">Мануал прайса XLS</a>.</div>
 
 <div class="headgrid">
-  <div class="f"><label>Бренд</label><select id="brand"><option value="">—</option><option value="PP">PERFECTO PORTE</option><option value="OK">Океан</option></select></div>
-  <div class="f"><label>№ заказа</label><input id="ordNum"></div>
-  <div class="f"><label>Заказчик</label><input id="ordCust"></div>
+  <div class="f"><label>Бренд</label><select id="brand" data-tour-id="meta-brand"><option value="">—</option><option value="PP">PERFECTO PORTE</option><option value="OK">Океан</option></select></div>
+  <div class="f"><label>№ заказа</label><input id="ordNum" data-tour-id="meta-ordnum"></div>
+  <div class="f"><label>Заказчик</label><input id="ordCust" data-tour-id="meta-customer"></div>
   <div class="f"><label>Дата</label><input id="ordDate" type="date"></div>
-  <div class="f"><label>Скидка %</label><input id="ordDisc" min="0" max="100" type="number" min="0" max="50" value="0"></div>
-  <div class="f"><label>Статус</label><select id="ordStatus"><option>Черновик</option><option>Согласование</option><option>В производстве</option><option>Готов</option></select></div>
+  <div class="f"><label>Скидка %</label><input id="ordDisc" data-tour-id="meta-discount" min="0" max="100" type="number" min="0" max="50" value="0"></div>
+  <div class="f"><label>Статус</label><select id="ordStatus" data-tour-id="meta-status"><option>Черновик</option><option>Согласование</option><option>В производстве</option><option>Готов</option></select></div>
     </div>
     <div class="kp-parties" style="margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:15px">
       <div style="border:1px solid var(--line);padding:10px;border-radius:4px;background:var(--card)">
@@ -771,52 +772,52 @@ input.has-color-btn { padding-right: 30px !important; }
   <button class="btn" id="btnApplySide">Применить</button>
 </div>
 
-<div class="sec empty" id="sec1"><div class="sec-h"><h2>Полотно — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addPolItem()">+ Добавить полотно</button></div></div><div class="sec-b"><table><thead><tr><th></th><th>N</th><th>Колл.</th><th>Модель</th><th>Покрытие</th><th>Цвет</th><th>Шир.</th><th>Выс.</th><th>Кол-во</th><th>Откр.</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPol" data-section-key="pol"></tbody></table></div></div>
+<div class="sec empty" id="sec1" data-tour-id="sec-pol"><div class="sec-h"><h2>Полотно — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addPolItem()">+ Добавить полотно</button></div></div><div class="sec-b"><table><thead><tr><th></th><th>N</th><th>Колл.</th><th>Модель</th><th>Покрытие</th><th>Цвет</th><th>Шир.</th><th>Выс.</th><th>Кол-во</th><th>Откр.</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPol" data-tour-id="table-pol" data-section-key="pol"></tbody></table></div></div>
 
 <div class="sec empty indiv-sec" id="sec1a"><div class="sec-h"><h2>Полотна — Индивидуальный заказ</h2><span class="badge indiv">инд. заказ</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('polNS',{n:'',w:'',h:'',alEdge:'',alColor:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Колл./Модель</th><th>Шир.</th><th>Выс.</th><th>AL</th><th>Цвет AL</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPolNS" data-section-key="polNS"></tbody></table></div></div>
 
-<div class="sec empty" id="sec2"><div class="sec-h"><h2>Короб — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addBoxItem()">+ Добавить короб</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип короба</th><th>Покрытие</th><th>Цвет</th><th>Высота</th><th>Кол-во</th><th>2-ств.</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbBox" data-section-key="box"></tbody></table></div></div>
+<div class="sec empty" id="sec2" data-tour-id="sec-box"><div class="sec-h"><h2>Короб — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addBoxItem()">+ Добавить короб</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип короба</th><th>Покрытие</th><th>Цвет</th><th>Высота</th><th>Кол-во</th><th>2-ств.</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbBox" data-section-key="box"></tbody></table></div></div>
 
 <div class="sec empty indiv-sec" id="sec2a"><div class="sec-h"><h2>Короб — Индивидуальный заказ</h2><span class="badge indiv">инд. заказ</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('boxNS',{n:'',h:'',c:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbBoxNS" data-section-key="boxNS"></tbody></table></div></div>
 
-<div class="sec empty" id="sec3"><div class="sec-h"><h2>Наличник — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addNalItem()">+ Добавить наличник</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Покрытие</th><th>Цвет</th><th>Высота</th><th>Шир.</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbNal" data-section-key="nal"></tbody></table></div></div>
+<div class="sec empty" id="sec3" data-tour-id="sec-nal"><div class="sec-h"><h2>Наличник — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addNalItem()">+ Добавить наличник</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Покрытие</th><th>Цвет</th><th>Высота</th><th>Шир.</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbNal" data-section-key="nal"></tbody></table></div></div>
 
 <div class="sec empty indiv-sec" id="sec3a"><div class="sec-h"><h2>Наличник — Индивидуальный заказ</h2><span class="badge indiv">инд. заказ</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('nalNS',{n:'',h:'',c:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Высота</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbNalNS" data-section-key="nalNS"></tbody></table></div></div>
 
-<div class="sec empty" id="sec4"><div class="sec-h"><h2>Добор — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addDobItem()">+ Добавить добор</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Покрытие</th><th>Цвет</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDob" data-section-key="dob"></tbody></table></div></div>
+<div class="sec empty" id="sec4" data-tour-id="sec-dob"><div class="sec-h"><h2>Добор — АВТО</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="addDobItem()">+ Добавить добор</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Покрытие</th><th>Цвет</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDob" data-section-key="dob"></tbody></table></div></div>
 
 <div class="sec empty indiv-sec" id="sec4a"><div class="sec-h"><h2>Добор — Индивидуальный заказ</h2><span class="badge indiv">инд. заказ</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('dobNS',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип/описание</th><th>Ширина</th><th>Высота</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDobNS" data-section-key="dobNS"></tbody></table></div></div>
 
-<div class="sec empty" id="sec5"><div class="sec-h"><h2>1) Фурнитура</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('hw',{n:'',c:'chrome',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Наименование</th><th>Цвет</th><th>Кол-во</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbHW" data-section-key="hw"></tbody></table></div></div>
-<div class="sec empty" id="sec5b"><div class="sec-h"><h2>1) Ручки</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('handles',{n:'',c:'chrome',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Модель ручки / накладки</th><th>Цвет</th><th>Кол-во</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbHandles" data-section-key="handles"></tbody></table></div></div>
+<div class="sec empty" id="sec5" data-tour-id="sec-hw"><div class="sec-h"><h2>1) Фурнитура</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('hw',{n:'',c:'chrome',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Наименование</th><th>Цвет</th><th>Кол-во</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbHW" data-section-key="hw"></tbody></table></div></div>
+<div class="sec empty" id="sec5b" data-tour-id="sec-handles"><div class="sec-h"><h2>1) Ручки</h2><span class="badge hand">ручной</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('handles',{n:'',c:'chrome',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Модель ручки / накладки</th><th>Цвет</th><th>Кол-во</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbHandles" data-section-key="handles"></tbody></table></div></div>
 
-<div class="sec empty" id="sec6"><div class="sec-h"><h2>2) Декор</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('dec',{dtype:'',n:'',w:'',fin:'',col:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Наименование</th><th>Размер</th><th>Покрытие</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена базы</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDec" data-section-key="dec"></tbody></table></div></div>
+<div class="sec empty" id="sec6" data-tour-id="sec-dec"><div class="sec-h"><h2>2) Декор</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('dec',{dtype:'',n:'',w:'',fin:'',col:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип</th><th>Наименование</th><th>Размер</th><th>Покрытие</th><th>Цвет</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена базы</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbDec" data-section-key="dec"></tbody></table></div></div>
 
-<div class="sec empty" id="sec7"><div class="sec-h"><h2>4) Системы</h2><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('sys',{type:'',polId:'',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип системы</th><th>Полотно</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbSys" data-section-key="sys"></tbody></table></div></div>
+<div class="sec empty" id="sec7" data-tour-id="sec-sys"><div class="sec-h"><h2>4) Системы</h2><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('sys',{type:'',polId:'',qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Тип системы</th><th>Полотно</th><th>Кол-во</th><th class="cell-mk">Наценка</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbSys" data-section-key="sys"></tbody></table></div></div>
 
 <div class="sec empty" id="sec1b"><div class="sec-h"><h2>3) Накладка на МД</h2><span class="badge">−15%</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('md',{n:'',w:'',h:'',qty:1,mk:-15,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Колл./Модель</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма (−15%)</th><th></th></tr></thead><tbody id="tbMD" data-section-key="md"></tbody></table></div></div>
 
-<div class="sec empty" id="sec8"><div class="sec-h"><h2>3) Панели ≥ 0,5 м²</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('pan',{g:'',f:'',c:'',h:2700,w:1000,qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Группа</th><th>Покрытие</th><th>Цвет</th><th>Выс.</th><th>Шир.</th><th>Площадь м²</th><th>Кол-во</th><th class="cell-price">Цена/м²</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPan" data-section-key="panel"></tbody></table></div></div>
+<div class="sec empty" id="sec8" data-tour-id="sec-pan"><div class="sec-h"><h2>3) Панели ≥ 0,5 м²</h2><span class="badge">стандарт</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('pan',{g:'',f:'',c:'',h:2700,w:1000,qty:1})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Группа</th><th>Покрытие</th><th>Цвет</th><th>Выс.</th><th>Шир.</th><th>Площадь м²</th><th>Кол-во</th><th class="cell-price">Цена/м²</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbPan" data-section-key="panel"></tbody></table></div></div>
 
-<div class="sec empty" id="sec10"><div class="sec-h"><h2>5) Опции</h2><span class="badge hand">свободный ввод</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('opt',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Опция</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbOpt" data-section-key="opt"></tbody></table></div></div>
+<div class="sec empty" id="sec10" data-tour-id="sec-opt"><div class="sec-h"><h2>5) Опции</h2><span class="badge hand">свободный ввод</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('opt',{n:'',w:'',h:'',qty:1,mk:0,p:0})">+ Добавить</button></div></div><div class="sec-b"><table><thead><tr><th>N</th><th>Опция</th><th>Пар.1</th><th>Пар.2</th><th>Кол-во</th><th>Наценка %</th><th class="cell-price">Цена</th><th class="cell-sum">Сумма</th><th></th></tr></thead><tbody id="tbOpt" data-section-key="opt"></tbody></table></div></div>
 
-<div class="sec empty" id="sec11"><div class="sec-h"><h2>7) Изображения для КП</h2><span class="badge hand">файл / ссылка</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('img',{url:'',desc:'',section:'header',imgData:''})">+ Добавить</button></div></div><div class="sec-b"><div id="imgDropZone" style="border:2px dashed #ccc;padding:12px;text-align:center;margin:8px 0;border-radius:8px;font-size:12px;color:#666">📎 Перетащите изображения сюда — раздел «Шапка КП» по умолчанию</div><table><thead><tr><th>N</th><th>Раздел КП</th><th>Файл</th><th>Ссылка URL</th><th>Описание</th><th>Превью</th><th></th></tr></thead>
+<div class="sec empty" id="sec11" data-tour-id="sec-img"><div class="sec-h"><h2>7) Изображения для КП</h2><span class="badge hand">файл / ссылка</span><div class="sec-actions-inline"><button class="btn add-inline" onclick="OrderStore.addItem('img',{url:'',desc:'',section:'header',imgData:''})">+ Добавить</button></div></div><div class="sec-b"><div id="imgDropZone" style="border:2px dashed #ccc;padding:12px;text-align:center;margin:8px 0;border-radius:8px;font-size:12px;color:#666">📎 Перетащите изображения сюда — раздел «Шапка КП» по умолчанию</div><table><thead><tr><th>N</th><th>Раздел КП</th><th>Файл</th><th>Ссылка URL</th><th>Описание</th><th>Превью</th><th></th></tr></thead>
 <tbody id="tbImg" data-section-key="img"></tbody></table></div></div>
 
 <div class="sec" id="sec9"><div class="sec-h"><h2>7) Примечание</h2></div><div class="sec-b"><textarea id="note" rows="3" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;font-size:12px"></textarea></div></div>
 </div>
 
 <div class="sidebar">
-  <div class="sidebar-card nav-kits" id="navKits">
+  <div class="sidebar-card nav-kits" id="navKits" data-tour-id="kits-list">
     <div class="nav-kits-title">Комплекты двери</div>
     <select id="activeKit" style="display:none"></select><div id="navKitsList"><div style="font-size:11px;color:var(--muted)">Нет комплектов — создайте ниже</div></div>
     <div class="nav-kit-actions">
-      <button type="button" class="btn on" id="btnNavNewKit">+ Комплект</button>
-      <button type="button" class="btn" id="btnNavClearKit" title="Сбросить активный">Все</button>
+      <button type="button" class="btn on" id="btnNavNewKit" data-tour-id="kits-new">+ Комплект</button>
+      <button type="button" class="btn" id="btnNavClearKit" data-tour-id="kits-all" title="Сбросить активный">Все</button>
     </div>
     <div style="font-size:10px;color:var(--muted);margin-top:6px">Активный: <b id="navActiveKitLabel">— все —</b></div>
   </div>
-<div class="sidebar-card" id="totalsCard"><h3>💰 Итоги заказа</h3>
+<div class="sidebar-card" id="totalsCard" data-tour-id="totals"><h3>💰 Итоги заказа</h3>
     <div class="fill">Скидка: <span id="discPct">0</span>%</div>
     <div class="totals" id="totalsRows">
       <div id="kitTotalsBlock" class="kit-totals-block" style="display:none">
@@ -853,10 +854,10 @@ input.has-color-btn { padding-right: 30px !important; }
     </div>
   </div>
   
-  <div class="sidebar-card calc-guide" id="calcGuideCard">
+  <div class="sidebar-card calc-guide" id="calcGuideCard" data-tour-id="scenario">
     <h3>📐 Сценарий расчета двери</h3>
     <p class="draft-hint">Выберите сценарий → формула и состав → «Подставить позиции» в <b>активный комплект</b>.</p>
-    <select id="calcScenario"><option value="">— выберите сценарий из прайса —</option></select>
+    <select id="calcScenario" data-tour-id="scenario-select"><option value="">— выберите сценарий из прайса —</option></select>
     <div class="calc-body" id="calcBody" style="display:none">
       <div class="calc-formula" id="calcFormula"></div>
       <div class="calc-secs" id="calcSecs"></div>
@@ -918,8 +919,8 @@ input.has-color-btn { padding-right: 30px !important; }
       </div>
       <div class="calc-status" id="calcStatus"></div>
       <div class="calc-actions">
-        <button class="btn on" id="btnApplyCalc" type="button">✦ Подставить позиции</button>
-        <button class="btn" id="btnValidateKit" type="button">✓ Проверить комплект</button>
+        <button class="btn on" id="btnApplyCalc" data-tour-id="scenario-apply" type="button">✦ Подставить позиции</button>
+        <button class="btn" id="btnValidateKit" data-tour-id="scenario-check" type="button">✓ Проверить комплект</button>
         <button class="btn" id="btnClearCalcHl" type="button">Снять подсветку</button>
       </div>
     </div>
@@ -6931,21 +6932,21 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <!-- Модалка: новый комплект + проём -->
-<div id="kitOpeningModal" class="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:500;align-items:center;justify-content:center">
+<div id="kitOpeningModal" data-tour-id="kit-modal" class="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:500;align-items:center;justify-content:center">
   <div class="modal-card" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-width:420px;width:92%;box-shadow:0 12px 40px rgba(0,0,0,.18)">
     <h3 style="margin:0 0 10px;font-size:15px;color:var(--accent)">Новый комплект двери</h3>
     <div class="f" style="margin-bottom:8px">
       <label>Название</label>
-      <input id="kitModalName" placeholder="Кухня, Спальня…" style="width:100%">
+      <input id="kitModalName" data-tour-id="kit-modal-name" placeholder="Кухня, Спальня…" style="width:100%">
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
       <div class="f">
         <label>Проём ширина, мм</label>
-        <input id="kitModalOW" type="number" min="400" max="3000" step="1" placeholder="900">
+        <input id="kitModalOW" data-tour-id="kit-modal-ow" type="number" min="400" max="3000" step="1" placeholder="900">
       </div>
       <div class="f">
         <label>Проём высота, мм</label>
-        <input id="kitModalOH" type="number" min="1500" max="3500" step="1" placeholder="2100">
+        <input id="kitModalOH" data-tour-id="kit-modal-oh" type="number" min="1500" max="3500" step="1" placeholder="2100">
       </div>
     </div>
     <div class="f" style="margin-bottom:8px">
@@ -6960,7 +6961,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
       <button type="button" class="btn" id="kitModalCancel">Отмена</button>
       <button type="button" class="btn" id="kitModalSkipOpen">Без проёма</button>
-      <button type="button" class="btn on" id="kitModalApply">Создать и подставить</button>
+      <button type="button" class="btn on" id="kitModalApply" data-tour-id="kit-modal-apply">Создать и подставить</button>
     </div>
   </div>
 </div>
@@ -7748,5 +7749,524 @@ setTimeout(placeLayout, 500);
   }catch(e){}
 })();
 </script>
+<!-- ===== Обучающий гид v1 (product tour) ===== -->
+<style>
+body.mode-tour{overflow:hidden}
+#tourRoot{position:fixed;inset:0;z-index:10050;pointer-events:none;font-family:inherit}
+#tourRoot.active{pointer-events:auto}
+#tourMask{position:absolute;inset:0;background:rgba(15,23,35,.55);transition:clip-path .2s ease}
+#tourSpot{position:absolute;border:2px solid #ffe066;border-radius:10px;box-shadow:0 0 0 9999px rgba(15,23,35,.55),0 0 0 4px rgba(255,224,102,.35);pointer-events:none;transition:top .2s,left .2s,width .2s,height .2s;z-index:1}
+#tourTip{position:absolute;z-index:2;max-width:min(380px,92vw);background:#fffdf8;border:1px solid #e0a800;border-radius:12px;padding:14px 14px 12px;box-shadow:0 12px 36px rgba(0,0,0,.22);color:#243447;pointer-events:auto}
+#tourTip h4{margin:0 0 6px;font-size:14px;color:#1a2a3a}
+#tourTip p{margin:0 0 10px;font-size:13px;line-height:1.45}
+#tourTip .tour-meta{font-size:11px;color:#6a7a8a;margin-bottom:8px}
+#tourTip .tour-acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
+#tourTip .tour-acts .btn{font-size:12px;padding:6px 10px}
+#tourTip .tour-acts .btn.on{background:#e0a800;border-color:#c99200;color:#1a1a1a}
+#tourPick{position:fixed;inset:0;z-index:10060;background:rgba(15,23,35,.45);display:none;align-items:center;justify-content:center;padding:16px}
+#tourPick.show{display:flex}
+#tourPick .mbox{background:#fffdf8;border-radius:14px;border:1px solid var(--line,#ddd);max-width:520px;width:100%;padding:18px 18px 14px;box-shadow:0 16px 48px rgba(0,0,0,.2)}
+#tourPick h3{margin:0 0 8px;font-size:16px}
+#tourPick .tour-list{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-height:min(60vh,420px);overflow:auto}
+#tourPick .tour-item{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:10px;background:#fff;cursor:pointer;width:100%}
+#tourPick .tour-item:hover{border-color:#e0a800;background:#fff8e0}
+#tourPick .tour-item.done{opacity:.75}
+#tourPick .tour-num{flex:0 0 28px;height:28px;border-radius:50%;background:#ffe066;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+#tourPick .tour-item-body b{display:block;font-size:13px;margin-bottom:2px}
+#tourPick .tour-item-body span{font-size:12px;color:#5a6a7a}
+#tourPick .tour-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+body.mode-tour [data-tour-id].tour-target-pulse{animation:tourPulse 1.2s ease-in-out infinite}
+@keyframes tourPulse{0%,100%{outline-color:rgba(224,168,0,.4)}50%{outline-color:rgba(224,168,0,1)}}
+/* Мобильный: нижняя панель поверх модалок */
+@media (max-width:768px){
+  #tourRoot{z-index:10050}
+  #tourPick{z-index:10060}
+  #tourSpot{display:none!important} /* на узком экране маска мешает модалкам */
+  #tourTip{
+    left:0!important;right:0!important;width:auto!important;max-width:none!important;
+    bottom:0!important;top:auto!important;transform:none!important;
+    border-radius:16px 16px 0 0;border:1px solid #e0a800;border-bottom:none;
+    padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -8px 28px rgba(0,0,0,.25);max-height:42vh;overflow:auto;
+  }
+  #tourTip .tour-acts{position:sticky;bottom:0;background:#fffdf8;padding-top:8px}
+  body.mode-tour .modal-overlay,
+  body.mode-tour #kitOpeningModal{z-index:10040!important}
+  body.mode-tour #tourTip{z-index:10055}
+}
+@media print{#tourRoot,#tourPick,#btnTour{display:none!important}}
+</style>
+
+<div id="tourPick" aria-modal="true" role="dialog">
+  <div class="mbox">
+    <h3>🎓 Обучающий гид</h3>
+    <p style="margin:0;font-size:13px;color:#5a6a7a">Пошаговые подсказки поверх бланка. Можно пройти всё по порядку или выбрать урок.</p>
+    <div class="tour-list" id="tourLessonList"></div>
+    <div class="tour-foot">
+      <button type="button" class="btn" id="tourPickClose">Закрыть</button>
+      <button type="button" class="btn on" id="tourStartAll">Пройти с 1-го урока</button>
+    </div>
+  </div>
+</div>
+
+<div id="tourRoot" aria-live="polite">
+  <div id="tourSpot" hidden></div>
+  <div id="tourTip" hidden>
+    <div class="tour-meta" id="tourStepMeta"></div>
+    <h4 id="tourStepTitle"></h4>
+    <p id="tourStepText"></p>
+    <div class="tour-acts">
+      <button type="button" class="btn" id="tourSkip">Пропустить урок</button>
+      <button type="button" class="btn" id="tourPrev">← Назад</button>
+      <button type="button" class="btn on" id="tourNext">Далее →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const LS_KEY = 'tourProgress_v146';
+const $ = (s, r) => (r||document).querySelector(s);
+const $$ = (s, r) => [...(r||document).querySelectorAll(s)];
+
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY)||'{}')||{}; }catch(e){ return {}; }
+}
+function saveProgress(p){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(p)); }catch(e){}
+}
+
+/** Ensure dynamic hero buttons have tour ids */
+function tagHero(){
+  const d = $('#heroDoor'); if(d) d.setAttribute('data-tour-id','mode-kits');
+  const l = $('#heroList'); if(l) l.setAttribute('data-tour-id','mode-list');
+  const r = $('#heroModeReset'); if(r) r.setAttribute('data-tour-id','mode-reset');
+  const vb = $('#viewBar'); if(vb) vb.setAttribute('data-tour-id','view-bar');
+  const ha = $('#heroActions'); if(ha) ha.setAttribute('data-tour-id','hero-actions');
+}
+
+function sel(id){ return '[data-tour-id="'+id+'"]'; }
+
+function ensureMode(mode){
+  try{
+    if(typeof setCalcMode === 'function') setCalcMode(mode||'');
+    else {
+      document.body.classList.remove('mode-kits','mode-list');
+      if(mode) document.body.classList.add('mode-'+mode);
+    }
+  }catch(e){}
+  tagHero();
+}
+
+function openThemeFor(secId){
+  const sec = document.getElementById(secId);
+  if(!sec) return;
+  const block = sec.closest('.theme-block');
+  if(block && !block.classList.contains('open')){
+    const btn = block.querySelector('.theme-btn');
+    if(btn) btn.click();
+  }
+  sec.classList.add('shown','theme-visible');
+  sec.classList.remove('empty','kit-empty','folded');
+  try{ sec.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){}
+}
+
+function revealCore(){
+  try{ if(typeof revealCoreAutoSections==='function') revealCoreAutoSections({expand:true}); }catch(e){}
+}
+
+const LESSONS = [
+  {
+    id: 'start',
+    title: '1. Старт и навигация',
+    desc: 'Бренд, режимы расчёта, шапка, левое меню, итоги',
+    steps: [
+      { title: 'Добро пожаловать', text: 'Это бланк заказа Perfecto Porte / Океан. Гид подсветит элементы интерфейса — кликайте «Далее» или выполняйте указанное действие.', place: 'center' },
+      { title: 'Верхняя панель', text: 'Здесь «Файл» (черновик, JSON, CSV), «Прайс», Undo/Redo, ручной ввод цен и «Печать». Справа — кнопка «🎓 Обучение».', target: '#btnTour', pad: 6 },
+      { title: 'Бренд', text: 'Сначала выберите бренд: PERFECTO PORTE или Океан. От него зависят коллекции, покрытия, цены и список сценариев.', target: sel('meta-brand'), pad: 4, before(){ ensureMode(''); } },
+      { title: 'Реквизиты заказа', text: '№ заказа, заказчик, дата, скидка 0–50% и статус. Скидка влияет на ИТОГО и коммерческое предложение.', target: sel('meta-discount'), pad: 4 },
+      { title: 'Два режима расчёта', text: 'Две крупные кнопки: «Расчет Комплектами» (дверь в проём) и «Расчет по списку» (построчный набор). Выбор одной скрывает другую.', target: sel('hero-actions'), pad: 8, before(){ ensureMode(''); tagHero(); } },
+      { title: 'Левая навигация', text: 'Список разделов со счётчиками. Клик прокручивает к секции. На телефоне откройте меню кнопкой ☰.', target: sel('nav'), pad: 4 },
+      { title: 'Итоги справа', text: 'Суммы по разделам, подытог, скидка и ИТОГО. Ниже — список комплектов (в режиме комплектов).', target: sel('totals'), pad: 6 },
+      { title: 'Сценарий расчета двери', text: 'Карточка подставляет короб, наличник, добор, фурнитуру по формуле сценария. Подробнее — в уроке 5.', target: sel('scenario'), pad: 6 }
+    ]
+  },
+  {
+    id: 'kits',
+    title: '2. Режим «Комплектами»',
+    desc: 'Проём → авто-полотно → фильтр комплектов',
+    steps: [
+      { title: 'Режим комплектов', text: 'Нажмите «Расчет Комплектами: + добавить дверь». Откроется модалка нового комплекта.', target: sel('mode-kits'), pad: 8, before(){ ensureMode(''); tagHero(); }, advanceOn: 'click' },
+      { title: 'Модалка комплекта', text: 'Укажите название (Кухня, Спальня…), ширину и высоту проёма в мм. При ширине > 1100 мм система предупредит о двустворчатой двери.', target: sel('kit-modal'), pad: 10, before(){ try{ if(typeof openKitOpeningModal==='function') openKitOpeningModal('Кухня'); }catch(e){} }, waitFor: () => { const m=$('#kitOpeningModal'); return m && m.style.display!=='none'; } },
+      { title: 'Создать и подставить', text: '«Создать и подставить» рассчитает размеры полотна и погонажа. «Без проёма» — только имя комплекта. Можно нажать «Далее», не создавая заказ.', target: sel('kit-modal-apply'), pad: 4 },
+      { title: 'Список комплектов', text: 'Справа — комплекты с суммами. Клик по имени фильтрует таблицы: видны только позиции этого комплекта. «Все» сбрасывает фильтр.', target: sel('kits-list'), pad: 6, before(){ try{ closeKitOpeningModal && closeKitOpeningModal(); }catch(e){} ensureMode('kits'); } },
+      { title: 'Активный комплект', text: 'Метка «Сейчас редактируется комплект: …» и жёлтая подсветка селектов «Комплект» появляются в режиме комплектов.', target: sel('view-bar'), pad: 6, before(){ ensureMode('kits'); tagHero(); } },
+      { title: 'Новый комплект', text: 'Дополнительный комплект — кнопкой «+ Комплект» в правой панели (или снова большой кнопкой режима).', target: sel('kits-new'), pad: 4 }
+    ]
+  },
+  {
+    id: 'pol',
+    title: '3. Дверное полотно (АВТО)',
+    desc: 'Коллекция, покрытие, размеры, наценки, опции',
+    steps: [
+      { title: 'Раздел «Полотно»', text: 'Базовый раздел. В режиме комплектов после создания двери он раскрывается автоматически. Иначе — «+ Добавить полотно».', target: sel('sec-pol'), pad: 8, before(){ ensureMode('list'); revealCore(); openThemeFor('sec1'); } },
+      { title: 'Добавить полотно', text: 'Кнопка добавляет строку. Из модалки комплекта полотно уже может быть создано с размерами проёма.', target: '#sec1 .add-inline', pad: 4 },
+      { title: 'Таблица полотен', text: 'Коллекция / модель, покрытие, цвет, ширина, высота, кол-во, открывание. Наценки за размер, четверть, RAL и т.д. считаются автоматически.', target: sel('table-pol'), pad: 6 },
+      { title: 'Цена и предупреждения', text: 'Цена подставляется из прайса. Знак ⚠ — нет строки для модели/покрытия/размера. Проверьте бренд и загруженный прайс.', target: sel('sec-pol'), pad: 8 },
+      { title: 'Скрытые опции строки', text: 'Стекло, рисунок, сторона R/L, толщина 44/59, цвет AL, PLS, молдинг, 3D Vintage — по правилам коллекции (кнопка ⚙ / доп. поля в строке).', target: sel('sec-pol'), pad: 8 },
+      { title: 'Колонка «Комплект»', text: 'В режиме комплектов у каждой строки есть тег комплекта. Фильтр справа показывает только нужные позиции.', target: sel('sec-pol'), pad: 8, before(){ ensureMode('kits'); revealCore(); } }
+    ]
+  },
+  {
+    id: 'pogon',
+    title: '4. Погонаж: короб, наличник, добор',
+    desc: 'Типы, покрытия, автоподстановка из проёма',
+    steps: [
+      { title: 'Короб', text: 'Типы: ZERO, COMPLANAR, NEO, UNIO, PIANO, TWICE… Покрытие и цвет — по типу; для ZERO — металлические цвета. Высота часто синхронизируется с полотном/сценарием.', target: sel('sec-box'), pad: 8, before(){ ensureMode('list'); revealCore(); openThemeFor('sec2'); } },
+      { title: 'Наличник', text: 'EVO, MODO, ONDA, GRACIA, AURA… Для ZERO наличник не применяется. Длины в режиме комплектов часто приходят из расчёта проёма.', target: sel('sec-nal'), pad: 8, before(){ openThemeFor('sec3'); } },
+      { title: 'Добор', text: 'neo / complanar, ширины 100–800 мм. Толщина стены в модалке проёма влияет на рекомендацию. Ограничения по высоте (например H3000).', target: sel('sec-dob'), pad: 8, before(){ openThemeFor('sec4'); } },
+      { title: 'Групповые операции', text: 'Блок «Групповые операции» меняет коллекцию / покрытие / цвет / сторону сразу у подходящих строк — удобно после смены покрытия у полотен.', target: '.groupops, .fold-box', pad: 6, before(){ const g=document.querySelector('.groupops, .fold-box'); if(g) try{ g.scrollIntoView({block:'center'});}catch(e){} } },
+      { title: 'Сценарий и погонаж', text: '«✦ Подставить позиции» в карточке сценария создаёт/обновляет короб, наличник, добор без дублей. Подробнее — следующий урок.', target: sel('scenario'), pad: 6 }
+    ]
+  },
+  {
+    id: 'hw',
+    title: '5. Фурнитура, системы, панели, сценарий',
+    desc: 'Замки, ручки, раздвижные, панели, подстановка',
+    steps: [
+      { title: 'Фурнитура', text: 'Замки TINO/TESLA, цилиндры, петли A/H/Z/D, ригель, автопорог. Цвет влияет на цену. Ручки — отдельный раздел 5б.', target: sel('sec-hw'), pad: 8, before(){ ensureMode('list'); openThemeFor('sec5'); } },
+      { title: 'Системы', text: 'Раздвижная 50/80–120, трек 2/3/4 м, доводчик, cascade, hide 22/34, twice 90/180, карниз. Применимость к модели — по матрице прайса.', target: sel('sec-sys'), pad: 8, before(){ openThemeFor('sec7'); } },
+      { title: 'Панели и опции', text: 'Панели: цена за м² × площадь (мин. 0,5 м²), +20% при H>2750. Опции — % от полотна или фикс; фрамуга со своими коэффициентами PP/OK.', target: sel('sec-pan'), pad: 8, before(){ openThemeFor('sec8'); } },
+      { title: 'Выбор сценария', text: 'В правой карточке выберите сценарий (зависит от бренда): COMPLANAR, ZERO, раздвижная, каскад, Hide, Twice, фрамуга, накладка МД…', target: sel('scenario-select'), pad: 4, before(){ try{ $('#calcGuideCard')?.scrollIntoView({block:'center'}); }catch(e){} } },
+      { title: 'Подставить позиции', text: 'Создаёт/дополняет короб, наличник, добор, петли, замок, системы по формуле. Уже созданные этим сценарием строки обновляются без дублей.', target: sel('scenario-apply'), pad: 4 },
+      { title: 'Проверить комплект', text: 'Валидация: есть ли полотно, нужный короб, петли, замок, трек для раздвижной, 3 полотна для каскада. Ошибки — в статусе под карточкой.', target: sel('scenario-check'), pad: 4 }
+    ]
+  },
+  {
+    id: 'save',
+    title: '6. Сохранение и КП',
+    desc: 'Черновик, JSON/CSV, печать, DOCX, изображения',
+    steps: [
+      { title: 'Черновик в браузере', text: '«Черновик → браузер» сохраняет заказ в localStorage этого ПК. Автосохранение ~2,5 с после изменений + раз в 60 с. Это не облако.', target: sel('export-draft'), pad: 4, before(){ ensureMode('list'); } },
+      { title: 'JSON на диск', text: 'Скачайте order_№.json для переноса на другой компьютер или бэкапа. Обратная загрузка — через «Файл».', target: sel('export-json'), pad: 4 },
+      { title: 'CSV', text: 'Таблица всех позиций для Excel/учёта. Отдельная кнопка в меню «Файл».', target: sel('export-csv'), pad: 4 },
+      { title: 'Изображения для КП', text: 'Раздел изображений: файлы или URL. Первое изображение может попасть в шапку коммерческого предложения.', target: sel('sec-img'), pad: 8, before(){ openThemeFor('sec11'); } },
+      { title: 'Печать и КП', text: '«Печать / XLS» — режимы бланка заказа и КП для клиента. В КП: реквизиты, позиции по комплектам, скидка, итог. DOCX — если включён в сборке.', target: sel('print'), pad: 4 },
+      { title: 'Горячие клавиши', text: 'Ctrl+S — сохранить черновик. Ctrl+Enter — пересчитать заказ. Undo/Redo в topbar — до 50 шагов.', place: 'center' },
+      { title: 'Готово!', text: 'Вы прошли основные сценарии бланка. Открыть гид снова — кнопка «🎓 Обучение». Удачных заказов!', place: 'center' }
+    ]
+  }
+];
+
+const state = {
+  active: false,
+  lessonIdx: 0,
+  stepIdx: 0,
+  progress: loadProgress(),
+  ro: null,
+  advanceHandler: null
+};
+
+function currentLesson(){ return LESSONS[state.lessonIdx] || null; }
+function currentStep(){
+  const L = currentLesson();
+  return L && L.steps[state.stepIdx] || null;
+}
+
+function clearAdvance(){
+  if(state.advanceHandler){
+    try{ state.advanceHandler(); }catch(e){}
+    state.advanceHandler = null;
+  }
+}
+
+function resolveTarget(step){
+  if(!step || !step.target) return null;
+  let el = null;
+  try{ el = document.querySelector(step.target); }catch(e){}
+  if(!el && step.target.includes(',')){
+    for(const part of step.target.split(',')){
+      el = document.querySelector(part.trim());
+      if(el) break;
+    }
+  }
+  return el;
+}
+
+function placeUI(step){
+  const root = $('#tourRoot');
+  const spot = $('#tourSpot');
+  const tip = $('#tourTip');
+  if(!root || !spot || !tip) return;
+
+  $('#tourStepMeta').textContent = (currentLesson()?.title || '') + ' · шаг ' + (state.stepIdx+1) + ' / ' + (currentLesson()?.steps.length||0);
+  $('#tourStepTitle').textContent = step.title || '';
+  $('#tourStepText').textContent = step.text || '';
+
+  const prevBtn = $('#tourPrev');
+  const nextBtn = $('#tourNext');
+  if(prevBtn) prevBtn.disabled = state.stepIdx === 0 && state.lessonIdx === 0;
+  if(nextBtn){
+    const lastLesson = state.lessonIdx >= LESSONS.length-1;
+    const lastStep = state.stepIdx >= (currentLesson()?.steps.length||1)-1;
+    nextBtn.textContent = (lastLesson && lastStep) ? 'Готово' : 'Далее →';
+  }
+
+  const el = resolveTarget(step);
+  const pad = step.pad || 8;
+  const isMobile = window.matchMedia('(max-width:768px)').matches;
+  const inModal = !!(el && el.closest && (el.closest('.modal-overlay, .modal, #kitOpeningModal, #tourPick') || (el.id==='kitOpeningModal')));
+
+  tip.hidden = false;
+  tip.style.transform = '';
+
+  if(isMobile){
+    // Нижняя панель: всегда, поверх модалок; spotlight скрыт CSS
+    spot.hidden = true;
+    tip.style.top = 'auto';
+    tip.style.left = '0';
+    tip.style.right = '0';
+    tip.style.bottom = '0';
+    tip.style.width = 'auto';
+    if(el && step.place !== 'center'){
+      try{ el.scrollIntoView({behavior:'smooth', block:'center', inline:'nearest'}); }catch(e){}
+      el.classList.add('tour-target-pulse');
+      el.style.outline = '2px solid #e0a800';
+      el.style.outlineOffset = '2px';
+    }
+  } else if(el && step.place !== 'center'){
+    try{ el.scrollIntoView({behavior:'smooth', block:'center', inline:'nearest'}); }catch(e){}
+    const r = el.getBoundingClientRect();
+    const top = Math.max(8, r.top - pad);
+    const left = Math.max(8, r.left - pad);
+    const w = Math.min(window.innerWidth - left - 8, r.width + pad*2);
+    const h = Math.min(window.innerHeight - top - 8, r.height + pad*2);
+    // Если цель — модалка, не затемняем её spotlight'ом на весь экран
+    if(inModal){
+      spot.hidden = true;
+    } else {
+      spot.hidden = false;
+      spot.style.top = top + 'px';
+      spot.style.left = left + 'px';
+      spot.style.width = w + 'px';
+      spot.style.height = h + 'px';
+    }
+    tip.style.bottom = '';
+    tip.style.right = '';
+    const tipW = Math.min(380, window.innerWidth - 24);
+    let tipLeft = Math.min(Math.max(12, r.left), window.innerWidth - tipW - 12);
+    let tipTop;
+    if(r.bottom + 16 + 180 < window.innerHeight){
+      tipTop = r.bottom + 12;
+    } else if(r.top - 180 > 12){
+      tipTop = Math.max(12, r.top - 12 - 160);
+    } else {
+      tipTop = Math.min(window.innerHeight - 200, r.top + 12);
+      tipLeft = Math.min(window.innerWidth - tipW - 12, r.right + 12);
+    }
+    // модалка: подсказка снизу по центру под карточкой
+    if(inModal){
+      tipTop = Math.min(window.innerHeight - 200, Math.max(12, r.bottom + 10));
+      tipLeft = Math.max(12, (window.innerWidth - tipW) / 2);
+    }
+    tip.style.top = tipTop + 'px';
+    tip.style.left = tipLeft + 'px';
+    tip.style.width = tipW + 'px';
+    el.classList.add('tour-target-pulse');
+    el.style.outline = '2px solid #e0a800';
+    el.style.outlineOffset = '2px';
+  } else {
+    spot.hidden = true;
+    tip.style.top = '50%';
+    tip.style.left = '50%';
+    tip.style.bottom = '';
+    tip.style.right = '';
+    tip.style.width = Math.min(380, window.innerWidth - 24) + 'px';
+    tip.style.transform = 'translate(-50%, -50%)';
+  }
+}
+
+function clearHighlight(){
+  $$('.tour-target-pulse').forEach(el=>{
+    el.classList.remove('tour-target-pulse');
+    el.style.outline = '';
+    el.style.outlineOffset = '';
+  });
+}
+
+function showStep(){
+  clearAdvance();
+  clearHighlight();
+  const step = currentStep();
+  if(!step){ stopTour(true); return; }
+  try{ if(typeof step.before === 'function') step.before(); }catch(e){ console.warn(e); }
+  tagHero();
+
+  const tryPlace = () => {
+    if(step.waitFor){
+      let n = 0;
+      const t = setInterval(()=>{
+        n++;
+        let ok = false;
+        try{ ok = !!step.waitFor(); }catch(e){}
+        if(ok || n>40){
+          clearInterval(t);
+          placeUI(step);
+          bindAdvance(step);
+        }
+      }, 100);
+    } else {
+      placeUI(step);
+      bindAdvance(step);
+    }
+  };
+  // allow layout after before()
+  requestAnimationFrame(()=>setTimeout(tryPlace, 50));
+}
+
+function bindAdvance(step){
+  clearAdvance();
+  if(step.advanceOn === 'click' && step.target){
+    const el = resolveTarget(step);
+    if(el){
+      const fn = (e) => { setTimeout(()=> nextStep(), 300); };
+      el.addEventListener('click', fn, { once: true });
+      state.advanceHandler = () => el.removeEventListener('click', fn);
+    }
+  }
+}
+
+function nextStep(){
+  const L = currentLesson();
+  if(!L) return;
+  if(state.stepIdx < L.steps.length - 1){
+    state.stepIdx++;
+    showStep();
+    return;
+  }
+  // finish lesson
+  state.progress[L.id] = true;
+  saveProgress(state.progress);
+  if(state.lessonIdx < LESSONS.length - 1){
+    state.lessonIdx++;
+    state.stepIdx = 0;
+    showStep();
+  } else {
+    stopTour(true);
+  }
+}
+
+function prevStep(){
+  if(state.stepIdx > 0){
+    state.stepIdx--;
+    showStep();
+  } else if(state.lessonIdx > 0){
+    state.lessonIdx--;
+    state.stepIdx = (LESSONS[state.lessonIdx].steps.length - 1);
+    showStep();
+  }
+}
+
+function skipLesson(){
+  const L = currentLesson();
+  if(L){ state.progress[L.id] = true; saveProgress(state.progress); }
+  if(state.lessonIdx < LESSONS.length - 1){
+    state.lessonIdx++;
+    state.stepIdx = 0;
+    showStep();
+  } else stopTour(true);
+}
+
+function startTour(lessonId){
+  tagHero();
+  let idx = 0;
+  if(lessonId){
+    idx = LESSONS.findIndex(l => l.id === lessonId);
+    if(idx < 0) idx = 0;
+  }
+  state.lessonIdx = idx;
+  state.stepIdx = 0;
+  state.active = true;
+  document.body.classList.add('mode-tour');
+  const root = $('#tourRoot');
+  if(root) root.classList.add('active');
+  hidePicker();
+  showStep();
+  if(!state.ro){
+    state.ro = () => { if(state.active) placeUI(currentStep()||{}); };
+    window.addEventListener('resize', state.ro);
+    window.addEventListener('scroll', state.ro, true);
+  }
+}
+
+function stopTour(done){
+  clearAdvance();
+  clearHighlight();
+  state.active = false;
+  document.body.classList.remove('mode-tour');
+  const root = $('#tourRoot');
+  if(root) root.classList.remove('active');
+  const spot = $('#tourSpot'); if(spot) spot.hidden = true;
+  const tip = $('#tourTip'); if(tip) tip.hidden = true;
+  try{ if(typeof closeKitOpeningModal==='function') closeKitOpeningModal(); }catch(e){}
+  if(done){
+    // optional toast
+  }
+}
+
+function renderPicker(){
+  const list = $('#tourLessonList');
+  if(!list) return;
+  const prog = loadProgress();
+  list.innerHTML = LESSONS.map((L,i)=>{
+    const done = !!prog[L.id];
+    return '<button type="button" class="tour-item'+(done?' done':'')+'" data-lesson="'+L.id+'">'
+      +'<span class="tour-num">'+(done?'✓':(i+1))+'</span>'
+      +'<span class="tour-item-body"><b>'+L.title+'</b><span>'+L.desc+'</span></span></button>';
+  }).join('');
+  list.querySelectorAll('[data-lesson]').forEach(btn=>{
+    btn.onclick = () => startTour(btn.getAttribute('data-lesson'));
+  });
+}
+
+function showPicker(){
+  renderPicker();
+  const p = $('#tourPick');
+  if(p) p.classList.add('show');
+}
+function hidePicker(){
+  const p = $('#tourPick');
+  if(p) p.classList.remove('show');
+}
+
+function bindUI(){
+  const btn = $('#btnTour');
+  if(btn) btn.onclick = () => { if(state.active) stopTour(); else showPicker(); };
+  $('#tourPickClose')?.addEventListener('click', hidePicker);
+  $('#tourStartAll')?.addEventListener('click', () => startTour(LESSONS[0].id));
+  $('#tourNext')?.addEventListener('click', nextStep);
+  $('#tourPrev')?.addEventListener('click', prevStep);
+  $('#tourSkip')?.addEventListener('click', skipLesson);
+  $('#tourPick')?.addEventListener('click', (e)=>{ if(e.target.id==='tourPick') hidePicker(); });
+  document.addEventListener('keydown', (e)=>{
+    if(!state.active) return;
+    if(e.key === 'Escape'){ stopTour(); e.preventDefault(); }
+    if(e.key === 'ArrowRight' || e.key === 'Enter'){ nextStep(); e.preventDefault(); }
+    if(e.key === 'ArrowLeft'){ prevStep(); e.preventDefault(); }
+  });
+}
+
+// observe hero creation
+const mo = new MutationObserver(()=> tagHero());
+mo.observe(document.documentElement, { childList:true, subtree:true });
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ()=>{ tagHero(); bindUI(); });
+else { tagHero(); bindUI(); }
+
+window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPicker };
+})();
+</script>
+
 </body>
 </html>
