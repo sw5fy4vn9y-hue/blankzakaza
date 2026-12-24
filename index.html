@@ -1246,15 +1246,30 @@ const TWO_LEAF_BOXES = new Set(['ZERO','ZERO_IN','ZERO_TOP','ZERO_TOP_IN']); // 
 const FINC = ['rovere','laccato','finewood','finewood_2','color','lignum_oak','lignum_ash','fondo','primer','duo_rl','duo_lr','duo_lf','duo_fl'];
 const PANEL_FINC = ['rovere','laccato','finewood','finewood_2','color','lignum_oak','lignum_ash'];
 const NAL_TYPES = ['EVO','EVO_50','EVO_120','EVO_150','EVO_IN_50','EVO_IN_120','EVO_IN_150','MODO','MODO_120','MODO_150','ONDA','GRACIA','GRACIA_DECO','LYRA','AVENUE','AVENUE_IN','AURA','AURA_IN','ARIA','ARIA_IN','POLY','POLY_IN'];
-const ZERO_COLORS = ['canella', 'oro', 'pallido', 'caldo', 'chrome_anod', 'black_anod'];
+const ZERO_COLORS = ['chrome', 'black', 'oro_pallido', 'caldo', 'cannella'];
 const ZERO_COLOR_NAMES = {
-  canella: 'Canella',
-  oro: 'Oro',
-  pallido: 'Pallido',
+  chrome: 'Хром',
+  black: 'Чёрный',
+  oro_pallido: 'Oro / Pallido',
   caldo: 'Caldo',
-  chrome_anod: 'Хром анод.',
-  black_anod: 'Чёрный анод.'
+  cannella: 'Cannella'
 };
+const ZERO_COLOR_ALIASES = {
+  canella: 'cannella', oro: 'oro_pallido', pallido: 'oro_pallido',
+  chrome_anod: 'chrome', black_anod: 'black', 'oro pallido': 'oro_pallido',
+  canella: 'cannella'
+};
+function normalizeZeroColorKey(c) {
+  const k = String(c || '').trim().toLowerCase().replace(/\s+/g, '_');
+  if (!k) return '';
+  if (ZERO_COLOR_ALIASES[k]) return ZERO_COLOR_ALIASES[k];
+  if (ZERO_COLORS.includes(k)) return k;
+  if (k.includes('oro') || k.includes('pallido')) return 'oro_pallido';
+  if (k.includes('canel') || k.includes('cannel')) return 'cannella';
+  if (k.includes('chrome') || k.includes('хром')) return 'chrome';
+  if (k.includes('black') || k.includes('чёрн') || k.includes('черн')) return 'black';
+  return k;
+}
 // Единый список для ZERO / ZERO TOP / AL-кромки
 const AL_COLORS = ZERO_COLORS;
 const AL_COLOR_NAMES = ZERO_COLOR_NAMES;
@@ -2041,45 +2056,58 @@ const OrderStore = {
 // РАСЧЁТЫ С РУЧНОЙ БАЗОВОЙ ЦЕНОЙ (ИСПРАВЛЕНИЕ 1)
 // ============================================================
 function calcPolPriceWithBase(manualBase, pol, brand, priceData) {
-  const { w, h, open, alEdge, thick, gt, gp, col, alColor, mold } = pol;
+  // R01: те же правила надбавок, что и calcPolPrice (только base = manualBase)
+  const { coll, mod, fin, w, h, open, alEdge, thick, gt, gp, col, alColor, mold } = pol;
+  const base = +manualBase || 0;
+  if (base === 0) return 0;
   let mk = 0;
   const sm = priceData.size_markup?.[brand] || { w: {}, h: {} };
   const wKey = String(+w || w || '');
   const hKey = String(+h || h || '');
-  if (sm.w && sm.w[wKey] != null) mk += sm.w[wKey];
-  if (sm.h && sm.h[hKey] != null) mk += sm.h[hKey];
-  if (brand === 'PP' && (pol.coll === 'PLANA' || String(pol.coll||'').toUpperCase().includes('PLANA'))) {
+  const isPerM2 = priceData.limits?.h_limits_by_coll?.[brand]?.[coll]?.pricePerM2 === true || coll === 'SPAZIO' || coll === 'TESLA';
+  let planaTopApplied = false;
+  if (brand === 'PP' && (coll === 'PLANA' || String(coll||'').toUpperCase().includes('PLANA'))) {
     const pth = priceData.limits?.plana_top_h || [];
     for (const band of pth) {
-      if (+h >= band.min && +h <= band.max) { mk += band.pct; break; }
+      if (+h >= band.min && +h <= band.max) { mk += band.pct; planaTopApplied = true; break; }
     }
   }
+  if (!isPerM2) {
+    if (sm.w && sm.w[wKey] != null) mk += sm.w[wKey];
+    if (!planaTopApplied && sm.h && sm.h[hKey] != null) mk += sm.h[hKey];
+  }
   if (thick === '59') mk += priceData.limits?.thick59_pct?.[brand] || 0;
-  if (open === 'quarter') { const is59 = thick === '59' && priceData.limits?.quarter_59_included?.[brand]; if (!is59) mk += priceData.limits?.quarter_pct?.[brand] || 0; }
+  if (open === 'quarter') {
+    const is59 = thick === '59' && priceData.limits?.quarter_59_included?.[brand];
+    if (!is59) mk += priceData.limits?.quarter_pct?.[brand] || 0;
+  }
   if (open === 'twice') mk += priceData.limits?.twice_pct?.[brand] || 0;
   if (/RAL|NCS/i.test(col || '')) mk += priceData.ral_pct?.[brand]?.polotno || 0;
   if (gt) { const gv = priceData.glass?.[brand]?.types?.[gt]; if (typeof gv === 'number') mk += gv; }
   if (gp) { const pv = priceData.glass?.[brand]?.patterns?.[gp] || 0; mk += pv; }
   let alEdgePrice = 0;
-  const _alType = resolveAlEdgeType({ alEdge, alColor, open }); if (_alType) { alEdgePrice = calcAlEdgePrice(_alType, alColor, h, priceData, brand); /* 59mm AL: Excel prices same as 44mm quarter — no 0.75 factor */ }
+  const _alType = resolveAlEdgeType({ alEdge, alColor, open });
+  if (_alType) alEdgePrice = calcAlEdgePrice(_alType, alColor, h, priceData, brand);
   let moldPrice = 0;
-  if (brand === 'PP' && pol.coll === 'PLANA' && mold) { const mp = priceData.limits?.plana_moldings?.[pol.mod]; if (mp && mp[mold] !== undefined) moldPrice = mp[mold]; }
-  // v146.4.18: 3D Vintage только при явном выборе
-  if (brand === 'PP' && pol.coll === 'PLANA' && (pol.v3d === 'yes' || pol.v3d === true || pol.v3d === '1')) {
+  if (brand === 'PP' && coll === 'PLANA' && mold) {
+    const mp = priceData.limits?.plana_moldings?.[mod || pol.mod];
+    if (mp && mp[mold] !== undefined) moldPrice = mp[mold];
+  }
+  if (brand === 'PP' && coll === 'PLANA' && (pol.v3d === 'yes' || pol.v3d === true || pol.v3d === '1')) {
     const v3dData = priceData.limits?.plana_3d_vintage;
-    if (v3dData && v3dData.models?.includes(pol.mod) && v3dData.finishes?.includes(pol.fin)) {
-      if (v3dData.colorCheck && v3dData.colorCheck[pol.fin]) { if (v3dData.colorCheck[pol.fin].includes(col)) mk += v3dData.pct; } else { mk += v3dData.pct; }
+    if (v3dData && v3dData.models?.includes(mod || pol.mod) && v3dData.finishes?.includes(fin || pol.fin)) {
+      if (v3dData.colorCheck && v3dData.colorCheck[fin || pol.fin]) {
+        if (v3dData.colorCheck[fin || pol.fin].includes(col)) mk += v3dData.pct;
+      } else { mk += v3dData.pct; }
     }
   }
-  // v146.4 FIX: PLS Specchio
-  if (brand === 'PP' && pol.coll === 'PLANA' && pol.pls) {
+  if (brand === 'PP' && coll === 'PLANA' && pol.pls) {
     if (pol.pls === '1' || pol.pls === 1 || pol.pls === 'one') mk += 0.5;
     else if (pol.pls === '2' || pol.pls === 2 || pol.pls === 'two') mk += 1.0;
   }
-  const isPerM2 = priceData.limits?.h_limits_by_coll?.[brand]?.[pol.coll]?.pricePerM2 === true || pol.coll === 'SPAZIO';
   let area = 1;
   if (isPerM2) area = (+w) * (+h) / 1e6;
-  return (manualBase * area) * (1 + mk) + alEdgePrice + moldPrice;
+  return (base * area) * (1 + mk) + alEdgePrice + moldPrice;
 }
 
 function calcBoxPriceWithBase(manualBase, box, brand, priceData) {
@@ -2132,15 +2160,20 @@ function getCatalogBase(item, section, brand, priceData) {
     }
     if (section === 'box') {
       const isZero = typeof ZERO_ONLY_KOMPLEKT !== 'undefined' && ZERO_ONLY_KOMPLEKT.has(item.bt);
-      const f = isZero ? item.bc : item.bf;
+      const f = isZero ? normalizeZeroColorKey(item.bc) : item.bf;
+      if (isZero && !f) return 0;
       const pk = pd.pogonazh?.[brand];
       if (!pk) return 0;
       const baseKey = getBoxBaseKey(item.bt);
       let price = (pk[baseKey] && pk[baseKey][f]) || 0;
       if (item.bt === 'ZERO_TOP' || item.bt === 'ZERO_TOP_IN') {
         const h = +item.bh || 0;
-        const ranges = [['2500-2600',2500,2600],['2610-2750',2610,2750],['2760-2900',2760,2900],['2910-3050',2910,3050],['3060-3200',3060,3200],['3210-3350',3210,3350],['3360-3500',3360,3500]];
-        for (const [key, min, max] of ranges) {
+        const ranges = (pk.box_zero_top_ranges || [
+          ['2500-2600',2500,2600],['2610-2750',2610,2750],['2760-2900',2760,2900],
+          ['2910-3050',2910,3050],['3060-3200',3060,3200],['3210-3350',3210,3350],['3360-3500',3360,3500]
+        ]);
+        for (const row of ranges) {
+          const key = row[0], min = +row[1], max = +row[2];
           if (h >= min && h <= max) { price = pk.box_zero_top?.[key]?.[f] || 0; break; }
         }
       }
@@ -2376,15 +2409,22 @@ function buildMkText(item, section, brand, priceData) {
 function calcBoxPrice(box, brand, priceData) {
   const { bt, bf, bc, bh, twoLeaf } = box;
   const isZero = ZERO_ONLY_KOMPLEKT.has(bt);
-  const f = isZero ? bc : bf;
+  const f = isZero ? normalizeZeroColorKey(bc) : bf;
+  if (isZero && !f) return 0;
   const h = +bh || 0;
   const pk = priceData.pogonazh?.[brand];
   if (!pk) return 0;
   const baseKey = getBoxBaseKey(bt);
   let price = (pk[baseKey] && pk[baseKey][f]) || 0;
   if (bt === 'ZERO_TOP' || bt === 'ZERO_TOP_IN') {
-    const ranges = [['2500-2600',2500,2600],['2610-2750',2610,2750],['2760-2900',2760,2900],['2910-3050',2910,3050],['3060-3200',3060,3200],['3210-3350',3210,3350],['3360-3500',3360,3500]];
-    for (const [key, min, max] of ranges) { if (h >= min && h <= max) { price = pk.box_zero_top?.[key]?.[f] || 0; break; } }
+    const ranges = (pk.box_zero_top_ranges || [
+      ['2500-2600',2500,2600],['2610-2750',2610,2750],['2760-2900',2760,2900],
+      ['2910-3050',2910,3050],['3060-3200',3060,3200],['3210-3350',3210,3350],['3360-3500',3360,3500]
+    ]);
+    for (const row of ranges) {
+      const key = row[0], min = +row[1], max = +row[2];
+      if (h >= min && h <= max) { price = pk.box_zero_top?.[key]?.[f] || 0; break; }
+    }
   }
   if (price === 0) return 0;
   // ZERO / ZERO_TOP: цена уже по высоте/артикулу — без % надбавки за длину
@@ -2888,13 +2928,24 @@ function getDobHeight(dobType, dobWidth, polH) {
 function getHardwareHeights(polH, nalType = 'evo', dobType = 'neo', dobWidth = '100') { const h = +polH || 0; let b, d, n; if (h <= 2100) { b = 2170; d = 2170; n = getNalHeight(nalType, 2100); } else if (h <= 2250) { b = 2400; d = 2400; n = getNalHeight(nalType, 2250); } else if (h <= 2300) { b = 2400; d = 2400; n = getNalHeight(nalType, 2300); } else if (h <= 2550) { b = 2700; d = 2700; n = getNalHeight(nalType, 2550); } else if (h <= 2600) { b = 2700; d = 2700; n = getNalHeight(nalType, 2600); } else if (h <= 2700) { b = 3000; d = getDobHeight(dobType, dobWidth, 2700); n = getNalHeight(nalType, 2700); } else if (h <= 2850) { b = 3000; d = getDobHeight(dobType, dobWidth, 2850); n = getNalHeight(nalType, 2850); } else { b = Math.min(h + 70, 3500); d = Math.min(h + 70, 3500); n = Math.min(h + 150, 3500); } return { box: b, nal: n, dob: d }; }
 function getBoxAllowedHeights(boxType) {
   const t = (boxType || '').toUpperCase();
-  // UNIO_STOYKA — исключение: только короткие длины 600/700/800/900
   if (t === 'UNIO_STOYKA' || t === 'UNIO_IN_STOYKA') return [600, 700, 800, 900];
-  if (t === 'ZERO_TOP' || t === 'ZERO_TOP_IN') return [2500, 2600, 2610, 2700, 2750, 2760, 2900, 2910, 3050, 3060, 3200, 3210, 3350, 3360, 3500];
-  if (t === 'UNIO_KOMPLEKT' || t === 'UNIO_IN_KOMPLEKT') return H.filter(h => h >= 2000 && h <= 3500);
-  if (t.endsWith('_STOYKA')) return [2170, 2400, 2700, 3000];
-  if (t === 'ZERO' || t === 'ZERO_IN' || t.includes('COMPLANAR') || t.includes('NEO') || t === 'PIANO' || t === 'TWICE') return H;
-  return H.filter(h => h <= 3050);
+  if (t === 'ZERO_TOP' || t === 'ZERO_TOP_IN') {
+    return [2500, 2600, 2610, 2750, 2760, 2900, 2910, 3050, 3060, 3200, 3210, 3350, 3360, 3500];
+  }
+  if (t === 'ZERO' || t === 'ZERO_IN') {
+    return [1900,1950,2000,2100, 2050,2150,2200,2250,2300, 2350,2400,2450, 2500,2550,2600,2650,2700,2750, 2800,2850,2900,2950];
+  }
+  if (t.includes('NEO')) {
+    return [1900,1950,2000,2100, 2150,2200,2250,2300, 2350,2400,2450, 2500,2550,2600];
+  }
+  if (t.includes('COMPLANAR')) {
+    return [1900,1950,2000,2100, 2150,2200,2250,2300, 2350,2400,2450, 2500,2550,2600,2650,2700,2750, 2800,2850,2900,2950,3000,3050, 3100,3150,3200,3250,3300,3350,3400,3450,3500];
+  }
+  if (t.endsWith('_STOYKA') || t === 'PIANO' || t === 'TWICE') return [2170, 2400, 2700, 3000];
+  if (t === 'UNIO_KOMPLEKT' || t === 'UNIO_IN_KOMPLEKT') {
+    return [2000,2100,2170,2250,2300,2400,2500,2600,2700,2800,2900,3000,3100,3200,3300,3400,3500];
+  }
+  return [2170, 2400, 2700, 3000];
 }
 function getAvailableFinishes(coll,brand){
   // v146.4 FIX: case-insensitive lookup + нормализация известных ключей
@@ -3635,7 +3686,9 @@ function attachColorDropdownsInRow(tr, brand, item) {
     });
   };
   wireFinColor('fin', 'col');
-  wireFinColor('bf', 'bc');
+  const _btNow = (tr.querySelector('[data-field="bt"]') || {}).value || '';
+  const _isZeroRow = (typeof ZERO_ONLY_KOMPLEKT !== 'undefined' && ZERO_ONLY_KOMPLEKT.has(_btNow)) || /ZERO/i.test(_btNow);
+  if (!_isZeroRow) wireFinColor('bf', 'bc');
   wireFinColor('nf', 'nc');
   wireFinColor('df', 'dc');
   // Смена типа короба ZERO ↔ обычный — пересобрать список цветов короба
@@ -3970,8 +4023,9 @@ function renderPolSection() { const tbody = $('tbPol'); tbody.innerHTML = ''; co
 function renderPolNSSection() { const tbody = $('tbPolNS'); tbody.innerHTML = ''; OrderStore.state.items.polNS.forEach((item, idx) => { const cellsHtml = `<td><input data-field="n" value="${esc(item.n || '')}"></td><td><input data-field="w" value="${esc(item.w || '')}"></td><td><input data-field="h" value="${esc(item.h || '')}"></td><td><select class="al-edge" data-field="alEdge">${opt('', '—')}${AL_EDGE_TYPES.map(t => opt(t, AL_EDGE_NAMES[t])).join('')}</select></td><td><select class="al-color" data-field="alColor">${opt('', '—')}${ZERO_COLORS.map(c => opt(c, ZERO_COLOR_NAMES[c])).join('')}</select></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><input class="mkp" data-field="mk" type="number" value="${item.mk || 0}">%</td><td><input class="pr" data-field="p" type="number" value="${item.p || 0}"></td>`; renderBaseRow({ tbody, item, idx, section: 'polNS', cellsHtml, errors: [], priceErr: false, priceText: fmt(item._price || 0), sumText: fmt(item._sum || 0) }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'polNS', item.id, { inputFields: ['n', 'w', 'h', 'alEdge', 'alColor', 'qty', 'mk', 'p'], blurSaveFields: ['n', 'w', 'h', 'alEdge', 'alColor', 'qty', 'mk', 'p'] }); }); }
 
 function renderBoxSection() { const tbody = $('tbBox'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; const polFin = OrderStore.state.items.pol[0]?.fin || ''; OrderStore.state.items.box.forEach((item, idx) => { const isZero = ZERO_ONLY_KOMPLEKT.has(item.bt); const allowedFin = getPogonazhFinishes(polFin, 'box', brand, P); const initialHeights = getBoxAllowedHeights(item.bt || 'ZERO'); const errors = OrderStore.getItemErrors('box', item.id); const priceErr = (isNaN(item._price) || item._price === null) && item.bt && !manualPriceMode; const { priceText, sumText } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ'); const manualBaseHtml = renderManualBaseCell(item); // Цвет: нативный select как у «Покрытие» (ZERO → металлы; иначе цвета покрытия короба/полотна)
+  const _bcNorm = isZero ? normalizeZeroColorKey(item.bc || '') : (item.bc || '');
   const colorCell = isZero
-    ? `<td><select class="bc" data-field="bc">${opt('', '—')}${ZERO_COLORS.map(c => `<option value="${esc(c)}"${c === (item.bc || '') ? ' selected' : ''}>${esc(ZERO_COLOR_NAMES[c] || c)}</option>`).join('')}</select></td>`
+    ? `<td><select class="bc" data-field="bc" title="Цвет обязателен для ZERO">${opt('', '— выберите цвет —')}${ZERO_COLORS.map(c => `<option value="${esc(c)}"${c === _bcNorm ? ' selected' : ''}>${esc(ZERO_COLOR_NAMES[c] || c)}</option>`).join('')}</select></td>`
     : `<td><select class="bc" data-field="bc">${buildColorOptions(item.bf || polFin || '', item.bc || '')}</select></td>`; const _collForBox = getPrimaryColl();
   const _allowedBoxes = getAllowedBoxes(brand, _collForBox);
   const _boxList = (item.bt && !_allowedBoxes.includes(item.bt)) ? [item.bt, ..._allowedBoxes] : _allowedBoxes;
@@ -4640,14 +4694,15 @@ function renderMDSection() {
     tr.dataset.id = item.id;
     // v146.4 FIX: скидка уже применена в recalcAll — не умножать повторно
     const sumWithDiscount = (item._sum || 0);
+    // Порядок колонок: … Наценка | Комплект | Цена | Сумма (как thead после inject kit-header)
     tr.innerHTML = '<td class="row-num">'+(idx+1)+'</td>' +
       '<td><input data-field="n" value="'+esc(item.n||'')+'" placeholder="Колл./Модель"></td>' +
       '<td><input data-field="w" value="'+esc(item.w||'')+'" placeholder="Пар.1"></td>' +
       '<td><input data-field="h" value="'+esc(item.h||'')+'" placeholder="Пар.2"></td>' +
       '<td><input class="qty" data-field="qty" type="number" min="1" value="'+(item.qty||1)+'"></td>' +
       '<td><input class="mkp" data-field="mk" type="number" value="'+(item.mk !== undefined && item.mk !== null && item.mk !== '' ? item.mk : -15)+'">%</td>' +
-      '<td><input class="pr" data-field="p" type="number" value="'+(item.p||0)+'"></td>' +
       '<td class="kit-cell"><select class="kit-select" data-field="kit">'+kitOptionsHtml(item.kit||'')+'</select></td>' +
+      '<td class="price cell-price"><input class="pr" data-field="p" type="number" value="'+(item.p||0)+'"></td>' +
       '<td class="sum cell-sum">'+fmt(sumWithDiscount)+'</td>' +
       '<td><button class="del" type="button">✕</button></td>';
     tbody.appendChild(tr);
@@ -6407,7 +6462,9 @@ function validateCalcKit(scenarioId) {
     (items[sec] || []).forEach((it, i) => {
       if (sec !== 'pol' && !it._scenarioId) return;
       const price = OrderStore.calcItemPrice(it, sec);
-      if (isNaN(price)) {
+      const free = !!(it.free || it.isFree || it.priceZeroOk);
+      if (free) return;
+      if (typeof price !== 'number' || !isFinite(price) || price <= 0) {
         errors.push({ code: 'NO_PRICE', message: `${sec} #${i + 1}: нет цены (проверьте тип/цвет/модель)` });
       }
     });
