@@ -1896,9 +1896,32 @@ const sel = (list,cur) => list.map(v => `<option value="${esc(v)}"${v===cur?' se
 
 function defaultPolItem() { const brand = OrderStore.state.meta.brand; const collections = P.brand_collections?.[brand] || []; return { coll: collections[0] || '', mod: '—', fin: '', col: '', w: 800, h: 2100, qty: 1, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', sd: '', alColor: '', pls: '', mold: '', v3d: '', manualBasePrice: 0 }; }
 function addPolItem() { OrderStore.addItem('pol', defaultPolItem()); }
-function addBoxItem() { const brand = OrderStore.state.meta.brand; const polFin = OrderStore.state.items.pol[0]?.fin || (brand === 'PP' ? 'laccato' : 'lignum_oak'); const allowedFin = getPogonazhFinishes(polFin, 'box', brand, P); OrderStore.addItem('box', { bt: 'ZERO', bf: allowedFin[0] || '', bc: '', bh: '2170', qty: 1, twoLeaf: false, manualBasePrice: 0 }); }
-function addNalItem() { const brand = OrderStore.state.meta.brand; const polFin = OrderStore.state.items.pol[0]?.fin || (brand === 'PP' ? 'laccato' : 'lignum_oak'); const allowedFin = getPogonazhFinishes(polFin, 'nal', brand, P); OrderStore.addItem('nal', { nt: 'EVO', nf: allowedFin[0] || '', nc: '', nh: '2250', nw: '', qty: 1, manualBasePrice: 0 }); }
-function addDobItem() { const brand = OrderStore.state.meta.brand; const polFin = OrderStore.state.items.pol[0]?.fin || (brand === 'PP' ? 'laccato' : 'lignum_oak'); const allowedFin = getPogonazhFinishes(polFin, 'dobor', brand, P); OrderStore.addItem('dob', { dt: 'neo', df: allowedFin[0] || '', dc: '', dw: '100', dh: '2170', qty: 1, manualBasePrice: 0 }); }
+/** Ручное «+ Добавить»: пустая строка без автоподстановки.
+ *  Автозаполнение короба/наличника/добора — только из:
+ *  1) режим комплектами (seedKitCoreSections),
+ *  2) групповые операции,
+ *  3) сценарий «Подставить позиции».
+ */
+function addBoxItem() {
+  OrderStore.addItem('box', { bt: '', bf: '', bc: '', bh: '', qty: 1, twoLeaf: false, manualBasePrice: 0 });
+}
+function addNalItem() {
+  // Если активный/первый короб — ZERO, наличник не применяется
+  const boxBt = (OrderStore.state.items.box || []).find(b => b.bt)?.bt || (OrderStore.state.items.box || [])[0]?.bt || '';
+  if (typeof isZeroBox === 'function' && isZeroBox(boxBt) && boxBt) {
+    alert('При коробе ZERO наличник не применяется. Смените тип короба или удалите строку короба ZERO.');
+    return;
+  }
+  OrderStore.addItem('nal', { nt: '', nf: '', nc: '', nh: '', nw: '', qty: 1, manualBasePrice: 0 });
+}
+function addDobItem() {
+  const boxBt = (OrderStore.state.items.box || []).find(b => b.bt)?.bt || (OrderStore.state.items.box || [])[0]?.bt || '';
+  if (typeof isZeroBox === 'function' && isZeroBox(boxBt) && boxBt) {
+    alert('При коробе ZERO добор не применяется. Смените тип короба или удалите строку короба ZERO.');
+    return;
+  }
+  OrderStore.addItem('dob', { dt: '', df: '', dc: '', dw: '', dh: '', qty: 1, manualBasePrice: 0 });
+}
 
 const OrderStore = {
   state: { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '', seller: '', sellerPhone: '', sellerManager: '', buyer: '', buyerPhone: '', buyerAddress: '', kits: [] }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], handles: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] } },
@@ -3239,7 +3262,9 @@ function getPrimaryColl() {
   return pol?.coll || '';
 }
 function isZeroBox(bt) {
-  return !bt || (typeof ZERO_ONLY_KOMPLEKT !== 'undefined' && ZERO_ONLY_KOMPLEKT.has(bt)) || String(bt).startsWith('ZERO');
+  // Пустой тип ≠ ZERO: иначе в режиме «по списку» наличник/добор показывали «ZERO: не применяется»
+  if (!bt) return false;
+  return (typeof ZERO_ONLY_KOMPLEKT !== 'undefined' && ZERO_ONLY_KOMPLEKT.has(bt)) || String(bt).startsWith('ZERO');
 }
 function getAllowedNals(bt, brand, coll) {
   if (!bt) {
