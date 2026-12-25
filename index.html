@@ -196,6 +196,10 @@ td.cell-price.err,td.cell-sum.err{background-color:#fdecea !important;color:var(
 td.cell-price.err::after{content:' ⚠';font-size:11px}
 td.cell-price.warn,td.cell-sum.warn{background-color:#fef5e7 !important;color:var(--warn) !important}
 .del{background:none;border:none;color:var(--err);cursor:pointer;font-size:13px}
+.dup{background:none;border:none;color:var(--btn);cursor:pointer;font-size:14px;padding:2px 4px;opacity:.85}
+.dup:hover{opacity:1;color:var(--accent,#6b8cae)}
+td.row-actions{white-space:nowrap;text-align:center;vertical-align:middle}
+td.row-actions .dup,td.row-actions .del{margin:0 1px}
 .toggle-opts{background:none;border:none;color:var(--btn);cursor:pointer;font-size:12px;padding:2px 5px}
 .opts-row{display:table-row}.opts-row.hide{display:none}
 .opts-row td{padding:6px 8px;background:#faf8f3}
@@ -543,8 +547,9 @@ input.has-color-btn { padding-right: 30px !important; }
     font-weight: 700;
   }
   .sec-b td.row-num::before { content: '№'; }
-  .sec-b .del {
-    min-width: 40px; min-height: 40px;
+  .sec-b .del,
+  .sec-b .dup {
+    min-width: 36px; min-height: 40px;
     border-radius: 10px;
   }
   .sec-b .toggle-opts {
@@ -1170,9 +1175,9 @@ limits: {
     OK: { NEBULA: { noWByModel: { NB12: [400,450,500,550], NB01V: [400,450,500,550], NB12V: [400,450,500,550] } } }
   },
   mdl_no_quarter: { PP: [], OK: ["NB01V","NB12V","MR6","MR9"] },
-  quarter_allowed_coll_ok: ["NEBULA","ATLAS","MIRAX","ORION","NORMA","PLANA","VIRGO","NAVA","CARINA","UNICA"],
+  quarter_allowed_coll_ok: ["NEBULA","ATLAS","MIRAX","ORION","NORMA","PLANA","VIRGO","NAVA","CARINA","UNICA","RITMO"],
   // v146.4.5: SPAZIO/VEGA/PANGEA/SELENA/ASTORIA — без четверти (каталог/Refs)
-  al_not_allowed_ok: ["MIRAX","VEGA","VIRGO","PANGEA","SELENA","ASTORIA"],
+  al_not_allowed_ok: ["MIRAX","VEGA","VIRGO","PANGEA","SELENA","ASTORIA","RITMO"],
   al_blind_only_ok: { NAVA: true, CARINA: true, UNICA: true },
   al_not_allowed_pp_coll: ["DIAMANTE"],
   duo_requires_al: { PP: true },
@@ -1190,11 +1195,11 @@ limits: {
 },
 brand_collections: {
   PP: ["SEGMENTI","STILISTA","DIAMANTE","PUNTO","KU_KU","LINEA","MODULA","STRATO","PLANA","VISTA","TESLA","SOLO","LIBERTY","VERONA","DINASTIA","SIENA","TOSCANA","STATUS","ETERNA","PALAZZO","SPAZIO","DUO"],
-  OK: ["MIRAX","ATLAS","VEGA","ORION","VIRGO","NORMA","NEBULA","ASTORIA","UNICA","SELENA","NAVA","PANGEA","CARINA","PLANA"]
+  OK: ["MIRAX","ATLAS","VEGA","ORION","VIRGO","NORMA","NEBULA","ASTORIA","UNICA","SELENA","NAVA","PANGEA","CARINA","PLANA","RITMO"]
 },
 models_by_coll: {
   PP: { SEGMENTI: ["—","SG1","SG2","SG3","SG4","SG5","SG6"], STILISTA: ["—","STL01","STL01V","STL02","STL02V","STL03","STL03V","STL04","STL04V","STL05"], DIAMANTE: ["—","DM1","DM2","DM3"], PUNTO: ["—","PN1","PN2","PN3","PN4","PN5","PN6","PN7"], KU_KU: ["—","KU1","KU2","KU3","KU4","KU5"], LINEA: ["—","LN3","LN4","LN6","LN7","LN8","LN13","LN14","LN15","LN16","LN17"], MODULA: ["—","MD3","MD4","MD5","MD7","MD12"], STRATO: ["—","STR1","STR3","STR7","STR8","STR11","STR12","STR21","STR22","STR23"], PLANA: ["—","PL1","PL2","PL3","PL5","PL9","PL1P","PLS"], VISTA: ["—","VS1","VS3","VS4","VS5","VS6"], TESLA: ["—","TS1","TS3","TS6","TS11","TS12","TS13"], SOLO: ["—","SL01","SL01V","SL02","SL02V","SL032","SL032V","SLG"], LIBERTY: ["—","LB01","LB01V","LB02","LB02V","LB032","LB032V"], VERONA: ["—","VR01","VR01V","VR02","VR02V","VR021","VR021V"], SIENA: ["—","SN01","SN01V","SN02","SN02V","SN023","SN023V","SN033","SN033V","SNG"], TOSCANA: ["—","TS01","TS01V","TS01G","TS012G","TS02","TS02V","TS02G","TS032","TS032V","TS033","TS034","TS034V"], STATUS: ["—","ST01","ST01V","ST02","ST02V","ST032","ST032V"], DINASTIA: ["—","DN01","DN01V","DN02","DN02V","DN032","DN032V"], ETERNA: ["—","ET01","ET01V","ET02","ET02V","ET032","ET032V"], PALAZZO: ["—","PZ01","PZ01V","PZ02","PZ02V"], SPAZIO: ["—","UNO","DUE","TRE"], DUO: ["—","DU01","DU02","DU03"] },
-  OK: { MIRAX: ["—","MR1","MR2","MR4","MR6","MR7","MR9"], ATLAS: ["—","ATL3","ATL4","ATL5","ATL6","ATL7","ATL9","ATL10","ATL11"], VEGA: ["—","VG1","VG2","VG3","VG4"], ORION: ["—","OR1P","OR1M","OR2","OR3","OR9","OR11","OR12","ORM1"], VIRGO: ["—","VRG1","VRG2","VRG3"], NORMA: ["—","NR2","NR3","NR4","NR7"], NEBULA: ["—","NB01","NB01V","NB02","NB11","NB12","NB12V"], ASTORIA: ["—","AST01","AST01V","AST02","AST02V","AST03","AST03V"], UNICA: ["—","UN01","UN01V","UN01G","UN02","UN02V","UN02G","UN032","UN032V","UN033"], SELENA: ["—","SLN01","SLN01V","SLN02","SLN02V","SLN03","SLN03V","SLN032","SLN032V"], NAVA: ["—","NV01","NV01V","NV01G","NV02","NV02V","NV02G","NV032","NV032V"], PANGEA: ["—","PN01","PN01S","PN02","PN02S","PN021S"], CARINA: ["—","CAR01","CAR01V","CAR02","CAR02V","CAR032","CAR032V","CAR033","CAR033V"], PLANA: ["—","PLANA 200 (60)","PLANA 200 (70/80)","PLANA 230 (70/80)"] }
+  OK: { MIRAX: ["—","MR1","MR2","MR4","MR6","MR7","MR9"], ATLAS: ["—","ATL3","ATL4","ATL5","ATL6","ATL7","ATL9","ATL10","ATL11"], VEGA: ["—","VG1","VG2","VG3","VG4"], ORION: ["—","OR1P","OR1M","OR2","OR3","OR9","OR11","OR12","ORM1"], VIRGO: ["—","VRG1","VRG2","VRG3"], NORMA: ["—","NR2","NR3","NR4","NR7"], NEBULA: ["—","NB01","NB01V","NB02","NB11","NB12","NB12V"], ASTORIA: ["—","AST01","AST01V","AST02","AST02V","AST03","AST03V"], UNICA: ["—","UN01","UN01V","UN01G","UN02","UN02V","UN02G","UN032","UN032V","UN033"], SELENA: ["—","SLN01","SLN01V","SLN02","SLN02V","SLN03","SLN03V","SLN032","SLN032V"], NAVA: ["—","NV01","NV01V","NV01G","NV02","NV02V","NV02G","NV032","NV032V"], PANGEA: ["—","PN01","PN01S","PN02","PN02S","PN021S"], CARINA: ["—","CAR01","CAR01V","CAR02","CAR02V","CAR032","CAR032V","CAR033","CAR033V"], PLANA: ["—","PLANA 200 (60)","PLANA 200 (70/80)","PLANA 230 (70/80)"], RITMO: ["—","RT02","RT03","RT04","RT05","RT07"] }
 },
 glass_allowed_coll: { PP: ["VISTA","TESLA","SPAZIO","SOLO","LIBERTY","VERONA","SIENA","TOSCANA","STATUS","DINASTIA","ETERNA","STILISTA","SEGMENTI"], OK: ["VEGA","NEBULA","NAVA","CARINA","UNICA","SELENA","ASTORIA","PANGEA"] },
 glass_allowed_models: { PP: ["STL01V","STL02V","STL03V","STL04V","SL01V","SL02V","SL032V","SLG","VR01V","VR02V","VR021V","DN01V","DN02V","DN032V","ET01V","ET02V","ET032V","SN01V","SN02V","SN023V","SN033V","TS01V","TS02V","TS032V","TS034V","LB01V","LB02V","LB032V","PZ01V","PZ02V","SNG","VS1","VS3","VS4","VS5","VS6","TS1","TS3","TS6","TS11","TS12","TS13"], OK: ["NB01V","NB12V","NV01V","NV02V","NV032V","NV01G","NV02G","CAR01V","CAR02V","CAR032V","CAR033V","UN01V","UN02V","UN032V","UN01G","UN02G","SLN01V","SLN02V","SLN03V","SLN032V","AST01V","AST02V","AST03V","VG1","VG2","VG3","VG4"] },
@@ -1230,14 +1235,14 @@ glass_types_by_coll: {
 },
 allowed_boxes: {
   PP: { STILISTA: ["ZERO","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","PIANO"], DIAMANTE: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO"], VISTA: ["ZERO","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], TESLA: ["ZERO","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], LIBERTY: ["ZERO","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], VERONA: ["ZERO","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], SEGMENTI: ["ZERO","ZERO_IN","ZERO_TOP","ZERO_TOP_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT","TWICE"], PUNTO: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT","TWICE"], KU_KU: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT","TWICE"], LINEA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT","TWICE"], MODULA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT","TWICE"], STRATO: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT","TWICE"], PLANA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], SOLO: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT","TWICE"], DINASTIA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT","TWICE"], SIENA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT","TWICE"], TOSCANA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT","TWICE"], STATUS: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT","TWICE"], ETERNA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT","TWICE"], PALAZZO: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], SPAZIO: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], DUO: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","PIANO","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT","UNIO_STOYKA","UNIO_IN_STOYKA","UNIO_KOMPLEKT","UNIO_IN_KOMPLEKT","TWICE"] },
-  OK: { MIRAX: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], ATLAS: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], VEGA: ["ZERO","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], ORION: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], VIRGO: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], NORMA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], NEBULA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], ASTORIA: ["ZERO","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], UNICA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], SELENA: ["COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], NAVA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], PANGEA: ["COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], CARINA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], PLANA: ["ZERO","ZERO_IN"] }
+  OK: { MIRAX: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], ATLAS: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], VEGA: ["ZERO","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], ORION: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], VIRGO: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], NORMA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], NEBULA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], ASTORIA: ["ZERO","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], UNICA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], SELENA: ["COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], NAVA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], PANGEA: ["COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], CARINA: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"], PLANA: ["ZERO","ZERO_IN"], RITMO: ["ZERO","ZERO_IN","COMPLANAR_STOYKA","COMPLANAR_KOMPLEKT","COMPLANAR_IN_STOYKA","COMPLANAR_IN_KOMPLEKT","NEO_STOYKA","NEO_KOMPLEKT","NEO_75_STOYKA","NEO_75_KOMPLEKT"] }
 },
 allowed_nals_by_box: { ZERO: ["EVO","EVO_50","EVO_120","EVO_150"], ZERO_IN: ["EVO_IN_50","EVO_IN_120","EVO_IN_150"], ZERO_TOP: ["EVO","EVO_50","EVO_120","EVO_150"], ZERO_TOP_IN: ["EVO_IN_50","EVO_IN_120","EVO_IN_150"], COMPLANAR: ["EVO","EVO_50","EVO_120","EVO_150","AVENUE","AURA","ARIA","POLY"], COMPLANAR_IN: ["EVO","EVO_IN_50","EVO_IN_120","EVO_IN_150","AVENUE_IN","AURA_IN","ARIA_IN","POLY_IN"], COMPLANAR_STOYKA: ["EVO","EVO_50","EVO_120","EVO_150","AVENUE","AURA","ARIA","POLY"], COMPLANAR_KOMPLEKT: ["EVO","EVO_50","EVO_120","EVO_150","AVENUE","AURA","ARIA","POLY"], COMPLANAR_IN_STOYKA: ["EVO","EVO_IN_50","EVO_IN_120","EVO_IN_150"], COMPLANAR_IN_KOMPLEKT: ["EVO","EVO_IN_50","EVO_IN_120","EVO_IN_150"], PIANO: ["EVO","EVO_50","EVO_120","EVO_150","AVENUE","AURA","ARIA","POLY"], NEO: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], NEO_75: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], NEO_STOYKA: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], NEO_KOMPLEKT: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], NEO_75_STOYKA: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], NEO_75_KOMPLEKT: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], TWICE: ["MODO","MODO_120","MODO_150","ONDA","GRACIA","LYRA"], UNIO: ["MODO","ONDA","LYRA","GRACIA"], UNIO_IN: ["MODO","ONDA","LYRA"], UNIO_STOYKA: ["MODO","ONDA","LYRA"], UNIO_KOMPLEKT: ["MODO","ONDA","LYRA"], UNIO_IN_STOYKA: ["MODO","ONDA","LYRA"], UNIO_IN_KOMPLEKT: ["MODO","ONDA","LYRA"] },
 nal_brand_limit: { PP: null, OK: ["EVO","EVO_50","EVO_120","EVO_150","EVO_IN_50","EVO_IN_120","EVO_IN_150","MODO","ONDA","LYRA"] },
 nal_coll_exceptions: { NORMA: { COMPLANAR: ["EVO","EVO_50"], COMPLANAR_IN: ["EVO","EVO_IN_50"] }, NEBULA: { COMPLANAR_IN: ["EVO","EVO_IN_50","EVO_IN_120","EVO_IN_150"] }, SELENA: { COMPLANAR: ["EVO","EVO_50"] } },
 finish_by_coll: {
   PP: { SEGMENTI: ["LACCATO"], STILISTA: ["LACCATO"], DIAMANTE: ["LACCATO"], PUNTO: ["LACCATO"], KU_KU: ["LACCATO"], LINEA: ["LACCATO"], MODULA: ["ROVERE","FINEWOOD","FINEWOOD_2"], STRATO: ["LACCATO"], PLANA: ["FONDO","ROVERE","LACCATO","FINEWOOD","FINEWOOD_2"], VISTA: ["ROVERE","LACCATO","FINEWOOD","FINEWOOD_2"], TESLA: ["ROVERE","LACCATO","FINEWOOD","FINEWOOD_2"], SOLO: ["LACCATO"], LIBERTY: ["LACCATO"], VERONA: ["ROVERE","LACCATO"], DINASTIA: ["ROVERE","LACCATO"], SIENA: ["LACCATO"], TOSCANA: ["LACCATO"], STATUS: ["ROVERE","LACCATO"], ETERNA: ["ROVERE"], PALAZZO: ["LACCATO"], SPAZIO: ["PRIMER","ROVERE","LACCATO","FINEWOOD","FINEWOOD_2"], DUO: ["DUO_RL","DUO_LR","DUO_LF","DUO_FL"] },
-  OK: { MIRAX: ["COLOR"], ATLAS: ["LIGNUM_OAK","LIGNUM_ASH","COLOR"], VEGA: ["LIGNUM_OAK","LIGNUM_ASH","FINEWOOD","FINEWOOD_2","COLOR"], ORION: ["PRIMER","LIGNUM_OAK","LIGNUM_ASH","FINEWOOD","FINEWOOD_2","COLOR"], VIRGO: ["COLOR"], NORMA: ["FINEWOOD","FINEWOOD_2"], NEBULA: ["COLOR"], ASTORIA: ["COLOR"], UNICA: ["COLOR"], SELENA: ["LIGNUM_OAK","LIGNUM_ASH"], NAVA: ["COLOR"], PANGEA: ["COLOR"], CARINA: ["COLOR"], PLANA: ["FONDO"] }
+  OK: { MIRAX: ["COLOR"], ATLAS: ["LIGNUM_OAK","LIGNUM_ASH","COLOR"], VEGA: ["LIGNUM_OAK","LIGNUM_ASH","FINEWOOD","FINEWOOD_2","COLOR"], ORION: ["PRIMER","LIGNUM_OAK","LIGNUM_ASH","FINEWOOD","FINEWOOD_2","COLOR"], VIRGO: ["COLOR"], NORMA: ["FINEWOOD","FINEWOOD_2"], NEBULA: ["COLOR"], ASTORIA: ["COLOR"], UNICA: ["COLOR"], SELENA: ["LIGNUM_OAK","LIGNUM_ASH"], NAVA: ["COLOR"], PANGEA: ["COLOR"], CARINA: ["COLOR"], PLANA: ["FONDO"], RITMO: ["COLOR"] }
 },
 finish_groups: {
   FINEWOOD: ["Nordic Oak","Grigio Creta","Pietra","European Walnut","Deep Walnut","Tabacco","Noce Miele"],
@@ -1291,6 +1296,7 @@ base_prices: {
   "PP|SPAZIO|*|PRIMER": 43880, "PP|SPAZIO|*|ROVERE": 43880, "PP|SPAZIO|*|LACCATO": 30700, "PP|SPAZIO|*|FINEWOOD": 39890, "PP|SPAZIO|*|FINEWOOD_2": 43880,
   "PP|SPAZIO|UNO|PRIMER": 67750, "PP|SPAZIO|UNO|ROVERE": 67750, "PP|SPAZIO|UNO|LACCATO": 47370, "PP|SPAZIO|UNO|FINEWOOD": 61590, "PP|SPAZIO|UNO|FINEWOOD_2": 67750,
   "OK|NEBULA|NB01V|COLOR": 25950, "OK|NEBULA|NB12V|COLOR": 29850, "OK|NEBULA|NB01|COLOR": 25950, "OK|NEBULA|NB11|COLOR": 25950, "OK|NEBULA|NB12|COLOR": 25950, "OK|NEBULA|NB02|COLOR": 25950,
+  "OK|RITMO|*|COLOR": 24710, "OK|RITMO|RT02|COLOR": 24710, "OK|RITMO|RT03|COLOR": 24710, "OK|RITMO|RT04|COLOR": 24710, "OK|RITMO|RT05|COLOR": 24710, "OK|RITMO|RT07|COLOR": 24710,
   "OK|ATLAS|*|LIGNUM_OAK": 30730, "OK|ATLAS|*|LIGNUM_ASH": 27260, "OK|ATLAS|*|COLOR": 25950,
   "OK|ATLAS|ATL4|LIGNUM_OAK": 29450, "OK|ATLAS|ATL4|LIGNUM_ASH": 25870, "OK|ATLAS|ATL4|COLOR": 24640,
   "OK|ATLAS|ATL5|LIGNUM_OAK": 29450, "OK|ATLAS|ATL5|LIGNUM_ASH": 25870, "OK|ATLAS|ATL5|COLOR": 24640,
@@ -1940,6 +1946,22 @@ const OrderStore = {
     if (data && typeof data === "object") data = applyKitToNewItem(Object.assign({}, data));
  this.markDirty(); this.saveHistory(); if (!this.state.items[section]) this.state.items[section] = []; const item = { id: this.genId(), ...data }; this.state.items[section].push(item); this.recalcAll(); this.renderSection(section); this.updateNavCounts(); this.updateSectionEmptyState(section); return item; },
   removeItem(section, id) { this.markDirty(); this.saveHistory(); if (!this.state.items[section]) this.state.items[section] = []; this.state.items[section] = this.state.items[section].filter(i => i.id !== id); this.recalcAll(); this.renderSection(section); this.updateNavCounts(); this.updateSectionEmptyState(section); },
+  duplicateItem(section, id) {
+    this.markDirty(); this.saveHistory();
+    if (!this.state.items[section]) return null;
+    const list = this.state.items[section];
+    const idx = list.findIndex(i => i.id === id);
+    if (idx < 0) return null;
+    const src = list[idx];
+    const raw = JSON.parse(JSON.stringify(src, (k, v) => (k === 'id' || (typeof k === 'string' && k.charAt(0) === '_')) ? undefined : v));
+    if (raw.fromScenario) delete raw.fromScenario;
+    if (raw._scenarioId) delete raw._scenarioId;
+    const item = { id: this.genId(), ...raw };
+    list.splice(idx + 1, 0, item);
+    this.recalcAll(); this.renderSection(section); this.updateNavCounts(); this.updateSectionEmptyState(section);
+    try { if (typeof refreshKitFilterUI === 'function') refreshKitFilterUI(); } catch (e) {}
+    return item;
+  },
   updateItem(section, id, changes, opts) {
     // v146.4.18 FIX: сначала recalc (обновляет _price/_sum/_mkText), потом render — иначе сумма/наценка в строке устаревают
     const item = this.state.items[section].find(i => i.id === id);
@@ -4084,7 +4106,8 @@ function buildOpenOptions(c, b, selected) {
       SELENA:['straight','sliding'],
       ASTORIA:['straight','sliding','hide34'],
       CARINA:['straight','quarter','sliding','hide34','hide22'],
-      PLANA:['straight','quarter']
+      PLANA:['straight','quarter'],
+      RITMO:['straight','quarter','sliding','hide34','hide22']
     }
   };
   let allowed = OPENS[b] && OPENS[b][c];
@@ -4160,7 +4183,7 @@ function renderBaseRow({ tbody, item, idx, section, cellsHtml, errors, priceErr,
   } else {
     priceHtml = kitHtml + manualBaseHtml + `<td class="price cell-price ${priceErr ? 'err' : ''}" title="${priceErr ? '⚠ Не найдена цена!' : ''}"><span class="price-auto">${priceText}</span></td>`;
   }
-  tr.innerHTML = `<td class="row-num">${idx + 1}</td>${bodyCells}${isNS ? '' : ''}${priceHtml}<td class="sum cell-sum ${priceErr ? 'err' : ''}">${sumText}</td><td><button class="del" type="button" aria-label="${deleteLabel || 'Удалить'}">✕</button></td>`;
+  tr.innerHTML = `<td class="row-num">${idx + 1}</td>${bodyCells}${isNS ? '' : ''}${priceHtml}<td class="sum cell-sum ${priceErr ? 'err' : ''}">${sumText}</td><td class="row-actions"><button class="dup" type="button" title="Копировать строку" aria-label="Копировать строку">⧉</button><button class="del" type="button" aria-label="${deleteLabel || 'Удалить'}">✕</button></td>`;
   tbody.appendChild(tr);
   const kitSel = tr.querySelector('select[data-field="kit"]');
   if (kitSel) {
@@ -4178,6 +4201,8 @@ function renderBaseRow({ tbody, item, idx, section, cellsHtml, errors, priceErr,
     const targetCell = tr.querySelector('td:nth-child(2)') || tr.querySelector('td:nth-child(3)');
     if (targetCell) { targetCell.appendChild(errDiv); if (sugDiv.textContent) targetCell.appendChild(sugDiv); }
   }
+  const dupBtn = tr.querySelector('.dup');
+  if (dupBtn) dupBtn.onclick = () => OrderStore.duplicateItem(section, item.id);
   tr.querySelector('.del').onclick = () => OrderStore.removeItem(section, item.id);
   return tr;
 }
@@ -4575,7 +4600,7 @@ function renderOptSection() {
       '<td class="kit-cell"><select class="kit-select" data-field="kit" title="'+(item.kit?('Комплект двери: '+String(item.kit).replace(/"/g,'&quot;')):'без комплекта')+'">'+kitOptionsHtml(item.kit||'')+'</select></td>' +
       '<td class="price cell-price">'+(calcPrice ? fmt(calcPrice) : (isNaN(unit) ? '⚠' : '0'))+'</td>' +
       '<td class="sum cell-sum">'+(sum ? fmt(sum) : '0')+'</td>' +
-      '<td><button class="del" type="button">✕</button></td>';
+      '<td class="row-actions"><button class="dup" type="button" title="Копировать строку" aria-label="Копировать строку">⧉</button><button class="del" type="button">✕</button></td>';
     tbody.appendChild(tr);
     const kitSelOpt = tr.querySelector('select[data-field="kit"]');
     if (kitSelOpt) kitSelOpt.onchange = (e) => { const v = e.target.value || ''; if (v) ensureKitRegistered(v); OrderStore.updateItemWithHistory('opt', item.id, { kit: v }); refreshKitFilterUI(); };
@@ -4585,6 +4610,8 @@ function renderOptSection() {
       errDiv.textContent = '⚠ ' + validationErr;
       tr.querySelector('td:nth-child(2)').appendChild(errDiv);
     }
+    const dupOpt = tr.querySelector('.dup');
+    if (dupOpt) dupOpt.onclick = () => OrderStore.duplicateItem('opt', item.id);
     tr.querySelector('.del').onclick = () => OrderStore.removeItem('opt', item.id);
     const selEl = tr.querySelector('[data-field="optId"]');
     if (selEl) {
@@ -4960,8 +4987,10 @@ function renderImgSection() {
       '<td><input data-field="url" value="'+esc(item.url||'')+'" placeholder="https://..." style="width:180px"></td>' +
       '<td><input data-field="desc" value="'+esc(item.desc||'')+'" placeholder="описание" style="width:140px"></td>' +
       '<td>'+preview+'</td>' +
-      '<td><button class="del" type="button">✕</button></td>';
+      '<td class="row-actions"><button class="dup" type="button" title="Копировать строку" aria-label="Копировать строку">⧉</button><button class="del" type="button">✕</button></td>';
     tbody.appendChild(tr);
+    const dupImg = tr.querySelector('.dup');
+    if (dupImg) dupImg.onclick = () => OrderStore.duplicateItem('img', item.id);
     tr.querySelector('.del').onclick = () => OrderStore.removeItem('img', item.id);
     const fileInput = tr.querySelector('.img-upload');
     if (fileInput) {
@@ -5034,8 +5063,10 @@ function renderMDSection() {
       '<td class="kit-cell"><select class="kit-select" data-field="kit" title="'+(item.kit?('Комплект двери: '+String(item.kit).replace(/"/g,'&quot;')):'без комплекта')+'">'+kitOptionsHtml(item.kit||'')+'</select></td>' +
       '<td class="price cell-price"><input class="pr" data-field="p" type="number" value="'+(item.p||0)+'"></td>' +
       '<td class="sum cell-sum">'+fmt(sumWithDiscount)+'</td>' +
-      '<td><button class="del" type="button">✕</button></td>';
+      '<td class="row-actions"><button class="dup" type="button" title="Копировать строку" aria-label="Копировать строку">⧉</button><button class="del" type="button">✕</button></td>';
     tbody.appendChild(tr);
+    const dupMd = tr.querySelector('.dup');
+    if (dupMd) dupMd.onclick = () => OrderStore.duplicateItem('md', item.id);
     tr.querySelector('.del').onclick = () => OrderStore.removeItem('md', item.id);
 
     const kitSel = tr.querySelector('select[data-field="kit"]');
@@ -7732,7 +7763,7 @@ setTimeout(placeLayout, 500);
         cells.forEach((td,i)=>{
           const label = heads[i] || '';
           const hasControl = td.querySelector('select,input,button,textarea');
-          const isAction = !label || td.querySelector('.del,.toggle-opts') && !td.querySelector('select,input[data-field]');
+          const isAction = !label || td.querySelector('.del,.dup,.toggle-opts') && !td.querySelector('select,input[data-field]');
           if(!label){
             td.removeAttribute('data-label');
             td.classList.add('card-nolabel');
@@ -7741,8 +7772,8 @@ setTimeout(placeLayout, 500);
             td.classList.remove('card-nolabel');
           }
           // empty first/last action cells without meaningful header
-          if((i===0 || i===cells.length-1) && (!label || label==='N' && td.querySelector('.toggle-opts,.del'))){
-            if(td.querySelector('.toggle-opts,.del') && !td.querySelector('select,input[data-field]')){
+          if((i===0 || i===cells.length-1) && (!label || label==='N' && td.querySelector('.toggle-opts,.del,.dup'))){
+            if(td.querySelector('.toggle-opts,.del,.dup') && !td.querySelector('select,input[data-field]')){
               td.classList.add('card-actions');
             }
           }
