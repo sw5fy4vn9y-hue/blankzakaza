@@ -8540,43 +8540,79 @@ setTimeout(placeLayout, 500);
 body.mode-tour{overflow:hidden}
 #tourRoot{position:fixed;inset:0;z-index:10050;pointer-events:none;font-family:inherit}
 #tourRoot.active{pointer-events:auto}
-#tourMask{position:absolute;inset:0;background:rgba(15,23,35,.55);transition:clip-path .2s ease}
-#tourSpot{position:absolute;border:2px solid #ffe066;border-radius:10px;box-shadow:0 0 0 9999px rgba(15,23,35,.55),0 0 0 4px rgba(255,224,102,.35);pointer-events:none;transition:top .2s,left .2s,width .2s,height .2s;z-index:1}
-#tourTip{position:absolute;z-index:2;max-width:min(420px,92vw);background:#fffdf8;border:1px solid #e0a800;border-radius:12px;padding:14px 14px 12px;box-shadow:0 12px 36px rgba(0,0,0,.22);color:#243447;pointer-events:auto}
+#tourMask{position:absolute;inset:0;background:rgba(15,23,35,.55);transition:clip-path .35s ease}
+#tourSpot{position:absolute;border:2px solid #ffe066;border-radius:10px;box-shadow:0 0 0 9999px rgba(15,23,35,.55),0 0 0 4px rgba(255,224,102,.35);pointer-events:none;transition:top .38s cubic-bezier(.22,.61,.36,1),left .38s cubic-bezier(.22,.61,.36,1),width .38s cubic-bezier(.22,.61,.36,1),height .38s cubic-bezier(.22,.61,.36,1),opacity .25s ease;z-index:1}
+#tourTip{position:absolute;z-index:2;max-width:min(420px,92vw);background:#fffdf8;border:1px solid #e0a800;border-radius:12px;padding:14px 14px 12px;box-shadow:0 12px 36px rgba(0,0,0,.22);color:#243447;pointer-events:auto;transition:top .35s cubic-bezier(.22,.61,.36,1),left .35s cubic-bezier(.22,.61,.36,1),opacity .25s ease}
 #tourTip h4{margin:0 0 6px;font-size:14px;color:#1a2a3a}
 #tourTip p{margin:0 0 10px;font-size:13px;line-height:1.45}
 #tourTip .tour-meta{font-size:11px;color:#6a7a8a;margin-bottom:8px}
 #tourTip .tour-acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
 #tourTip .tour-acts .btn{font-size:12px;padding:6px 10px}
 #tourTip .tour-acts .btn.on{background:#e0a800;border-color:#c99200;color:#1a1a1a}
-#tourPick{position:fixed;inset:0;z-index:10060;background:rgba(15,23,35,.45);display:none;align-items:center;justify-content:center;padding:16px}
+#tourPick{position:fixed;inset:0;z-index:10060;background:rgba(15,23,35,.45);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
 #tourPick.show{display:flex}
-#tourPick .mbox{background:#fffdf8;border-radius:14px;border:1px solid var(--line,#ddd);max-width:520px;width:100%;padding:18px 18px 14px;box-shadow:0 16px 48px rgba(0,0,0,.2)}
-#tourPick h3{margin:0 0 8px;font-size:16px}
-#tourPick .tour-list{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-height:min(60vh,420px);overflow:auto}
-#tourPick .tour-item{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:10px;background:#fff;cursor:pointer;width:100%}
+#tourPick .mbox{
+  background:#fffdf8;border-radius:14px;border:1px solid var(--line,#ddd);
+  max-width:520px;width:100%;padding:18px 18px 14px;box-shadow:0 16px 48px rgba(0,0,0,.2);
+  display:flex;flex-direction:column;max-height:min(85vh,640px);min-height:0;
+  box-sizing:border-box;overflow:hidden;
+}
+#tourPick h3{margin:0 0 8px;font-size:16px;flex:0 0 auto}
+#tourPick .mbox>p{flex:0 0 auto;margin:0}
+#tourPick .tour-list{
+  display:flex;flex-direction:column;gap:8px;margin:12px 0;
+  flex:1 1 auto;min-height:0;
+  max-height:none;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding-right:4px;
+  scrollbar-width:thin;
+  scrollbar-color:#e0a800 #f3efe6;
+}
+#tourPick .tour-list::-webkit-scrollbar{width:8px}
+#tourPick .tour-list::-webkit-scrollbar-track{background:#f3efe6;border-radius:4px}
+#tourPick .tour-list::-webkit-scrollbar-thumb{background:#e0a800;border-radius:4px}
+#tourPick .tour-list::-webkit-scrollbar-thumb:hover{background:#c99200}
+#tourPick .tour-item{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:10px;background:#fff;cursor:pointer;width:100%;flex-shrink:0}
 #tourPick .tour-item:hover{border-color:#e0a800;background:#fff8e0}
 #tourPick .tour-item.done{opacity:.75}
 #tourPick .tour-num{flex:0 0 28px;height:28px;border-radius:50%;background:#ffe066;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
 #tourPick .tour-item-body b{display:block;font-size:13px;margin-bottom:2px}
 #tourPick .tour-item-body span{font-size:12px;color:#5a6a7a}
-#tourPick .tour-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-body.mode-tour [data-tour-id].tour-target-pulse{animation:tourPulse 1.2s ease-in-out infinite}
+#tourPick .tour-foot{
+  display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  flex:0 0 auto;padding-top:10px;margin-top:2px;
+  border-top:1px solid var(--line,#e2dcc9);background:#fffdf8;
+}
+body.mode-tour [data-tour-id].tour-target-pulse{
+  animation:tourPulse 1.8s ease-in-out infinite;
+  transition: outline-color .35s ease, box-shadow .35s ease, background-color .35s ease;
+}
 body.mode-tour th.tour-col-hl,
 body.mode-tour td.tour-col-hl{
   outline:2px solid #e0a800!important; outline-offset:-1px;
   background:rgba(255,224,102,.35)!important;
-  animation:tourPulse 1.2s ease-in-out infinite;
+  animation:tourPulse 1.8s ease-in-out infinite;
+  transition: outline-color .35s ease, background-color .35s ease;
 }
 #tourTip{z-index:10070!important}
 body.mode-tour #kitOpeningModal .mbox,
 body.mode-tour #kitOpeningModal > div{position:relative;z-index:10045}
 
-@keyframes tourPulse{0%,100%{outline-color:rgba(224,168,0,.4)}50%{outline-color:rgba(224,168,0,1)}}
+@keyframes tourPulse{
+  0%,100%{outline-color:rgba(224,168,0,.35); box-shadow:0 0 0 0 rgba(224,168,0,0)}
+  50%{outline-color:rgba(224,168,0,1); box-shadow:0 0 0 4px rgba(224,168,0,.18)}
+}
 /* Мобильный: нижняя панель поверх модалок */
 @media (max-width:768px){
   #tourRoot{z-index:10050}
-  #tourPick{z-index:10060}
+  #tourPick{z-index:10060;align-items:flex-end;padding:0}
+  #tourPick .mbox{
+    max-width:100%;width:100%;max-height:min(92dvh,92vh);
+    border-radius:16px 16px 0 0;padding:16px 14px calc(14px + env(safe-area-inset-bottom,0px));
+  }
+  #tourPick .tour-list{max-height:none}
   #tourSpot{display:none!important} /* на узком экране маска мешает модалкам */
   #tourTip{
     left:0!important;right:0!important;width:auto!important;max-width:none!important;
@@ -8783,21 +8819,22 @@ const LESSONS = [
   {
     id: 'start',
     title: '1. Старт и навигация',
-    desc: 'Меню, бренд, режимы, шапка, левое меню, итоги',
+    desc: 'Меню, бренд, три режима расчёта, шапка, навигация, итоги',
     steps: [
-      { title: 'Добро пожаловать', text: 'Это бланк заказа Perfecto Porte / Океан. Гид подсветит кнопки и разделы — нажимайте «Далее» или делайте то, что написано в подсказке.', place: 'center' },
-      { title: 'Файл', text: 'Меню «Файл»: сохранить черновик на этом компьютере, скачать JSON или CSV, загрузить заказ с диска.', target: '#ddFile', pad: 6, before(){ openFileMenu(); }, after(){ closeMenus(); } },
-      { title: 'Прайс', text: 'Меню «Прайс»: загрузить свой прайс или вернуть встроенный от 01.11.2026.', target: '#ddPrice', pad: 6, before(){ closeMenus(); try{ document.getElementById('ddPrice')?.classList.add('open'); }catch(e){} }, after(){ closeMenus(); } },
-      { title: 'Отмена и повтор', text: 'Кнопки ↶ и ↷ отменяют и возвращают последние изменения (до 50 шагов).', target: '#btnUndo', pad: 4, before(){ closeMenus(); } },
-      { title: 'Ручной ввод цен', text: 'Галочка «Ручной ввод цен» — вы сами задаёте базовую цену, а наценки считаются поверх неё.', target: sel('manual-price'), pad: 4 },
-      { title: 'Печать', text: '«Печать / XLS» открывает бланк заказа или коммерческое предложение (КП) для клиента.', target: sel('print'), pad: 4 },
-      { title: 'Обучение', text: 'Большая кнопка «🎓 Обучение» под режимами снова открывает этот гид.', target: sel('tour-btn-hero'), pad: 6, before(){ ensureMode(''); tagHero(); } },
-      { title: 'Бренд', text: 'Сначала выберите бренд PERFECTO PORTE или Океан — от него зависят коллекции, покрытия, цены и сценарии.', target: sel('meta-brand'), pad: 4, before(){ ensureMode(''); } },
-      { title: 'Реквизиты заказа', text: 'Заполните номер, заказчика, дату, скидку 0–50% и статус — они попадут в КП и в имена файлов.', target: sel('meta-grid'), pad: 8 },
-      { title: 'Два режима расчёта', text: '«Расчет Комплектами» — дверь в проём с автоподбором. «Расчет по списку» — построчный набор. Выбор одной скрывает другую.', target: sel('mode-buttons'), pad: 8, before(){ ensureMode(''); tagHero(); } },
-      { title: 'Левая навигация', text: 'Слева — список разделов со счётчиками. Клик прокручивает к секции; на телефоне меню открывается кнопкой ☰.', target: sel('nav'), pad: 4 },
-      { title: 'Итоги справа', text: 'Справа суммы по разделам, подытог, скидка и ИТОГО. Ниже — список комплектов (в режиме комплектов).', target: sel('totals'), pad: 6 },
-      { title: 'Сценарий расчёта двери', text: 'Карточка справа подставляет короб, наличник, добор и фурнитуру по выбранной формуле. Подробнее — в уроке 5.', target: sel('scenario'), pad: 6 }
+      { title: 'Добро пожаловать', text: 'Это бланк заказа Perfecto Porte / Океан (v146). Гид по шагам подсветит кнопки и разделы: читайте подсказку, при необходимости нажимайте указанный элемент, затем «Далее». Можно пройти всё по порядку или выбрать отдельный урок в списке.', place: 'center' },
+      { title: 'Файл', text: 'Меню «Файл»: «Черновик → браузер» сохраняет заказ в памяти этого браузера на данном ПК; «JSON / CSV на диск» — скачивание файлов. Черновик с другого компьютера сам не появится — переносите JSON.', target: '#ddFile', pad: 6, before(){ openFileMenu(); }, after(){ closeMenus(); } },
+      { title: 'Прайс', text: 'Меню «Прайс»: загрузить свой JSON/Excel или сбросить к встроенному прайсу от 01.11.2026. Приоритет всегда у загруженного внешнего файла; без него — встроенный Perfecto + Океан.', target: '#ddPrice', pad: 6, before(){ closeMenus(); try{ document.getElementById('ddPrice')?.classList.add('open'); }catch(e){} }, after(){ closeMenus(); } },
+      { title: 'Отмена и повтор', text: 'Кнопки ↶ и ↷ откатывают и возвращают правки (история до ~50 шагов). Удобно после групповых операций или подстановки сценария.', target: '#btnUndo', pad: 4, before(){ closeMenus(); } },
+      { title: 'Ручной ввод цен', text: 'Галочка «Ручной ввод цен»: вы задаёте базовую цену строки сами, а наценки (размер, RAL, стекло, AL, четверть, twice, 59 мм, молдинг) считаются поверх неё автоматически.', target: sel('manual-price'), pad: 4 },
+      { title: 'Печать', text: '«Печать / XLS» открывает режимы печати: рабочий бланк заказа или коммерческое предложение (КП) для клиента с реквизитами, позициями и итогом.', target: sel('print'), pad: 4 },
+      { title: 'Обучение', text: 'Большая кнопка «🎓 Обучение» под режимами снова открывает этот гид. Вверху в панели есть компактная кнопка с тем же смыслом.', target: sel('tour-btn-hero'), pad: 6, before(){ ensureMode(''); tagHero(); } },
+      { title: 'Бренд', text: 'Сначала выберите бренд PERFECTO PORTE или Океан. От бренда зависят коллекции, покрытия, цены, список сценариев расчёта и часть правил наценок.', target: sel('meta-brand'), pad: 4, before(){ ensureMode(''); } },
+      { title: 'Реквизиты заказа', text: 'Номер, заказчик, дата, скидка 0–50% и статус попадают в КП, имена файлов и шапку бланка. Скидка применяется к подытогу в блоке «Итоги».', target: sel('meta-grid'), pad: 8 },
+      { title: 'Три способа начать расчёт', text: 'Три кнопки режимов: «Расчет Комплектами» — дверь в проём с автоподбором погонажа; «Расчет по списку» — построчный набор без фильтра комплектов; «Сценарий расчета двери» — мастер: проём + коллекция + готовая формула комплекта. Выбор одного режима скрывает другой.', target: sel('mode-buttons'), pad: 8, before(){ ensureMode(''); tagHero(); } },
+      { title: 'Кнопка «Сценарий расчета двери»', text: 'Открывает модалку-мастер: ширина/высота проёма (или «Без проёма»), коллекция, модель, покрытие, цвет и сценарий из каталога. Дальше — «Сформировать комплект» или «Расчет списком». Подробный разбор — в отдельном уроке 3 «Сценарий расчета двери».', target: sel('mode-scenario'), pad: 8, before(){ ensureMode(''); tagHero(); } },
+      { title: 'Левая навигация', text: 'Слева — разделы со счётчиками заполненных строк. Клик прокручивает к секции; группы можно сворачивать. На телефоне меню открывается кнопкой ☰.', target: sel('nav'), pad: 4 },
+      { title: 'Итоги справа', text: 'Справа суммы по разделам, подытог, скидка и ИТОГО. В режиме комплектов выше — список комплектов с суммами; фильтр по имени комплекта влияет на то, что видно в таблицах.', target: sel('totals'), pad: 6 },
+      { title: 'Карточка сценария справа', text: 'Блок «📐 Сценарий расчета двери» в сайдбаре — тот же каталог формул, но без мастера проёма. Полный разбор отличий от кнопки на старте — в уроке 3.', target: sel('scenario'), pad: 6, place: 'sidebar' }
     ]
   },
   {
@@ -8805,81 +8842,96 @@ const LESSONS = [
     title: '2. Режим «Комплектами»',
     desc: 'Проём → авто-полотно → фильтр комплектов',
     steps: [
-      { title: 'Режим комплектов', text: 'Нажмите большую кнопку «Расчет Комплектами: + добавить дверь». Откроется модалка нового комплекта.', target: sel('mode-kits'), pad: 8, before(){ ensureMode(''); tagHero(); }, advanceOn: 'click' },
-      { title: 'Модалка комплекта', text: 'Укажите название (Кухня, Спальня…), ширину и высоту проёма в мм. При ширине больше 1100 мм система предупредит о двустворчатой двери.', target: sel('kit-modal'), pad: 10, place: 'modal-side', before(){ try{ if(typeof openKitOpeningModal==='function') openKitOpeningModal('Кухня'); }catch(e){} }, waitFor: () => { const m=$('#kitOpeningModal'); return m && m.style.display!=='none' && m.style.display!==''; } },
-      { title: 'Создать и подставить', text: 'Нажмите зелёную кнопку «Создать и подставить» внизу окна — рассчитаются размеры полотна и погонажа, заполнится базовый состав. «Без проёма» — только имя комплекта.', target: sel('kit-modal-apply'), pad: 6, place: 'modal-side', advanceOn: 'click' },
-      { title: 'Список комплектов', text: 'В правой панели — комплекты с суммами после скидки. Клик по имени фильтрует таблицы. «Все» сбрасывает фильтр.', target: sel('kits-list'), pad: 6, before(){ try{ closeKitOpeningModal && closeKitOpeningModal(); }catch(e){} ensureMode('kits'); ensureDemoCore(); } },
-      { title: 'Активный комплект', text: 'Метка «Сейчас редактируется комплект» и жёлтая подсветка селектов «Комплект» появляются только в режиме комплектов.', target: sel('view-bar'), pad: 6, before(){ ensureMode('kits'); tagHero(); } },
-      { title: 'Новый комплект', text: 'Ещё один комплект — кнопкой «+ Комплект» справа или снова большой кнопкой режима.', target: sel('kits-new'), pad: 4 }
+      { title: 'Режим комплектов', text: 'Нажмите «Расчет Комплектами: + добавить дверь». Откроется модалка нового комплекта: имя (Кухня, Спальня…), размеры проёма и система короба. Каждая дверь живёт как отдельный комплект с общей суммой.', target: sel('mode-kits'), pad: 8, before(){ ensureMode(''); tagHero(); }, advanceOn: 'click' },
+      { title: 'Модалка комплекта', text: 'Укажите название, ширину и высоту проёма в мм. При ширине больше ~1100 мм система предупредит о двустворчатой двери. Толщина стены помогает подобрать ширину добора.', target: sel('kit-modal'), pad: 10, place: 'modal-side', before(){ try{ if(typeof openKitOpeningModal==='function') openKitOpeningModal('Кухня'); }catch(e){} }, waitFor: () => { const m=$('#kitOpeningModal'); return m && m.style.display!=='none' && m.style.display!==''; } },
+      { title: 'Создать и подставить', text: '«Создать и подставить» рассчитает размеры полотна и погонажа и заполнит базовый состав (полотно, короб, наличник, добор). «Без проёма» — только имя комплекта, размеры задаёте вручную.', target: sel('kit-modal-apply'), pad: 6, place: 'modal-side', advanceOn: 'click' },
+      { title: 'Список комплектов', text: 'В правой панели — комплекты с суммами после скидки. Клик по имени фильтрует таблицы: видны только позиции этого комплекта. «Все» сбрасывает фильтр. Строки без тега комплекта в сумму комплекта не входят.', target: sel('kits-list'), pad: 6, before(){ try{ closeKitOpeningModal && closeKitOpeningModal(); }catch(e){} ensureMode('kits'); ensureDemoCore(); } },
+      { title: 'Активный комплект', text: 'Метка «Сейчас редактируется комплект» и жёлтая подсветка селектов «Комплект» появляются только в режиме комплектов. Новые строки и подстановка сценария привязываются к активному комплекту.', target: sel('view-bar'), pad: 6, before(){ ensureMode('kits'); tagHero(); } },
+      { title: 'Новый комплект', text: 'Ещё один комплект — кнопкой «+ Комплект» справа или снова большой кнопкой режима. Для старта «с проёмом + формулой» откройте «Сценарий расчета двери» (урок 3) — мастер сам создаст комплект и подставит состав.', target: sel('kits-new'), pad: 4 }
+    ]
+  },
+  {
+    id: 'scenario',
+    title: '3. Сценарий расчета двери',
+    desc: 'Кнопка на старте, блок справа, комплекты и список',
+    steps: [
+      { title: 'Зачем сценарий', text: 'Сценарий — готовая формула комплекта из прайса: полотно с нужным открыванием и наценкой + короб/наличник/добор + петли, замок, системы (sliding, cascade, hide, twice…), иногда МД или фрамуга. Один каталог CALC_SCENARIOS (около 17 формул для PP и OK). Два входа: кнопка на старте (мастер «с нуля») и карточка справа (рабочий инструмент внутри заказа).', place: 'center' },
+      { title: 'Кнопка на старте', text: '«Сценарий расчета двери» стоит рядом с «Комплектами» и «Списком». Это мастер: сначала проём и отделка, потом формула, в конце — сразу режим «комплект» или «список». Карточка справа проём не спрашивает — она работает уже по имеющемуся полотну.', target: sel('mode-scenario'), pad: 8, before(){ ensureMode(''); tagHero(); } },
+      { title: 'Модалка: проём и отделка', text: 'В модалке: ширина/высота проёма и толщина стены (или «Без проёма»), коллекция, модель, покрытие, цвет и сценарий. Список сценариев зависит от бренда в шапке. Превью показывает формулу и состав; предупреждения — если коллекция не совпадает со сценарием, проём вне допуска или cascade слишком узкий.', target: sel('mode-scenario'), pad: 8, before(){ ensureMode(''); tagHero(); try{ if(typeof openScenarioModeModal==='function') openScenarioModeModal(); }catch(e){} }, waitFor: () => { const m=document.getElementById('scenarioModeModal'); return m && (m.style.display==='flex' || getComputedStyle(m).display==='flex'); }, after(){ try{ if(typeof closeScenarioModeModal==='function') closeScenarioModeModal(); }catch(e){} } },
+      { title: 'Два исхода мастера', text: '«Сформировать комплект двери» → режим комплектов, комплект (часто имя «Сценарий»), расчёт полотна из проёма, базовый состав, затем подстановка формулы. «Расчет списком» → mode-list, полотно по проёму (если указан), та же подстановка без фильтра комплектов. После apply модалка закрывается, выбранный сценарий синхронизируется с карточкой справа.', place: 'center', before(){ try{ if(typeof closeScenarioModeModal==='function') closeScenarioModeModal(); }catch(e){} } },
+      { title: 'Карточка справа', text: 'Блок «📐 Сценарий расчета двери» в сайдбаре — тот же каталог формул, но уже внутри заказа. Выберите сценарий: формула, затронутые разделы, позиции с наценками, примечания. Для sliding / hide / twice / PLS появляются доп. опции (трек 2/3/4 м, доводчик, сторона Hide 22…). Проём здесь не нужен: размеры и отделка берутся из полотна.', target: sel('scenario'), pad: 6, place: 'sidebar', before(){ ensureMode('list'); ensureDemoCore(); openScenarioBody(); } },
+      { title: 'Подставить позиции', text: '«✦ Подставить позиции» правит полотно (open, AL, PLS, коллекция…) и создаёт или обновляет короб, наличник, добор, фурнитуру, системы. Строки помечаются _scenarioId — повторный apply не плодит дубли, а обновляет уже созданные. В режиме комплектов позиции получают тег активного комплекта.', target: sel('scenario-apply'), pad: 6, place: 'sidebar', before(){ ensureMode('list'); openScenarioBody(); } },
+      { title: 'Проверить комплект', text: '«✓ Проверить комплект» смотрит: есть ли полотно, короб, петли, замок, трек, три полотна для cascade. Результат — в статусе под кнопками (ок / предупреждения / ошибки). «Снять подсветку» убирает жёлтую обводку секций на странице.', target: sel('scenario-check'), pad: 6, place: 'sidebar', before(){ openScenarioBody(); } },
+      { title: 'В режиме «Комплектами»', text: 'Подстановка из карточки и из мастера (вариант «комплект») ставит тег kit на строки. Фильтр справа показывает только позиции выбранного комплекта; без тега строка не войдёт в сумму комплекта. Типичный путь: мастер → комплект «Сценарий» → правки → «Проверить»; или сначала «+ Комплект», потом формула из карточки.', target: sel('kits-list'), pad: 6, before(){ ensureMode('kits'); ensureDemoCore(); } },
+      { title: 'В режиме «По списку»', text: 'Нет фильтра комплектов: все строки в одном потоке. Мастер (вариант «списком») или карточка справа одинаково вызывают applyCalcScenario. Удобно для набора разных позиций без привязки к «Кухня / Спальня». Итоги справа — по разделам, без блока «по комплектам».', target: sel('mode-buttons'), pad: 8, before(){ ensureMode('list'); tagHero(); } },
+      { title: 'Что общее и что разное', text: 'Общее: один каталог сценариев, одна функция applyCalcScenario, зависимость списка от бренда, проверка состава. Разное: мастер на старте задаёт проём, отделку и сразу kits/list; карточка справа работает в уже открытом режиме, берёт размеры из полотна и опции (трек, hide…) из своих селектов. Практично: сначала бренд → мастер или ручной набор → при необходимости «Подставить» и «Проверить».', place: 'center' }
     ]
   },
   {
     id: 'pol',
-    title: '3. Дверное полотно (АВТО)',
+    title: '4. Дверное полотно (АВТО)',
     desc: 'Колонки таблицы, наценки, комплект',
     steps: [
-      { title: 'Раздел «Полотно»', text: 'Базовый блок «Полотно — АВТО». Ниже — раскрытая строка с демо-данными комплекта «Кухня».', target: sel('sec-pol'), pad: 8, before(){ ensureMode('kits'); ensureDemoCore(); expandSec('sec1'); } },
-      { title: 'Колонка «Колл.»', text: 'Коллекция двери (SEGMENTI, PLANA…). Список зависит от выбранного бренда.', target: '#sec1 thead th:nth-child(3), #tbPol tr:first-child td:nth-child(3)', pad: 4, before(){ expandSec('sec1'); highlightTableCol('#sec1 table','Колл'); }, after(){ clearColHighlight(); } },
-      { title: 'Колонка «Модель»', text: 'Модель внутри коллекции. «—» значит базовая модель без отдельного ключа в прайсе.', target: '#sec1 table', pad: 4, before(){ highlightTableCol('#sec1 table','Модель'); }, after(){ clearColHighlight(); } },
-      { title: 'Колонки «Покрытие» и «Цвет»', text: 'Покрытие (LACCATO, ROVERE…) и цвет из группы отделки. RAL/NCS можно ввести вручную — будет наценка.', target: '#sec1 table', pad: 4, before(){ highlightTableCol('#sec1 table','Покрытие'); }, after(){ clearColHighlight(); } },
-      { title: 'Колонки «Шир.» и «Выс.»', text: 'Ширина и высота полотна в мм. Нестандартный размер даёт наценку из прайса (size_markup).', target: '#sec1 table', pad: 4, before(){ highlightTableCol('#sec1 table','Шир'); }, after(){ clearColHighlight(); } },
-      { title: 'Колонка «Откр.»', text: 'Тип открывания: прямое, четверть, twice, hide, раздвижная. Влияет на наценки и состав сценария.', target: '#sec1 table', pad: 4, before(){ highlightTableCol('#sec1 table','Откр'); }, after(){ clearColHighlight(); } },
-      { title: 'Наценка, цена, сумма', text: '«Наценка» — расшифровка процентов. «Цена» и «Сумма» из прайса. ⚠ значит нет строки прайса для этой комбинации.', target: '#sec1 table', pad: 4, before(){ highlightTableCol('#sec1 table','Цена'); }, after(){ clearColHighlight(); } },
-      { title: 'Колонка «Комплект»', text: 'Тег комплекта (например «Кухня») в строках базового состава. Фильтр справа показывает только позиции выбранного комплекта; без тега строка не войдёт в сумму комплекта.', target: '#sec1 table', pad: 6, before(){ ensureMode('kits'); expandSec('sec1'); highlightTableCol('#sec1 table','Комплект'); }, after(){ clearColHighlight(); } }
+      { title: 'Раздел «Полотно»', text: 'Базовый блок «Полотно — АВТО» — основа заказа. Цена берётся из прайса по связке бренд → коллекция → модель → покрытие → цвет → размер. Ниже — пример строки комплекта «Кухня».', target: sel('sec-pol'), pad: 8, before(){ ensureMode('kits'); ensureDemoCore(); expandSec('sec1'); } },
+      { title: 'Колонка «Колл.»', text: 'Коллекция двери (SEGMENTI, PLANA, VISTA…). Список зависит от выбранного бренда. Смена коллекции обновляет доступные модели и покрытия.', target: '#sec1 thead th:nth-child(3), #tbPol tr:first-child td:nth-child(3)', pad: 4, before(){ expandSec('sec1'); highlightTableCol('#sec1 table','Колл'); }, after(){ clearColHighlight(); } },
+      { title: 'Колонка «Модель»', text: 'Модель внутри коллекции. «—» обычно означает базовую модель без отдельного ключа в прайсе. Для стеклянных моделей действуют отдельные правила допуска стекла.', target: '#sec1 table', pad: 4, before(){ highlightTableCol('#sec1 table','Модель'); }, after(){ clearColHighlight(); } },
+      { title: 'Колонки «Покрытие» и «Цвет»', text: 'Покрытие (LACCATO, ROVERE, LIGNUM…) и цвет из группы отделки. RAL/NCS можно ввести вручную — появится наценка из прайса. Сначала покрытие, затем список цветов.', target: '#sec1 table', pad: 4, before(){ highlightTableCol('#sec1 table','Покрытие'); }, after(){ clearColHighlight(); } },
+      { title: 'Колонки «Шир.» и «Выс.»', text: 'Ширина и высота полотна в мм. Нестандартный размер даёт size_markup из прайса. В режиме комплектов размеры часто приходят из расчёта проёма.', target: '#sec1 table', pad: 4, before(){ highlightTableCol('#sec1 table','Шир'); }, after(){ clearColHighlight(); } },
+      { title: 'Колонка «Откр.»', text: 'Тип открывания: прямое, четверть / обратное, twice, hide, раздвижная. Влияет на наценки полотна и на то, какой состав подставит сценарий (короб, системы, AL-кромка).', target: '#sec1 table', pad: 4, before(){ highlightTableCol('#sec1 table','Откр'); }, after(){ clearColHighlight(); } },
+      { title: 'Наценка, цена, сумма', text: '«Наценка» — расшифровка процентов. «Цена» и «Сумма» из прайса с учётом qty. Значок ⚠ значит: для комбинации нет строки прайса — проверьте бренд, коллекцию, покрытие или включите ручной ввод базы.', target: '#sec1 table', pad: 4, before(){ highlightTableCol('#sec1 table','Цена'); }, after(){ clearColHighlight(); } },
+      { title: 'Колонка «Комплект»', text: 'Тег комплекта (например «Кухня») связывает строку с именем в правой панели. Фильтр показывает только позиции выбранного комплекта; без тега строка не войдёт в сумму комплекта, но останется в общем итоге заказа.', target: '#sec1 table', pad: 6, before(){ ensureMode('kits'); expandSec('sec1'); highlightTableCol('#sec1 table','Комплект'); }, after(){ clearColHighlight(); } }
     ]
   },
   {
     id: 'pogon',
-    title: '4. Погонаж: короб, наличник, добор',
-    desc: 'Раскрытые строки базового состава и групповые операции',
+    title: '5. Погонаж: короб, наличник, добор',
+    desc: 'Базовый состав и групповые операции',
     steps: [
-      { title: 'Короб — АВТО', text: 'Раскрытая строка короба: тип (COMPLANAR, NEO, ZERO…), покрытие, цвет, высота. Высота синхронизируется с полотном; для ZERO — металлические цвета.', target: sel('sec-box'), pad: 8, before(){ ensureMode('kits'); ensureDemoCore(); expandSec('sec2'); } },
-      { title: 'Наличник — АВТО', text: 'Раскрытая строка наличника: EVO, MODO, ONDA… Для скрытого короба ZERO наличник не создаётся. Длины часто приходят из расчёта проёма.', target: sel('sec-nal'), pad: 8, before(){ expandSec('sec3'); } },
-      { title: 'Добор — АВТО', text: 'Раскрытая строка добора: neo/complanar, ширина 100–400 мм, высота. Толщина стены в модалке проёма рекомендует ширину добора.', target: sel('sec-dob'), pad: 8, before(){ expandSec('sec4'); } },
-      { title: 'Групповые операции', text: 'Зелёный блок «Групповые»: выберите коллекцию, модель, покрытие или цвет и нажмите «Применить» — значение проставится во все подходящие строки сразу.', target: sel('groupops'), pad: 8, before(){ openGroupops(); ensureDemoCore(); } },
-      { title: 'Сценарий и погонаж', text: '«✦ Подставить позиции» в карточке сценария создаёт или обновляет короб, наличник и добор без дублей.', target: sel('scenario'), pad: 6, before(){ openScenarioBody(); } }
+      { title: 'Короб — АВТО', text: 'Строка короба: тип (COMPLANAR, NEO, ZERO, UNIO, PIANO, TWICE…), покрытие, цвет, высота. Высота синхронизируется с полотном; для ZERO — металлические цвета и без наличника. Сценарии complanar/zero сами подставляют нужный тип.', target: sel('sec-box'), pad: 8, before(){ ensureMode('kits'); ensureDemoCore(); expandSec('sec2'); } },
+      { title: 'Наличник — АВТО', text: 'Типы EVO, MODO, ONDA и варианты IN. Для скрытого короба ZERO наличник обычно не создаётся. Длины часто приходят из расчёта проёма или из «Подставить позиции» сценария.', target: sel('sec-nal'), pad: 8, before(){ expandSec('sec3'); } },
+      { title: 'Добор — АВТО', text: 'Тип neo/complanar, ширина 100–400 мм, высота. Толщина стены в модалке проёма рекомендует ширину добора. При смене высоты полотна сценарийные строки погонажа могут пересчитать длину автоматически.', target: sel('sec-dob'), pad: 8, before(){ expandSec('sec4'); } },
+      { title: 'Групповые операции', text: 'Блок «Групповые»: выберите коллекцию, модель, покрытие, цвет, тип погонажа или сторону R/L и нажмите «Применить» — значение проставится во все подходящие строки сразу. Удобно для одинаковых дверей в списке.', target: sel('groupops'), pad: 8, before(){ openGroupops(); ensureDemoCore(); } },
+      { title: 'Сценарий и погонаж', text: 'В карточке сценария справа «✦ Подставить позиции» создаёт или обновляет короб, наличник и добор по формуле без дублей (строки с тем же _scenarioId обновляются). Сначала лучше иметь полотно с нужными размерами. Подробнее — урок 3.', target: sel('scenario'), pad: 6, before(){ openScenarioBody(); } }
     ]
   },
   {
     id: 'hw',
-    title: '5. Фурнитура, системы, панели, сценарий',
-    desc: 'Раскрытые разделы и карточка сценария',
+    title: '6. Фурнитура, системы, панели',
+    desc: 'Разделы заказа после базового состава',
     steps: [
-      { title: 'Фурнитура', text: 'Раскрытый раздел «Фурнитура»: замки TINO/TESLA, цилиндры, петли, ригель, автопорог. Цвет влияет на цену.', target: sel('sec-hw'), pad: 8, before(){ ensureMode('list'); ensureDemoCore(); expandSec('sec5'); } },
-      { title: 'Ручки', text: 'Отдельный раздел «Ручки» — модели и накладки WC/цилиндр (не путать с цветами фурнитуры).', target: sel('sec-handles'), pad: 8, before(){ expandSec('sec5b'); } },
-      { title: 'Системы', text: 'Раскрытый раздел «Системы»: раздвижная, трек, доводчик, cascade, hide, twice. Для каскада нужно 3 полотна; cascade уже включает sliding — не дублируйте.', target: sel('sec-sys'), pad: 8, before(){ expandSec('sec7'); } },
-      { title: 'Панели', text: 'Раскрытый раздел «Панели»: цена за м² × площадь (мин. ~0,5 м²), +20% при высоте больше 2750. Сначала выберите покрытие — появятся цвета.', target: sel('sec-pan'), pad: 8, before(){ expandSec('sec8'); } },
-      { title: 'Опции', text: 'Раздел «6) Опции»: процент от полотна или фиксированная сумма. Фрамуга считается по своим коэффициентам PP/OK.', target: sel('sec-opt'), pad: 8, before(){ expandSec('sec10'); } },
-      { title: 'Карточка сценария', text: 'Справа «Сценарий расчета двери». Выберите сценарий из списка — откроется формула, состав и кнопки действий.', target: sel('scenario'), pad: 6, place: 'sidebar', before(){ openScenarioBody(); } },
-      { title: 'Подставить позиции', text: '«✦ Подставить позиции» создаёт или обновляет короб, наличник, добор, петли, замок и системы по формуле. Уже созданные этим сценарием строки обновляются без дублей.', target: sel('scenario-apply'), pad: 6, place: 'sidebar', before(){ openScenarioBody(); } },
-      { title: 'Проверить комплект', text: '«✓ Проверить комплект» на раскрытой карточке: есть ли полотно, короб, петли, замок, трек, три полотна для каскада. Результат — в статусе под кнопками.', target: sel('scenario-check'), pad: 6, place: 'sidebar', before(){ openScenarioBody(); } }
+      { title: 'Фурнитура', text: 'Раздел «Фурнитура»: замки TINO/TESLA, цилиндры, петли, ригель, автопорог. Цвет фурнитуры влияет на цену. Сценарий может сам добавить петли H (qty по высоте) и замок — см. урок 3.', target: sel('sec-hw'), pad: 8, before(){ ensureMode('list'); ensureDemoCore(); expandSec('sec5'); } },
+      { title: 'Ручки', text: 'Отдельный раздел «Ручки» — модели ручек и накладки WC/цилиндр. Не путать с цветами фурнитуры: это другая номенклатура и другие строки прайса.', target: sel('sec-handles'), pad: 8, before(){ expandSec('sec5b'); } },
+      { title: 'Системы', text: 'Раздвижная, трек, доводчик, cascade, hide, twice. Для каскада нужно 3 полотна; цена cascade уже включает sliding — отдельно sliding_50 не дублируйте. В карточке сценария для sliding/hide/twice появляются доп. селекты (длина трека, тип hide и т.д.).', target: sel('sec-sys'), pad: 8, before(){ expandSec('sec7'); } },
+      { title: 'Панели', text: 'Цена за м² × площадь (ориентир мин. ~0,5 м²), +20% при высоте больше 2750. Сначала выберите покрытие — появятся цвета. Накладка МД считается отдельно (−15%).', target: sel('sec-pan'), pad: 8, before(){ expandSec('sec8'); } },
+      { title: 'Опции', text: 'Раздел «6) Опции»: процент от полотна или фиксированная сумма. Фрамуга считается по своим коэффициентам PP/OK; сценарий «Фрамуга» добавляет позицию с нужной логикой.', target: sel('sec-opt'), pad: 8, before(){ expandSec('sec10'); } },
+      { title: 'Сценарий рядом', text: 'Карточка «Сценарий» справа остаётся под рукой в любом режиме: после набора полотна можно подставить формулу и проверить комплект. Полный разбор двух входов — урок 3.', target: sel('scenario'), pad: 6, place: 'sidebar', before(){ openScenarioBody(); } }
     ]
   },
   {
     id: 'part',
-    title: '6. Перегородки SPAZIO',
+    title: '7. Перегородки SPAZIO',
     desc: 'SPAZIO эмаль/шпон, SPAZIO ALU, комплектующие',
     steps: [
-      { title: 'Блок «Перегородки»', text: 'В навигации группа «5) Перегородки» — между Системами и Опциями. Три раздела: SPAZIO (эмаль/шпон), SPAZIO ALU (алюминий) и Комплектующие.', target: sel('sec-spazio'), pad: 8, before(){ ensureMode('list'); expandSec('sec12'); } },
-      { title: 'SPAZIO (эмаль / шпон)', text: 'МДФ-каркас, стекло 8 мм триплекс. Расчёт: 1) площадь проёма × цена/м²; 2) трек по формуле типа установки (2/3/4 м); 3) фурнитура × число полотен (компл. №1 или №2); 4) карниз для ONW/ONC (сегмент 2750). Лимиты: ширина 600–1200 (с доводчиком 800–1200), высота 1800–3000; трек 2/3 м. Кнопка «+ Добавить расчёт» подставляет пример из вебинара.', target: sel('sec-spazio'), pad: 8, before(){ expandSec('sec12'); } },
-      { title: 'Модели и покрытия SPAZIO', text: 'Модели UNO…SEI. Покрытия: LACCATO, ROVERE, FINEWOOD, PRIMER. Стекло: Transparente / Satinato / Fume / Bronzo (Tr/Tem), Reflex, Moru. Тип установки ONW / INW / INC / ONC задаёт число полотен и формулу В и L трека.', target: sel('sec-spazio'), pad: 8, before(){ expandSec('sec12'); } },
-      { title: 'SPAZIO ALU', text: 'Алюминиевый профиль. Алгоритм: S проёма × цена/м² (ARGENTO/NERO/Oro…); В полотна и L трека по бланку ALU; треки 2/3 м; SET1/SET2/SET4/SET5 + FIX; ручки 2 шт на активную; карниз для ONW/ONC. Кнопка «+ Добавить расчёт» — пример ONC3 с доводчиками.', target: sel('sec-spazio-alu'), pad: 8, before(){ expandSec('sec13'); } },
-      { title: 'Комплектующие', text: 'Трек, карниз, SET, FIX, ручки — вручную или как дополнение к строкам SPAZIO/ALU. Цены из прайса SPAZIO ALU: трек 4000 ₽/м.п., карниз 2100/2730, SET1 4900, SET2 10900 и т.д.', target: sel('sec-part-comp'), pad: 8, before(){ expandSec('sec14'); } },
-      { title: 'Итоги по перегородкам', text: 'В сайдбаре «Итоги» группа «5) Перегородки» показывает суммы SPAZIO, SPAZIO ALU и комплектующих отдельно. Они входят в общий итог заказа со скидкой.', target: sel('totals'), pad: 6, place: 'sidebar' }
+      { title: 'Блок «Перегородки»', text: 'В навигации группа «5) Перегородки» — между Системами и Опциями. Три раздела: SPAZIO (эмаль/шпон на МДФ), SPAZIO ALU (алюминиевый профиль) и отдельные комплектующие (трек, SET, карниз…).', target: sel('sec-spazio'), pad: 8, before(){ ensureMode('list'); expandSec('sec12'); } },
+      { title: 'SPAZIO (эмаль / шпон)', text: 'МДФ-каркас, стекло 8 мм триплекс. Расчёт: 1) площадь проёма × цена/м²; 2) трек по формуле типа установки (2/3/4 м); 3) фурнитура × число полотен (компл. №1 или №2); 4) карниз для ONW/ONC (сегмент 2750). Лимиты: ширина 600–1200 (с доводчиком 800–1200), высота 1800–3000.', target: sel('sec-spazio'), pad: 8, before(){ expandSec('sec12'); } },
+      { title: 'Модели и покрытия SPAZIO', text: 'Модели UNO…SEI. Покрытия: LACCATO, ROVERE, FINEWOOD, PRIMER. Стекло: Transparente / Satinato / Fume / Bronzo, Reflex, Moru. Тип установки ONW / INW / INC / ONC задаёт число полотен и формулу высоты полотна и длины трека. «+ Добавить расчёт» подставляет учебный пример.', target: sel('sec-spazio'), pad: 8, before(){ expandSec('sec12'); } },
+      { title: 'SPAZIO ALU', text: 'Алюминиевый профиль. Алгоритм: S проёма × цена/м² (ARGENTO/NERO/Oro…); высота полотна и L трека по бланку ALU; треки 2/3 м; SET1/SET2/SET4/SET5 + FIX; ручки 2 шт на активную створку; карниз для ONW/ONC. «+ Добавить расчёт» — пример ONC3 с доводчиками.', target: sel('sec-spazio-alu'), pad: 8, before(){ expandSec('sec13'); } },
+      { title: 'Комплектующие', text: 'Трек, карниз, SET, FIX, ручки — вручную или как дополнение к строкам SPAZIO/ALU. Сначала выберите тип перегородки — подтянется список из прайса. Ориентиры ALU: трек ~4000 ₽/м.п., SET1/SET2 и карниз — по прайсу.', target: sel('sec-part-comp'), pad: 8, before(){ expandSec('sec14'); } },
+      { title: 'Итоги по перегородкам', text: 'В сайдбаре «Итоги» группа «5) Перегородки» показывает суммы SPAZIO, SPAZIO ALU и комплектующих отдельно. Они входят в общий итог заказа со скидкой наравне с дверями.', target: sel('totals'), pad: 6, place: 'sidebar' }
     ]
   },
   {
     id: 'save',
-    title: '7. Сохранение и КП',
+    title: '8. Сохранение и КП',
     desc: 'Черновик, JSON/CSV, печать, изображения',
     steps: [
-      { title: 'Черновик на этом компьютере', text: '«Черновик → браузер» сохраняет заказ в памяти этого браузера на данном компьютере. Автосохранение через пару секунд после правок. На другой ПК черновик сам не перенесётся.', target: sel('export-draft'), pad: 6, place: 'dropdown', before(){ ensureMode('list'); openFileMenu(); } },
-      { title: 'JSON на диск', text: '«JSON на диск» скачивает файл заказа. Его можно открыть на другом компьютере через меню «Файл».', target: sel('export-json'), pad: 6, place: 'dropdown', before(){ openFileMenu(); } },
-      { title: 'CSV', text: 'CSV — таблица всех позиций для Excel.', target: sel('export-csv'), pad: 6, place: 'dropdown', before(){ openFileMenu(); } },
-      { title: 'Изображения для КП', text: 'Раздел «Изображения для КП»: файлы или ссылки. Первое фото может попасть в шапку коммерческого предложения.', target: sel('sec-img'), pad: 8, before(){ closeMenus(); openThemeFor('sec11'); expandSec('sec11'); } },
-      { title: 'Печать и КП', text: '«Печать / XLS» — бланк заказа или КП для клиента: реквизиты, позиции по комплектам, скидка, итог, картинки. DOCX — кнопка «Сохранить КП DOCX» в блоке КП.', target: sel('print'), pad: 4, before(){ closeMenus(); } },
-      { title: 'Горячие клавиши', text: 'Ctrl+S — сохранить черновик. Ctrl+Enter — пересчитать. Undo/Redo вверху — до 50 шагов.', place: 'center' },
-      { title: 'Готово!', text: 'Основные сценарии пройдены. В гиде есть урок «Перегородки SPAZIO» (эмаль/шпон и ALU). Снова открыть гид — «🎓 Обучение». Удачных заказов!', place: 'center' }
+      { title: 'Черновик на этом компьютере', text: '«Черновик → браузер» пишет заказ в localStorage этого браузера на данном ПК. Автосохранение срабатывает через пару секунд после правок. На другой компьютер черновик сам не перенесётся — используйте JSON.', target: sel('export-draft'), pad: 6, place: 'dropdown', before(){ ensureMode('list'); openFileMenu(); } },
+      { title: 'JSON на диск', text: '«JSON на диск» скачивает полный файл заказа (позиции, мета, комплекты). На другом ПК откройте его через «Файл» / загрузку черновика. Это основной способ обмена между машинами.', target: sel('export-json'), pad: 6, place: 'dropdown', before(){ openFileMenu(); } },
+      { title: 'CSV', text: 'CSV — плоская таблица всех позиций для Excel или учёта. Удобно для сверки номенклатуры; для полного восстановления заказа лучше JSON.', target: sel('export-csv'), pad: 6, place: 'dropdown', before(){ openFileMenu(); } },
+      { title: 'Изображения для КП', text: 'Раздел «Изображения для КП»: файлы с диска или URL. Можно указать раздел КП (шапка и др.). Первое подходящее фото часто попадает в шапку коммерческого предложения.', target: sel('sec-img'), pad: 8, before(){ closeMenus(); openThemeFor('sec11'); expandSec('sec11'); } },
+      { title: 'Печать и КП', text: '«Печать / XLS» — бланк заказа или КП для клиента: продавец/покупатель, позиции (в т.ч. по комплектам), скидка, итог, картинки. DOCX — кнопка «Сохранить КП DOCX» в блоке «Создание КП».', target: sel('print'), pad: 4, before(){ closeMenus(); } },
+      { title: 'Горячие клавиши', text: 'Ctrl+S — сохранить черновик в браузер. Ctrl+Enter — пересчитать. Undo/Redo вверху — до ~50 шагов. На мобильном итог дублируется нижней полоской «Итого».', place: 'center' },
+      { title: 'Готово!', text: 'Пройдены навигация, комплекты, отдельный урок по сценарию (мастер и карточка справа), полотно, погонаж, фурнитура, SPAZIO, сохранение и КП. Снова открыть гид — «🎓 Обучение». Удачных заказов!', place: 'center' }
     ]
   }
 ];
@@ -9079,8 +9131,8 @@ function showStep(){
       bindAdvance(step);
     }
   };
-  // allow layout after before()
-  requestAnimationFrame(()=>setTimeout(tryPlace, 50));
+  // allow layout after before() — чуть дольше, чтобы подсветка переезжала плавнее
+  requestAnimationFrame(()=>setTimeout(tryPlace, 180));
 }
 
 function bindAdvance(step){
@@ -9088,7 +9140,7 @@ function bindAdvance(step){
   if(step.advanceOn === 'click' && step.target){
     const el = resolveTarget(step);
     if(el){
-      const fn = (e) => { setTimeout(()=> nextStep(), 300); };
+      const fn = (e) => { setTimeout(()=> nextStep(), 420); };
       el.addEventListener('click', fn, { once: true });
       state.advanceHandler = () => el.removeEventListener('click', fn);
     }
