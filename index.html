@@ -7695,8 +7695,8 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <!-- Модалка: новый комплект + проём -->
-<div id="kitOpeningModal" data-tour-id="kit-modal" class="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:500;align-items:center;justify-content:center">
-  <div class="modal-card" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-width:420px;width:min(92%,420px);max-height:min(92vh,92dvh);overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:0 12px 40px rgba(0,0,0,.18);box-sizing:border-box">
+<div id="kitOpeningModal" class="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:500;align-items:center;justify-content:center">
+  <div class="modal-card" data-tour-id="kit-modal" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-width:420px;width:min(92%,420px);max-height:min(92vh,92dvh);overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:0 12px 40px rgba(0,0,0,.18);box-sizing:border-box">
     <h3 style="margin:0 0 10px;font-size:15px;color:var(--accent)">Новый комплект двери</h3>
 
     <div class="f" style="margin-bottom:8px">
@@ -8624,6 +8624,8 @@ body.mode-tour #kitOpeningModal > div{position:relative;z-index:10045}
   #tourTip .tour-acts{position:sticky;bottom:0;background:#fffdf8;padding-top:8px}
   body.mode-tour .modal-overlay,
   body.mode-tour #kitOpeningModal{z-index:10040!important}
+  body.mode-tour #scenarioModeModal{z-index:10040!important}
+  body.mode-tour #scenarioModeModal .modal-card{position:relative;z-index:10045}
   body.mode-tour #tourTip{z-index:10055}
 }
 @media print{#tourRoot,#tourPick,#btnTour,#btnTourHero{display:none!important}}
@@ -8831,7 +8833,7 @@ const LESSONS = [
       { title: 'Бренд', text: 'Сначала выберите бренд PERFECTO PORTE или Океан. От бренда зависят коллекции, покрытия, цены, список сценариев расчёта и часть правил наценок.', target: sel('meta-brand'), pad: 4, before(){ ensureMode(''); } },
       { title: 'Реквизиты заказа', text: 'Номер, заказчик, дата, скидка 0–50% и статус попадают в КП, имена файлов и шапку бланка. Скидка применяется к подытогу в блоке «Итоги».', target: sel('meta-grid'), pad: 8 },
       { title: 'Три способа начать расчёт', text: 'Три кнопки режимов: «Расчет Комплектами» — дверь в проём с автоподбором погонажа; «Расчет по списку» — построчный набор без фильтра комплектов; «Сценарий расчета двери» — мастер: проём + коллекция + готовая формула комплекта. Выбор одного режима скрывает другой.', target: sel('mode-buttons'), pad: 8, before(){ ensureMode(''); tagHero(); } },
-      { title: 'Кнопка «Сценарий расчета двери»', text: 'Открывает модалку-мастер: ширина/высота проёма (или «Без проёма»), коллекция, модель, покрытие, цвет и сценарий из каталога. Дальше — «Сформировать комплект» или «Расчет списком». Подробный разбор — в отдельном уроке 3 «Сценарий расчета двери».', target: sel('mode-scenario'), pad: 8, before(){ ensureMode(''); tagHero(); } },
+      { title: 'Кнопка «Сценарий расчета двери»', text: 'Открывает окно-мастер: ширина/высота проёма (или «Без проёма»), коллекция, модель, покрытие, цвет и сценарий из каталога. Дальше — «Сформировать комплект» или «Расчет списком». Подробный разбор — в отдельном уроке 3 «Сценарий расчета двери».', target: sel('mode-scenario'), pad: 8, before(){ ensureMode(''); tagHero(); } },
       { title: 'Левая навигация', text: 'Слева — разделы со счётчиками заполненных строк. Клик прокручивает к секции; группы можно сворачивать. На телефоне меню открывается кнопкой ☰.', target: sel('nav'), pad: 4 },
       { title: 'Итоги справа', text: 'Справа суммы по разделам, подытог, скидка и ИТОГО. В режиме комплектов выше — список комплектов с суммами; фильтр по имени комплекта влияет на то, что видно в таблицах.', target: sel('totals'), pad: 6 },
       { title: 'Карточка сценария справа', text: 'Блок «📐 Сценарий расчета двери» в сайдбаре — тот же каталог формул, но без мастера проёма. Полный разбор отличий от кнопки на старте — в уроке 3.', target: sel('scenario'), pad: 6, place: 'sidebar' }
@@ -8842,8 +8844,8 @@ const LESSONS = [
     title: '2. Режим «Комплектами»',
     desc: 'Проём → авто-полотно → фильтр комплектов',
     steps: [
-      { title: 'Режим комплектов', text: 'Нажмите «Расчет Комплектами: + добавить дверь». Откроется модалка нового комплекта: имя (Кухня, Спальня…), размеры проёма и система короба. Каждая дверь живёт как отдельный комплект с общей суммой.', target: sel('mode-kits'), pad: 8, before(){ ensureMode(''); tagHero(); }, advanceOn: 'click' },
-      { title: 'Модалка комплекта', text: 'Укажите название, ширину и высоту проёма в мм. При ширине больше ~1100 мм система предупредит о двустворчатой двери. Толщина стены помогает подобрать ширину добора.', target: sel('kit-modal'), pad: 10, place: 'modal-side', before(){ try{ if(typeof openKitOpeningModal==='function') openKitOpeningModal('Кухня'); }catch(e){} }, waitFor: () => { const m=$('#kitOpeningModal'); return m && m.style.display!=='none' && m.style.display!==''; } },
+      { title: 'Режим комплектов', text: 'Нажмите «Расчет Комплектами: + добавить дверь». Откроется окно нового комплекта: имя (Кухня, Спальня…), размеры проёма и система короба. Каждая дверь живёт как отдельный комплект с общей суммой.', target: sel('mode-kits'), pad: 8, before(){ ensureMode(''); tagHero(); }, advanceOn: 'click' },
+      { title: 'Окно нового комплекта', text: 'Укажите название, ширину и высоту проёма в мм. При ширине больше ~1100 мм система предупредит о двустворчатой двери. Толщина стены помогает подобрать ширину добора.', target: sel('kit-modal'), pad: 10, place: 'modal-side', before(){ try{ if(typeof openKitOpeningModal==='function') openKitOpeningModal('Кухня'); }catch(e){} }, waitFor: () => { const m=$('#kitOpeningModal'); return m && m.style.display!=='none' && m.style.display!==''; } },
       { title: 'Создать и подставить', text: '«Создать и подставить» рассчитает размеры полотна и погонажа и заполнит базовый состав (полотно, короб, наличник, добор). «Без проёма» — только имя комплекта, размеры задаёте вручную.', target: sel('kit-modal-apply'), pad: 6, place: 'modal-side', advanceOn: 'click' },
       { title: 'Список комплектов', text: 'В правой панели — комплекты с суммами после скидки. Клик по имени фильтрует таблицы: видны только позиции этого комплекта. «Все» сбрасывает фильтр. Строки без тега комплекта в сумму комплекта не входят.', target: sel('kits-list'), pad: 6, before(){ try{ closeKitOpeningModal && closeKitOpeningModal(); }catch(e){} ensureMode('kits'); ensureDemoCore(); } },
       { title: 'Активный комплект', text: 'Метка «Сейчас редактируется комплект» и жёлтая подсветка селектов «Комплект» появляются только в режиме комплектов. Новые строки и подстановка сценария привязываются к активному комплекту.', target: sel('view-bar'), pad: 6, before(){ ensureMode('kits'); tagHero(); } },
@@ -8857,8 +8859,8 @@ const LESSONS = [
     steps: [
       { title: 'Зачем сценарий', text: 'Сценарий — готовая формула комплекта из прайса: полотно с нужным открыванием и наценкой + короб/наличник/добор + петли, замок, системы (sliding, cascade, hide, twice…), иногда МД или фрамуга. Один каталог CALC_SCENARIOS (около 17 формул для PP и OK). Два входа: кнопка на старте (мастер «с нуля») и карточка справа (рабочий инструмент внутри заказа).', place: 'center' },
       { title: 'Кнопка на старте', text: '«Сценарий расчета двери» стоит рядом с «Комплектами» и «Списком». Это мастер: сначала проём и отделка, потом формула, в конце — сразу режим «комплект» или «список». Карточка справа проём не спрашивает — она работает уже по имеющемуся полотну.', target: sel('mode-scenario'), pad: 8, before(){ ensureMode(''); tagHero(); } },
-      { title: 'Модалка: проём и отделка', text: 'В модалке: ширина/высота проёма и толщина стены (или «Без проёма»), коллекция, модель, покрытие, цвет и сценарий. Список сценариев зависит от бренда в шапке. Превью показывает формулу и состав; предупреждения — если коллекция не совпадает со сценарием, проём вне допуска или cascade слишком узкий.', target: sel('mode-scenario'), pad: 8, before(){ ensureMode(''); tagHero(); try{ if(typeof openScenarioModeModal==='function') openScenarioModeModal(); }catch(e){} }, waitFor: () => { const m=document.getElementById('scenarioModeModal'); return m && (m.style.display==='flex' || getComputedStyle(m).display==='flex'); }, after(){ try{ if(typeof closeScenarioModeModal==='function') closeScenarioModeModal(); }catch(e){} } },
-      { title: 'Два исхода мастера', text: '«Сформировать комплект двери» → режим комплектов, комплект (часто имя «Сценарий»), расчёт полотна из проёма, базовый состав, затем подстановка формулы. «Расчет списком» → mode-list, полотно по проёму (если указан), та же подстановка без фильтра комплектов. После apply модалка закрывается, выбранный сценарий синхронизируется с карточкой справа.', place: 'center', before(){ try{ if(typeof closeScenarioModeModal==='function') closeScenarioModeModal(); }catch(e){} } },
+      { title: 'Окно: проём и отделка', text: 'В этом окне: ширина/высота проёма и толщина стены (или «Без проёма»), коллекция, модель, покрытие, цвет и сценарий. Список сценариев зависит от бренда в шапке. Превью показывает формулу и состав; предупреждения — если коллекция не совпадает со сценарием, проём вне допуска или cascade слишком узкий.', target: sel('scenario-modal'), pad: 10, place: 'modal-side', before(){ ensureMode(''); tagHero(); try{ if(typeof openScenarioModeModal==='function') openScenarioModeModal(); }catch(e){} }, waitFor: () => { const m=document.getElementById('scenarioModeModal'); return m && (m.style.display==='flex' || getComputedStyle(m).display==='flex'); }, after(){ try{ if(typeof closeScenarioModeModal==='function') closeScenarioModeModal(); }catch(e){} } },
+      { title: 'Два исхода мастера', text: '«Сформировать комплект двери» → режим комплектов, комплект (часто имя «Сценарий»), расчёт полотна из проёма, базовый состав, затем подстановка формулы. «Расчет списком» → mode-list, полотно по проёму (если указан), та же подстановка без фильтра комплектов. После применения окно закрывается, выбранный сценарий синхронизируется с карточкой справа.', place: 'center', before(){ try{ if(typeof closeScenarioModeModal==='function') closeScenarioModeModal(); }catch(e){} } },
       { title: 'Карточка справа', text: 'Блок «📐 Сценарий расчета двери» в сайдбаре — тот же каталог формул, но уже внутри заказа. Выберите сценарий: формула, затронутые разделы, позиции с наценками, примечания. Для sliding / hide / twice / PLS появляются доп. опции (трек 2/3/4 м, доводчик, сторона Hide 22…). Проём здесь не нужен: размеры и отделка берутся из полотна.', target: sel('scenario'), pad: 6, place: 'sidebar', before(){ ensureMode('list'); ensureDemoCore(); openScenarioBody(); } },
       { title: 'Подставить позиции', text: '«✦ Подставить позиции» правит полотно (open, AL, PLS, коллекция…) и создаёт или обновляет короб, наличник, добор, фурнитуру, системы. Строки помечаются _scenarioId — повторный apply не плодит дубли, а обновляет уже созданные. В режиме комплектов позиции получают тег активного комплекта.', target: sel('scenario-apply'), pad: 6, place: 'sidebar', before(){ ensureMode('list'); openScenarioBody(); } },
       { title: 'Проверить комплект', text: '«✓ Проверить комплект» смотрит: есть ли полотно, короб, петли, замок, трек, три полотна для cascade. Результат — в статусе под кнопками (ок / предупреждения / ошибки). «Снять подсветку» убирает жёлтую обводку секций на странице.', target: sel('scenario-check'), pad: 6, place: 'sidebar', before(){ openScenarioBody(); } },
@@ -8889,7 +8891,7 @@ const LESSONS = [
     steps: [
       { title: 'Короб — АВТО', text: 'Строка короба: тип (COMPLANAR, NEO, ZERO, UNIO, PIANO, TWICE…), покрытие, цвет, высота. Высота синхронизируется с полотном; для ZERO — металлические цвета и без наличника. Сценарии complanar/zero сами подставляют нужный тип.', target: sel('sec-box'), pad: 8, before(){ ensureMode('kits'); ensureDemoCore(); expandSec('sec2'); } },
       { title: 'Наличник — АВТО', text: 'Типы EVO, MODO, ONDA и варианты IN. Для скрытого короба ZERO наличник обычно не создаётся. Длины часто приходят из расчёта проёма или из «Подставить позиции» сценария.', target: sel('sec-nal'), pad: 8, before(){ expandSec('sec3'); } },
-      { title: 'Добор — АВТО', text: 'Тип neo/complanar, ширина 100–400 мм, высота. Толщина стены в модалке проёма рекомендует ширину добора. При смене высоты полотна сценарийные строки погонажа могут пересчитать длину автоматически.', target: sel('sec-dob'), pad: 8, before(){ expandSec('sec4'); } },
+      { title: 'Добор — АВТО', text: 'Тип neo/complanar, ширина 100–400 мм, высота. Толщина стены в окне проёма рекомендует ширину добора. При смене высоты полотна сценарийные строки погонажа могут пересчитать длину автоматически.', target: sel('sec-dob'), pad: 8, before(){ expandSec('sec4'); } },
       { title: 'Групповые операции', text: 'Блок «Групповые»: выберите коллекцию, модель, покрытие, цвет, тип погонажа или сторону R/L и нажмите «Применить» — значение проставится во все подходящие строки сразу. Удобно для одинаковых дверей в списке.', target: sel('groupops'), pad: 8, before(){ openGroupops(); ensureDemoCore(); } },
       { title: 'Сценарий и погонаж', text: 'В карточке сценария справа «✦ Подставить позиции» создаёт или обновляет короб, наличник и добор по формуле без дублей (строки с тем же _scenarioId обновляются). Сначала лучше иметь полотно с нужными размерами. Подробнее — урок 3.', target: sel('scenario'), pad: 6, before(){ openScenarioBody(); } }
     ]
@@ -8995,7 +8997,7 @@ function placeUI(step){
   const el = resolveTarget(step);
   const pad = step.pad || 8;
   const isMobile = window.matchMedia('(max-width:768px)').matches;
-  const inModal = !!(el && el.closest && (el.closest('.modal-overlay, .modal, #kitOpeningModal, #tourPick') || (el.id==='kitOpeningModal')));
+  const inModal = !!(el && el.closest && (el.closest('.modal-overlay, .modal, #kitOpeningModal, #scenarioModeModal, #tourPick') || (el.id==='kitOpeningModal') || (el.id==='scenarioModeModal')));
 
   tip.hidden = false;
   tip.style.transform = '';
@@ -9338,7 +9340,7 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
 
 <!-- Модалка режима «Сценарий расчета двери» -->
 <div id="scenarioModeModal" class="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:520;align-items:center;justify-content:center;padding:12px;box-sizing:border-box">
-  <div class="modal-card" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;max-width:560px;width:100%;max-height:min(94vh,94dvh);overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:0 16px 48px rgba(0,0,0,.22);box-sizing:border-box">
+  <div class="modal-card" data-tour-id="scenario-modal" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;max-width:560px;width:100%;max-height:min(94vh,94dvh);overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:0 16px 48px rgba(0,0,0,.22);box-sizing:border-box">
     <h3 style="margin:0 0 6px;font-size:16px;color:var(--accent)">📐 Выбор сценария</h3>
     <p style="margin:0 0 12px;font-size:12px;color:var(--muted)">Проём, коллекция и сценарий → автоподстановка. Затем — комплект или список.</p>
 
