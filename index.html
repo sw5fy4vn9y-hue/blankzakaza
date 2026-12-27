@@ -784,6 +784,56 @@ input.has-color-btn { padding-right: 30px !important; }
 .side-nav .nav-group-items { display: block; padding-bottom: 4px; }
 
 #sec12 .hint, #sec14 .hint { opacity: 0.85; }
+
+/* v146.4.33+ price date on Прайс button + ref/diff modals */
+.price-date-btn{font-size:11px;font-weight:700;color:var(--accent);background:#fff8f0;border:1px solid var(--amberline);border-radius:6px;padding:1px 6px;margin:0 2px;white-space:nowrap}
+body.manual-mode .price-date-btn{background:#fff}
+.price-diff-modal .diff-sec{margin:10px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.price-diff-modal .diff-sec h4{margin:0;padding:8px 12px;background:#f7f3e7;font-size:13px;color:var(--accent)}
+.price-diff-modal .diff-sec ul{margin:0;padding:6px 12px 10px 28px;font-size:12px;max-height:160px;overflow:auto}
+.price-diff-modal .diff-sec li{margin:3px 0}
+.price-diff-modal .diff-up{color:var(--err)}
+.price-diff-modal .diff-down{color:var(--green)}
+.price-diff-modal .diff-new{color:var(--info)}
+.price-diff-modal .diff-gone{color:var(--muted);text-decoration:line-through}
+.price-diff-modal .diff-empty{padding:10px 12px;font-size:12px;color:var(--muted)}
+#refModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:530;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
+#refModal.show{display:flex}
+#refModal .ref-card{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:920px;width:100%;max-height:min(92vh,92dvh);display:flex;flex-direction:column;box-shadow:0 16px 48px rgba(0,0,0,.22);overflow:hidden}
+#refModal .ref-head{padding:14px 16px 10px;border-bottom:1px solid var(--line);flex:0 0 auto}
+#refModal .ref-head h3{margin:0 0 4px;font-size:16px;color:var(--accent)}
+#refModal .ref-sub{font-size:12px;color:var(--muted)}
+#refModal .ref-body{display:flex;flex:1 1 auto;min-height:0}
+#refModal .ref-nav{width:180px;flex:0 0 180px;border-right:1px solid var(--line);padding:10px 8px;overflow-y:auto;background:#faf8f3}
+#refModal .ref-nav button{display:block;width:100%;text-align:left;padding:10px 12px;margin:2px 0;border:1px solid transparent;border-radius:8px;background:transparent;cursor:pointer;font-size:13px;color:var(--ink)}
+#refModal .ref-nav button:hover{background:var(--greenbg)}
+#refModal .ref-nav button.active{background:var(--amber);border-color:var(--amberline);font-weight:700;color:var(--accent)}
+#refModal .ref-content{flex:1;padding:12px 16px;overflow-y:auto;font-size:13px}
+#refModal .ref-content h4{margin:0 0 8px;font-size:14px;color:var(--accent)}
+#refModal .ref-content table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+#refModal .ref-content th,#refModal .ref-content td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#refModal .ref-content th{background:#f7f3e7;color:var(--muted);font-size:11px;text-transform:uppercase}
+#refModal .ref-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}
+#refModal .ref-tabs button{padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer;font-size:12px}
+#refModal .ref-tabs button.active{background:var(--btn);color:#fff;border-color:var(--btn)}
+#refModal .ref-foot{padding:10px 16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;flex:0 0 auto}
+
+#refModal .ref-table-wrap{overflow:auto;max-height:50vh;margin:6px 0 12px;border:1px solid var(--line);border-radius:8px}
+#refModal .ref-note{font-size:12px;color:var(--muted);margin:6px 0 12px;line-height:1.45}
+#refModal .ref-empty{color:var(--muted);font-size:12px}
+#refModal .ref-nav{width:200px;flex:0 0 200px}
+
+#btnRefHero{display:block;width:100%;margin:0 0 10px;padding:14px 18px;font-size:15px;font-weight:700;border:1px solid rgba(90,140,174,.45);border-radius:12px;cursor:pointer;text-align:center;background:rgba(90,140,174,.28);color:#1a2a3a}
+#btnRefHero:hover{background:rgba(90,140,174,.42)}
+@media (max-width:768px){
+  #refModal{align-items:flex-end;padding:0}
+  #refModal .ref-card{max-width:100%;border-radius:16px 16px 0 0;max-height:min(94vh,94dvh)}
+  #refModal .ref-body{flex-direction:column}
+  #refModal .ref-nav{width:100%;flex:0 0 auto;display:flex;flex-wrap:wrap;gap:4px;border-right:none;border-bottom:1px solid var(--line);padding:8px}
+  #refModal .ref-nav button{width:auto;flex:1 1 auto;padding:8px 10px;font-size:12px}
+}
+@media print{#btnRefHero,#refModal,#priceDiffModal{display:none!important}}
+
 </style>
 </head>
 <!-- ========== 5. HTML structure ========== -->
@@ -792,7 +842,7 @@ input.has-color-btn { padding-right: 30px !important; }
 <script>
 /* ========== App namespace (v146.4.33) ========== */
 window.App = window.App || {};
-App.version = '146.4.33';
+App.version = '146.4.33+ref';
 App.schemaVersion = 146;
 // aliases заполняются после объявления OrderStore / Tour
 document.addEventListener('DOMContentLoaded', function(){
@@ -809,7 +859,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <div class="topbar">
   <button type="button" class="mob-nav-btn" id="mobNavBtn" data-tour-id="mob-nav" aria-label="Меню разделов" title="Разделы">☰</button>
-  <span class="logo">Бланк заказа 2026 · v146.4.33</span>
+  <span class="logo">Бланк заказа 2026 · v146.4.33+ref</span>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
     <button class="btn undo" id="btnUndo" disabled>↶</button>
@@ -831,7 +881,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <span class="autosave-status" id="autosaveStatus" title="Папка автосохранения: браузер на этом компьютере (localStorage). Не файл на диске и не облако.">📁 браузер (этот ПК): —</span>
   <div class="topbar-group">
     <div class="dropdown" id="ddPrice">
-      <button class="dropdown-btn" onclick="toggleDropdown('ddPrice')">📂 Прайс <span class="arrow">▼</span></button>
+      <button class="dropdown-btn" onclick="toggleDropdown('ddPrice')" title="Текущий прайс">📂 Прайс <span id="priceDateBtn" class="price-date-btn">01.11.2026</span> <span class="arrow">▼</span></button>
       <div class="dropdown-content">
         <button class="btn" id="btnLoadPrice">📂 Загрузить прайс JSON</button>
         <button class="btn" id="btnResetPrice">🔄 Сброс к встроенному (01.11.2026)</button>
@@ -1577,8 +1627,6 @@ function validateOpt(optId, brand, polOpen, polH, polColl, qty) {
   return null;
 }
 
-
-// Цвета фурнитуры из PDF
 
 // Русские наименования фурнитуры
 const HW_NAMES = {
@@ -2328,7 +2376,7 @@ const OrderStore = {
     secEl.classList.toggle('empty', count === 0);
   },
   recalcAll() {
-    // функция может быть во 2-м <script> — вызываем только если уже определена
+    // функция может быть во 2-м script-блоке — вызываем только если уже определена
     if (typeof syncScenarioPogonazhHeights === 'function') {
       try { syncScenarioPogonazhHeights(); } catch (e) { console.warn('syncScenarioPogonazhHeights', e); }
     }
@@ -4017,7 +4065,270 @@ function validateDob(dob, brand, priceData) {
   return errors;
 }
 function validateNS(item, section) { const errors = []; const h = +item.h || 0, w = +item.w || 0, qty = +item.qty || 0, mk = +item.mk || 0, p = +item.p || 0; if (h <= 0 || h > 5000) errors.push({ field: 'h', message: `${section}: укажите высоту 1–5000 мм`, severity: 'error' }); if (w < 0 || w > 3000) errors.push({ field: 'w', message: `${section}: ширина 0–3000 мм`, severity: 'error' }); if (qty < 1) errors.push({ field: 'qty', message: `${section}: количество ≥ 1`, severity: 'error' }); if (mk < -50 || mk > 500) errors.push({ field: 'mk', message: `${section}: наценка -50%…+500%`, severity: 'warning' }); if (p < 0 || p > 1000000) errors.push({ field: 'p', message: `${section}: цена 0–1 000 000 ₽`, severity: 'error' }); return errors; }
-function validateImportedJSON(data, type) { if (!data || typeof data !== 'object') return "Файл повреждён или пуст"; if (type === 'order') { if (!data.meta || !data.items) return "Неверная структура заказа"; } else if (type === 'price') { const required = ['limits', 'brand_collections', 'models_by_coll', 'finish_by_coll', 'finish_groups', 'base_prices', 'size_markup', 'glass', 'al_edge', 'pogonazh', 'systems', 'hardware', 'panels']; const missing = required.filter(k => !(k in data)); if (missing.length) return `В прайсе отсутствуют разделы: ${missing.join(', ')}`; if (!data.version) return "В прайсе не указана версия"; } return null; }
+function validateImportedJSON(data, type) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return 'Файл повреждён или пуст';
+  if (type === 'order') {
+    if (!data.meta || !data.items) return 'Неверная структура заказа';
+    return null;
+  }
+  if (type === 'price') {
+    const required = ['limits', 'brand_collections', 'models_by_coll', 'finish_by_coll', 'finish_groups', 'base_prices', 'size_markup', 'glass', 'al_edge', 'pogonazh', 'systems', 'hardware', 'panels'];
+    const missing = required.filter(k => !(k in data));
+    if (missing.length) return 'В прайсе отсутствуют разделы: ' + missing.join(', ');
+    if (!data.version) return 'В прайсе не указана версия';
+    // deep-ish integrity checks
+    const objKeys = ['limits', 'brand_collections', 'models_by_coll', 'finish_by_coll', 'finish_groups', 'base_prices', 'size_markup', 'glass', 'al_edge', 'pogonazh', 'systems', 'hardware', 'panels'];
+    for (const k of objKeys) {
+      if (data[k] == null || typeof data[k] !== 'object') return 'Раздел «' + k + '» должен быть объектом';
+    }
+    try {
+      const bp = data.base_prices;
+      const keys = Object.keys(bp);
+      if (keys.length) {
+        let sample = 0, bad = 0;
+        for (let i = 0; i < Math.min(keys.length, 80); i++) {
+          const v = bp[keys[i]];
+          if (typeof v === 'number') { sample++; if (!isFinite(v) || v < 0) bad++; }
+          else if (v && typeof v === 'object' && typeof v.price === 'number') { sample++; if (!isFinite(v.price) || v.price < 0) bad++; }
+        }
+        if (sample && bad > sample * 0.5) return 'В base_prices слишком много некорректных цен';
+      }
+    } catch (e) { /* soft */ }
+    if (data.schemaVersion != null && +data.schemaVersion < 100) {
+      return 'schemaVersion прайса слишком старый (' + data.schemaVersion + ')';
+    }
+    return null;
+  }
+  return null;
+}
+
+/** Синхронизация даты прайса в topbar и на кнопке «Прайс» */
+function updatePriceDateUI(versionText, sourceHtml) {
+  const d = document.getElementById('priceDate');
+  const s = document.getElementById('priceSource');
+  const btn = document.getElementById('priceDateBtn');
+  const ver = versionText || '—';
+  if (d) d.textContent = ver;
+  if (s && sourceHtml != null) s.innerHTML = sourceHtml;
+  if (btn) btn.textContent = ver;
+}
+
+/** Diff двух прайсов → структурированный список изменений */
+function diffPrice(prev, next) {
+  const out = { prices: [], catalog: [], markups: [], options: [], meta: [] };
+  if (!prev || !next) return out;
+  const pct = (a, b) => {
+    if (typeof a !== 'number' || typeof b !== 'number' || !isFinite(a) || !isFinite(b) || a === 0) return null;
+    return Math.round(((b - a) / Math.abs(a)) * 1000) / 10;
+  };
+  const numOf = (v) => {
+    if (typeof v === 'number' && isFinite(v)) return v;
+    if (v && typeof v === 'object' && typeof v.price === 'number') return v.price;
+    return null;
+  };
+  // meta
+  if (String(prev.version || '') !== String(next.version || '')) {
+    out.meta.push({ kind: 'meta', text: 'Версия: ' + (prev.version || '—') + ' → ' + (next.version || '—') });
+  }
+  // base_prices
+  const pb = prev.base_prices || {}, nb = next.base_prices || {};
+  const allBp = new Set([...Object.keys(pb), ...Object.keys(nb)]);
+  allBp.forEach(k => {
+    const a = numOf(pb[k]), b = numOf(nb[k]);
+    if (a == null && b != null) out.prices.push({ kind: 'new', text: 'Новая цена: ' + k + ' = ' + b });
+    else if (a != null && b == null) out.prices.push({ kind: 'gone', text: 'Удалена цена: ' + k + ' (было ' + a + ')' });
+    else if (a != null && b != null && a !== b) {
+      const p = pct(a, b);
+      const arrow = b > a ? '↑' : '↓';
+      const pStr = p != null ? (' (' + (p > 0 ? '+' : '') + p + '%)') : '';
+      out.prices.push({ kind: b > a ? 'up' : 'down', text: arrow + ' ' + k + ': ' + a + ' → ' + b + pStr });
+    }
+  });
+  // collections / models
+  const brands = new Set([...Object.keys(prev.brand_collections || {}), ...Object.keys(next.brand_collections || {})]);
+  brands.forEach(br => {
+    const a = new Set(prev.brand_collections?.[br] || []);
+    const b = new Set(next.brand_collections?.[br] || []);
+    b.forEach(c => { if (!a.has(c)) out.catalog.push({ kind: 'new', text: 'Новая коллекция [' + br + ']: ' + c }); });
+    a.forEach(c => { if (!b.has(c)) out.catalog.push({ kind: 'gone', text: 'Удалена коллекция [' + br + ']: ' + c }); });
+  });
+  const pm = prev.models_by_coll || {}, nm = next.models_by_coll || {};
+  new Set([...Object.keys(pm), ...Object.keys(nm)]).forEach(coll => {
+    const a = new Set(Array.isArray(pm[coll]) ? pm[coll] : Object.keys(pm[coll] || {}));
+    const b = new Set(Array.isArray(nm[coll]) ? nm[coll] : Object.keys(nm[coll] || {}));
+    b.forEach(m => { if (!a.has(m)) out.catalog.push({ kind: 'new', text: 'Новая модель «' + coll + '»: ' + m }); });
+    a.forEach(m => { if (!b.has(m)) out.catalog.push({ kind: 'gone', text: 'Удалена модель «' + coll + '»: ' + m }); });
+  });
+  // markups: size_markup, glass, al_edge (flat/nested numbers)
+  function walkNums(obj, path, bag, other) {
+    if (!obj || typeof obj !== 'object') return;
+    Object.keys(obj).forEach(k => {
+      const p = path ? path + '.' + k : k;
+      const v = obj[k], w = other && other[k];
+      if (typeof v === 'number' && isFinite(v)) {
+        if (typeof w === 'number' && w !== v) {
+          const pc = pct(w, v);
+          bag.push({ kind: v > w ? 'up' : 'down', text: p + ': ' + w + ' → ' + v + (pc != null ? ' (' + (pc > 0 ? '+' : '') + pc + '%)' : '') });
+        } else if (w == null && other) {
+          bag.push({ kind: 'new', text: 'Новая наценка ' + p + ' = ' + v });
+        }
+      } else if (v && typeof v === 'object') walkNums(v, p, bag, w && typeof w === 'object' ? w : null);
+    });
+    if (other) {
+      Object.keys(other).forEach(k => {
+        if (!(k in obj)) {
+          const w = other[k];
+          if (typeof w === 'number') bag.push({ kind: 'gone', text: 'Удалена наценка ' + (path ? path + '.' : '') + k });
+        }
+      });
+    }
+  }
+  walkNums(next.size_markup, 'size_markup', out.markups, prev.size_markup);
+  walkNums(next.glass, 'glass', out.markups, prev.glass);
+  walkNums(next.al_edge, 'al_edge', out.markups, prev.al_edge);
+  // options-ish: systems, hardware, panels keys
+  function keyDiff(section, label) {
+    const a = prev[section] || {}, b = next[section] || {};
+    const aks = new Set(Object.keys(a)), bks = new Set(Object.keys(b));
+    bks.forEach(k => {
+      if (!aks.has(k)) out.options.push({ kind: 'new', text: label + ': + ' + k });
+      else {
+        const na = numOf(a[k]), nb = numOf(b[k]);
+        if (na != null && nb != null && na !== nb) {
+          const pc = pct(na, nb);
+          out.options.push({ kind: nb > na ? 'up' : 'down', text: label + ' «' + k + '»: ' + na + ' → ' + nb + (pc != null ? ' (' + (pc > 0 ? '+' : '') + pc + '%)' : '') });
+        }
+      }
+    });
+    aks.forEach(k => { if (!bks.has(k)) out.options.push({ kind: 'gone', text: label + ': − ' + k }); });
+  }
+  keyDiff('systems', 'Система');
+  keyDiff('hardware', 'Фурнитура');
+  keyDiff('panels', 'Панели');
+  // explicit changelog in file
+  if (Array.isArray(next.changelog) && next.changelog.length) {
+    next.changelog.forEach(line => {
+      out.meta.push({ kind: 'meta', text: String(line) });
+    });
+  }
+  // limit list sizes
+  const lim = 80;
+  ['prices', 'catalog', 'markups', 'options', 'meta'].forEach(k => {
+    if (out[k].length > lim) {
+      const extra = out[k].length - lim;
+      out[k] = out[k].slice(0, lim);
+      out[k].push({ kind: 'meta', text: '… и ещё ' + extra + ' изменений' });
+    }
+  });
+  return out;
+}
+
+function countDiff(diff) {
+  return (diff.prices || []).length + (diff.catalog || []).length + (diff.markups || []).length + (diff.options || []).length + (diff.meta || []).length;
+}
+
+function renderDiffHtml(diff) {
+  const block = (title, items) => {
+    if (!items || !items.length) return '';
+    const lis = items.map(it => {
+      const cls = it.kind === 'up' ? 'diff-up' : it.kind === 'down' ? 'diff-down' : it.kind === 'new' ? 'diff-new' : it.kind === 'gone' ? 'diff-gone' : '';
+      return '<li class="' + cls + '">' + String(it.text).replace(/</g, '&lt;') + '</li>';
+    }).join('');
+    return '<div class="diff-sec"><h4>' + title + ' (' + items.length + ')</h4><ul>' + lis + '</ul></div>';
+  };
+  let html = '';
+  html += block('1) Цены (base_prices)', diff.prices);
+  html += block('2) Номенклатура (коллекции / модели)', diff.catalog);
+  html += block('3) Наценки (size / glass / AL)', diff.markups);
+  html += block('4) Системы / фурнитура / панели / опции', diff.options);
+  html += block('Мета / changelog файла', diff.meta);
+  if (!html) html = '<div class="diff-empty">Структурных отличий не найдено (или прайс совпадает с текущим).</div>';
+  return html;
+}
+
+let _pendingPrice = null;
+let _priceBackup = null;
+
+function ensurePriceDiffModal() {
+  let m = document.getElementById('priceDiffModal');
+  if (m) return m;
+  m = document.createElement('div');
+  m.id = 'priceDiffModal';
+  m.className = 'modal-overlay price-diff-modal';
+  m.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:540;align-items:center;justify-content:center;padding:12px;box-sizing:border-box';
+  m.innerHTML = '<div class="modal-card" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;max-width:640px;width:100%;max-height:min(90vh,90dvh);overflow:auto;box-shadow:0 16px 48px rgba(0,0,0,.22)">'
+    + '<h3 style="margin:0 0 6px;color:var(--accent)">📋 Изменения прайса</h3>'
+    + '<p id="priceDiffSummary" style="margin:0 0 10px;font-size:12px;color:var(--muted)"></p>'
+    + '<div id="priceDiffBody"></div>'
+    + '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap">'
+    + '<button type="button" class="btn" id="priceDiffCancel">Отмена</button>'
+    + '<button type="button" class="btn on" id="priceDiffApply">Применить прайс</button>'
+    + '</div></div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', e => { if (e.target === m) closePriceDiffModal(false); });
+  document.getElementById('priceDiffCancel').onclick = () => closePriceDiffModal(false);
+  document.getElementById('priceDiffApply').onclick = () => closePriceDiffModal(true);
+  return m;
+}
+
+function openPriceDiffModal(prev, next, onDone) {
+  const diff = diffPrice(prev, next);
+  const m = ensurePriceDiffModal();
+  _pendingPrice = { next, onDone, diff };
+  const sum = document.getElementById('priceDiffSummary');
+  if (sum) {
+    sum.textContent = 'Файл: v' + (next.version || '—') + ' · найдено изменений: ' + countDiff(diff)
+      + '. Проверьте список и нажмите «Применить» или «Отмена».';
+  }
+  const body = document.getElementById('priceDiffBody');
+  if (body) body.innerHTML = renderDiffHtml(diff);
+  m.style.display = 'flex';
+}
+
+function closePriceDiffModal(apply) {
+  const m = document.getElementById('priceDiffModal');
+  if (m) m.style.display = 'none';
+  const pending = _pendingPrice;
+  _pendingPrice = null;
+  if (!pending) return;
+  if (apply) {
+    try { pending.onDone && pending.onDone(pending.next, pending.diff); }
+    catch (e) { alert('Ошибка применения прайса: ' + (e && e.message ? e.message : e)); }
+  } else {
+    try { pending.onDone && pending.onDone(null, null); } catch (e) {}
+  }
+}
+
+function applyExternalPrice(data, opts) {
+  opts = opts || {};
+  const prev = P;
+  _priceBackup = JSON.parse(JSON.stringify(P));
+  P = clean(data);
+  if (typeof clearDirCache === 'function') clearDirCache();
+  try { SafeStore.setItem(PRICE_KEY, JSON.stringify(P)); } catch (e) {}
+  externalPriceLoaded = true;
+  updatePriceDateUI(P.version || '—', ' <span class="price-external">(загружен)</span>');
+  try { if (OrderStore && OrderStore.recalcAll) OrderStore.recalcAll(); } catch (e) {}
+  try { if (OrderStore && OrderStore.renderAll) OrderStore.renderAll(); } catch (e) {}
+  try { if (typeof renderRefIfOpen === 'function') renderRefIfOpen(); } catch (e) {}
+  return true;
+}
+
+function restorePriceBackup() {
+  if (!_priceBackup) return false;
+  P = _priceBackup;
+  _priceBackup = null;
+  try {
+    if (externalPriceLoaded) SafeStore.setItem(PRICE_KEY, JSON.stringify(P));
+  } catch (e) {}
+  updatePriceDateUI(P.version || '01.11.2026', externalPriceLoaded
+    ? ' <span class="price-external">(загружен)</span>'
+    : ' <span style="color:var(--muted)">(встроенный)</span>');
+  try { if (OrderStore && OrderStore.recalcAll) OrderStore.recalcAll(); } catch (e) {}
+  try { if (OrderStore && OrderStore.renderAll) OrderStore.renderAll(); } catch (e) {}
+  return true;
+}
+
 
 // ============================================================
 // НАВИГАЦИЯ И ПОДСВЕТКА ИТОГОВ (ИСПРАВЛЕНИЕ 3)
@@ -5612,21 +5923,18 @@ $('manualPrice').onchange = (e) => {
     try {
       P = clean(JSON.parse(saved));
       externalPriceLoaded = true;
-      $('priceDate').textContent = P.version || '—';
-      $('priceSource').innerHTML = ' <span class="price-external">(загружен)</span>';
+      updatePriceDateUI(P.version || '—', ' <span class="price-external">(загружен)</span>');
     } catch (e) {
       console.warn('Ошибка загрузки прайса', e);
       SafeStore.removeItem(PRICE_KEY);
       P = JSON.parse(JSON.stringify(BUILTIN_PRICE));
       externalPriceLoaded = false;
-      $('priceDate').textContent = '01.11.2026';
-      $('priceSource').innerHTML = ' <span style="color:var(--muted)">(встроенный)</span>';
+      updatePriceDateUI('01.11.2026', ' <span style="color:var(--muted)">(встроенный)</span>');
     }
   } else {
     P = JSON.parse(JSON.stringify(BUILTIN_PRICE));
     externalPriceLoaded = false;
-    $('priceDate').textContent = '01.11.2026';
-    $('priceSource').innerHTML = ' <span style="color:var(--muted)">(встроенный Perfecto/Океан)</span>';
+    updatePriceDateUI('01.11.2026', ' <span style="color:var(--muted)">(встроенный Perfecto/Океан)</span>');
   }
   $('brand').value = 'PP';
   OrderStore.state.meta.brand = 'PP';
@@ -6363,27 +6671,30 @@ function exportOrderCSV() {
     loadBtn.dataset.bound1464 = '1';
     loadBtn.onclick = () => {
       const input = document.createElement('input');
-      input.type = 'file'; input.accept = '.json';
+      input.type = 'file'; input.accept = '.json,application/json';
       input.onchange = (e) => {
         const file = e.target.files[0];
         if (!file) return;
+        if (file.size > 25 * 1024 * 1024) { alert('Файл прайса слишком большой (>25 МБ)'); return; }
         const reader = new FileReader();
         reader.onload = (ev) => {
           try {
-            const data = JSON.parse(ev.target.result);
+            const raw = ev.target.result;
+            if (typeof raw !== 'string' || !raw.trim()) { alert('Пустой файл прайса'); return; }
+            let data;
+            try { data = JSON.parse(raw); }
+            catch (pe) { alert('JSON не разобран: ' + pe.message); return; }
             const verr = (typeof validateImportedJSON === 'function') ? validateImportedJSON(data, 'price') : null;
             if (verr) { alert('Прайс не прошёл проверку:\n' + verr); return; }
-            P = clean(data);
-            if (typeof clearDirCache === 'function') clearDirCache();
-            SafeStore.setItem(PRICE_KEY, JSON.stringify(P));
-            externalPriceLoaded = true;
-            $('priceDate').textContent = P.version || '—';
-            $('priceSource').innerHTML = ' <span class="price-external">(загружен)</span>';
-            OrderStore.recalcAll();
-            OrderStore.renderAll();
-            alert('Прайс загружен');
-          } catch (err) { alert('Ошибка прайса: ' + err.message); }
+            const prev = P;
+            openPriceDiffModal(prev, data, function(applied) {
+              if (!applied) return; // cancelled
+              applyExternalPrice(applied);
+              alert('Прайс применён: ' + (P.version || '—'));
+            });
+          } catch (err) { alert('Ошибка прайса: ' + (err && err.message ? err.message : err)); }
         };
+        reader.onerror = () => alert('Не удалось прочитать файл');
         reader.readAsText(file);
       };
       input.click();
@@ -6393,19 +6704,26 @@ function exportOrderCSV() {
   if (resetBtn && !resetBtn.dataset.bound1464) {
     resetBtn.dataset.bound1464 = '1';
     resetBtn.onclick = () => {
+      if (!confirm('Сбросить прайс к встроенному Perfecto + Океан 01.11.2026?')) return;
       P = JSON.parse(JSON.stringify(BUILTIN_PRICE));
+      _priceBackup = null;
       if (typeof clearDirCache === 'function') clearDirCache();
       SafeStore.removeItem(PRICE_KEY);
       externalPriceLoaded = false;
-      $('priceDate').textContent = '01.11.2026';
-      $('priceSource').innerHTML = ' <span style="color:var(--muted)">(встроенный Perfecto/Океан)</span>';
+      updatePriceDateUI('01.11.2026', ' <span style="color:var(--muted)">(встроенный Perfecto/Океан)</span>');
       OrderStore.recalcAll();
       OrderStore.renderAll();
+      try { if (typeof renderRefIfOpen === 'function') renderRefIfOpen(); } catch (e) {}
       alert('Прайс сброшен к встроенному (Perfecto + Океан 01.11.2026)');
     };
   }
+  // sync badge on button at bind time
+  try {
+    const d = document.getElementById('priceDate');
+    const btn = document.getElementById('priceDateBtn');
+    if (d && btn) btn.textContent = d.textContent || '01.11.2026';
+  } catch (e) {}
 })();
-
 
 // === Экспорт / мануал прайса XLS (для не-специалиста) ===
 function exportPriceTemplateXlsx() {
@@ -7941,7 +8259,13 @@ heroTour.title='Обучающий гид — пошаговые подсказ�
 heroTour.textContent='🎓 Обучение — пошаговый гид';
 const heroReset=document.createElement('button');heroReset.type='button';heroReset.id='heroModeReset';
 heroReset.textContent='← Показать оба режима расчёта';
-heroActions.append(heroModes,heroTour,heroReset);
+const heroRef=document.createElement('button');heroRef.type='button';heroRef.id='btnRefHero';
+heroRef.setAttribute('data-tour-id','ref-btn-hero');
+heroRef.title='Справочная информация: допуски, погонаж, наценки, опции';
+heroRef.textContent='📚 Справочная информация';
+heroActions.append(heroModes,heroTour,heroRef,heroReset);
+try{ heroRef.onclick=function(){ if(typeof openRefModal==='function') openRefModal(); }; }catch(e){}
+
 
 let vb=document.getElementById('viewBar');
 if(vb) vb.before(heroActions);
@@ -8234,21 +8558,37 @@ body.mode-tour{overflow:hidden}
 }
 #tourPick h3{margin:0 0 8px;font-size:16px;flex:0 0 auto}
 #tourPick .mbox>p{flex:0 0 auto;margin:0}
+#tourPick .tour-list-wrap{
+  position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin:10px 0 4px;
+}
 #tourPick .tour-list{
-  display:flex;flex-direction:column;gap:8px;margin:12px 0;
+  display:flex;flex-direction:column;gap:8px;
   flex:1 1 auto;min-height:0;
   max-height:none;
   overflow-y:auto;overflow-x:hidden;
   -webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;
-  padding-right:4px;
-  scrollbar-width:thin;
-  scrollbar-color:#e0a800 #f3efe6;
+  padding:2px 10px 8px 0;
+  scrollbar-width:auto;
+  scrollbar-color:#c99200 #f0e9d8;
+  touch-action:pan-y;
 }
-#tourPick .tour-list::-webkit-scrollbar{width:8px}
-#tourPick .tour-list::-webkit-scrollbar-track{background:#f3efe6;border-radius:4px}
-#tourPick .tour-list::-webkit-scrollbar-thumb{background:#e0a800;border-radius:4px}
-#tourPick .tour-list::-webkit-scrollbar-thumb:hover{background:#c99200}
+#tourPick .tour-list::-webkit-scrollbar{width:12px}
+#tourPick .tour-list::-webkit-scrollbar-track{background:#f0e9d8;border-radius:6px;margin:2px 0}
+#tourPick .tour-list::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,#e0a800,#c99200);
+  border-radius:6px;border:2px solid #f0e9d8;min-height:40px;
+}
+#tourPick .tour-list::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#d4a000,#b88500)}
+#tourPick .tour-scroll-hint{
+  flex:0 0 auto;display:none;align-items:center;justify-content:center;gap:6px;
+  font-size:11px;color:#8a7a50;padding:4px 0 2px;pointer-events:none;
+  background:linear-gradient(transparent,#fffdf8 40%);
+  margin-top:-18px;padding-top:18px;z-index:1;
+}
+#tourPick .tour-scroll-hint.visible{display:flex}
+#tourPick .tour-scroll-hint .arrow{animation:tourScrollBounce 1.4s ease-in-out infinite;font-size:14px;line-height:1}
+@keyframes tourScrollBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 #tourPick .tour-item{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:10px;background:#fff;cursor:pointer;width:100%;flex-shrink:0}
 #tourPick .tour-item:hover{border-color:#e0a800;background:#fff8e0}
 #tourPick .tour-item.done{opacity:.75}
@@ -8287,7 +8627,8 @@ body.mode-tour #kitOpeningModal > div{position:relative;z-index:10045}
     max-width:100%;width:100%;max-height:min(92dvh,92vh);
     border-radius:16px 16px 0 0;padding:16px 14px calc(14px + env(safe-area-inset-bottom,0px));
   }
-  #tourPick .tour-list{max-height:none}
+  #tourPick .tour-list{max-height:none;-webkit-overflow-scrolling:touch}
+  #tourPick .tour-list::-webkit-scrollbar{width:10px}
   #tourSpot{display:none!important} /* на узком экране маска мешает модалкам */
   #tourTip{
     left:0!important;right:0!important;width:auto!important;max-width:none!important;
@@ -8310,7 +8651,11 @@ body.mode-tour #kitOpeningModal > div{position:relative;z-index:10045}
   <div class="mbox">
     <h3>🎓 Обучающий гид</h3>
     <p style="margin:0;font-size:13px;color:#5a6a7a">Пошаговые подсказки поверх бланка. Можно пройти всё по порядку или выбрать урок.</p>
-    <div class="tour-list" id="tourLessonList"></div>
+    <p id="tourLessonCount" style="margin:6px 0 0;font-size:12px;color:#8a7040;font-weight:600"></p>
+    <div class="tour-list-wrap">
+      <div class="tour-list" id="tourLessonList" tabindex="0" role="listbox" aria-label="Список уроков"></div>
+      <div class="tour-scroll-hint" id="tourScrollHint" aria-hidden="true"><span class="arrow">↓</span> листайте вниз</div>
+    </div>
     <div class="tour-foot">
       <button type="button" class="btn" id="tourPickClose">Закрыть</button>
       <button type="button" class="btn on" id="tourStartAll">Пройти с 1-го урока</button>
@@ -8611,6 +8956,25 @@ const LESSONS = [
       { title: 'Готово!', text: 'Пройдены навигация, комплекты, отдельный урок по сценарию (мастер и карточка справа), полотно, погонаж, фурнитура, SPAZIO, сохранение и КП. Снова открыть гид — «🎓 Обучение». Удачных заказов!', place: 'center' }
     ]
   }
+
+  ,
+  {
+    id: 'refbook',
+    title: 'Справочник',
+    desc: 'Как пользоваться справочной информацией',
+    steps: [
+      { title: 'Зачем справочник', text: 'Справочник — это быстрый доступ к правилам расчёта: размеры и наценки, опции полотен, ограничения моделей, погонаж, системы, формулы стоимости, фурнитура, цвета и ассортимент (стекло / рисунок / декор). Открывается кнопкой «📚 Справка» рядом с «Обучение» или из блока на стартовом экране.', place: 'center' },
+      { title: 'Кнопка «Справка»', text: 'Нажмите «📚 Справка» в верхней панели (или «📚 Справочная информация» на старте). Откроется окно поверх бланка. Закрытие — «Закрыть», клик по фону или клавиша Esc.', target: '#btnRefTop, #btnTour', pad: 8, before(){ try{ if(typeof openRefModal==='function') openRefModal(); }catch(e){} }, waitFor: () => { const m=document.getElementById('refModal'); return m && m.classList.contains('show'); } },
+      { title: 'Разделы слева', text: 'Слева 12 разделов: размеры, наценки, опции, ограничения, погонаж, общие опции, системы, расчёт, фурнитура, цвета, порошковая, ассортимент. Клик по пункту показывает соответствующую таблицу справа.', place: 'center', before(){ try{ openRefModal(); }catch(e){} } },
+      { title: 'Бренд Perfecto / Океан', text: 'В разделах с разными правилами для брендов есть переключатель «Perfecto Porte» / «Океан». Таблицы и лимиты пересчитываются под выбранный бренд — так же, как в бланке.', place: 'center' },
+      { title: 'Поиск и фильтры', text: 'Вверху окна — общий поиск по всему разделу. Под заголовком каждой таблицы — поле «Фильтр по таблице»: можно сузить строки (коллекция, модель, опция). Фильтр таблицы не сбрасывает общий поиск.', place: 'center' },
+      { title: 'Размеры: 400 мм, не 450', text: 'В разделе «Размеры» видно: база без наценки — 400/600/700/800 × 2000/2100 мм (как выпадающие списки в калькуляторе). 450 мм — уже нестандарт с наценкой. По коллекциям показаны фактические диапазоны L/H с учётом ограничений прайса.', place: 'center', before(){ try{ openRefModal(); const b=[...document.querySelectorAll('#refNav button')].find(x=>/Размеры/.test(x.textContent)); if(b) b.click(); }catch(e){} } },
+      { title: 'Ассортимент: стекло и декор', text: 'Раздел «Ассортимент» — какие стёкла, рисунки и декоры доступны для коллекций. Детали и запреты (например «нельзя Stella») смотрите также в «Ограничения моделей».', place: 'center' },
+      { title: 'Обновление прайса', text: 'Если загрузить новый прайс (JSON), справочник подтянет актуальные наценки, матрицу систем и цены фурнитуры. Откройте справочник снова — цифры уже новые. В подзаголовке окна указана версия прайса.', place: 'center' },
+      { title: 'Готово', text: 'Справочник рядом с бланком: не нужно листать отдельные файлы. Для практики откройте «Размеры» и «Системы» для своего бренда и сверьте с строкой полотна в заказе. Вернуться к обучению — снова «🎓 Обучение».', place: 'center', before(){ try{ closeRefModal(); }catch(e){} } }
+    ]
+  }
+
 ];
 
 
@@ -8904,25 +9268,49 @@ function stopTour(done){
   }
 }
 
+function updateTourScrollHint(){
+  const list = $('#tourLessonList');
+  const hint = $('#tourScrollHint');
+  if(!list || !hint) return;
+  const canScroll = list.scrollHeight > list.clientHeight + 8;
+  const atBottom = list.scrollTop + list.clientHeight >= list.scrollHeight - 12;
+  hint.classList.toggle('visible', canScroll && !atBottom);
+}
+
 function renderPicker(){
   const list = $('#tourLessonList');
   if(!list) return;
   const prog = loadProgress();
+  const total = LESSONS.length;
+  const doneCount = LESSONS.filter(L => !!prog[L.id]).length;
+  const countEl = $('#tourLessonCount');
+  if(countEl){
+    countEl.textContent = total + ' ' + (total===1?'урок':(total>=2&&total<=4?'урока':'уроков'))
+      + (doneCount ? (' · пройдено ' + doneCount + ' из ' + total) : '');
+  }
   list.innerHTML = LESSONS.map((L,i)=>{
     const done = !!prog[L.id];
-    return '<button type="button" class="tour-item'+(done?' done':'')+'" data-lesson="'+L.id+'">'
+    return '<button type="button" class="tour-item'+(done?' done':'')+'" data-lesson="'+L.id+'" role="option">'
       +'<span class="tour-num">'+(done?'✓':(i+1))+'</span>'
       +'<span class="tour-item-body"><b>'+L.title+'</b><span>'+L.desc+'</span></span></button>';
   }).join('');
   list.querySelectorAll('[data-lesson]').forEach(btn=>{
     btn.onclick = () => startTour(btn.getAttribute('data-lesson'));
   });
+  list.onscroll = updateTourScrollHint;
+  // focus list so wheel / trackpad / arrows scroll the list itself
+  setTimeout(function(){
+    try{ list.focus({preventScroll:true}); }catch(e){ try{ list.focus(); }catch(e2){} }
+    updateTourScrollHint();
+  }, 30);
 }
 
 function showPicker(){
   renderPicker();
   const p = $('#tourPick');
   if(p) p.classList.add('show');
+  setTimeout(updateTourScrollHint, 80);
+  setTimeout(updateTourScrollHint, 300);
 }
 function hidePicker(){
   const p = $('#tourPick');
@@ -9356,6 +9744,400 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
 </script>
 
 <script>
+/* ========== Справочная информация ========== */
+(function(){
+  const $id = (id) => document.getElementById(id);
+  let activeTab = 'sizes';
+  let brandTab = 'PP';
+  let searchQ = '';
+
+  const HW_RU = {
+    lock_tino:'Замок TINO (магнитный)', lock_tesla:'Замок Tesla',
+    cylinder_60_kk:'Цилиндр 60 мм (ключ-ключ)', cylinder_60_vertochka:'Цилиндр 60 мм (вертушка)',
+    cylinder_70:'Цилиндр 70 мм', hinge_A:'Петля A (компланар)', hinge_H:'Петля H (обратное / четверть)',
+    hinge_Z:'Петля Z', hinge_D:'Петля D (59 мм)', rigel:'Ригель', autoporog:'Автопорог',
+    sliding_handle:'Ручка для раздвижной', sliding_handle_rect:'Ручка раздвижная (прямоуг.)',
+    wc_stile_q:'WC-завертка STILE Q', cyl_plate_stile_q:'Накладка цилиндра STILE Q'
+  };
+  const STD_W = [400,450,500,550,600,650,700,750,800,850,900,950,1000,1100,1200];
+  const STD_H = [1900,1950,2000,2050,2100,2150,2200,2250,2300,2350,2400,2450,2500,2550,2600,2650,2700,2750,2800,2850,2900,2950,3000,3050,3100,3200,3350,3500];
+
+  function Pobj(){ return (typeof P !== 'undefined' && P) ? P : (window.BUILTIN_PRICE || {}); }
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function money(n){ if(n==null||n==='') return '—'; const x=Number(n); return isFinite(x) ? x.toLocaleString('ru-RU') : esc(n); }
+  function pct(v){ if(v==null||v==='') return '—'; const x=Number(v); if(!isFinite(x)) return esc(v); return (Math.abs(x)<=1 ? Math.round(x*1000)/10 : Math.round(x)) + '%'; }
+  function h4(t){ return '<h4>'+t+'</h4>'; }
+  function note(t){ return '<div class="ref-note">'+t+'</div>'; }
+  function yn(v){ return v ? '✓' : '—'; }
+  function matchSearch(text){ if(!searchQ) return true; return String(text).toLowerCase().indexOf(searchQ)>=0; }
+  function fmtRange(arr){ if(!arr||!arr.length) return '—'; return arr[0]+'–'+arr[arr.length-1]; }
+
+  function table(headers, rows){
+    const tid = 'rt'+Math.random().toString(36).slice(2,9);
+    let h = '<div class="ref-table-box"><div class="ref-table-filter"><input type="search" placeholder="Фильтр по таблице…" data-filter-for="'+tid+'" autocomplete="off" /></div>';
+    h += '<div class="ref-table-wrap"><table class="ref-table" id="'+tid+'"><thead><tr>';
+    headers.forEach(function(x){ h += '<th>'+x+'</th>'; });
+    h += '</tr></thead><tbody>';
+    (rows||[]).forEach(function(r){
+      const plain = (r||[]).map(function(c){ return String(c).replace(/<[^>]+>/g,''); }).join(' ').toLowerCase();
+      h += '<tr data-filter-text="'+esc(plain)+'">';
+      (r||[]).forEach(function(c){ h += '<td>'+c+'</td>'; });
+      h += '</tr>';
+    });
+    return h + '</tbody></table></div></div>';
+  }
+  function bindTableFilters(root){
+    if(!root) return;
+    root.querySelectorAll('input[data-filter-for]').forEach(function(inp){
+      if(inp.dataset.bound) return;
+      inp.dataset.bound = '1';
+      inp.addEventListener('input', function(){
+        const q = (inp.value||'').trim().toLowerCase();
+        const tbl = $id(inp.getAttribute('data-filter-for'));
+        if(!tbl) return;
+        tbl.querySelectorAll('tbody tr').forEach(function(tr){
+          const t = tr.getAttribute('data-filter-text')||'';
+          tr.style.display = (!q || t.indexOf(q)>=0) ? '' : 'none';
+        });
+      });
+    });
+  }
+  function brandTabs(){
+    let html = '<div class="ref-tabs">';
+    [['PP','Perfecto Porte'],['OK','Океан']].forEach(function(pair){
+      html += '<button type="button" data-brand="'+pair[0]+'" class="'+(brandTab===pair[0]?'active':'')+'">'+pair[1]+'</button>';
+    });
+    return html + '</div>';
+  }
+  function availableWForColl(brand, coll){
+    const p = Pobj();
+    const maxW = (((p.limits||{}).brand||{})[brand]||{}).maxW || (brand==='OK'?950:1000);
+    const lim = (((p.limits||{}).w_limits_by_coll||{})[brand]||{})[coll]||{};
+    const noW = {};
+    (lim.noW||[]).forEach(function(w){ noW[+w]=1; });
+    let list = STD_W.filter(function(w){ return w<=maxW && !noW[w]; });
+    if(noW[450] && noW[500] && noW[550]) list = list.filter(function(w){ return w!==400; });
+    return list;
+  }
+  function availableHForColl(brand, coll){
+    const p = Pobj();
+    const brandMax = (((p.limits||{}).brand||{})[brand]||{});
+    const lim = (((p.limits||{}).h_limits_by_coll||{})[brand]||{})[coll]||{};
+    const maxH = lim.maxH || brandMax.maxH || (brand==='OK'?2700:3500);
+    return STD_H.filter(function(h){ return h<=maxH; });
+  }
+
+  const NAV = [
+    {id:'sizes',label:'1. Размеры полотен'},{id:'markups',label:'2. Наценки размеров'},
+    {id:'options',label:'3. Опции полотен'},{id:'limits',label:'4. Ограничения моделей'},
+    {id:'pogon',label:'5. Погонаж'},{id:'common',label:'6. Общие опции'},
+    {id:'systems',label:'7. Системы и врезки'},{id:'calc',label:'8. Расчёт стоимости'},
+    {id:'hw',label:'9. Фурнитура / AL'},{id:'colors',label:'10. Цвета эмали'},
+    {id:'powder',label:'11. Порошковая'},{id:'assort',label:'12. Ассортимент'}
+  ];
+
+  function ensureRefModal(){
+    let m = $id('refModal');
+    if(m) return m;
+    m = document.createElement('div');
+    m.id = 'refModal';
+    m.innerHTML = '<div class="ref-card" role="dialog" aria-modal="true">'
+      +'<div class="ref-head"><h3>📚 Справочная информация</h3>'
+      +'<div class="ref-sub">Размерность, комплектность, системы и наценки · прайс <span id="refPriceVer">—</span></div></div>'
+      +'<div class="ref-search-row"><input type="search" id="refSearch" placeholder="Общий поиск: коллекция, модель, опция…" autocomplete="off" />'
+      +'<button type="button" class="btn" id="refSearchClear">✕</button></div>'
+      +'<div class="ref-body"><nav class="ref-nav" id="refNav"></nav><div class="ref-content" id="refContent"></div></div>'
+      +'<div class="ref-foot"><span style="font-size:11px;color:var(--muted)">Данные обновляются при смене прайса</span>'
+      +'<button type="button" class="btn" id="refClose">Закрыть</button></div></div>';
+    document.body.appendChild(m);
+    if(!document.getElementById('refModalStyles')){
+      const st=document.createElement('style'); st.id='refModalStyles';
+      st.textContent='#refModal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:10050;padding:12px}'
+        +'#refModal.show{display:flex}'
+        +'#refModal .ref-card{background:var(--card,#fff);width:min(1100px,96vw);max-height:92vh;display:flex;flex-direction:column;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden}'
+        +'#refModal .ref-head{padding:14px 18px 6px;border-bottom:1px solid var(--line,#e5e5e5)}'
+        +'#refModal .ref-head h3{margin:0 0 4px;font-size:18px}'
+        +'#refModal .ref-sub{font-size:12px;color:var(--muted,#666)}'
+        +'#refModal .ref-search-row{display:flex;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line,#e5e5e5)}'
+        +'#refModal .ref-search-row input{flex:1;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:8px;font-size:13px}'
+        +'#refModal .ref-body{display:flex;min-height:0;flex:1}'
+        +'#refModal .ref-nav{width:220px;flex-shrink:0;overflow:auto;border-right:1px solid var(--line,#e5e5e5);padding:8px;display:flex;flex-direction:column;gap:3px}'
+        +'#refModal .ref-nav button{text-align:left;padding:8px 10px;border:0;background:transparent;border-radius:8px;cursor:pointer;font-size:12px}'
+        +'#refModal .ref-nav button.active,#refModal .ref-nav button:hover{background:var(--amber,#fff3cd)}'
+        +'#refModal .ref-content{flex:1;overflow:auto;padding:12px 16px;font-size:13px}'
+        +'#refModal .ref-content h4{margin:14px 0 8px;font-size:15px;color:var(--accent,#a8763e)}'
+        +'#refModal .ref-note{background:#f5f7fb;border-left:3px solid var(--accent,#a8763e);padding:8px 10px;margin:8px 0;border-radius:0 8px 8px 0;font-size:12px}'
+        +'#refModal .ref-tabs{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}'
+        +'#refModal .ref-tabs button{padding:6px 12px;border-radius:16px;border:1px solid var(--line,#ccc);background:#fff;cursor:pointer;font-size:12px}'
+        +'#refModal .ref-tabs button.active{background:var(--btn,#6f7b4f);color:#fff;border-color:transparent}'
+        +'#refModal .ref-table-filter{margin:0 0 6px}'
+        +'#refModal .ref-table-filter input{width:100%;max-width:360px;padding:6px 10px;border:1px solid var(--line,#ccc);border-radius:8px;font-size:12px}'
+        +'#refModal .ref-table-wrap{overflow:auto;max-height:50vh;border:1px solid var(--line,#e5e5e5);border-radius:8px}'
+        +'#refModal .ref-table{width:100%;border-collapse:collapse;font-size:12px}'
+        +'#refModal .ref-table th,#refModal .ref-table td{padding:5px 8px;border-bottom:1px solid var(--line,#eee);text-align:left;vertical-align:top}'
+        +'#refModal .ref-table th{position:sticky;top:0;background:#faf8f3;z-index:1}'
+        +'#refModal .ref-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line,#e5e5e5)}'
+        +'@media(max-width:768px){#refModal{align-items:flex-end;padding:0}#refModal .ref-card{max-width:100%;border-radius:16px 16px 0 0;max-height:94vh}#refModal .ref-body{flex-direction:column}#refModal .ref-nav{width:100%;flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:1px solid var(--line)}}';
+      document.head.appendChild(st);
+    }
+    const nav = m.querySelector('#refNav');
+    NAV.forEach(function(item){
+      const btn = document.createElement('button');
+      btn.type='button'; btn.setAttribute('data-ref', item.id); btn.textContent=item.label;
+      if(item.id===activeTab) btn.classList.add('active');
+      btn.onclick=function(){ activeTab=item.id; m.querySelectorAll('#refNav button').forEach(function(b){b.classList.toggle('active',b===btn);}); renderRefContent(); };
+      nav.appendChild(btn);
+    });
+    m.addEventListener('click', function(e){ if(e.target===m) closeRefModal(); });
+    m.querySelector('#refClose').onclick=closeRefModal;
+    const si=m.querySelector('#refSearch');
+    si.addEventListener('input', function(){ searchQ=(si.value||'').trim().toLowerCase(); renderRefContent(); });
+    m.querySelector('#refSearchClear').onclick=function(){ si.value=''; searchQ=''; renderRefContent(); };
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape'&&m.classList.contains('show')) closeRefModal(); });
+    return m;
+  }
+
+  function renderSizes(){
+    const p=Pobj(), brand=brandTab;
+    let html=h4('1. Размеры и покрытия полотен')+brandTabs();
+    const brandMax=((p.limits||{}).brand||{})[brand]||{};
+    const maxW=brandMax.maxW||(brand==='OK'?950:1000);
+    const maxH=brandMax.maxH||(brand==='OK'?2700:3500);
+    html+=note('<b>Базовые размеры (без наценки):</b> L 400/600/700/800 мм · H 2000/2100 мм — как в калькуляторе. Нестандарт — из прайса. Мин. ширина типового ряда — <b>400 мм</b> (450 — первый нестандарт +20%).');
+    html+=note('<b>Лимиты бренда:</b> maxW '+maxW+' · maxH '+maxH+'.');
+    const colls=(p.brand_collections&&p.brand_collections[brand])||[];
+    const models=(p.models_by_coll&&p.models_by_coll[brand])||{};
+    const fins=(p.finish_by_coll&&p.finish_by_coll[brand])||{};
+    const rows=[];
+    colls.forEach(function(c){
+      const modStr=Array.isArray(models[c])?models[c].filter(function(x){return x&&x!=='—';}).join(', '):'';
+      const finStr=Array.isArray(fins[c])?fins[c].join(', '):'';
+      const ws=availableWForColl(brand,c), hs=availableHForColl(brand,c);
+      const line=[c,modStr,finStr,fmtRange(ws),fmtRange(hs)].join(' ');
+      if(!matchSearch(line)) return;
+      rows.push([esc(c),esc(modStr||'—'),esc(finStr||'—'),esc(fmtRange(ws)+' ('+ws.length+')'),esc(fmtRange(hs)+' ('+hs.length+')')]);
+    });
+    html+=table(['Коллекция','Модели','Покрытия','L калькулятор, мм','H калькулятор, мм'], rows);
+    const wl=(((p.limits||{}).w_limits_by_coll)||{})[brand]||{};
+    const wlRows=[];
+    Object.keys(wl).forEach(function(c){
+      const v=wl[c]||{}, parts=[];
+      if(v.noW&&v.noW.length) parts.push('недоступны L: '+v.noW.join(', '));
+      if(v.noWByModel) Object.keys(v.noWByModel).forEach(function(m){ parts.push(m+': нет L '+v.noWByModel[m].join('/')); });
+      if(parts.length&&matchSearch(c+' '+parts.join(' '))) wlRows.push([esc(c),esc(parts.join('; '))]);
+    });
+    if(wlRows.length){ html+=h4('Ограничения ширины'); html+=table(['Коллекция','Ограничение'], wlRows); }
+    const hl=(((p.limits||{}).h_limits_by_coll)||{})[brand]||{};
+    const hlRows=[];
+    Object.keys(hl).forEach(function(c){
+      const v=hl[c]||{}, parts=[];
+      if(v.maxH) parts.push('maxH '+v.maxH);
+      if(v.vMaxH) parts.push('V maxH '+v.vMaxH);
+      if(v.h245plusModels) parts.push('H≥2450 только: '+v.h245plusModels.join(', '));
+      if(parts.length&&matchSearch(c+' '+parts.join(' '))) hlRows.push([esc(c),esc(parts.join('; '))]);
+    });
+    if(hlRows.length){ html+=h4('Ограничения высоты'); html+=table(['Коллекция','Ограничение'], hlRows); }
+    return html;
+  }
+  function renderMarkups(){
+    const p=Pobj(), brand=brandTab, sm=(p.size_markup&&p.size_markup[brand])||{};
+    let html=h4('2. Наценки на размеры')+brandTabs();
+    html+=note('Базовые <b>400/600/700/800 × 2000/2100 мм</b> — без наценки. Ниже — только нестандарт из прайса.');
+    function groupPct(obj){
+      const buckets={};
+      Object.keys(obj||{}).forEach(function(k){ const key=String(obj[k]); if(!buckets[key]) buckets[key]=[]; buckets[key].push(+k); });
+      return Object.keys(buckets).map(function(pv){
+        const sizes=buckets[pv].filter(isFinite).sort(function(a,b){return a-b;});
+        return [sizes.join('/'), pct(+pv)];
+      }).sort(function(a,b){return (parseInt(a[0],10)||0)-(parseInt(b[0],10)||0);});
+    }
+    const wRows=groupPct(sm.w).filter(function(r){return matchSearch('ширина '+r[0]+' '+r[1]);});
+    const hRows=groupPct(sm.h).filter(function(r){return matchSearch('высота '+r[0]+' '+r[1]);});
+    html+=h4('Ширина L, мм'); html+=table(['Размеры','Наценка'], wRows.length?wRows.map(function(r){return [esc(r[0]),r[1]];}):[['—','—']]);
+    html+=h4('Высота H, мм'); html+=table(['Размеры','Наценка'], hRows.length?hRows.map(function(r){return [esc(r[0]),r[1]];}):[['—','—']]);
+    return html;
+  }
+  function renderOptions(){
+    const p=Pobj(), brand=brandTab, L=p.limits||{};
+    let html=h4('3. Опции полотен')+brandTabs();
+    const q=(L.quarter_pct||{})[brand], t59=(L.thick59_pct||{})[brand];
+    if(brand==='PP'){
+      html+=note('Четверть 44 мм: <b>'+pct(q)+'</b> · 59 мм: <b>'+pct(t59)+'</b> · RAL/NCS: <b>'+pct((p.ral_pct&&p.ral_pct.PP||{}).polotno)+'</b>');
+      const rows=[['SEGMENTI','+10%','+20%','по прайсу','+20%','—'],['DIAMANTE','+10%','—','—','+20%','—'],['STILISTA','—','—','по прайсу','+20%','—'],['PUNTO','+10%','+20%','по прайсу','+20%','—'],['KU-KU','+10%','+20%','по прайсу','+20%','—'],['LINEA','+10%','+20%','по прайсу','+20%','—'],['MODULA','+10%','+20%','по прайсу','+20%','—'],['STRATO','+10%','+20%','по прайсу','+20%','—'],['VISTA','—','—','—','+20%','—'],['PLANA','+10%','+20%','по прайсу','+20%','3D Vintage +30%; Sg по прайсу'],['TESLA','—','—','—','+20%','—'],['SOLO','+10%','+20%','по прайсу','+20%','—'],['LIBERTY','—','—','—','+20%','—'],['VERONA','—','—','—','+20%','Sculpture +5%; Vintage +10%'],['SIENA','+10%','—','по прайсу','+20%','Vintage +10%'],['TOSCANA','+10%','+20%','по прайсу','+20%','Vintage Bruno +10%'],['STATUS','+10%','+20%','по прайсу','+20%','Vintage +10%; Agata'],['DINASTIA','+10%','—','по прайсу','+20%','Sculpture +5%; Vintage +10%'],['ETERNA','—','—','—','+20%','—'],['PALAZZO','+10%','+20%','по прайсу','+20%','Vintage +10%'],['DUO','—','+20%','Обязательна','+20%','—'],['SPAZIO','—','—','—','+20%','—']].filter(function(r){return matchSearch(r.join(' '));});
+      html+=table(['Коллекция','Четверть 44','Четверть 59','AL','RAL/NCS','Декор'], rows.map(function(r){return r.map(esc);}));
+    } else {
+      html+=note('Четверть: <b>'+pct(q)+'</b> · RAL/NCS: <b>'+pct((p.ral_pct&&p.ral_pct.OK||{}).polotno)+'</b>');
+      const rows=[['NEBULA','+30% (кроме V)','✓','+30%','—'],['ATLAS','+30%','✓','+30%','—'],['MIRAX','+30% (часть)','—','+30%','—'],['ORION','+30%','✓','+30%','Sg NERO'],['NORMA','+30%','✓','—','—'],['PLANA (OK)','—','встроена','—','—'],['VEGA','—','—','+30%','—'],['VIRGO','+30%','—','+30%','—'],['NAVA','+30% (обр.)','✓','+30%','Патина +20%'],['UNICA','+30% (глухие)','✓','+30%','—'],['PANGEA','—','—','+30%','—'],['SELENA','—','—','—','—'],['ASTORIA','+30%','—','+30%','Grand +10%'],['CARINA','+30% (глухие)','✓','+30%','Патина +20%']].filter(function(r){return matchSearch(r.join(' '));});
+      html+=table(['Коллекция','Четверть','AL','RAL/NCS','Декор'], rows.map(function(r){return r.map(esc);}));
+    }
+    return html;
+  }
+  function renderLimits(){
+    let html=h4('4. Ограничения по моделям')+brandTabs();
+    const PP=[['DIAMANTE','Все','Фрезеровка с одной стороны; 3–4 петли по высоте; ручки SEBI PIRA'],['STILISTA','Все','Отверстия под ручку/цилиндр на фабрике не делаются'],['PUNTO','PN6','Нет ширины 40 и 45'],['MODULA','MD3, MD7','Нет H 275/280–295'],['STRATO','STR11/12/22/23','Нет ширины 40 и 45/50/55'],['SOLO','SLG','Нельзя MORU и Stella'],['VERONA','VR021V','Нельзя Asty и Stella'],['PLANA','PLS','Зеркало +50%/+100% + AL'],['DUO','Все','Только с AL; обратное только 59 мм'],['ETERNA','L 1000','Добавлена с 01.11.2026'],['SPAZIO','Все','Set-1 600–1200; Set-2 800–1200; H 1800–3000']];
+    const OK=[['NEBULA','NB01V, NB12V','Ограничения H и L; без четверти; Tesla 35 мм'],['MIRAX','MR1/2/4/7','Только для них четверть'],['ORION','OR11, OR12','Glass Black/White/Mirror; без накладки на металл'],['PLANA (OK)','Все','44 мм; кромка с 4 сторон; только ZERO']];
+    const list=brandTab==='PP'?PP:OK;
+    html+=table(['Коллекция','Модель','Ограничение'], list.filter(function(r){return matchSearch(r.join(' '));}).map(function(r){return r.map(esc);}));
+    return html;
+  }
+  function renderPogon(){
+    const p=Pobj(), brand=brandTab;
+    let html=h4('5. Погонаж')+brandTabs();
+    html+=note('Высота погонажа = высота полотна. Компланар / ZERO — отдельные артикулы.');
+    html+=h4('Высоты погонажа');
+    html+=table(['H полотна','Короб NEO/Comp','Добор','Evo','Modo/Onda','Avenue/Aura'],[['1900–2100','2170','2170','2250','2250','2250'],['2150–2250','2400','2400','2400','2400','2700'],['2350–2550','2700','2700','2700','2700','2700'],['2650–2850','3000','2950/3000','3000','—','3000']].map(function(r){return r.map(esc);}));
+    const pg=(p.pogonazh&&p.pogonazh[brand])||p.pogonazh||{};
+    const rows=[];
+    (function walk(o,path){ if(!o||typeof o!=='object') return; Object.keys(o).forEach(function(k){ const v=o[k], pa=path?path+' · '+k:k; if(typeof v==='number'){ if(matchSearch(pa+' '+v)) rows.push([esc(pa),money(v)]); } else if(v&&typeof v==='object') walk(v,pa); }); })(pg,'');
+    if(rows.length){ html+=h4('Цены из прайса'); html+=table(['Позиция','Цена'], rows.slice(0,80)); }
+    return html;
+  }
+  function renderCommon(){
+    let html=h4('6. Общие опции');
+    const rows=[['Шумоизоляция 44 мм','PP/OK (список коллекций)','PP +7020; OK +6470'],['Шумоизоляция 59 мм','PP глухие','+18810'],['УВС','PP/OK','PP +3220; OK +2960'],['Шаг −10 мм','PP/OK','+50%…+110% по высоте'],['RAL/NCS','PP/OK','PP +20%; OK +30%'],['Глянец','PP','+40%'],['Двустороннее','Все','+20% / +50%'],['Накладка на металл','PP/OK','−15%'],['Зеркало 1/2 стороны','PP','+30%/+60% (+ фацет +40%/+80%)'],['SPAZIO комплект','SPAZIO','Set-1 16200; Set-2 28700']].filter(function(r){return matchSearch(r.join(' '));});
+    html+=table(['Опция','Применяется','Наценка'], rows.map(function(r){return r.map(esc);}));
+    return html;
+  }
+  function renderSystems(){
+    const p=Pobj(), brand=brandTab;
+    let html=h4('7. Системы и врезки')+brandTabs();
+    html+=note('При S / Hide / автопорог — кромка с 3 сторон. Hide 22 — сторона R/L. Twice — только Perfecto Porte.');
+    if(brand==='PP'){
+      html+=table(['Коллекция','S','Hide','Автопорог'],[['Modula','✓','✓','✓'],['Plana','✓','✓','✓'],['Linea','✓','✓','✓'],['Dinastia','✓','только 34','✓'],['Status','✓','только 34','✓'],['Stilista','✓','только 34','✓']].filter(function(r){return matchSearch(r.join(' '));}).map(function(r){return r.map(esc);}));
+    }
+    const appl=p.limits&&p.limits.systems_applicability&&p.limits.systems_applicability[brand];
+    if(appl){
+      const rows=[];
+      Object.keys(appl).sort().forEach(function(m){
+        const a=appl[m]||{};
+        const row=[m,yn(a.sliding_50),yn(a.sliding_80_120),yn(a.cascade),yn(a.hide_22),yn(a.hide_34),yn(a.twice_90),yn(a.twice_180)];
+        if(matchSearch(row.join(' '))) rows.push(row.map(esc));
+      });
+      html+=h4('Матрица систем'); html+=table(['Модель','Tel.50','80–120','Cascade','Hide22','Hide34','Twice90','Twice180'], rows);
+    }
+    return html;
+  }
+  function renderCalc(){
+    let html=h4('8. Расчёт стоимости');
+    html+=table(['Схема','Правило'],[['COMPLANAR IN','Полотно +10% (PP) / +30% (OK) + короб/наличник/добор/петли/замок'],['ZERO / ZERO IN','Полотно +10%/+30% + короб + AL + петли + замок'],['Раздвижная','Полотно + система + трек + карниз + доборы + ручки'],['Cascade','3 полотна + cascade + трек + …'],['Hide 22/34','Полотно + Hide (для 22 — R/L)'],['Twice','Только PP: полотно 306–506 (+30%) + Twice'],['Накладка на металл','−15%'],['Фрамуга','(цена×S/1,6) +40% PP / +80% OK'],['PLS','+50%/+100% + AL'],['59 мм','+20% к 44 мм прямому']].filter(function(r){return matchSearch(r.join(' '));}).map(function(r){return r.map(esc);}));
+    return html;
+  }
+  function renderHw(){
+    const p=Pobj(), brand=brandTab;
+    let html=h4('9. Фурнитура и AL-кромка')+brandTabs();
+    const hw=(p.hardware&&p.hardware[brand])||{};
+    const rows=[];
+    Object.keys(hw).forEach(function(k){
+      if(typeof hw[k]!=='number') return;
+      const label=HW_RU[k]||k.replace(/_/g,' ');
+      if(matchSearch(label+' '+hw[k])) rows.push([esc(label), money(hw[k])]);
+    });
+    if(rows.length) html+=table(['Наименование','Цена'], rows);
+    else html+=note('Цены фурнитуры появятся после загрузки прайса.');
+    const al=(p.al_edge&&p.al_edge[brand])||{};
+    if(al.straight||al.quarter){
+      html+=h4('Алюминиевая кромка');
+      html+=note('Прямая 44 мм — 4 стороны; с четвертью — 3 стороны при S/Hide/автопорог.');
+    }
+    return html;
+  }
+  function renderColors(){
+    let html=h4('10. Соответствие цветов эмали PP → OK');
+    const rows=[['1','Laccato Bianco','Color Bianco','RAL 9003'],['2','Laccato Bianco night','Color Bianco night','RAL 9010'],['3','Laccato Cream','Color Cream','Подборный'],['5','Laccato Lino','Color Lino','NCS S 2005-Y50R'],['9','Laccato Beige','Color Beige','NCS 3005-Y50R'],['11','Laccato Mandorla','Color Mandorla','X485'],['12','Laccato Oliva','Color Oliva','Q573'],['—','—','Color Silky grey / Taupe','только OK']].filter(function(r){return matchSearch(r.join(' '));});
+    html+=table(['№','Perfecto (Laccato)','Океан (Color)','Код'], rows.map(function(r){return r.map(esc);}));
+    return html;
+  }
+  function renderPowder(){
+    let html=h4('11. Порошковая покраска');
+    html+=note('Для ZERO, AL-кромки, PIANO. Наценка +30% к цвету Хром. Cioccolato выведен для ZERO с 01.11.2026.');
+    html+=table(['№','Название','Ит.','Описание'],[['1','Оро Паллидо','Oro Pallido','Светлое золото'],['2','Кальдо','Caldo','Тёплый серо-бежевый'],['3','Чокколато','Cioccolato','Тёмный шоколад (ограничен)'],['4','Каннэлла','Cannella','Светлая корица']].map(function(r){return r.map(esc);}));
+    return html;
+  }
+  function renderAssort(){
+    let html=h4('12. Ассортимент: стекло, рисунок, декор');
+    html+=note('Сводка по коллекциям. Полные ограничения — в разделе 4.');
+    html+=h4('Perfecto Porte — примеры');
+    html+=table(['Коллекция','Стекло','Рисунок','Декор'],[['VISTA','Transparente, Fume, Bronzo, Satinato, Specchio, Reflex','—','—'],['SOLO','+ MORU, Reflex','Facet, Rombo, Grigliato, Stella, Asty','—'],['VERONA','как SOLO без MORU','Classico, Grigliato, Rombo, Asty, Stella','Sculpture, Vintage'],['PLANA','PLS зеркало','—','3D Vintage, Sg, Am'],['STATUS','+ Agata','Rombo, Grigliato, Facet, Stella, Agata','Vintage']].filter(function(r){return matchSearch(r.join(' '));}).map(function(r){return r.map(esc);}));
+    html+=h4('Океан — примеры');
+    html+=table(['Коллекция','Стекло','Рисунок','Декор'],[['VEGA','Tem-стёкла','—','—'],['ORION','Glass Black/White/Mirror (OR11/12)','—','Sg NERO'],['NORMA','5 мм + MORU','Rombo, Stella, Agata, Grigliato','—'],['NAVA','+ MORU','Facet, Grigliato, Rombo, Stella, Agata','Vintage'],['CARINA','+ MORU','Rombo, Stella, Agata, Grigliato','Vintage']].filter(function(r){return matchSearch(r.join(' '));}).map(function(r){return r.map(esc);}));
+    return html;
+  }
+
+  function renderRefContent(){
+    const box=$id('refContent'); if(!box) return;
+    let html='';
+    switch(activeTab){
+      case 'sizes': html=renderSizes(); break;
+      case 'markups': html=renderMarkups(); break;
+      case 'options': html=renderOptions(); break;
+      case 'limits': html=renderLimits(); break;
+      case 'pogon': html=renderPogon(); break;
+      case 'common': html=renderCommon(); break;
+      case 'systems': html=renderSystems(); break;
+      case 'calc': html=renderCalc(); break;
+      case 'hw': html=renderHw(); break;
+      case 'colors': html=renderColors(); break;
+      case 'powder': html=renderPowder(); break;
+      default: html=renderAssort(); break;
+    }
+    box.innerHTML=html;
+    box.querySelectorAll('.ref-tabs button[data-brand]').forEach(function(btn){
+      btn.onclick=function(){ brandTab=btn.getAttribute('data-brand'); renderRefContent(); };
+    });
+    bindTableFilters(box);
+  }
+
+  function openRefModal(){
+    const m=ensureRefModal();
+    const ver=$id('refPriceVer');
+    if(ver){
+      const p=Pobj();
+      const v=p.version||'—';
+      const src=(typeof externalPriceLoaded!=='undefined'&&externalPriceLoaded)?'загруженный':'встроенный';
+      ver.textContent=v+' ('+src+')';
+    }
+    renderRefContent();
+    m.classList.add('show');
+  }
+  function closeRefModal(){ const m=$id('refModal'); if(m) m.classList.remove('show'); }
+  function renderRefIfOpen(){
+    const m=$id('refModal');
+    if(m&&m.classList.contains('show')){ openRefModal(); }
+  }
+
+  (function hookPrice(){
+    ['updatePriceDateUI','applyExternalPrice'].forEach(function(name){
+      if(typeof window[name]!=='function') return;
+      const orig=window[name];
+      window[name]=function(){
+        const r=orig.apply(this, arguments);
+        try{ renderRefIfOpen(); }catch(e){}
+        return r;
+      };
+    });
+  })();
+
+  window.openRefModal=openRefModal;
+  window.closeRefModal=closeRefModal;
+  window.renderRefIfOpen=renderRefIfOpen;
+
+  document.addEventListener('DOMContentLoaded', function(){
+    const t=document.getElementById('btnTour');
+    if(t&&!document.getElementById('btnRefTop')){
+      const b=document.createElement('button');
+      b.type='button'; b.className='btn'; b.id='btnRefTop';
+      b.textContent='📚 Справка'; b.title='Справочная информация';
+      b.onclick=openRefModal;
+      t.parentNode.insertBefore(b, t.nextSibling);
+    }
+  });
+})();
+
+</script>
+
+<script>
 /* v146.4.33: короткий smoke при старте (console + незаметный статус) */
 (function bootSmoke(){
   function run(){
@@ -9366,6 +10148,10 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
       if (!Array.isArray(window.CALC_SCENARIOS) || window.CALC_SCENARIOS.length < 1) issues.push('CALC_SCENARIOS');
       if (!window.SPAZIO_PRICE) issues.push('SPAZIO_PRICE');
       if (!window.SPAZIO_ALU_PRICE) issues.push('SPAZIO_ALU_PRICE');
+      if (typeof validateImportedJSON !== 'function') issues.push('validateImportedJSON');
+      if (typeof diffPrice !== 'function') issues.push('diffPrice');
+      if (typeof openRefModal !== 'function') issues.push('openRefModal');
+      if (typeof updatePriceDateUI !== 'function') issues.push('updatePriceDateUI');
       if (typeof OrderStore === 'undefined') issues.push('OrderStore');
       else {
         const data = OrderStore.serialize();
