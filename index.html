@@ -87,7 +87,7 @@ body.manual-mode .manual-price-toggle{background:#a8763e;color:#fff;border-color
 body.mode-kits .nav-kits{display:block}
 
 /* Компактная левая навигация */
-:root{--sidenav-w:168px}
+:root{--sidenav-w:188px}
 .side-nav{padding:6px 0}
 .side-nav .nav-header{padding:4px 8px 6px;font-size:11px;margin-bottom:2px}
 .side-nav .nav-group-label{padding:6px 8px 1px;font-size:9px}
@@ -777,10 +777,93 @@ input.has-color-btn { padding-right: 30px !important; }
   background: rgba(107,140,174,.16);
 }
 .side-nav .nav-group-label .nav-chev {
-  font-size: 11px; width: 14px; flex-shrink: 0;
-  display: inline-flex; align-items: center; justify-content: center;
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 22px;width:22px;height:22px;margin-right:6px;
+  font-size:14px;font-weight:800;line-height:1;
+  color:var(--accent,#a8763e);
+  background:rgba(168,118,62,.12);
+  border:1px solid rgba(168,118,62,.35);
+  border-radius:6px;
+  transition:transform .15s ease, background .15s ease, color .15s ease;
 }
 .side-nav .nav-group.collapsed .nav-group-items { display: none; }
+
+/* Nav unify + larger expand controls */
+.side-nav .nav-group-label{
+  display:flex;align-items:center;gap:4px;
+  padding:8px 10px !important;
+  font-size:11px !important;font-weight:700;
+  color:var(--accent,#a8763e) !important;
+  text-transform:uppercase;letter-spacing:.3px;
+  cursor:pointer;user-select:none;
+  border-radius:8px;margin:2px 4px;
+  min-height:32px;
+}
+.side-nav .nav-group-label:hover{
+  background:rgba(168,118,62,.1);
+}
+.side-nav .nav-group-label:hover .nav-chev{
+  background:rgba(168,118,62,.22);
+  border-color:rgba(168,118,62,.55);
+}
+.side-nav .nav-group:not(.collapsed) > .nav-group-label .nav-chev{
+  transform:none;
+}
+.side-nav .nav-group:not(.collapsed) > .nav-group-label{
+  background:rgba(168,118,62,.08);
+}
+.side-nav .nav-group-title{
+  flex:1;min-width:0;
+  white-space:normal;
+  overflow:hidden;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  line-height:1.2;
+  word-break:break-word;
+  hyphens:auto;
+}
+
+/* Readable group titles without wide sidebar */
+.side-nav .nav-group-label{
+  align-items:flex-start !important;
+  padding:7px 8px 7px 6px !important;
+  font-size:10.5px !important;
+  letter-spacing:0.15px !important;
+  line-height:1.2;
+  text-transform:none !important; /* Title Case читается лучше, чем ALL CAPS */
+  font-weight:700;
+}
+.side-nav .nav-group-label .nav-chev{
+  margin-top:1px;
+  flex:0 0 20px;width:20px;height:20px;font-size:12px;
+}
+.side-nav .nav-group-title{
+  text-transform:none;
+  font-size:12px;
+  font-weight:700;
+  color:var(--accent,#a8763e);
+  letter-spacing:0.1px;
+}
+.side-nav .nav-item{
+  padding:5px 8px 5px 10px;
+}
+.side-nav .nav-item .nav-label{
+  white-space:normal;
+  line-height:1.25;
+  overflow:hidden;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  text-overflow:ellipsis;
+}
+
+.side-nav .nav-item .nav-icon{
+  width:14px;font-size:11px;font-weight:700;color:var(--muted);
+  font-family:inherit;text-align:center;
+}
+.side-nav .nav-item .nav-label{font-size:12px}
+
 .side-nav .nav-group-items { display: block; padding-bottom: 4px; }
 
 #sec12 .hint, #sec14 .hint { opacity: 0.85; }
@@ -917,18 +1000,73 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <nav class="side-nav" id="sideNav" data-tour-id="nav">
   <div class="nav-header">📋 Разделы</div>
-  <div class="nav-group collapsed" data-group="базовый-состав"><div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev">▸</span> Базовый состав</div><div class="nav-group-items"><button class="nav-item" data-target="sec1" title="Дверное полотно — АВТО"><span class="nav-icon">•</span><span class="nav-label">Полотна</span><span class="nav-count" data-count="pol">0</span><span class="nav-error"></span></button>
-  <button class="nav-item" data-target="sec2" title="Короб — АВТО"><span class="nav-icon">•</span><span class="nav-label">Короб</span><span class="nav-count" data-count="box">0</span><span class="nav-error"></span></button>
-  <button class="nav-item" data-target="sec3" title="Наличник — АВТО"><span class="nav-icon">•</span><span class="nav-label">Наличник</span><span class="nav-count" data-count="nal">0</span><span class="nav-error"></span></button>
-  <button class="nav-item" data-target="sec4" title="Добор — АВТО"><span class="nav-icon">•</span><span class="nav-label">Добор</span><span class="nav-count" data-count="dob">0</span><span class="nav-error"></span></button></div></div><div class="nav-group collapsed" data-group="1-фурнитура"><div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev">▸</span> 1) Фурнитура</div><div class="nav-group-items"><button class="nav-item" data-target="sec5" title="Фурнитура"><span class="nav-icon">1</span><span class="nav-label">1.1 Фурнитура</span><span class="nav-count" data-count="hw">0</span></button>
-  <button class="nav-item" data-target="sec5b" title="Ручки"><span class="nav-icon">1</span><span class="nav-label">1.2 Ручки</span><span class="nav-count" data-count="handles">0</span></button></div></div><div class="nav-group collapsed" data-group="2-декор"><div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev">▸</span> 2) Декор</div><div class="nav-group-items"><button class="nav-item" data-target="sec6" title="Декор"><span class="nav-icon">2</span><span class="nav-label">Декор</span><span class="nav-count" data-count="dec">0</span></button></div></div><div class="nav-group collapsed" data-group="3-панели-и-накладки"><div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev">▸</span> 3) Панели и накладки</div><div class="nav-group-items"><button class="nav-item" data-target="sec8" title="Стеновые панели"><span class="nav-icon">3</span><span class="nav-label">3.1 Панели</span><span class="nav-count" data-count="pan">0</span></button>
-  <button class="nav-item" data-target="sec1b" title="Накладка на МД (−15%)"><span class="nav-icon">3</span><span class="nav-label">3.2 Накладка МД</span><span class="nav-count" data-count="md">0</span></button></div></div><div class="nav-group collapsed" data-group="4-системы"><div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev">▸</span> 4) Системы</div><div class="nav-group-items"><button class="nav-item" data-target="sec7" title="4.1 Системы открывания"><span class="nav-icon">4.1</span><span class="nav-label">Системы</span><span class="nav-count" data-count="sys">0</span></button><button class="nav-item" data-target="sec7b" title="4.2 Комплектующие к системам"><span class="nav-icon">4.2</span><span class="nav-label">Комплектующие</span><span class="nav-count" data-count="sysComp">0</span></button></div></div><div class="nav-group collapsed" data-group="5-перегородки"><div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev">▸</span> 5) Перегородки</div><div class="nav-group-items"><button class="nav-item" data-target="sec12" title="SPAZIO эмаль/шпон"><span class="nav-icon">5</span><span class="nav-label">5.1 SPAZIO</span><span class="nav-count" data-count="spazio">0</span></button>
-  <button class="nav-item" data-target="sec13" title="SPAZIO ALU алюм. профиль"><span class="nav-icon">5</span><span class="nav-label">5.2 SPAZIO ALU</span><span class="nav-count" data-count="spazioAlu">0</span></button>
-  <button class="nav-item" data-target="sec14" title="Комплектующие перегородок"><span class="nav-icon">5</span><span class="nav-label">5.3 Комплектующие</span><span class="nav-count" data-count="partComp">0</span></button></div></div><div class="nav-group collapsed" data-group="6-опции"><div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev">▸</span> 6) Опции</div><div class="nav-group-items"><button class="nav-item" data-target="sec10" title="Доп. опции"><span class="nav-icon">6</span><span class="nav-label">Опции</span><span class="nav-count" data-count="opt">0</span></button></div></div><div class="nav-group collapsed" data-group="7-индивидуальный-заказ"><div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev">▸</span> 7) Индивидуальный заказ</div><div class="nav-group-items"><button class="nav-item nav-indiv" data-target="sec1a" title="Полотна — Индивидуальный заказ"><span class="nav-icon">7</span><span class="nav-label">Инд. полотна</span><span class="nav-count" data-count="polNS">0</span></button>
-  <button class="nav-item nav-indiv" data-target="sec2a" title="Короб — Индивидуальный заказ"><span class="nav-icon">7</span><span class="nav-label">Инд. короб</span><span class="nav-count" data-count="boxNS">0</span></button>
-  <button class="nav-item nav-indiv" data-target="sec3a" title="Наличник — Индивидуальный заказ"><span class="nav-icon">7</span><span class="nav-label">Инд. наличник</span><span class="nav-count" data-count="nalNS">0</span></button>
-  <button class="nav-item nav-indiv" data-target="sec4a" title="Добор — Индивидуальный заказ"><span class="nav-icon">7</span><span class="nav-label">Инд. добор</span><span class="nav-count" data-count="dobNS">0</span></button></div></div><div class="nav-group collapsed" data-group="8-создание-кп"><div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev">▸</span> 8) Создание КП</div><div class="nav-group-items"><button class="nav-item" data-target="sec11" title="Изображения для КП"><span class="nav-icon">8</span><span class="nav-label">Изображения</span><span class="nav-count" data-count="img">0</span></button>
-  <button class="nav-item" data-target="sec9" title="Примечание"><span class="nav-icon">8</span><span class="nav-label">Примечание</span></button></div></div><div class="nav-progress"><div>Заполнено: <span id="fillPctNav">0%</span></div><div class="progress-bar"><span id="progressBar" style="width:0%"></span></div></div>
+  <div class="nav-group collapsed" data-group="базовый-состав">
+    <div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev" aria-hidden="true">▸</span><span class="nav-group-title">Базовый состав</span></div>
+    <div class="nav-group-items">
+      <button class="nav-item" data-target="sec1" title="Дверное полотно — АВТО"><span class="nav-icon">•</span><span class="nav-label">Полотна</span><span class="nav-count" data-count="pol">0</span><span class="nav-error"></span></button>
+      <button class="nav-item" data-target="sec2" title="Короб — АВТО"><span class="nav-icon">•</span><span class="nav-label">Короб</span><span class="nav-count" data-count="box">0</span><span class="nav-error"></span></button>
+      <button class="nav-item" data-target="sec3" title="Наличник — АВТО"><span class="nav-icon">•</span><span class="nav-label">Наличник</span><span class="nav-count" data-count="nal">0</span><span class="nav-error"></span></button>
+      <button class="nav-item" data-target="sec4" title="Добор — АВТО"><span class="nav-icon">•</span><span class="nav-label">Добор</span><span class="nav-count" data-count="dob">0</span><span class="nav-error"></span></button>
+    </div>
+  </div>
+  <div class="nav-group collapsed" data-group="1-фурнитура">
+    <div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev" aria-hidden="true">▸</span><span class="nav-group-title">1. Фурнитура</span></div>
+    <div class="nav-group-items">
+      <button class="nav-item" data-target="sec5" title="Фурнитура"><span class="nav-icon">•</span><span class="nav-label">1.1 Фурнитура</span><span class="nav-count" data-count="hw">0</span></button>
+      <button class="nav-item" data-target="sec5b" title="Ручки"><span class="nav-icon">•</span><span class="nav-label">1.2 Ручки</span><span class="nav-count" data-count="handles">0</span></button>
+    </div>
+  </div>
+  <div class="nav-group collapsed" data-group="2-декор">
+    <div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev" aria-hidden="true">▸</span><span class="nav-group-title">2. Декор</span></div>
+    <div class="nav-group-items">
+      <button class="nav-item" data-target="sec6" title="Декор"><span class="nav-icon">•</span><span class="nav-label">2.1 Декор</span><span class="nav-count" data-count="dec">0</span></button>
+    </div>
+  </div>
+  <div class="nav-group collapsed" data-group="3-панели-и-накладки">
+    <div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev" aria-hidden="true">▸</span><span class="nav-group-title">3. Панели и накладки</span></div>
+    <div class="nav-group-items">
+      <button class="nav-item" data-target="sec8" title="Стеновые панели"><span class="nav-icon">•</span><span class="nav-label">3.1 Панели</span><span class="nav-count" data-count="pan">0</span></button>
+      <button class="nav-item" data-target="sec1b" title="Накладка МД"><span class="nav-icon">•</span><span class="nav-label">3.2 Накладка МД</span><span class="nav-count" data-count="md">0</span></button>
+    </div>
+  </div>
+  <div class="nav-group collapsed" data-group="4-системы">
+    <div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev" aria-hidden="true">▸</span><span class="nav-group-title">4. Системы</span></div>
+    <div class="nav-group-items">
+      <button class="nav-item" data-target="sec7" title="Системы"><span class="nav-icon">•</span><span class="nav-label">4.1 Системы</span><span class="nav-count" data-count="sys">0</span></button>
+      <button class="nav-item" data-target="sec7b" title="Комплектующие систем"><span class="nav-icon">•</span><span class="nav-label">4.2 Комплектующие</span><span class="nav-count" data-count="sysComp">0</span></button>
+    </div>
+  </div>
+  <div class="nav-group collapsed" data-group="5-перегородки">
+    <div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev" aria-hidden="true">▸</span><span class="nav-group-title">5. Перегородки</span></div>
+    <div class="nav-group-items">
+      <button class="nav-item" data-target="sec12" title="SPAZIO эмаль/шпон"><span class="nav-icon">•</span><span class="nav-label">5.1 SPAZIO</span><span class="nav-count" data-count="spazio">0</span></button>
+      <button class="nav-item" data-target="sec13" title="SPAZIO ALU"><span class="nav-icon">•</span><span class="nav-label">5.2 SPAZIO ALU</span><span class="nav-count" data-count="spazioAlu">0</span></button>
+      <button class="nav-item" data-target="sec14" title="Комплектующие перегородок"><span class="nav-icon">•</span><span class="nav-label">5.3 Комплектующие</span><span class="nav-count" data-count="partComp">0</span></button>
+    </div>
+  </div>
+  <div class="nav-group collapsed" data-group="6-опции">
+    <div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev" aria-hidden="true">▸</span><span class="nav-group-title">6. Опции</span></div>
+    <div class="nav-group-items">
+      <button class="nav-item" data-target="sec10" title="Доп. опции"><span class="nav-icon">•</span><span class="nav-label">6.1 Опции</span><span class="nav-count" data-count="opt">0</span></button>
+    </div>
+  </div>
+  <div class="nav-group collapsed" data-group="7-индивидуальный-заказ">
+    <div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev" aria-hidden="true">▸</span><span class="nav-group-title">7. Индивидуальный заказ</span></div>
+    <div class="nav-group-items">
+      <button class="nav-item nav-indiv" data-target="sec1a" title="Полотна — Индивидуальный заказ"><span class="nav-icon">•</span><span class="nav-label">7.1 Инд. полотна</span><span class="nav-count" data-count="polNS">0</span></button>
+      <button class="nav-item nav-indiv" data-target="sec2a" title="Короб — Индивидуальный заказ"><span class="nav-icon">•</span><span class="nav-label">7.2 Инд. короб</span><span class="nav-count" data-count="boxNS">0</span></button>
+      <button class="nav-item nav-indiv" data-target="sec3a" title="Наличник — Индивидуальный заказ"><span class="nav-icon">•</span><span class="nav-label">7.3 Инд. наличник</span><span class="nav-count" data-count="nalNS">0</span></button>
+      <button class="nav-item nav-indiv" data-target="sec4a" title="Добор — Индивидуальный заказ"><span class="nav-icon">•</span><span class="nav-label">7.4 Инд. добор</span><span class="nav-count" data-count="dobNS">0</span></button>
+    </div>
+  </div>
+  <div class="nav-group collapsed" data-group="8-создание-кп">
+    <div class="nav-group-label" role="button" tabindex="0" aria-expanded="false"><span class="nav-chev" aria-hidden="true">▸</span><span class="nav-group-title">8. Создание КП</span></div>
+    <div class="nav-group-items">
+      <button class="nav-item" data-target="sec11" title="Изображения для КП"><span class="nav-icon">•</span><span class="nav-label">8.1 Изображения</span><span class="nav-count" data-count="img">0</span></button>
+      <button class="nav-item" data-target="sec9" title="Примечание"><span class="nav-icon">•</span><span class="nav-label">8.2 Примечание</span></button>
+    </div>
+  </div>
+  <div class="nav-progress"><div>Заполнено: <span id="fillPctNav">0%</span></div><div class="progress-bar"><span id="progressBar" style="width:0%"></span></div></div>
 </nav>
 
 <div class="main">
@@ -1098,24 +1236,24 @@ document.addEventListener('DOMContentLoaded', function(){
       <div class="trow" data-section="box"><span>Короб</span><span id="t2">0&nbsp;₽</span></div>
       <div class="trow" data-section="nal"><span>Наличник</span><span id="t3">0&nbsp;₽</span></div>
       <div class="trow" data-section="dob"><span>Добор</span><span id="t4">0&nbsp;₽</span></div>
-      <div class="trow trow-group sec-group" data-group="hw"><span class="tg">1) Фурнитура</span><span></span></div>
+      <div class="trow trow-group sec-group" data-group="hw"><span class="tg">1. Фурнитура</span><span></span></div>
       <div class="trow" data-section="hw"><span>Фурнитура</span><span id="t5">0&nbsp;₽</span></div>
       <div class="trow" data-section="handles"><span>Ручки</span><span id="t5b">0&nbsp;₽</span></div>
-      <div class="trow trow-group sec-group" data-group="dec"><span class="tg">2) Декор</span><span></span></div>
+      <div class="trow trow-group sec-group" data-group="dec"><span class="tg">2. Декор</span><span></span></div>
       <div class="trow" data-section="dec"><span>Декор</span><span id="t6">0&nbsp;₽</span></div>
-      <div class="trow trow-group sec-group" data-group="pan"><span class="tg">3) Панели и накладки</span><span></span></div>
+      <div class="trow trow-group sec-group" data-group="pan"><span class="tg">3. Панели и накладки</span><span></span></div>
       <div class="trow" data-section="pan"><span>Панели</span><span id="t8">0&nbsp;₽</span></div>
       <div class="trow" data-section="md"><span>Накладка МД</span><span id="t1b">0&nbsp;₽</span></div>
-      <div class="trow trow-group sec-group" data-group="sys"><span class="tg">4) Системы</span><span></span></div>
+      <div class="trow trow-group sec-group" data-group="sys"><span class="tg">4. Системы</span><span></span></div>
       <div class="trow" data-section="sys"><span>4.1 Системы</span><span id="t7">0&nbsp;₽</span></div>
       <div class="trow" data-section="sys"><span>4.2 Комплектующие</span><span id="t7b">0&nbsp;₽</span></div>
-      <div class="trow trow-group sec-group" data-group="part"><span class="tg">5) Перегородки</span><span></span></div>
+      <div class="trow trow-group sec-group" data-group="part"><span class="tg">5. Перегородки</span><span></span></div>
       <div class="trow" data-section="spazio"><span>SPAZIO</span><span id="t12">0&nbsp;₽</span></div>
       <div class="trow" data-section="spazioAlu"><span>SPAZIO ALU</span><span id="t13">0&nbsp;₽</span></div>
       <div class="trow" data-section="partComp"><span>Комплектующие</span><span id="t14">0&nbsp;₽</span></div>
-      <div class="trow trow-group sec-group" data-group="opt"><span class="tg">6) Опции</span><span></span></div>
+      <div class="trow trow-group sec-group" data-group="opt"><span class="tg">6. Опции</span><span></span></div>
       <div class="trow" data-section="opt"><span>Опции</span><span id="t10">0&nbsp;₽</span></div>
-      <div class="trow trow-group sec-group" data-group="indiv"><span class="tg">7) Индивидуальный заказ</span><span></span></div>
+      <div class="trow trow-group sec-group" data-group="indiv"><span class="tg">7. Индивидуальный заказ</span><span></span></div>
       <div class="trow indiv-trow" data-section="polNS"><span>Инд. полотна</span><span id="t1a">0&nbsp;₽</span></div>
       <div class="trow indiv-trow" data-section="boxNS"><span>Инд. короб</span><span id="t2a">0&nbsp;₽</span></div>
       <div class="trow indiv-trow" data-section="nalNS"><span>Инд. наличник</span><span id="t3a">0&nbsp;₽</span></div>
@@ -2188,7 +2326,14 @@ const clampDisc = v => Math.min(100, Math.max(0, +v || 0));
 const opt = (v,t) => `<option value="${esc(v)}">${esc(t||v)}</option>`;
 const sel = (list,cur) => list.map(v => `<option value="${esc(v)}"${v===cur?' selected':''}>${esc(v)}</option>`).join('');
 
-function defaultPolItem() { const brand = OrderStore.state.meta.brand; const collections = P.brand_collections?.[brand] || []; return { coll: collections[0] || '', mod: '—', fin: '', col: '', w: 800, h: 2100, qty: 1, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', sd: '', alColor: '', pls: '', mold: '', v3d: '', manualBasePrice: 0 }; }
+function defaultPolItem() {
+  const brand = OrderStore.state.meta.brand || 'PP';
+  // ПРАВИЛО автоподстановки: PP → PLANA LACCATO; OK → ORION COLOR
+  if (brand === 'OK') {
+    return { coll: 'ORION', mod: '—', fin: 'COLOR', col: '', w: 800, h: 2100, qty: 1, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', sd: '', alColor: '', pls: '', mold: '', v3d: '', manualBasePrice: 0 };
+  }
+  return { coll: 'PLANA', mod: '—', fin: 'LACCATO', col: '', w: 800, h: 2100, qty: 1, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', sd: '', alColor: '', pls: '', mold: '', v3d: '', manualBasePrice: 0 };
+}
 function addPolItem() { OrderStore.addItem('pol', defaultPolItem()); }
 /** Ручное «+ Добавить»: пустая строка без автоподстановки.
  *  Автозаполнение короба/наличника/добора — только из:
@@ -2923,7 +3068,12 @@ function seedManualBasePrices() {
 
 // Оригинальные функции расчёта
 function calcPolPrice(pol, brand, priceData) {
+  try {
+  if (!pol || !brand || !priceData) { logCalcError('calcPolPrice', 'missing args'); return 0; }
   const { coll, mod, fin, w, h, open, alEdge, thick, gt, gp, col, alColor, mold } = pol;
+  if (!coll || !fin) return 0;
+  const wn = +w, hn = +h;
+  if (!(wn > 0) || !(hn > 0)) return 0;
   const modVal = mod === '—' ? '' : mod;
   let base = 0, isPlanaFixed = false;
   if (brand === 'OK' && coll === 'PLANA') {
@@ -2986,6 +3136,10 @@ function calcPolPrice(pol, brand, priceData) {
   // дополнительные size_markup / AL-надбавки не накладываем повторно (иначе двойной учёт).
   if (isPlanaFixed) price = base;
   return price;
+  } catch (e) {
+    try { logCalcError('calcPolPrice', e && e.message ? e.message : e); } catch (e2) {}
+    return 0;
+  }
 }
 
 /** Текст наценок для колонки «Наценка» (v146.4.18) */
@@ -4197,12 +4351,167 @@ function validateImportedJSON(data, type) {
     if (data.schemaVersion != null && +data.schemaVersion < 100) {
       return 'schemaVersion прайса слишком старый (' + data.schemaVersion + ')';
     }
+    if (data.schemaVersion != null && +data.schemaVersion > 200) {
+      return 'schemaVersion прайса новее, чем поддерживает бланк (' + data.schemaVersion + '). Обновите бланк или используйте прайс schema ≤ 200.';
+    }
+    // мягкая проверка: хотя бы один бренд с коллекциями
+    try {
+      const bc = data.brand_collections || {};
+      const hasPP = Array.isArray(bc.PP) && bc.PP.length > 0;
+      const hasOK = Array.isArray(bc.OK) && bc.OK.length > 0;
+      if (!hasPP && !hasOK) return 'В brand_collections нет коллекций PP/OK';
+    } catch (e) {}
     return null;
   }
   return null;
 }
 
 /** Синхронизация даты прайса в topbar и на кнопке «Прайс» */
+
+/** Нормализация прайса: регистры, пустые массивы, безопасные заглушки */
+function normalizePriceData(raw) {
+  if (!raw || typeof raw !== 'object') return raw;
+  var data;
+  try { data = JSON.parse(JSON.stringify(raw)); } catch (e) { return raw; }
+  // schema
+  if (data.schemaVersion == null) data.schemaVersion = 146;
+  // brand_collections
+  if (!data.brand_collections || typeof data.brand_collections !== 'object') data.brand_collections = { PP: [], OK: [] };
+  ['PP', 'OK'].forEach(function(br) {
+    if (!Array.isArray(data.brand_collections[br])) data.brand_collections[br] = [];
+  });
+  // helpers: upper keys in nested finish maps
+  function upperKeys(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return obj;
+    var out = {};
+    Object.keys(obj).forEach(function(k) {
+      var nk = String(k);
+      out[nk] = obj[k];
+      var up = nk.toUpperCase();
+      if (up !== nk && out[up] === undefined) out[up] = obj[k];
+    });
+    return out;
+  }
+  if (data.finish_by_coll) {
+    ['PP', 'OK'].forEach(function(br) {
+      if (data.finish_by_coll[br]) data.finish_by_coll[br] = upperKeys(data.finish_by_coll[br]);
+    });
+  }
+  if (!data.allowed_boxes || typeof data.allowed_boxes !== 'object') data.allowed_boxes = data.allowed_boxes || {};
+  ['PP', 'OK'].forEach(function(br) {
+    if (!data.allowed_boxes[br] || typeof data.allowed_boxes[br] !== 'object') data.allowed_boxes[br] = data.allowed_boxes[br] || {};
+  });
+  if (!data.base_prices || typeof data.base_prices !== 'object') data.base_prices = {};
+  if (!data.limits || typeof data.limits !== 'object') data.limits = {};
+  if (!data.pogonazh || typeof data.pogonazh !== 'object') data.pogonazh = data.pogonazh || {};
+  return data;
+}
+
+/** Кольцевой журнал ошибок расчёта (для отладки без консоли у дилера) */
+window.__calcErrors = window.__calcErrors || [];
+function logCalcError(code, detail) {
+  try {
+    var entry = { t: Date.now(), code: String(code || 'ERR'), detail: String(detail || '').slice(0, 240) };
+    window.__calcErrors.push(entry);
+    if (window.__calcErrors.length > 50) window.__calcErrors.splice(0, window.__calcErrors.length - 50);
+  } catch (e) {}
+}
+
+/** Эталонные SKU для health-check после загрузки прайса */
+var PRICE_PROBE_SKUS = [
+  { brand: 'PP', coll: 'PLANA', fin: 'LACCATO', mod: '', w: 800, h: 2100, label: 'PP PLANA LACCATO 800×2100' },
+  { brand: 'PP', coll: 'SEGMENTI', fin: 'LACCATO', mod: '', w: 800, h: 2100, label: 'PP SEGMENTI LACCATO 800×2100' },
+  { brand: 'OK', coll: 'ORION', fin: 'COLOR', mod: '', w: 800, h: 2100, label: 'OK ORION COLOR 800×2100' }
+];
+
+/**
+ * Проверка «здоровья» прайса на эталонных SKU.
+ * Возвращает { ok, critical, warnings[], results[] }.
+ * critical=true → прайс лучше не применять / откатить.
+ */
+function probePriceHealth(priceData) {
+  var results = [];
+  var warnings = [];
+  var critical = false;
+  if (!priceData || typeof priceData !== 'object') {
+    return { ok: false, critical: true, warnings: ['Прайс пуст'], results: [] };
+  }
+  var bc = priceData.brand_collections || {};
+  if (!(bc.PP && bc.PP.length) && !(bc.OK && bc.OK.length)) {
+    critical = true;
+    warnings.push('Нет коллекций PP/OK');
+  }
+  var bp = priceData.base_prices || {};
+  var bpCount = Object.keys(bp).length;
+  if (bpCount < 10) {
+    critical = true;
+    warnings.push('Слишком мало base_prices (' + bpCount + ')');
+  }
+  PRICE_PROBE_SKUS.forEach(function(sku) {
+    var colls = (bc[sku.brand] || []).map(function(c) { return String(c).toUpperCase(); });
+    var hasColl = colls.indexOf(String(sku.coll).toUpperCase()) >= 0;
+    var price = 0;
+    try {
+      if (typeof calcPolPrice === 'function') {
+        price = +calcPolPrice({
+          coll: sku.coll, mod: sku.mod || '—', fin: sku.fin,
+          w: sku.w, h: sku.h, open: 'straight', alEdge: '', thick: '44',
+          gt: '', gp: '', col: '', alColor: '', mold: '', v3d: ''
+        }, sku.brand, priceData) || 0;
+      } else {
+        // fallback: прямой lookup
+        var key1 = sku.brand + '|' + sku.coll + '|*|' + sku.fin;
+        var key2 = sku.brand + '|' + sku.coll + '||' + sku.fin;
+        var v = bp[key1] != null ? bp[key1] : bp[key2];
+        if (typeof v === 'number') price = v;
+        else if (v && typeof v.price === 'number') price = v.price;
+      }
+    } catch (e) {
+      logCalcError('PROBE', sku.label + ': ' + (e && e.message ? e.message : e));
+      price = 0;
+    }
+    var ok = hasColl && price > 0;
+    results.push({ label: sku.label, ok: ok, price: price, hasColl: hasColl });
+    if (!ok) warnings.push(sku.label + (hasColl ? ' — нет цены' : ' — нет коллекции'));
+  });
+  // Не делаем critical только из-за одного SKU (коллекция могла уйти из прайса),
+  // critical — если ВСЕ эталоны провалились или структурные дыры.
+  var okCount = results.filter(function(r) { return r.ok; }).length;
+  if (results.length && okCount === 0) critical = true;
+  return { ok: !critical && okCount > 0, critical: critical, warnings: warnings, results: results, okCount: okCount, total: results.length };
+}
+
+function formatPriceHealthReport(health) {
+  if (!health) return '';
+  var lines = ['Проверка прайса: ' + (health.okCount || 0) + '/' + (health.total || 0) + ' эталонов OK'];
+  (health.results || []).forEach(function(r) {
+    lines.push((r.ok ? '✓ ' : '✗ ') + r.label + (r.price ? (' = ' + Math.round(r.price)) : ''));
+  });
+  (health.warnings || []).forEach(function(w) { lines.push('⚠ ' + w); });
+  return lines.join('\n');
+}
+
+/** Мягкий статус в шапке / toast */
+function showPriceStatus(msg, kind) {
+  kind = kind || 'info';
+  try {
+    var el = document.getElementById('priceHealthStatus');
+    if (!el) {
+      var host = document.getElementById('priceDate') || document.getElementById('priceDateBtn');
+      if (host && host.parentElement) {
+        el = document.createElement('span');
+        el.id = 'priceHealthStatus';
+        el.style.cssText = 'font-size:11px;margin-left:8px;font-weight:600;';
+        host.parentElement.appendChild(el);
+      }
+    }
+    if (el) {
+      el.textContent = msg || '';
+      el.style.color = kind === 'err' ? 'var(--err,#c0392b)' : (kind === 'ok' ? 'var(--green,#3f7a34)' : 'var(--amberink,#8a6d1f)');
+    }
+  } catch (e) {}
+}
+
 function updatePriceDateUI(versionText, sourceHtml) {
   const d = document.getElementById('priceDate');
   const s = document.getElementById('priceSource');
@@ -4402,15 +4711,37 @@ function closePriceDiffModal(apply) {
 function applyExternalPrice(data, opts) {
   opts = opts || {};
   const prev = P;
-  _priceBackup = JSON.parse(JSON.stringify(P));
-  P = clean(data);
+  try { _priceBackup = JSON.parse(JSON.stringify(P)); } catch (e) { _priceBackup = prev; }
+  // normalize → clean
+  var normalized = (typeof normalizePriceData === 'function') ? normalizePriceData(data) : data;
+  P = clean(normalized);
   if (typeof clearDirCache === 'function') clearDirCache();
+
+  // health probe on active P
+  var health = (typeof probePriceHealth === 'function') ? probePriceHealth(P) : { ok: true, critical: false, warnings: [], okCount: 1, total: 1 };
+  if (health.critical && !opts.force) {
+    // rollback
+    try { P = _priceBackup ? JSON.parse(JSON.stringify(_priceBackup)) : JSON.parse(JSON.stringify(typeof BUILTIN_PRICE !== 'undefined' ? BUILTIN_PRICE : prev)); } catch (e) { P = prev; }
+    externalPriceLoaded = !!(opts.wasExternal);
+    showPriceStatus('Прайс отклонён (проверка)', 'err');
+    try {
+      alert('Прайс не применён — не прошёл проверку эталонов.\n\n' + (typeof formatPriceHealthReport === 'function' ? formatPriceHealthReport(health) : ''));
+    } catch (e) {}
+    return false;
+  }
+
   try { SafeStore.setItem(PRICE_KEY, JSON.stringify(P)); } catch (e) {}
   externalPriceLoaded = true;
   updatePriceDateUI(P.version || '—', ' <span class="price-external">(загружен)</span>');
-  try { if (OrderStore && OrderStore.recalcAll) OrderStore.recalcAll(); } catch (e) {}
+  if (health.ok) showPriceStatus('Прайс OK ' + health.okCount + '/' + health.total, 'ok');
+  else showPriceStatus('Прайс с предупреждениями ' + health.okCount + '/' + health.total, 'warn');
+
+  try { if (OrderStore && OrderStore.recalcAll) OrderStore.recalcAll(); } catch (e) { logCalcError('recalcAll', e && e.message); }
   try { if (OrderStore && OrderStore.renderAll) OrderStore.renderAll(); } catch (e) {}
   try { if (typeof renderRefIfOpen === 'function') renderRefIfOpen(); } catch (e) {}
+  if (!opts.silent && health.warnings && health.warnings.length && !health.critical) {
+    try { console.warn('Price health warnings', health.warnings); } catch (e) {}
+  }
   return true;
 }
 
@@ -4925,7 +5256,11 @@ function updateRecom() {
     return;
   }
   const boxes = P.allowed_boxes?.[b]?.[f.coll] || BOXES;
-  const box = boxes[0] || '—';
+  // ПРАВИЛО: по умолчанию COMPLANAR комплект (не ZERO), высота короба привязана к полотну
+  const prefer = ['COMPLANAR_KOMPLEKT', 'COMPLANAR_STOYKA', 'NEO_KOMPLEKT'];
+  let box = '—';
+  for (const p of prefer) { if (boxes.includes(p)) { box = p; break; } }
+  if (box === '—' && boxes.length) box = boxes.find(x => !String(x).startsWith('ZERO')) || boxes[0] || '—';
   const nals = P.allowed_nals_by_box?.[box] || [];
   const nalType = nals[0] || '—';
   const dobType = box.startsWith('NEO') ? 'neo' : box.startsWith('COMPLANAR') ? 'complanar' : '—';
@@ -5717,7 +6052,7 @@ window.addEventListener('beforeunload', (e) => { if (OrderStore._isDirty) { e.pr
 // ============================================================
 // ТЕСТЫ (ИСПРАВЛЕНИЕ 4: все функции определены ДО назначения onclick)
 // ============================================================
-function setupCleanStoreWithOnePol() { OrderStore.state = { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '', seller: '', sellerPhone: '', sellerManager: '', buyer: '', buyerPhone: '', buyerAddress: '' }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], handles: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [], spazio: [], spazioAlu: [], partComp: [] } }; OrderStore.history = []; OrderStore.historyIndex = -1; OrderStore._isDirty = false; OrderStore.addItem('pol', { coll: 'SEGMENTI', mod: '—', fin: 'LACCATO', w: 800, h: 2100, qty: 1, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', sd: '', alColor: '', pls: '', mold: '', v3d: '', manualBasePrice: 0 }); OrderStore.saveHistory(); }
+function setupCleanStoreWithOnePol() { OrderStore.state = { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '', seller: '', sellerPhone: '', sellerManager: '', buyer: '', buyerPhone: '', buyerAddress: '' }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], handles: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [], spazio: [], spazioAlu: [], partComp: [] } }; OrderStore.history = []; OrderStore.historyIndex = -1; OrderStore._isDirty = false; OrderStore.addItem('pol', { coll: 'PLANA', mod: '—', fin: 'LACCATO', w: 800, h: 2100, qty: 1, open: 'straight', alEdge: '', thick: '44', gt: '', gp: '', sd: '', alColor: '', pls: '', mold: '', v3d: '', manualBasePrice: 0 }); OrderStore.saveHistory(); }
 
 
 // === GOLDEN PRICE TESTS v146.4.34 — не ломать без смены прайса ===
@@ -6035,17 +6370,17 @@ const IMG_SECTION_OPTS = [
   { v: 'box', t: 'Базовый · Короб' },
   { v: 'nal', t: 'Базовый · Наличник' },
   { v: 'dob', t: 'Базовый · Добор' },
-  { v: 'hw', t: '1) Фурнитура' },
-  { v: 'handles', t: '1) Ручки' },
-  { v: 'dec', t: '2) Декор' },
-  { v: 'pan', t: '3) Панели' },
-  { v: 'md', t: '3) Накладка МД' },
-  { v: 'sys', t: '4) Системы' },
-  { v: 'opt', t: '5) Опции' },
-  { v: 'polNS', t: '6) Инд. полотна' },
-  { v: 'boxNS', t: '6) Инд. короб' },
-  { v: 'nalNS', t: '6) Инд. наличник' },
-  { v: 'dobNS', t: '6) Инд. добор' }
+  { v: 'hw', t: '1. Фурнитура' },
+  { v: 'handles', t: '1. Ручки' },
+  { v: 'dec', t: '2. Декор' },
+  { v: 'pan', t: '3. Панели' },
+  { v: 'md', t: '3. Накладка МД' },
+  { v: 'sys', t: '4. Системы' },
+  { v: 'opt', t: '5. Опции' },
+  { v: 'polNS', t: '6. Инд. полотна' },
+  { v: 'boxNS', t: '6. Инд. короб' },
+  { v: 'nalNS', t: '6. Инд. наличник' },
+  { v: 'dobNS', t: '6. Инд. добор' }
 ];
 function imgSrcOf(item) {
   if (!item) return '';
@@ -6186,9 +6521,24 @@ $('manualPrice').onchange = (e) => {
   const saved = SafeStore.getItem(PRICE_KEY);
   if (saved) {
     try {
-      P = clean(JSON.parse(saved));
-      externalPriceLoaded = true;
-      updatePriceDateUI(P.version || '—', ' <span class="price-external">(загружен)</span>');
+      var parsed = JSON.parse(saved);
+      var verr = (typeof validateImportedJSON === 'function') ? validateImportedJSON(parsed, 'price') : null;
+      if (verr) throw new Error(verr);
+      var norm = (typeof normalizePriceData === 'function') ? normalizePriceData(parsed) : parsed;
+      P = clean(norm);
+      var health = (typeof probePriceHealth === 'function') ? probePriceHealth(P) : { critical: false, ok: true };
+      if (health.critical) {
+        console.warn('Сохранённый прайс не прошёл health-check, откат к встроенному', health);
+        SafeStore.removeItem(PRICE_KEY);
+        P = JSON.parse(JSON.stringify(BUILTIN_PRICE));
+        externalPriceLoaded = false;
+        updatePriceDateUI('01.11.2026', ' <span style="color:var(--muted)">(встроенный)</span>');
+        try { showPriceStatus('Внешний прайс отклонён', 'err'); } catch (e) {}
+      } else {
+        externalPriceLoaded = true;
+        updatePriceDateUI(P.version || '—', ' <span class="price-external">(загружен)</span>');
+        try { showPriceStatus('Прайс OK ' + (health.okCount||'') + '/' + (health.total||''), health.ok ? 'ok' : 'warn'); } catch (e) {}
+      }
     } catch (e) {
       console.warn('Ошибка загрузки прайса', e);
       SafeStore.removeItem(PRICE_KEY);
@@ -7200,8 +7550,12 @@ function exportOrderCSV() {
             const prev = P;
             openPriceDiffModal(prev, data, function(applied) {
               if (!applied) return; // cancelled
-              applyExternalPrice(applied);
-              alert('Прайс применён: ' + (P.version || '—'));
+              var ok = applyExternalPrice(applied);
+              if (ok) {
+                var health = (typeof probePriceHealth === 'function') ? probePriceHealth(P) : null;
+                var extra = health && typeof formatPriceHealthReport === 'function' ? ('\n\n' + formatPriceHealthReport(health)) : '';
+                alert('Прайс применён: ' + (P.version || '—') + extra);
+              }
             });
           } catch (err) { alert('Ошибка прайса: ' + (err && err.message ? err.message : err)); }
         };
@@ -7225,6 +7579,7 @@ function exportOrderCSV() {
       OrderStore.recalcAll();
       OrderStore.renderAll();
       try { if (typeof renderRefIfOpen === 'function') renderRefIfOpen(); } catch (e) {}
+      try { if (typeof showPriceStatus === 'function') showPriceStatus('Встроенный прайс', 'ok'); } catch (e) {}
       alert('Прайс сброшен к встроенному (Perfecto + Океан 01.11.2026)');
     };
   }
@@ -8715,14 +9070,14 @@ if(note&&h1){
 
 const CORE_IDS=['sec1','sec2','sec3','sec4'];
 const THEME_DEFS=[
-  { id:'tb-hw', title:'1) ФУРНИТУРА', secs:['sec5','sec5b'] },
-  { id:'tb-dec', title:'2) ДЕКОР', secs:['sec6'] },
-  { id:'tb-pan', title:'3) ПАНЕЛИ И НАКЛАДКИ', secs:['sec8','sec1b'] },
-  { id:'tb-sys', title:'4) СИСТЕМЫ', secs:['sec7','sec7b'] },
-  { id:'tb-part', title:'5) ПЕРЕГОРОДКИ', secs:['sec12','sec13','sec14'] },
-  { id:'tb-opt', title:'6) ОПЦИИ', secs:['sec10'] },
-  { id:'tb-indiv', title:'7) ИНДИВИДУАЛЬНЫЙ ЗАКАЗ', secs:['sec1a','sec2a','sec3a','sec4a'] },
-  { id:'tb-kp', title:'8) СОЗДАНИЕ КП', secs:['sec11','sec9'], kp:true }
+  { id:'tb-hw', title:'1. ФУРНИТУРА', secs:['sec5','sec5b'] },
+  { id:'tb-dec', title:'2. ДЕКОР', secs:['sec6'] },
+  { id:'tb-pan', title:'3. ПАНЕЛИ И НАКЛАДКИ', secs:['sec8','sec1b'] },
+  { id:'tb-sys', title:'4. СИСТЕМЫ', secs:['sec7','sec7b'] },
+  { id:'tb-part', title:'5. ПЕРЕГОРОДКИ', secs:['sec12','sec13','sec14'] },
+  { id:'tb-opt', title:'6. ОПЦИИ', secs:['sec10'] },
+  { id:'tb-indiv', title:'7. ИНДИВИДУАЛЬНЫЙ ЗАКАЗ', secs:['sec1a','sec2a','sec3a','sec4a'] },
+  { id:'tb-kp', title:'8. СОЗДАНИЕ КП', secs:['sec11','sec9'], kp:true }
 ];
 
 function showSec(sec, expand){
@@ -8988,19 +9343,20 @@ setTimeout(placeLayout, 500);
         cells.forEach((td,i)=>{
           const label = heads[i] || '';
           const hasControl = td.querySelector('select,input,button,textarea');
-          const isAction = !label || td.querySelector('.del,.dup,.toggle-opts') && !td.querySelector('select,input[data-field]');
-          if(!label){
+          const isActionOnly = td.querySelector('.del,.dup,.toggle-opts') && !td.querySelector('select,input[data-field]');
+          td.classList.remove('card-actions','card-nolabel','row-num');
+          if(label === 'N' || (i===0 && !hasControl && /^\d+$/.test((td.textContent||'').trim()))){
+            td.classList.add('row-num');
+            td.setAttribute('data-label', '№');
+          } else if(!label){
             td.removeAttribute('data-label');
             td.classList.add('card-nolabel');
           } else {
             td.setAttribute('data-label', label);
-            td.classList.remove('card-nolabel');
           }
-          // empty first/last action cells without meaningful header
-          if((i===0 || i===cells.length-1) && (!label || label==='N' && td.querySelector('.toggle-opts,.del,.dup'))){
-            if(td.querySelector('.toggle-opts,.del,.dup') && !td.querySelector('select,input[data-field]')){
-              td.classList.add('card-actions');
-            }
+          if(isActionOnly || ((i===cells.length-1) && td.querySelector('.del,.dup') && !td.querySelector('select,input[data-field]'))){
+            td.classList.add('card-actions');
+            td.removeAttribute('data-label');
           }
         });
       });
@@ -9075,8 +9431,8 @@ body.mode-tour{overflow:hidden}
 #tourPick .tour-list{
   display:flex;flex-direction:column;gap:8px;
   flex:1 1 auto;min-height:0;
-  max-height:none;
-  overflow-y:auto;overflow-x:hidden;
+  max-height:min(52vh, 420px);
+  overflow-y:auto!important;overflow-x:hidden;
   -webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;
   padding:2px 10px 8px 0;
@@ -9156,6 +9512,14 @@ body.mode-tour #kitOpeningModal > div{position:relative;z-index:10045}
   body.mode-tour #tourTip{z-index:10055}
 }
 @media print{#tourRoot,#tourPick,#btnTour,#btnTourHero{display:none!important}}
+
+/* tour tip always above refModal / other overlays */
+#tourRoot{z-index:10080!important}
+#tourTip{z-index:10090!important;pointer-events:auto!important}
+#tourSpot{z-index:10085!important}
+body.mode-tour #refModal{z-index:10040!important}
+body.mode-tour #refModal .ref-card{position:relative;z-index:10045}
+
 </style>
 
 <div id="tourPick" aria-modal="true" role="dialog">
@@ -9251,7 +9615,7 @@ function ensureDemoCore(){
     const hasPol=(OrderStore.state.items.pol||[]).some(p=>String(p.kit||'')===kit);
     if(!hasPol && typeof seedKitCoreSections==='function'){
       seedKitCoreSections(kit, {ok:true,w:800,h:2100,system:'comp'}, {
-        system:'comp', wall:100, coll:'SEGMENTI', fin:'LACCATO', col:'BIANCO', open:'straight'
+        system:'comp', wall:100, coll:'PLANA', fin:'LACCATO', col:'BIANCO', open:'straight'
       });
     }
     // hardware / handles / systems / panels / options — демо-строки если пусто
@@ -9356,7 +9720,7 @@ const LESSONS = [
     steps: [
       { title: 'Добро пожаловать', text: 'Это бланк заказа Perfecto Porte / Океан (v146). Гид по шагам подсветит кнопки и разделы: читайте подсказку, при необходимости нажимайте указанный элемент, затем «Далее». Можно пройти всё по порядку или выбрать отдельный урок в списке.', place: 'center' },
       { title: 'Файл', text: 'Меню «Файл»: «Новый заказ» (Ctrl+N) с подтверждением, если есть несохранённые данные; «Черновик → браузер» (Ctrl+S); JSON/CSV на диск. Внизу меню — «Недавние заказы» (до 10 шт. из localStorage). Красная точка ● у версии — есть несохранённые изменения.', target: '#ddFile', pad: 6, before(){ openFileMenu(); }, after(){ closeMenus(); } },
-      { title: 'Прайс', text: 'Меню «Прайс»: загрузить свой JSON/Excel или сбросить к встроенному прайсу от 01.11.2026. Приоритет всегда у загруженного внешнего файла; без него — встроенный Perfecto + Океан.', target: '#ddPrice', pad: 6, before(){ closeMenus(); try{ document.getElementById('ddPrice')?.classList.add('open'); }catch(e){} }, after(){ closeMenus(); } },
+      { title: 'Прайс', text: 'Меню «Прайс»: загрузить JSON или сбросить к встроенному (01.11.2026). Перед применением показывается список изменений. Новый файл проходит проверку структуры и эталонных SKU (PLANA/SEGMENTI/ORION): при критических ошибках прайс не применяется, остаётся предыдущий. Успешный внешний прайс помечается в шапке; сбой расчёта пишется в журнал __calcErrors.', target: '#ddPrice', pad: 6, before(){ closeMenus(); try{ document.getElementById('ddPrice')?.classList.add('open'); }catch(e){} }, after(){ closeMenus(); } },
       { title: 'Отмена и повтор', text: 'Кнопки ↶ и ↷ откатывают и возвращают правки (история до ~50 шагов). Удобно после групповых операций или подстановки сценария.', target: '#btnUndo', pad: 4, before(){ closeMenus(); } },
       { title: 'Ручной ввод цен', text: 'Галочка «Ручной ввод цен»: вы задаёте базовую цену строки сами, а наценки (размер, RAL, стекло, AL, четверть, twice, 59 мм, молдинг) считаются поверх неё автоматически.', target: sel('manual-price'), pad: 4 },
       { title: 'Печать', text: '«Печать / XLS» открывает режимы печати: рабочий бланк заказа или коммерческое предложение (КП) для клиента с реквизитами, позициями и итогом.', target: sel('print'), pad: 4 },
@@ -9385,12 +9749,12 @@ const LESSONS = [
   },
   {
     id: 'list',
-    title: '2б. Расчет списком',
+    title: '3. Режим «Расчет списком»',
     desc: 'Базовый состав, номера проёмов, сценарий на список',
     steps: [
       { title: 'Зачем «Расчет по списку»', text: 'Режим списка — построчный набор без фильтра комплектов. Удобен, когда несколько проёмов в одном заказе и не нужно делить на «Кухня/Спальня». Итоги идут по разделам. Кнопка «Расчет по списку» сразу открывает мастер «Базовый состав».', target: sel('mode-buttons'), pad: 8, before(){ ensureMode(''); tagHero(); } },
       { title: 'Кнопка «Расчет по списку»', text: 'Нажмите «Расчет по списку». Откроется окно «Базовый состав заказа»: количество полотен (1–5), бренд, коллекция, модель, покрытие, цвет, тип короба и наличник. Для каждого проёма — ширина, высота, толщина стены.', target: '#heroList', pad: 8, before(){ ensureMode(''); tagHero(); try{ if(typeof closeBaseCompModal==='function'){ /* noop */ } }catch(e){} } },
-      { title: 'Окно «Базовый состав»', text: 'Заполните параметры и проёмы. Размеры полотен и высоты коробов/наличников считаются из проёма (как в комплектах). Кнопка «Без проёма» — размеры зададите вручную в таблице после добавления. «Применить в список» создаёт строки Полотно/Короб/Наличник с пометкой № проёма 1…N.', place: 'center', before(){ try{ if(typeof openBaseCompModal==='function') openBaseCompModal(); }catch(e){} }, waitFor: function(){ var m=document.getElementById('baseCompModal'); return m && m.style.display==='flex'; }, after(){ try{ var m=document.getElementById('baseCompModal'); if(m) m.style.display='none'; }catch(e){} } },
+      { title: 'Окно «Базовый состав»', text: 'Заполните параметры: бренд, коллекция, модель, покрытие, цвет (список зависит от покрытия), тип открывания (распашное прямое / обратное четверть), короб, наличник, добор и проёмы. Размеры полотен и высоты погонажа считаются из проёма. «Без проёма» — размеры вручную в таблице. «Применить в список» создаёт Полотно/Короб/Наличник с № проёма 1…N.', place: 'center', before(){ try{ if(typeof openBaseCompModal==='function') openBaseCompModal(); }catch(e){} }, waitFor: function(){ var m=document.getElementById('baseCompModal'); return m && m.style.display==='flex'; }, after(){ try{ var m=document.getElementById('baseCompModal'); if(m) m.style.display='none'; }catch(e){} } },
       { title: 'Номер проёма', text: 'Каждая созданная строка получает openingNo (1, 2, …). Это связывает полотно, короб и наличник одного проёма. Позже сценарий (вариант 2) можно применить именно к выбранному № проёма.', place: 'center' },
       { title: 'Сценарий → список', text: 'Откройте «Сценарий расчета двери». Рядом с размерами проёма есть поле «№ проёма». Для варианта 2 «Расчет списком» укажите номер — формула применится к позициям этого проёма. Если «Базовый состав» ещё не заполняли, позиции создадутся и тоже получат номер.', target: sel('mode-scenario'), pad: 8, before(){ ensureMode('list'); tagHero(); } },
       { title: 'Поле «№ проёма» в мастере', text: 'В окне сценария: ширина, высота, толщина и № проёма. Подсказка напоминает: для варианта 2 номер нужен, чтобы связать формулу с проёмом из «Базового состава». Вариант 1 по-прежнему создаёт комплект.', target: sel('scenario-modal'), pad: 10, place: 'modal-side', before(){ try{ if(typeof openScenarioModeModal==='function') openScenarioModeModal(); }catch(e){} }, waitFor: function(){ var m=document.getElementById('scenarioModeModal'); return m && (m.style.display==='flex' || getComputedStyle(m).display==='flex'); }, after(){ try{ if(typeof closeScenarioModeModal==='function') closeScenarioModeModal(); }catch(e){} } },
@@ -9400,7 +9764,7 @@ const LESSONS = [
   },
   {
     id: 'scenario',
-    title: '3. Сценарий расчета двери',
+    title: '4. Сценарий расчета двери',
     desc: 'Кнопка на старте, блок справа, комплекты и список',
     steps: [
       { title: 'Зачем сценарий', text: 'Сценарий — готовая формула комплекта из прайса: полотно с нужным открыванием и наценкой + короб/наличник/добор + петли, замок, системы (sliding, cascade, hide, twice…), иногда МД или фрамуга. Один каталог CALC_SCENARIOS (около 17 формул для PP и OK). Два входа: кнопка на старте (мастер «с нуля») и карточка справа (рабочий инструмент внутри заказа).', place: 'center' },
@@ -9417,7 +9781,7 @@ const LESSONS = [
   },
   {
     id: 'pol',
-    title: '4. Дверное полотно (АВТО)',
+    title: '5. Дверное полотно (АВТО)',
     desc: 'Колонки таблицы, наценки, комплект',
     steps: [
       { title: 'Раздел «Полотно»', text: 'Базовый блок «Полотно — АВТО» — основа заказа. Цена берётся из прайса по связке бренд → коллекция → модель → покрытие → цвет → размер. Ниже — пример строки комплекта «Кухня».', target: sel('sec-pol'), pad: 8, before(){ ensureMode('kits'); ensureDemoCore(); expandSec('sec1'); } },
@@ -9432,7 +9796,7 @@ const LESSONS = [
   },
   {
     id: 'pogon',
-    title: '5. Погонаж: короб, наличник, добор',
+    title: '6. Погонаж: короб, наличник, добор',
     desc: 'Базовый состав и групповые операции',
     steps: [
       { title: 'Короб — АВТО', text: 'Строка короба: тип (COMPLANAR, NEO, ZERO, UNIO, PIANO, TWICE…), покрытие, цвет, высота. Высота синхронизируется с полотном; для ZERO — металлические цвета и без наличника. Сценарии complanar/zero сами подставляют нужный тип.', target: sel('sec-box'), pad: 8, before(){ ensureMode('kits'); ensureDemoCore(); expandSec('sec2'); } },
@@ -9444,37 +9808,37 @@ const LESSONS = [
   },
   {
     id: 'hw',
-    title: '6. Фурнитура, системы (4.1–4.2), панели',
+    title: '7. Фурнитура, системы (4.1–4.2), панели',
     desc: 'Разделы заказа после базового состава',
     steps: [
       { title: 'Фурнитура', text: 'Раздел «Фурнитура»: замки TINO/TESLA, цилиндры, петли, ригель, автопорог. Цвет фурнитуры влияет на цену. Сценарий может сам добавить петли H (qty по высоте) и замок — см. урок 3.', target: sel('sec-hw'), pad: 8, before(){ ensureMode('list'); ensureDemoCore(); expandSec('sec5'); } },
       { title: 'Ручки', text: 'Отдельный раздел «Ручки» — модели ручек и накладки WC/цилиндр. Не путать с цветами фурнитуры: это другая номенклатура и другие строки прайса.', target: sel('sec-handles'), pad: 8, before(){ expandSec('sec5b'); } },
-      { title: '4.1 Системы', text: 'Блок «4) СИСТЕМЫ» содержит два подраздела. 4.1 — сами системы открывания: Раздвижная 50 кг, Раздвижная 80–120 кг, Каскад, Hide 34/22, Twice 180/90. Укажите тип и привяжите полотно. Для каскада нужно 3 полотна; цена cascade уже включает sliding — отдельно sliding_50 не дублируйте. В сценарии для sliding/hide/twice появляются доп. поля (длина трека, тип hide).', target: sel('sec-sys'), pad: 8, before(){ expandSec('sec7'); try{ const b=document.getElementById('tb-sys'); if(b&&!b.classList.contains('open')){ const btn=b.querySelector('.theme-btn'); if(btn) btn.click(); } }catch(e){} } },
-      { title: '4.2 Комплектующие', text: 'Подраздел 4.2 «Комплектующие» — в том же блоке «4) СИСТЕМЫ». Сначала выберите систему (из уже добавленных в 4.1 или из полного списка), затем комплектующее: список зависит от системы. Для раздвижной 50 — трек 2/3/4 м, доводчик до 40 кг, карниз; для 80–120 — трек и доводчик 80–120; для Twice — набор фурнитуры Twice; для Hide — доводчики. Кнопка «+ Добавить комплектующее».', target: sel('sec-sys-comp'), pad: 8, before(){ expandSec('sec7b'); try{ const b=document.getElementById('tb-sys'); if(b&&!b.classList.contains('open')){ const btn=b.querySelector('.theme-btn'); if(btn) btn.click(); } }catch(e){} } },
+      { title: '4.1 Системы', text: 'Блок «4. СИСТЕМЫ» содержит два подраздела. 4.1 — сами системы открывания: Раздвижная 50 кг, Раздвижная 80–120 кг, Каскад, Hide 34/22, Twice 180/90. Укажите тип и привяжите полотно. Для каскада нужно 3 полотна; цена cascade уже включает sliding — отдельно sliding_50 не дублируйте. В сценарии для sliding/hide/twice появляются доп. поля (длина трека, тип hide).', target: sel('sec-sys'), pad: 8, before(){ expandSec('sec7'); try{ const b=document.getElementById('tb-sys'); if(b&&!b.classList.contains('open')){ const btn=b.querySelector('.theme-btn'); if(btn) btn.click(); } }catch(e){} } },
+      { title: '4.2 Комплектующие', text: 'Подраздел 4.2 «Комплектующие» — в том же блоке «4. СИСТЕМЫ». Сначала выберите систему (из уже добавленных в 4.1 или из полного списка), затем комплектующее: список зависит от системы. Для раздвижной 50 — трек 2/3/4 м, доводчик до 40 кг, карниз; для 80–120 — трек и доводчик 80–120; для Twice — набор фурнитуры Twice; для Hide — доводчики. Кнопка «+ Добавить комплектующее».', target: sel('sec-sys-comp'), pad: 8, before(){ expandSec('sec7b'); try{ const b=document.getElementById('tb-sys'); if(b&&!b.classList.contains('open')){ const btn=b.querySelector('.theme-btn'); if(btn) btn.click(); } }catch(e){} } },
       { title: 'Панели', text: 'Цена за м² × площадь (ориентир мин. ~0,5 м²), +20% при высоте больше 2750. Сначала выберите покрытие — появятся цвета. Накладка МД считается отдельно (−15%).', target: sel('sec-pan'), pad: 8, before(){ expandSec('sec8'); } },
-      { title: 'Опции', text: 'Раздел «6) Опции»: процент от полотна или фиксированная сумма. Фрамуга считается по своим коэффициентам PP/OK; сценарий «Фрамуга» добавляет позицию с нужной логикой.', target: sel('sec-opt'), pad: 8, before(){ expandSec('sec10'); } },
+      { title: 'Опции', text: 'Раздел «6. Опции»: процент от полотна или фиксированная сумма. Фрамуга считается по своим коэффициентам PP/OK; сценарий «Фрамуга» добавляет позицию с нужной логикой.', target: sel('sec-opt'), pad: 8, before(){ expandSec('sec10'); } },
       { title: 'Сценарий рядом', text: 'Карточка «Сценарий» справа остаётся под рукой в любом режиме: после набора полотна можно подставить формулу и проверить комплект. Полный разбор двух входов — урок 3.', target: sel('scenario'), pad: 6, place: 'sidebar', before(){ openScenarioBody(); } }
     ]
   },
   {
     id: 'part',
-    title: '7. Перегородки SPAZIO',
+    title: '8. Перегородки SPAZIO',
     desc: 'SPAZIO эмаль/шпон, SPAZIO ALU, комплектующие',
     steps: [
-      { title: 'Блок «Перегородки»', text: 'В навигации группа «5) Перегородки» — между Системами и Опциями. Три раздела: SPAZIO (эмаль/шпон на МДФ), SPAZIO ALU (алюминиевый профиль) и отдельные комплектующие (трек, SET, карниз…).', target: sel('sec-spazio'), pad: 8, before(){ ensureMode('list'); expandSec('sec12'); } },
+      { title: 'Блок «Перегородки»', text: 'В навигации группа «5. Перегородки» — между Системами и Опциями. Три раздела: SPAZIO (эмаль/шпон на МДФ), SPAZIO ALU (алюминиевый профиль) и отдельные комплектующие (трек, SET, карниз…).', target: sel('sec-spazio'), pad: 8, before(){ ensureMode('list'); expandSec('sec12'); } },
       { title: 'SPAZIO (эмаль / шпон)', text: 'МДФ-каркас, стекло 8 мм триплекс. Расчёт: 1) площадь проёма × цена/м²; 2) трек по формуле типа установки (2/3/4 м); 3) фурнитура × число полотен (компл. №1 или №2); 4) карниз для ONW/ONC (сегмент 2750). Лимиты: ширина 600–1200 (с доводчиком 800–1200), высота 1800–3000.', target: sel('sec-spazio'), pad: 8, before(){ expandSec('sec12'); } },
       { title: 'Модели и покрытия SPAZIO', text: 'Модели UNO…SEI. Покрытия: LACCATO, ROVERE, FINEWOOD, PRIMER. Стекло: Transparente / Satinato / Fume / Bronzo, Reflex, Moru. Тип установки ONW / INW / INC / ONC задаёт число полотен и формулу высоты полотна и длины трека. «+ Добавить расчёт» подставляет учебный пример.', target: sel('sec-spazio'), pad: 8, before(){ expandSec('sec12'); } },
       { title: 'SPAZIO ALU', text: 'Алюминиевый профиль. Алгоритм: S проёма × цена/м² (ARGENTO/NERO/Oro…); высота полотна и L трека по бланку ALU; треки 2/3 м; SET1/SET2/SET4/SET5 + FIX; ручки 2 шт на активную створку; карниз для ONW/ONC. «+ Добавить расчёт» — пример ONC3 с доводчиками.', target: sel('sec-spazio-alu'), pad: 8, before(){ expandSec('sec13'); } },
       { title: '5.3 Комплектующие перегородок', text: 'Не путать с 4.2 «Комплектующие систем». Здесь — трек, карниз, SET, FIX для перегородок SPAZIO/ALU. Сначала выберите тип перегородки — подтянется список из прайса. Ориентиры ALU: трек ~4000 ₽/м.п., SET1/SET2 и карниз — по прайсу.', target: sel('sec-part-comp'), pad: 8, before(){ expandSec('sec14'); } },
-      { title: 'Итоги по перегородкам', text: 'В сайдбаре «Итоги» группа «5) Перегородки» показывает суммы SPAZIO, SPAZIO ALU и комплектующих отдельно. Они входят в общий итог заказа со скидкой наравне с дверями.', target: sel('totals'), pad: 6, place: 'sidebar' }
+      { title: 'Итоги по перегородкам', text: 'В сайдбаре «Итоги» группа «5. Перегородки» показывает суммы SPAZIO, SPAZIO ALU и комплектующих отдельно. Они входят в общий итог заказа со скидкой наравне с дверями.', target: sel('totals'), pad: 6, place: 'sidebar' }
     ]
   },
   {
     id: 'save',
-    title: '8. Сохранение и КП',
+    title: '9. Сохранение и КП',
     desc: 'Черновик, JSON/CSV, печать, изображения',
     steps: [
-      { title: 'Черновик на этом компьютере', text: '«Черновик → браузер» пишет заказ в localStorage этого браузера на данном ПК. Автосохранение срабатывает через пару секунд после правок. На другой компьютер черновик сам не перенесётся — используйте JSON.', target: sel('export-draft'), pad: 6, place: 'dropdown', before(){ ensureMode('list'); openFileMenu(); } },
+      { title: 'Черновик на этом компьютере', text: '«Черновик → браузер» пишет заказ в localStorage этого браузера на данном ПК (с schemaVersion). Автосохранение — через пару секунд после правок. На другой компьютер черновик сам не перенесётся — используйте JSON. Устаревший черновик загрузится с предупреждением в консоли, без поломки бланка.', target: sel('export-draft'), pad: 6, place: 'dropdown', before(){ ensureMode('list'); openFileMenu(); } },
       { title: 'JSON на диск', text: '«JSON на диск» скачивает полный файл заказа (позиции, мета, комплекты). На другом ПК откройте его через «Файл» / загрузку черновика. Это основной способ обмена между машинами.', target: sel('export-json'), pad: 6, place: 'dropdown', before(){ openFileMenu(); } },
       { title: 'CSV', text: 'CSV — плоская таблица всех позиций для Excel или учёта. Удобно для сверки номенклатуры; для полного восстановления заказа лучше JSON.', target: sel('export-csv'), pad: 6, place: 'dropdown', before(){ openFileMenu(); } },
       { title: 'Изображения для КП', text: 'Раздел «Изображения для КП»: файлы с диска или URL. Можно указать раздел КП (шапка и др.). Первое подходящее фото часто попадает в шапку коммерческого предложения.', target: sel('sec-img'), pad: 8, before(){ closeMenus(); openThemeFor('sec11'); expandSec('sec11'); } },
@@ -9487,18 +9851,18 @@ const LESSONS = [
   ,
   {
     id: 'refbook',
-    title: 'Справочник',
+    title: '10. Справочник',
     desc: 'Как пользоваться справочной информацией',
     steps: [
-      { title: 'Зачем справочник', text: 'Справочник — это быстрый доступ к правилам расчёта: размеры и наценки, опции полотен, ограничения моделей, погонаж, системы, формулы стоимости, фурнитура, цвета и ассортимент (стекло / рисунок / декор). Открывается кнопкой «📚 Справка» рядом с «Обучение» или из блока на стартовом экране.', place: 'center' },
-      { title: 'Кнопка «Справка»', text: 'Нажмите «📚 Справка» в верхней панели (или «📚 Справочная информация» на старте). Откроется окно поверх бланка. Закрытие — «Закрыть», клик по фону или клавиша Esc.', target: '#btnRefTop, #btnTour', pad: 8, before(){ try{ if(typeof openRefModal==='function') openRefModal(); }catch(e){} }, waitFor: () => { const m=document.getElementById('refModal'); return m && m.classList.contains('show'); } },
-      { title: 'Разделы слева', text: 'Слева 12 разделов: размеры, наценки, опции, ограничения, погонаж, общие опции, системы, расчёт, фурнитура, цвета, порошковая, ассортимент. Клик по пункту показывает соответствующую таблицу справа.', place: 'center', before(){ try{ openRefModal(); }catch(e){} } },
-      { title: 'Бренд Perfecto / Океан', text: 'В разделах с разными правилами для брендов есть переключатель «Perfecto Porte» / «Океан». Таблицы и лимиты пересчитываются под выбранный бренд — так же, как в бланке.', place: 'center' },
-      { title: 'Поиск и фильтры', text: 'Вверху окна — общий поиск по всему разделу. Под заголовком каждой таблицы — поле «Фильтр по таблице»: можно сузить строки (коллекция, модель, опция). Фильтр таблицы не сбрасывает общий поиск.', place: 'center' },
-      { title: 'Размеры: 400 мм, не 450', text: 'В разделе «Размеры» видно: база без наценки — 400/600/700/800 × 2000/2100 мм (как выпадающие списки в калькуляторе). 450 мм — уже нестандарт с наценкой. По коллекциям показаны фактические диапазоны L/H с учётом ограничений прайса.', place: 'center', before(){ try{ openRefModal(); const b=[...document.querySelectorAll('#refNav button')].find(x=>/Размеры/.test(x.textContent)); if(b) b.click(); }catch(e){} } },
-      { title: 'Ассортимент: стекло и декор', text: 'Раздел «Ассортимент» — какие стёкла, рисунки и декоры доступны для коллекций. Детали и запреты (например «нельзя Stella») смотрите также в «Ограничения моделей».', place: 'center' },
-      { title: 'Обновление прайса', text: 'Если загрузить новый прайс (JSON), справочник подтянет актуальные наценки, матрицу систем и цены фурнитуры. Откройте справочник снова — цифры уже новые. В подзаголовке окна указана версия прайса.', place: 'center' },
-      { title: 'Готово', text: 'Справочник рядом с бланком: не нужно листать отдельные файлы. Для практики откройте «Размеры» и «Системы» для своего бренда и сверьте с строкой полотна в заказе. Вернуться к обучению — снова «🎓 Обучение».', place: 'center', before(){ try{ closeRefModal(); }catch(e){} } }
+      { title: 'Зачем справочник', text: 'Справочник — быстрый доступ к правилам расчёта: размеры и наценки, опции полотен, ограничения моделей, погонаж, системы, формулы стоимости, фурнитура, цвета и ассортимент (стекло / рисунок / декор). Открывается кнопкой «📚 Справка» в верхней панели или «📚 Справочная информация» на старте.', place: 'center' },
+      { title: 'Кнопка «Справка»', text: 'Нажмите «📚 Справка» в верхней панели (или кнопку на стартовом экране). Откроется окно поверх бланка. Закрытие — «Закрыть», клик по фону или клавиша Esc.', target: '#btnRefTop, #btnRefHero', pad: 8, before(){ try{ if(typeof openRefModal==='function') openRefModal(); }catch(e){} }, waitFor: () => { const m=document.getElementById('refModal'); return m && m.classList.contains('show'); } },
+      { title: 'Окно справочника', text: 'Окно «Справочная информация» поверх бланка. Слева — список разделов, справа — таблицы и пояснения. Подсказка гида всегда поверх окна — читайте её и нажимайте «Далее».', target: '#refModal .ref-card', pad: 6, place: 'modal-side', before(){ try{ openRefModal(); }catch(e){} }, waitFor: () => { const m=document.getElementById('refModal'); return m && m.classList.contains('show'); } },
+      { title: 'Разделы слева', text: 'Слева 12 разделов: размеры, наценки, опции, ограничения, погонаж, общие опции, системы, расчёт, фурнитура, цвета, порошковая, ассортимент. Клик по пункту показывает соответствующую таблицу справа.', target: '#refModal .ref-nav, #refNav', pad: 6, place: 'modal-side', before(){ try{ openRefModal(); }catch(e){} } },
+      { title: 'Бренд Perfecto / Океан', text: 'В разделах с разными правилами для брендов есть переключатель «Perfecto Porte» / «Океан». Таблицы и лимиты пересчитываются под выбранный бренд — так же, как в бланке.', target: '#refModal .ref-tabs, #refModal .ref-content', pad: 6, place: 'modal-side', before(){ try{ openRefModal(); }catch(e){} } },
+      { title: 'Поиск и фильтры', text: 'Вверху окна — общий поиск по всему разделу. Под заголовком каждой таблицы — поле «Фильтр по таблице»: можно сузить строки (коллекция, модель, опция). Фильтр таблицы не сбрасывает общий поиск.', target: '#refModal .ref-head, #refModal input[type="search"], #refModal input[placeholder*="Фильтр"], #refModal input[placeholder*="поиск"]', pad: 6, place: 'modal-side', before(){ try{ openRefModal(); }catch(e){} } },
+      { title: 'Размеры: 400 мм, не 450', text: 'В разделе «Размеры» видно: база без наценки — 400/600/700/800 × 2000/2100 мм (как выпадающие списки в калькуляторе). 450 мм — уже нестандарт с наценкой. По коллекциям показаны фактические диапазоны L/H с учётом ограничений прайса.', target: '#refModal .ref-content, #refModal .ref-table-wrap', pad: 6, place: 'modal-side', before(){ try{ openRefModal(); const b=[...document.querySelectorAll('#refNav button, #refModal .ref-nav button')].find(x=>/Размеры/.test(x.textContent||'')); if(b) b.click(); }catch(e){} } },
+      { title: 'Ассортимент: стекло и декор', text: 'Раздел «Ассортимент» — какие стёкла, рисунки и декоры доступны для коллекций Perfecto Porte и Океан. Детали и запреты (например «нельзя Stella») смотрите также в «Ограничения моделей».', target: '#refModal .ref-content, #refModal .ref-table-wrap', pad: 6, place: 'modal-side', before(){ try{ openRefModal(); const b=[...document.querySelectorAll('#refNav button, #refModal .ref-nav button')].find(x=>/Ассортимент/.test(x.textContent||'')); if(b) b.click(); }catch(e){} } },
+      { title: 'Обновление прайса', text: 'Если загрузить новый прайс (JSON), справочник подтянет актуальные наценки, матрицу систем и цены фурнитуры. Откройте справочник снова — цифры уже новые. В подзаголовке окна указана версия прайса. Закройте окно кнопкой «Закрыть» или Esc, когда закончите.', place: 'center', before(){ try{ openRefModal(); }catch(e){} }, after(){ try{ const m=document.getElementById('refModal'); if(m) m.classList.remove('show'); }catch(e){} } }
     ]
   }
 
@@ -9563,7 +9927,7 @@ function placeUI(step){
   const el = resolveTarget(step);
   const pad = step.pad || 8;
   const isMobile = window.matchMedia('(max-width:768px)').matches;
-  const inModal = !!(el && el.closest && (el.closest('.modal-overlay, .modal, #kitOpeningModal, #scenarioModeModal, #tourPick') || (el.id==='kitOpeningModal') || (el.id==='scenarioModeModal')));
+  const inModal = !!(el && el.closest && (el.closest('.modal-overlay, .modal, #kitOpeningModal, #scenarioModeModal, #tourPick, #refModal') || (el.id==='kitOpeningModal') || (el.id==='scenarioModeModal') || (el.id==='refModal')));
 
   tip.hidden = false;
   tip.style.transform = '';
@@ -9594,17 +9958,24 @@ function placeUI(step){
     const place = step.place || '';
 
     if(inModal || place==='modal-side'){
-      // не закрываем модалку маской; подсказка СБОКУ или ПОД кнопкой, «Далее» всегда видно
+      // не закрываем модалку маской; подсказка СБОКУ / СНИЗУ, «Далее» всегда видно
       spot.hidden = true;
-      tipLeft = Math.min(window.innerWidth - tipW - 12, Math.max(12, r.right + 12));
-      if(tipLeft + tipW > window.innerWidth - 8){
-        tipLeft = Math.max(12, r.left - tipW - 12);
-      }
-      tipTop = Math.min(window.innerHeight - 220, Math.max(12, r.top));
-      // если цель — маленькая кнопка внизу модалки, ставим подсказку над ней
-      if(r.bottom > window.innerHeight - 240){
-        tipTop = Math.max(12, r.top - 180);
-        tipLeft = Math.max(12, Math.min(r.left, window.innerWidth - tipW - 12));
+      const large = (r.width * r.height) > (window.innerWidth * window.innerHeight * 0.35)
+        || r.width > window.innerWidth * 0.7;
+      if(large){
+        // большая модалка (справочник): подсказка внизу по центру, поверх окна
+        tipLeft = Math.max(12, (window.innerWidth - tipW) / 2);
+        tipTop = Math.max(12, window.innerHeight - 230);
+      } else {
+        tipLeft = Math.min(window.innerWidth - tipW - 12, Math.max(12, r.right + 12));
+        if(tipLeft + tipW > window.innerWidth - 8){
+          tipLeft = Math.max(12, r.left - tipW - 12);
+        }
+        tipTop = Math.min(window.innerHeight - 220, Math.max(12, r.top));
+        if(r.bottom > window.innerHeight - 240){
+          tipTop = Math.max(12, r.top - 180);
+          tipLeft = Math.max(12, Math.min(r.left, window.innerWidth - tipW - 12));
+        }
       }
     } else if(place==='sidebar'){
       spot.hidden = false;
@@ -9795,6 +10166,7 @@ function stopTour(done){
   }
 }
 
+
 function updateTourScrollHint(){
   const list = $('#tourLessonList');
   const hint = $('#tourScrollHint');
@@ -9802,7 +10174,61 @@ function updateTourScrollHint(){
   const canScroll = list.scrollHeight > list.clientHeight + 8;
   const atBottom = list.scrollTop + list.clientHeight >= list.scrollHeight - 12;
   hint.classList.toggle('visible', canScroll && !atBottom);
+  hint.setAttribute('aria-hidden', (canScroll && !atBottom) ? 'false' : 'true');
 }
+function bindTourListScroll(){
+  const list = $('#tourLessonList');
+  const wrap = list && list.parentElement;
+  const mbox = $('#tourPick .mbox');
+  const hint = $('#tourScrollHint');
+  if(!list) return;
+  list.onscroll = updateTourScrollHint;
+  // wheel / trackpad on whole modal body → scroll the list
+  const forwardWheel = (e) => {
+    if(!list) return;
+    // if event already on list, browser handles it
+    if(e.target === list || list.contains(e.target)) return;
+    list.scrollTop += (e.deltaY || 0);
+    e.preventDefault();
+    updateTourScrollHint();
+  };
+  if(mbox && !mbox.dataset.wheelBound){
+    mbox.dataset.wheelBound = '1';
+    mbox.addEventListener('wheel', forwardWheel, { passive: false });
+  }
+  if(wrap && !wrap.dataset.wheelBound){
+    wrap.dataset.wheelBound = '1';
+    wrap.addEventListener('wheel', forwardWheel, { passive: false });
+  }
+  // keyboard when list focused
+  if(!list.dataset.keyBound){
+    list.dataset.keyBound = '1';
+    list.addEventListener('keydown', (e) => {
+      const page = Math.max(80, list.clientHeight * 0.85);
+      if(e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' '){
+        list.scrollTop += (e.key === 'ArrowDown' ? 48 : page);
+        e.preventDefault(); updateTourScrollHint();
+      } else if(e.key === 'ArrowUp' || e.key === 'PageUp'){
+        list.scrollTop -= (e.key === 'ArrowUp' ? 48 : page);
+        e.preventDefault(); updateTourScrollHint();
+      } else if(e.key === 'Home'){ list.scrollTop = 0; e.preventDefault(); updateTourScrollHint(); }
+      else if(e.key === 'End'){ list.scrollTop = list.scrollHeight; e.preventDefault(); updateTourScrollHint(); }
+    });
+  }
+  // hint acts as button
+  if(hint && !hint.dataset.clickBound){
+    hint.dataset.clickBound = '1';
+    hint.style.pointerEvents = 'auto';
+    hint.style.cursor = 'pointer';
+    hint.title = 'Прокрутить вниз';
+    hint.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      list.scrollBy({ top: Math.max(120, list.clientHeight * 0.7), behavior: 'smooth' });
+      setTimeout(updateTourScrollHint, 320);
+    });
+  }
+}
+
 
 function renderPicker(){
   const list = $('#tourLessonList');
@@ -9824,7 +10250,8 @@ function renderPicker(){
   list.querySelectorAll('[data-lesson]').forEach(btn=>{
     btn.onclick = () => startTour(btn.getAttribute('data-lesson'));
   });
-  list.onscroll = updateTourScrollHint;
+  if(typeof bindTourListScroll==='function') bindTourListScroll();
+  else list.onscroll = updateTourScrollHint;
   // focus list so wheel / trackpad / arrows scroll the list itself
   setTimeout(function(){
     try{ list.focus({preventScroll:true}); }catch(e){ try{ list.focus(); }catch(e2){} }
@@ -10781,7 +11208,8 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
       '<label style="font-size:12px">Коллекция<select id="bcColl" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px"></select></label>',
       '<label style="font-size:12px">Модель<select id="bcMod" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px"></select></label>',
       '<label style="font-size:12px">Покрытие<select id="bcFin" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px"></select></label>',
-      '<label style="font-size:12px">Цвет<input id="bcCol" type="text" placeholder="Laccato Bianco / Color Bianco" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px"/></label>',
+      '<label style="font-size:12px">Цвет<select id="bcCol" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px"><option value="">— цвет —</option></select></label>',
+      '<label style="font-size:12px">Тип открывания<select id="bcOpen" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px"><option value="straight">Распашное (прямое)</option><option value="quarter">Обратное (четверть)</option></select></label>',
       '<label style="font-size:12px">Тип короба<select id="bcBox" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px"></select></label>',
       '<label style="font-size:12px">Наличник<select id="bcNal" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px"></select></label>',
       '<label style="font-size:12px">Добор<select id="bcDob" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:6px"><option value="complanar">complanar</option><option value="neo">neo</option><option value="none">Без добора</option></select></label>',
@@ -10822,7 +11250,74 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
       var fins = ((Pobj().finish_by_coll||{})[brand]||{})[coll] || [];
       var sel = document.getElementById('bcFin');
       var list = Array.isArray(fins)?fins:[];
+      // fallback to getAvailableFinishes if matrix empty
+      if(!list.length && typeof getAvailableFinishes==='function'){
+        try{ list = getAvailableFinishes(coll, brand) || []; }catch(e){}
+      }
+      var cur = sel.value;
       sel.innerHTML = (list.length?list:['LACCATO']).map(function(c){ return '<option value="'+c+'">'+c+'</option>'; }).join('');
+      if(cur && list.indexOf(cur)>=0) sel.value = cur;
+      fillCol();
+      fillOpen();
+    }
+    function fillCol(){
+      var sel = document.getElementById('bcCol');
+      if(!sel) return;
+      var fin = (document.getElementById('bcFin') && document.getElementById('bcFin').value) || '';
+      var cur = sel.value;
+      var html = '';
+      try{
+        if(typeof buildColorOptions==='function'){
+          html = buildColorOptions(fin, cur);
+        } else if(typeof getColorsForFinish==='function'){
+          var colors = getColorsForFinish(fin) || [];
+          html = '<option value="">— цвет —</option>' + colors.map(function(c){
+            return '<option value="'+String(c).replace(/"/g,'&quot;')+'">' + String(c) + '</option>';
+          }).join('');
+        } else {
+          var fg = (Pobj().finish_groups||{})[fin] || (Pobj().finish_groups||{})[String(fin).toUpperCase()] || [];
+          html = '<option value="">— цвет —</option>' + (fg||[]).map(function(c){
+            return '<option value="'+c+'">'+c+'</option>';
+          }).join('');
+        }
+      }catch(e){
+        html = '<option value="">— цвет —</option>';
+      }
+      sel.innerHTML = html || '<option value="">— цвет —</option>';
+      if(cur){
+        var ok = false;
+        for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===cur){ ok=true; break; } }
+        if(ok) sel.value = cur;
+      }
+    }
+    function fillOpen(){
+      var sel = document.getElementById('bcOpen');
+      if(!sel) return;
+      var brand = document.getElementById('bcBrand').value;
+      var coll = document.getElementById('bcColl').value;
+      var cur = sel.value || 'straight';
+      // только распашное прямое / четверть — как просили; остальное доступно в таблице
+      var opts = [
+        ['straight', 'Распашное (прямое)'],
+        ['quarter', 'Обратное (четверть)']
+      ];
+      // если для коллекции четверть запрещена — всё равно показываем, валидация в бланке предупредит
+      try{
+        if(typeof buildOpenOptions==='function'){
+          // берём полный список и оставляем только straight/quarter
+          var tmp = document.createElement('select');
+          tmp.innerHTML = buildOpenOptions(coll, brand, cur);
+          var allowed = {};
+          for(var i=0;i<tmp.options.length;i++) allowed[tmp.options[i].value] = true;
+          opts = opts.filter(function(o){ return !coll || allowed[o[0]] || o[0]==='straight'; });
+          if(!opts.length) opts = [['straight','Распашное (прямое)']];
+        }
+      }catch(e){}
+      sel.innerHTML = opts.map(function(o){
+        return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>';
+      }).join('');
+      if(cur && opts.some(function(o){ return o[0]===cur; })) sel.value = cur;
+      else sel.value = opts[0][0];
     }
     function fillBoxNal(){
       var boxSel = document.getElementById('bcBox');
@@ -10864,8 +11359,9 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
       }
       box.innerHTML = html;
     }
-    document.getElementById('bcBrand').onchange = function(){ fillColl(); fillBoxNal(); };
+    document.getElementById('bcBrand').onchange = function(){ fillColl(); fillBoxNal(); fillOpen(); };
     document.getElementById('bcColl').onchange = function(){ fillMod(); fillFin(); };
+    document.getElementById('bcFin').onchange = function(){ fillCol(); };
     document.getElementById('bcQty').onchange = renderOpenings;
     document.getElementById('bcNoOpening').onclick = function(){
       noOpening = !noOpening;
@@ -10920,9 +11416,10 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
             nalH = boxH + 80;
           }
           if(typeof OrderStore.addItem==='function'){
+            var openType = (document.getElementById('bcOpen') && document.getElementById('bcOpen').value) || 'straight';
             OrderStore.addItem('pol', {
               coll: coll, mod: mod, fin: fin, col: col,
-              w: w, h: h, qty: 1, open: 'straight', thick: '44', alEdge: '', kit: '', openingNo: i
+              w: w, h: h, qty: 1, open: openType, thick: '44', alEdge: '', kit: '', openingNo: i
             });
             // bt — код из BOXES; для КОМПЛЕКТ высота = высота полотна
             var isKomplekt = /_KOMPLEKT$/i.test(btCode) || /ZERO/i.test(btCode);
@@ -11052,6 +11549,110 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
 @media (max-width:480px){
   #scenarioModeModal .modal-card [style*="grid-template-columns:1fr 1fr 1fr 1fr"]{grid-template-columns:1fr!important}
   .sec-b td::before{flex:0 0 32%!important;font-size:10px!important}
+}
+
+/* Mobile cards v146.4.34+ polish */
+@media (max-width:768px){
+  .sec-b tbody tr[data-id],
+  .sec-b tbody tr:not(.opts-row){
+    padding:12px 14px !important;
+    border-radius:14px !important;
+    box-shadow:0 2px 10px rgba(0,0,0,.07) !important;
+    background:var(--card,#fff) !important;
+  }
+  .sec-b td{
+    padding:10px 0 !important;
+    align-items:flex-start !important;
+  }
+  .sec-b td::before{
+    flex:0 0 38% !important;
+    max-width:40% !important;
+    padding-top:10px;
+    font-size:10px !important;
+    line-height:1.25;
+  }
+  /* N / номер строки — компактный заголовок карточки */
+  .sec-b td.row-num,
+  .sec-b td:first-child:not(:has(select)):not(:has(input)):not(:has(button)){
+    display:block !important;
+    border-bottom:none !important;
+    padding:0 0 8px !important;
+    font-weight:800;
+    color:var(--accent);
+    font-size:12px;
+  }
+  .sec-b td.row-num::before,
+  .sec-b td:first-child:not(:has(select)):not(:has(input)):not(:has(button))::before{
+    content:none !important;
+    display:none !important;
+  }
+  .sec-b td.card-actions{
+    display:flex !important;
+    justify-content:flex-end !important;
+    gap:8px !important;
+    padding-top:12px !important;
+    border-top:1px solid var(--line) !important;
+    margin-top:4px;
+  }
+  .sec-b td.card-actions .dup,
+  .sec-b td.card-actions .del{
+    min-width:44px;min-height:44px;
+    font-size:16px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+  }
+  .sec-b td .price,
+  .sec-b td .sum,
+  .sec-b td .price-auto{
+    font-size:15px !important;
+    font-weight:700;
+    text-align:right;
+  }
+  .sec-b td .mk,
+  .sec-b td.cell-mk{
+    font-size:12px;
+  }
+  /* opts inside card */
+  .sec-b tbody tr.opts-row{
+    margin-top:-8px !important;
+    border-radius:0 0 14px 14px !important;
+    border-top:none !important;
+  }
+  .opts-grid{
+    grid-template-columns:1fr !important;
+    gap:8px !important;
+  }
+  .opts-grid .opt-item label{
+    display:block;
+    font-size:11px;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+  .opts-grid select,
+  .opts-grid input{
+    width:100% !important;
+    min-height:44px !important;
+    font-size:16px !important;
+  }
+  /* theme blocks as full-width cards */
+  .theme-block{
+    border-radius:14px !important;
+    overflow:hidden;
+  }
+  .theme-block > button.theme-btn{
+    min-height:52px !important;
+    font-size:14px !important;
+    padding:14px 16px !important;
+  }
+  /* baseComp modal on mobile already handled; ensure selects full width */
+  #baseCompModal label{
+    display:block;
+  }
+  #baseCompModal select,
+  #baseCompModal input{
+    width:100% !important;
+  }
 }
 </style>
 
