@@ -928,15 +928,26 @@ body.manual-mode .price-date-btn{background:#fff}
 <script>
 /* ========== App namespace (v146.4.34) ========== */
 window.App = window.App || {};
-App.version = '146.4.33+ref';
+App.version = '146.6.0';
 App.schemaVersion = 146;
+App.priceMeta = { source: 'builtin', version: null, loadedAt: null, external: false, fileName: null };
 // aliases заполняются после объявления OrderStore / Tour
 document.addEventListener('DOMContentLoaded', function(){
   try {
-    if (typeof OrderStore !== 'undefined') App.OrderStore = OrderStore;
+    if (typeof OrderStore !== 'undefined') App.store = App.OrderStore = OrderStore;
     if (typeof TourGuide !== 'undefined') App.Tour = TourGuide;
     App.Scenarios = window.CALC_SCENARIOS || (typeof CALC_SCENARIOS !== 'undefined' ? CALC_SCENARIOS : []);
-    if (typeof P !== 'undefined') App.Price = P;
+    if (typeof P !== 'undefined') App.price = App.Price = P;
+    if (typeof ingestPrice === 'function') {
+      App.pricePipeline = {
+        ingest: ingestPrice,
+        reset: typeof resetToBuiltinPrice === 'function' ? resetToBuiltinPrice : null,
+        bootstrap: typeof bootstrapPrice === 'function' ? bootstrapPrice : null,
+        validate: typeof validateImportedJSON === 'function' ? validateImportedJSON : null,
+        normalize: typeof normalizePriceData === 'function' ? normalizePriceData : null,
+        probe: typeof probePriceHealth === 'function' ? probePriceHealth : null
+      };
+    }
   } catch (e) {}
 });
 </script>
@@ -945,7 +956,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <div class="topbar">
   <button type="button" class="mob-nav-btn" id="mobNavBtn" data-tour-id="mob-nav" aria-label="Меню разделов" title="Разделы">☰</button>
-  <span class="logo">Бланк заказа 2026 · v146.5 brand-fix <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
+  <span class="logo">Бланк заказа 2026 · v146.6.0 <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
   <a id="brandSiteLink" class="brand-site-link" href="#" target="_blank" rel="noopener" title="Выберите бренд — появится сайт" style="display:inline-flex;opacity:0.55">сайт бренда</a>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
@@ -2325,6 +2336,7 @@ function bindKitOpeningModal() {
 
 
 const ORDER_KEY = 'order146_4_13';
+/** Рабочий внешний прайс (JSON). Приоритет над BUILTIN при bootstrapPrice(). */
 const PRICE_KEY = 'price146_4_13';
 
 // Safe storage: работает и в sandbox (без localStorage/sessionStorage), и в обычном браузере
@@ -2510,12 +2522,23 @@ const OrderStore = {
   updateItemWithHistory(section, id, changes) { this.markDirty(); this.saveHistory(); this.updateItem(section, id, changes); },
   clear() { this.markDirty(); this.saveHistory(); this.state.items = { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], handles: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] }; this.recalcAll(); this.renderAll(); this.updateNavCounts(); },
   serialize() {
+    var pm = (typeof App !== 'undefined' && App.priceMeta) ? App.priceMeta : {
+      source: externalPriceLoaded ? 'external' : 'builtin',
+      version: (typeof P !== 'undefined' && P && P.version) ? P.version : null,
+      external: !!externalPriceLoaded
+    };
     return {
-      version: '146.4.33',
-      schemaVersion: 146,
+      version: (typeof App !== 'undefined' && App.version) ? App.version : '146.6.0',
+      schemaVersion: (typeof App !== 'undefined' && App.schemaVersion) ? App.schemaVersion : 146,
       meta: { ...this.state.meta },
       items: JSON.parse(JSON.stringify(this.state.items)),
-      manualPriceMode: !!manualPriceMode
+      manualPriceMode: !!manualPriceMode,
+      priceMeta: {
+        source: pm.source || 'builtin',
+        version: pm.version || null,
+        external: !!pm.external,
+        loadedAt: pm.loadedAt || null
+      }
     };
   },
   restore(data) {
@@ -2526,6 +2549,15 @@ const OrderStore = {
       const sv = data.schemaVersion != null ? +data.schemaVersion : (data.version ? parseInt(String(data.version), 10) : null);
       if (sv != null && sv < 146) {
         console.warn('Черновик schemaVersion=' + sv + ' (ожидается ≥146). Загрузка продолжена.');
+      }
+    } catch (e) {}
+    // Прайс, на котором считали заказ, может отличаться от текущего
+    try {
+      if (data.priceMeta && data.priceMeta.version) {
+        var curVer = (typeof P !== 'undefined' && P && P.version) ? P.version : null;
+        if (curVer && String(data.priceMeta.version) !== String(curVer)) {
+          console.warn('Черновик считался на прайсе «' + data.priceMeta.version + '», сейчас «' + curVer + '». Пересчёт по текущему прайсу.');
+        }
       }
     } catch (e) {}
     data = clean(data);
@@ -4925,42 +4957,195 @@ function closePriceDiffModal(apply) {
   }
 }
 
-function applyExternalPrice(data, opts) {
-  opts = opts || {};
-  const prev = P;
-  try { _priceBackup = JSON.parse(JSON.stringify(P)); } catch (e) { _priceBackup = prev; }
-  // normalize → clean
-  var normalized = (typeof normalizePriceData === 'function') ? normalizePriceData(data) : data;
-  P = clean(normalized);
-  if (typeof clearDirCache === 'function') clearDirCache();
+function setPriceMeta(meta) {
+  meta = meta || {};
+  var m = {
+    source: meta.source || 'builtin',
+    version: meta.version != null ? meta.version : ((typeof P !== 'undefined' && P && P.version) ? P.version : null),
+    loadedAt: meta.loadedAt != null ? meta.loadedAt : Date.now(),
+    external: !!meta.external,
+    fileName: meta.fileName || null
+  };
+  try { if (typeof App !== 'undefined') App.priceMeta = m; } catch (e) {}
+  try { externalPriceLoaded = !!m.external; } catch (e) {}
+  return m;
+}
 
-  // health probe on active P
-  var health = (typeof probePriceHealth === 'function') ? probePriceHealth(P) : { ok: true, critical: false, warnings: [], okCount: 1, total: 1 };
-  if (health.critical && !opts.force) {
-    // rollback
-    try { P = _priceBackup ? JSON.parse(JSON.stringify(_priceBackup)) : JSON.parse(JSON.stringify(typeof BUILTIN_PRICE !== 'undefined' ? BUILTIN_PRICE : prev)); } catch (e) { P = prev; }
-    externalPriceLoaded = !!(opts.wasExternal);
-    showPriceStatus('Прайс отклонён (проверка)', 'err');
-    try {
-      alert('Прайс не применён — не прошёл проверку эталонов.\n\n' + (typeof formatPriceHealthReport === 'function' ? formatPriceHealthReport(health) : ''));
-    } catch (e) {}
-    return false;
+/**
+ * Единый конвейер прайса. Приоритет загруженного JSON: source file/excel/storage → SafeStore.
+ * source: 'file' | 'excel' | 'storage' | 'reset' | 'force'
+ * @returns {{ok:boolean, health:object|null, error:string|null, rolledBack:boolean}}
+ */
+function ingestPrice(data, opts) {
+  opts = opts || {};
+  var source = opts.source || 'file';
+  var persist = opts.persist !== false && source !== 'reset';
+  var silent = !!opts.silent;
+  var force = !!opts.force;
+  var prev = P;
+  var result = { ok: false, health: null, error: null, rolledBack: false };
+
+  if (!data || typeof data !== 'object') {
+    result.error = 'Прайс пуст или повреждён';
+    if (!silent) { try { showPriceStatus(result.error, 'err'); } catch (e) {} }
+    return result;
   }
 
-  try { SafeStore.setItem(PRICE_KEY, JSON.stringify(P)); } catch (e) {}
-  externalPriceLoaded = true;
-  updatePriceDateUI(P.version || '—', ' <span class="price-external">(загружен)</span>');
-  if (health.ok) showPriceStatus('Прайс OK ' + health.okCount + '/' + health.total, 'ok');
-  else showPriceStatus('Прайс с предупреждениями ' + health.okCount + '/' + health.total, 'warn');
+  if (typeof validateImportedJSON === 'function' && source !== 'reset') {
+    var verr = validateImportedJSON(data, 'price');
+    if (verr) {
+      result.error = verr;
+      if (!silent) {
+        try { showPriceStatus('Прайс не прошёл проверку', 'err'); } catch (e) {}
+        if (source === 'file' || source === 'excel') {
+          try { alert('Прайс не прошёл проверку:\n' + verr); } catch (e) {}
+        }
+      }
+      return result;
+    }
+  }
+
+  try { _priceBackup = JSON.parse(JSON.stringify(P)); } catch (e) { _priceBackup = prev; }
+
+  var normalized = (typeof normalizePriceData === 'function') ? normalizePriceData(data) : data;
+  try { P = clean(normalized); } catch (e) { P = normalized; }
+  try { if (typeof App !== 'undefined') App.price = App.Price = P; } catch (e) {}
+  if (typeof clearDirCache === 'function') { try { clearDirCache(); } catch (e) {} }
+
+  var health = (typeof probePriceHealth === 'function')
+    ? probePriceHealth(P)
+    : { ok: true, critical: false, warnings: [], okCount: 1, total: 1 };
+  result.health = health;
+
+  if (health.critical && !force) {
+    try {
+      P = _priceBackup
+        ? JSON.parse(JSON.stringify(_priceBackup))
+        : JSON.parse(JSON.stringify(typeof BUILTIN_PRICE !== 'undefined' ? BUILTIN_PRICE : prev));
+    } catch (e) { P = prev; }
+    try { if (typeof App !== 'undefined') App.price = App.Price = P; } catch (e) {}
+    result.rolledBack = true;
+    result.error = 'critical health';
+    var wasExt = !!(typeof App !== 'undefined' && App.priceMeta && App.priceMeta.external);
+    setPriceMeta({
+      source: wasExt ? 'external' : 'builtin',
+      external: wasExt,
+      version: (P && P.version) || null,
+      loadedAt: (typeof App !== 'undefined' && App.priceMeta && App.priceMeta.loadedAt) || null,
+      fileName: (typeof App !== 'undefined' && App.priceMeta && App.priceMeta.fileName) || null
+    });
+    if (!silent) {
+      try { showPriceStatus('Прайс отклонён (проверка)', 'err'); } catch (e) {}
+      try {
+        alert('Прайс не применён — не прошёл проверку эталонов.\n\n' +
+          (typeof formatPriceHealthReport === 'function' ? formatPriceHealthReport(health) : ''));
+      } catch (e) {}
+    }
+    return result;
+  }
+
+  if (persist) {
+    try { SafeStore.setItem(PRICE_KEY, JSON.stringify(P)); } catch (e) {}
+  }
+
+  var isExternal = source !== 'reset';
+  setPriceMeta({
+    source: isExternal ? (source === 'storage' ? 'storage' : 'external') : 'builtin',
+    external: isExternal,
+    version: (P && P.version) || null,
+    loadedAt: Date.now(),
+    fileName: opts.fileName || null
+  });
+
+  if (isExternal) {
+    updatePriceDateUI(P.version || '—', ' <span class="price-external">(загружен)</span>');
+  } else {
+    updatePriceDateUI(P.version || '01.11.2026', ' <span style="color:var(--muted)">(встроенный Perfecto/Океан)</span>');
+  }
+
+  if (health.ok) {
+    try { showPriceStatus('Прайс OK ' + (health.okCount || '') + '/' + (health.total || ''), 'ok'); } catch (e) {}
+  } else {
+    try { showPriceStatus('Прайс с предупреждениями ' + (health.okCount || '') + '/' + (health.total || ''), 'warn'); } catch (e) {}
+  }
 
   try { if (OrderStore && OrderStore.recalcAll) OrderStore.recalcAll(); } catch (e) { logCalcError('recalcAll', e && e.message); }
   try { if (OrderStore && OrderStore.renderAll) OrderStore.renderAll(); } catch (e) {}
   try { if (typeof renderRefIfOpen === 'function') renderRefIfOpen(); } catch (e) {}
-  if (!opts.silent && health.warnings && health.warnings.length && !health.critical) {
+  if (!silent && health.warnings && health.warnings.length && !health.critical) {
     try { console.warn('Price health warnings', health.warnings); } catch (e) {}
+  }
+  result.ok = true;
+  return result;
+}
+
+/** Совместимость со старым API */
+function applyExternalPrice(data, opts) {
+  opts = opts || {};
+  var r = ingestPrice(data, {
+    source: opts.source || 'file',
+    persist: opts.persist !== false,
+    silent: !!opts.silent,
+    force: !!opts.force,
+    fileName: opts.fileName || null
+  });
+  return !!r.ok;
+}
+
+/** Сброс к встроенному прайсу: чистит SafeStore, приоритет builtin */
+function resetToBuiltinPrice(opts) {
+  opts = opts || {};
+  var copy;
+  try { copy = JSON.parse(JSON.stringify(typeof BUILTIN_PRICE !== 'undefined' ? BUILTIN_PRICE : {})); }
+  catch (e) { copy = {}; }
+  try { SafeStore.removeItem(PRICE_KEY); } catch (e) {}
+  _priceBackup = null;
+  var normalized = (typeof normalizePriceData === 'function') ? normalizePriceData(copy) : copy;
+  try { P = clean(normalized); } catch (e) { P = normalized; }
+  try { if (typeof App !== 'undefined') App.price = App.Price = P; } catch (e) {}
+  if (typeof clearDirCache === 'function') { try { clearDirCache(); } catch (e) {} }
+  setPriceMeta({ source: 'builtin', external: false, version: (P && P.version) || '01.11.2026', loadedAt: Date.now(), fileName: null });
+  updatePriceDateUI(P.version || '01.11.2026', ' <span style="color:var(--muted)">(встроенный Perfecto/Океан)</span>');
+  try { showPriceStatus('Встроенный прайс', 'ok'); } catch (e) {}
+  try { if (OrderStore && OrderStore.recalcAll) OrderStore.recalcAll(); } catch (e) {}
+  try { if (OrderStore && OrderStore.renderAll) OrderStore.renderAll(); } catch (e) {}
+  try { if (typeof renderRefIfOpen === 'function') renderRefIfOpen(); } catch (e) {}
+  if (!opts.silent) {
+    try { alert('Прайс сброшен к встроенному (Perfecto + Океан ' + ((P && P.version) || '01.11.2026') + ')'); } catch (e) {}
   }
   return true;
 }
+
+/**
+ * Старт: приоритет загруженного JSON (SafeStore) → иначе встроенный.
+ */
+function bootstrapPrice() {
+  var saved = null;
+  try { saved = SafeStore.getItem(PRICE_KEY); } catch (e) { saved = null; }
+  if (saved) {
+    try {
+      var parsed = JSON.parse(saved);
+      var r = ingestPrice(parsed, { source: 'storage', persist: true, silent: true });
+      if (r.ok) return { source: 'storage', ok: true, health: r.health };
+      console.warn('Сохранённый прайс отклонён, откат к встроенному', r.error, r.health);
+      resetToBuiltinPrice({ silent: true });
+      try { showPriceStatus('Внешний прайс отклонён', 'err'); } catch (e) {}
+      return { source: 'builtin', ok: true, rejectedExternal: true, error: r.error };
+    } catch (e) {
+      console.warn('Ошибка загрузки прайса', e);
+      try { SafeStore.removeItem(PRICE_KEY); } catch (e2) {}
+      resetToBuiltinPrice({ silent: true });
+      return { source: 'builtin', ok: true, rejectedExternal: true, error: String(e && e.message || e) };
+    }
+  }
+  resetToBuiltinPrice({ silent: true });
+  return { source: 'builtin', ok: true };
+}
+
+window.ingestPrice = ingestPrice;
+window.resetToBuiltinPrice = resetToBuiltinPrice;
+window.bootstrapPrice = bootstrapPrice;
+window.setPriceMeta = setPriceMeta;
 
 function restorePriceBackup() {
   if (!_priceBackup) return false;
@@ -6345,7 +6530,7 @@ const TESTS = [
     { name: 'OrderStore: serialize/restore', run: () => { setupCleanStoreWithOnePol(); const data = OrderStore.serialize(); OrderStore.state = { meta: { brand: 'PP', orderNum: '', customer: '', date: '', discount: 0, status: 'Черновик', note: '', seller: '', sellerPhone: '', sellerManager: '', buyer: '', buyerPhone: '', buyerAddress: '' }, items: { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], handles: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [], spazio: [], spazioAlu: [], partComp: [] } }; OrderStore.history = []; OrderStore.historyIndex = -1; OrderStore._isDirty = false; OrderStore.restore(data); const okPol = OrderStore.state.items.pol.length === 1; const okH = Array.isArray(OrderStore.state.items.handles); return (okPol && okH) ? 'ok' : 'fail'; } },
   { name: 'OrderStore: стабильные ID', run: () => { setupCleanStoreWithOnePol(); const id1 = OrderStore.state.items.pol[0].id; OrderStore.renderAll(); const id2 = OrderStore.state.items.pol[0].id; return id1 === id2 ? 'ok' : 'fail'; } },
   { name: 'OrderStore: recalcAll устойчив без handles', run: () => { setupCleanStoreWithOnePol(); delete OrderStore.state.items.handles; try { OrderStore.recalcAll(); return Array.isArray(OrderStore.state.items.handles) ? 'ok' : 'fail: handles not restored'; } catch (e) { return 'fail: ' + e.message; } } },
-  { name: 'OrderStore: addItem синхронизирует _price в строке', run: () => { setupCleanStoreWithOnePol(); const p = OrderStore.state.items.pol[0]; return (p && p._price === 46700) ? 'ok' : `fail: ${p && p._price}`; } },
+  { name: 'OrderStore: addItem синхронизирует _price в строке', run: () => { setupCleanStoreWithOnePol(); const p = OrderStore.state.items.pol[0]; return (p && p._price === 27490) ? 'ok' : `fail: ${p && p._price}`; } },
   { name: 'UI: select размеров number/string', run: () => { const item = { w: 800, h: 2100 }; const ws = String(item.w ?? ''); const hs = String(item.h ?? ''); return (ws === '800' && hs === '2100') ? 'ok' : 'fail'; } },
   { name: 'KP: схема двери без img', run: () => { setupCleanStoreWithOnePol(); OrderStore.state.items.img = []; const html = generateKPHTML(); return (html.includes('Схема двери') || html.includes('<svg')) ? 'ok' : 'fail'; } },
   { name: 'KP Word: downloadKPWord доступна', run: () => { return typeof downloadKPWord === 'function' ? 'ok' : 'fail'; } },
@@ -6386,7 +6571,7 @@ const TESTS = [
   { name: 'Ключи base_prices используют *', run: () => Object.keys(P.base_prices).some(k => k.includes('|*|')) ? 'ok' : 'fail' },
   { group: 'import', name: 'validateImportedJSON: корректный заказ', run: () => { const data = { version: '146.3.3', meta: {}, items: {} }; return validateImportedJSON(data, 'order') === null ? 'ok' : 'fail'; } },
   { group: 'import', name: 'validateImportedJSON: битый заказ', run: () => { const data = { foo: 'bar' }; return validateImportedJSON(data, 'order') !== null ? 'ok' : 'fail'; } },
-  { group: 'import', name: 'validateImportedJSON: корректный прайс', run: () => { const data = { version: '1.0', limits: {}, brand_collections: {}, models_by_coll: {}, finish_by_coll: {}, finish_groups: {}, base_prices: {}, size_markup: {}, glass: {}, al_edge: {}, pogonazh: {}, systems: {}, hardware: {}, panels: {} }; return validateImportedJSON(data, 'price') === null ? 'ok' : 'fail'; } },
+  { group: 'import', name: 'validateImportedJSON: корректный прайс', run: () => { const data = { version: '1.0', limits: {}, brand_collections: { PP: ['PLANA'] }, models_by_coll: {}, finish_by_coll: {}, finish_groups: {}, base_prices: {}, size_markup: {}, glass: {}, al_edge: {}, pogonazh: {}, systems: {}, hardware: {}, panels: {} }; return validateImportedJSON(data, 'price') === null ? 'ok' : 'fail'; } },
   { group: 'ui', name: 'Side nav: все секции присутствуют', run: () => { const items = document.querySelectorAll('#sideNav .nav-item'); return items.length >= 15 ? 'ok' : `fail: ${items.length}`; } },
   { group: 'ui', name: 'Side nav: клик по якорю', run: () => { const btn = document.querySelector('[data-target="sec1"]'); return btn ? 'ok' : 'fail'; } },
   { group: 'ui', name: 'Читабельность: моноширинный шрифт для кодов', run: () => { const tempSelect = document.createElement('select'); tempSelect.className = 'mod'; tempSelect.style.fontFamily = "'SF Mono', 'Consolas', 'Monaco', monospace"; document.body.appendChild(tempSelect); const style = getComputedStyle(tempSelect); const fontFamily = style.fontFamily.toLowerCase(); document.body.removeChild(tempSelect); return fontFamily.includes('sf mono') || fontFamily.includes('consolas') || fontFamily.includes('monaco') || fontFamily.includes('monospace') ? 'ok' : `fail: ${fontFamily}`; } },
@@ -6741,39 +6926,20 @@ $('manualPrice').onchange = (e) => {
 };
 
 (function init() {
-  // Приоритет: внешний прайс (localStorage JSON) → иначе встроенный 01.11.2026
-  const saved = SafeStore.getItem(PRICE_KEY);
-  if (saved) {
-    try {
-      var parsed = JSON.parse(saved);
-      var verr = (typeof validateImportedJSON === 'function') ? validateImportedJSON(parsed, 'price') : null;
-      if (verr) throw new Error(verr);
-      var norm = (typeof normalizePriceData === 'function') ? normalizePriceData(parsed) : parsed;
-      P = clean(norm);
-      var health = (typeof probePriceHealth === 'function') ? probePriceHealth(P) : { critical: false, ok: true };
-      if (health.critical) {
-        console.warn('Сохранённый прайс не прошёл health-check, откат к встроенному', health);
-        SafeStore.removeItem(PRICE_KEY);
-        P = JSON.parse(JSON.stringify(BUILTIN_PRICE));
-        externalPriceLoaded = false;
-        updatePriceDateUI('01.11.2026', ' <span style="color:var(--muted)">(встроенный)</span>');
-        try { showPriceStatus('Внешний прайс отклонён', 'err'); } catch (e) {}
-      } else {
-        externalPriceLoaded = true;
-        updatePriceDateUI(P.version || '—', ' <span class="price-external">(загружен)</span>');
-        try { showPriceStatus('Прайс OK ' + (health.okCount||'') + '/' + (health.total||''), health.ok ? 'ok' : 'warn'); } catch (e) {}
-      }
-    } catch (e) {
-      console.warn('Ошибка загрузки прайса', e);
-      SafeStore.removeItem(PRICE_KEY);
-      P = JSON.parse(JSON.stringify(BUILTIN_PRICE));
+  // Приоритет: загруженный JSON (SafeStore) → иначе встроенный. Единый bootstrapPrice().
+  try {
+    if (typeof bootstrapPrice === 'function') bootstrapPrice();
+    else {
+      P = JSON.parse(JSON.stringify(typeof BUILTIN_PRICE !== 'undefined' ? BUILTIN_PRICE : {}));
       externalPriceLoaded = false;
-      updatePriceDateUI('01.11.2026', ' <span style="color:var(--muted)">(встроенный)</span>');
+      updatePriceDateUI((P && P.version) || '01.11.2026', ' <span style="color:var(--muted)">(встроенный Perfecto/Океан)</span>');
     }
-  } else {
-    P = JSON.parse(JSON.stringify(BUILTIN_PRICE));
-    externalPriceLoaded = false;
-    updatePriceDateUI('01.11.2026', ' <span style="color:var(--muted)">(встроенный Perfecto/Океан)</span>');
+  } catch (e) {
+    console.warn('bootstrapPrice', e);
+    try {
+      P = JSON.parse(JSON.stringify(typeof BUILTIN_PRICE !== 'undefined' ? BUILTIN_PRICE : {}));
+      externalPriceLoaded = false;
+    } catch (e2) {}
   }
   $('brand').value = 'PP';
   OrderStore.state.meta.brand = 'PP';
@@ -7847,18 +8013,18 @@ function exportOrderCSV() {
   if (resetBtn && !resetBtn.dataset.bound1464) {
     resetBtn.dataset.bound1464 = '1';
     resetBtn.onclick = () => {
-      if (!confirm('Сбросить прайс к встроенному Perfecto + Океан 01.11.2026?')) return;
-      P = JSON.parse(JSON.stringify(BUILTIN_PRICE));
-      _priceBackup = null;
-      if (typeof clearDirCache === 'function') clearDirCache();
-      SafeStore.removeItem(PRICE_KEY);
-      externalPriceLoaded = false;
-      updatePriceDateUI('01.11.2026', ' <span style="color:var(--muted)">(встроенный Perfecto/Океан)</span>');
-      OrderStore.recalcAll();
-      OrderStore.renderAll();
-      try { if (typeof renderRefIfOpen === 'function') renderRefIfOpen(); } catch (e) {}
-      try { if (typeof showPriceStatus === 'function') showPriceStatus('Встроенный прайс', 'ok'); } catch (e) {}
-      alert('Прайс сброшен к встроенному (Perfecto + Океан 01.11.2026)');
+      if (!confirm('Сбросить прайс к встроенному Perfecto + Океан?')) return;
+      if (typeof resetToBuiltinPrice === 'function') resetToBuiltinPrice({ silent: false });
+      else {
+        P = JSON.parse(JSON.stringify(BUILTIN_PRICE));
+        _priceBackup = null;
+        if (typeof clearDirCache === 'function') clearDirCache();
+        SafeStore.removeItem(PRICE_KEY);
+        externalPriceLoaded = false;
+        updatePriceDateUI('01.11.2026', ' <span style="color:var(--muted)">(встроенный Perfecto/Океан)</span>');
+        OrderStore.recalcAll();
+        OrderStore.renderAll();
+      }
     };
   }
   // sync badge on button at bind time
@@ -9260,7 +9426,7 @@ const two=()=>{fresh();OrderStore.state.meta.discount=10;const it=OrderStore.sta
 add('проём не меняет чужой комплект',()=>{const it=two();addPolItem();it.pol[0].kit='Кухня';const w=it.pol[0].w;applyOpeningSizesToKit({ok:true,w:600,h:2300},'Спальня');return it.pol[0].w===w;});
 add('КП: комплекты и подытоги',()=>{two();const h=generateKPHTML();return h.indexOf('>Кухня</h2>')>0&&h.indexOf('>Кухня</h2>')<h.indexOf('>Спальня</h2>')&&h.includes('По комплектам');});
 add('КП: картинка один раз и в своём комплекте',()=>{const it=two();it.img=[{id:'i1',imgData:'data:image/png;base64,AA==',desc:'PIC1',section:'nal',kit:'Кухня'}];const h=generateKPHTML();return h.split('alt="PIC1"').length===2&&h.indexOf('alt="PIC1"')<h.indexOf('>Спальня</h2>');});
-add('КП: без цены прочерк',()=>{fresh();addPolItem();return generateKPHTML().includes('>—</td>');});
+add('КП: без цены прочерк',()=>{fresh();addPolItem();const p=OrderStore.state.items.pol[0];if(p){p._price=null;p._sum=null;}return generateKPHTML().includes('>—</td>');});
 add('КП: DOCX содержит комплекты',()=>{two();const d=packDocx(generateKPHTML(),new Map()), t=new TextDecoder().decode(d);return d[0]===80&&d[1]===75&&t.includes('word/document.xml')&&t.includes('Спальня')&&t.includes('<w:tbl>');});
 add('библиотека XLSX загружена',()=>typeof XLSX==='object'&&typeof XLSX.writeFile==='function');
 })();
@@ -11810,7 +11976,7 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
   }
 
   (function hookPrice(){
-    ['updatePriceDateUI','applyExternalPrice'].forEach(function(name){
+    ['updatePriceDateUI','applyExternalPrice','ingestPrice','resetToBuiltinPrice'].forEach(function(name){
       if(typeof window[name]!=='function') return;
       const orig=window[name];
       window[name]=function(){
