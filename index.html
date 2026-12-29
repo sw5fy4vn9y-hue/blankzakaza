@@ -267,7 +267,7 @@ td select.open, td select[data-field="open"]{min-width:90px;max-width:130px}
 
 .opts-grid .opt-item{display:flex;flex-direction:column;gap:3px}
 .opts-grid label{font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:600}
-.recom{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:#fff3cd;border:2px solid #e0a800;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px;font-weight:600;color:#7a5a12;box-shadow:0 1px 4px rgba(168,118,62,.18)}
+.recom,#recomBar{display:none!important}
 #totalsCard,#calcGuideCard{margin-top:0}
 .groupops{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#eef2e6;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:10px}
 .errline{color:var(--err);font-size:11px;margin-top:2px}
@@ -1097,7 +1097,7 @@ document.addEventListener('DOMContentLoaded', function(){
       </div>
 </div>
 
-<div class="recom" id="recomBar">⚠ Шаг 1: Выберите Бренд. Шаг 2: Выберите «Тип расчёта»</div>
+<div class="recom" id="recomBar" hidden style="display:none!important" aria-hidden="true"></div>
 <div class="groupops" data-tour-id="groupops">
   <b>Групповые:</b>
   <span class="g-label">Колл.</span>
@@ -5387,6 +5387,7 @@ function buildOpenOptions(c, b, selected) {
     .join('');
 }
 function updateRecom() {
+  return; // плашка «Авто: полотно…» убрана
   const bar = $('recomBar');
   if (!bar) return;
   const firstPol = OrderStore.state.items.pol[0];
@@ -9183,11 +9184,42 @@ mark();
 #btnTourHero:hover{background:rgba(224,168,0,.58);border-color:rgba(200,146,0,.75)}
 #heroActions{margin:0 0 12px}
 #heroModes{display:block;width:100%}
-body.mode-kits #heroList{display:none!important}
-body.mode-list #heroDoor{display:none!important}
-/* большая «Обучение» остаётся видимой в любом режиме */
-#heroModeReset{display:none;margin:0 0 10px;padding:6px 10px;font-size:12px;font-weight:600;border-radius:8px;border:1px dashed rgba(80,100,120,.35);background:rgba(120,140,160,.12);color:#3a4a5a;cursor:pointer}
-body.mode-kits #heroModeReset,body.mode-list #heroModeReset{display:inline-block}
+/* В режиме комплектов/списка — только кнопка «на старт», без крупных hero-кнопок */
+body.mode-kits #heroModes,
+body.mode-list #heroModes,
+body.mode-kits #heroDoor,
+body.mode-list #heroDoor,
+body.mode-kits #heroList,
+body.mode-list #heroList,
+body.mode-kits #heroScenario,
+body.mode-list #heroScenario,
+body.mode-kits #btnTourHero,
+body.mode-list #btnTourHero,
+body.mode-kits #btnRefHero,
+body.mode-list #btnRefHero{display:none!important}
+#heroModeReset{
+  display:none;
+  margin:0 0 10px;
+  padding:8px 14px;
+  font-size:13px;
+  font-weight:700;
+  border-radius:10px;
+  border:1.5px solid var(--accent,#a8763e);
+  background:#fff8f0;
+  color:var(--accent,#a8763e);
+  cursor:pointer;
+  box-shadow:0 1px 4px rgba(168,118,62,.15);
+  transition:background .15s,color .15s,border-color .15s;
+}
+#heroModeReset:hover{
+  background:var(--accent,#a8763e);
+  color:#fff;
+  border-color:#8a5a28;
+}
+body.mode-kits #heroModeReset,
+body.mode-list #heroModeReset{display:inline-flex;align-items:center;gap:6px}
+body.mode-kits #heroActions,
+body.mode-list #heroActions{margin:0 0 8px}
 /* компактная кнопка в topbar — вторичная */
 #btnTour{font-size:12px;padding:5px 8px;opacity:.9}
 
@@ -9299,7 +9331,7 @@ heroTour.setAttribute('data-tour-id','tour-btn-hero');
 heroTour.title='Обучающий гид — пошаговые подсказки';
 heroTour.textContent='🎓 Обучение — пошаговый гид';
 const heroReset=document.createElement('button');heroReset.type='button';heroReset.id='heroModeReset';
-heroReset.textContent='← Показать оба режима расчёта';
+heroReset.textContent='← Вернуться на стартовую страницу';
 const heroRef=document.createElement('button');heroRef.type='button';heroRef.id='btnRefHero';
 heroRef.setAttribute('data-tour-id','ref-btn-hero');
 heroRef.title='Справочная информация: допуски, погонаж, наценки, опции';
