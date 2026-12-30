@@ -237,9 +237,18 @@ td select.bt{min-width:170px}td select.nt{min-width:100px}td select.dt{min-width
 td select.open{min-width:90px}td select.al-edge{min-width:70px}
 td select.nw,td select.dw,td select.bh,td select.nh,td select.dh{min-width:65px}
 td input.col,td input.bc,td input.nc,td input.dc{min-width:110px}
-td select:focus,td input:focus{min-width:200px !important;position:relative;z-index:10;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.15);white-space:normal}
-td select{color:#1a1916;background:#fff;-webkit-appearance:menulist;appearance:menulist;text-overflow:ellipsis}
-td select option{color:#1a1916;background:#fff}
+td select:focus,td input:focus{min-width:120px !important;position:relative;z-index:10;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.15);white-space:normal;text-overflow:clip}
+td select, .sec-b select, #tbOpt select, select.opt-select{
+  color:#1a1916;background:#fff;
+  -webkit-appearance:menulist !important;appearance:menulist !important;
+  text-overflow:clip !important;overflow:visible !important;white-space:nowrap;
+  font-size:12px;line-height:1.3;max-width:none;
+}
+td select option, .sec-b select option{color:#1a1916;background:#fff;white-space:normal}
+select.opt-select, #tbOpt select[data-field="optId"]{
+  min-width:280px !important; max-width:100% !important;
+  appearance:menulist !important; -webkit-appearance:menulist !important;
+}
 td select.kit-select,td select.sys-type,td select.sys-parent{min-width:110px;max-width:160px}
 
 td input.manual-base{width:90px !important;padding:2px 4px !important;border:2px solid var(--accent) !important;border-radius:4px !important;background:rgba(168,130,80,.08) !important;color:var(--accent) !important;font-weight:700 !important;font-size:12px !important}
@@ -278,7 +287,8 @@ td select.open, td select[data-field="open"]{min-width:90px;max-width:130px}
 .groupops{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#f7f5f0;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:10px}
 /* hide groupops on start page; show only in kits/list modes */
 body:not(.mode-kits):not(.mode-list) .groupops,body:not(.mode-kits):not(.mode-list) [data-tour-id="groupops"],body:not(.mode-kits):not(.mode-list) .theme-block:has(.groupops),body:not(.mode-kits):not(.mode-list) .theme-block:has([data-tour-id="groupops"]){display:none!important}
-.errline{color:var(--err);font-size:11px;margin-top:2px}
+.errline{color:var(--err);font-size:11px;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.errline:hover{white-space:normal;overflow:visible}
 .suggestion{color:var(--info);font-size:11px;margin-top:2px;font-style:italic}
 .suggestion::before{content:'💡 '}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;align-items:center;justify-content:center}
@@ -749,11 +759,25 @@ input.has-color-btn { padding-right: 30px !important; }
 }
 .spazio-table tr.sz-row2 .cell-sum, .spazio-alu-table tr.sz-row2 .cell-sum { font-size: 13px; }
 .spazio-table .sz-grid, .spazio-alu-table .sz-grid {
-  display: grid; gap: 6px 8px; align-items: end;
+  display: grid; gap: 8px 12px; align-items: end;
+  grid-template-columns: repeat(4, minmax(110px, 1fr));
 }
 .spazio-table .sz-grid > label, .spazio-alu-table .sz-grid > label {
-  display: flex; flex-direction: column; gap: 2px; font-size: 10px; font-weight: 600;
+  display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 600;
   color: var(--muted,#8a8672); min-width: 0;
+}
+.spazio-table .sz-grid select,
+.spazio-table .sz-grid input,
+.spazio-alu-table .sz-grid select,
+.spazio-alu-table .sz-grid input {
+  width: 100%; min-height: 34px; font-size: 13px;
+  appearance: menulist; -webkit-appearance: menulist;
+}
+.spazio-table, .spazio-alu-table { min-width: 0 !important; }
+@media (max-width: 900px) {
+  .spazio-table .sz-grid, .spazio-alu-table .sz-grid {
+    grid-template-columns: repeat(2, minmax(120px, 1fr)) !important;
+  }
 }
 .spazio-table .sz-grid > label > span, .spazio-alu-table .sz-grid > label > span { white-space: nowrap; }
 .spazio-table .sz-metrics, .spazio-alu-table .sz-metrics {
@@ -1004,7 +1028,7 @@ td select, .sec-b select {
    Поведение UI, формулы и данные прайса не меняются.
 */
 window.App = window.App || {};
-App.version = '146.7.2-arch';
+App.version = '146.7.3-fix';
 App.schemaVersion = 146; /* schema state не менялся — только каркас; эталон только 146.7+ */
 App.priceMeta = { source: 'builtin', version: null, loadedAt: null, external: false, fileName: null };
 App._arch = '146.7.2-mutate-registry';
@@ -1198,7 +1222,7 @@ window.notify = (function(){
 
 <div class="topbar">
   <button type="button" class="mob-nav-btn" id="mobNavBtn" data-tour-id="mob-nav" aria-label="Меню разделов" title="Разделы">☰</button>
-  <span class="logo">Бланк заказа 2026 · v146.7.2-arch <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
+  <span class="logo">Бланк заказа 2026 · v146.7.3-fix <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
   <a id="brandSiteLink" class="brand-site-link" href="#" target="_blank" rel="noopener" title="Выберите бренд — появится сайт" style="display:inline-flex;opacity:0.55">сайт бренда</a>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
@@ -1708,18 +1732,23 @@ const OPT_OPTIONS = {
 
 function getOptOptions(brand) { return OPT_OPTIONS[brand] || OPT_OPTIONS.PP; }
 
-function buildOptDropdown(brand, polH) {
+function buildOptDropdown(brand, polH, selectedId) {
   const opts = getOptOptions(brand);
+  const sel = String(selectedId || '');
+  function otag(o, type) {
+    const t = type || (o.pct!==undefined?'pct':'fixed');
+    const lab = o.name + (o.pct!==undefined ? ' ('+o.pct+'%)' : (o.fixed!=null ? ' ('+o.fixed+' ₽)' : ''));
+    return '<option value="'+o.id+'" data-type="'+t+'"'+(o.id===sel?' selected':'')+'>'+lab+'</option>';
+  }
   let html = '<option value="">— выберите опцию —</option>';
   html += '<optgroup label="Замена покрытия">';
-  opts.coating.forEach(o => { html += '<option value="'+o.id+'" data-type="'+(o.pct!==undefined?'pct':'fixed')+'">'+o.name+(o.pct!==undefined?' ('+o.pct+'%)':' ('+o.fixed+' ₽)')+'</option>'; });
+  opts.coating.forEach(o => { html += otag(o); });
   html += '</optgroup><optgroup label="Замена стекла">';
-  opts.glass.forEach(o => { html += '<option value="'+o.id+'" data-type="pct">'+o.name+' ('+o.pct+'%)</option>'; });
+  opts.glass.forEach(o => { html += otag(o, 'pct'); });
   html += '</optgroup><optgroup label="Дополнительные опции">';
   opts.extra.forEach(o => {
-    // УВС скрыта при высоте > 2450 (уже включено в наценку)
     if (o.id === 'uvs' && polH > 2450) return;
-    html += '<option value="'+o.id+'" data-type="'+(o.pct!==undefined?'pct':'fixed')+'">'+o.name+(o.pct!==undefined?' ('+o.pct+'%)':' ('+o.fixed+' ₽)')+'</option>';
+    html += otag(o);
   });
   html += '</optgroup>';
   return html;
@@ -1768,9 +1797,12 @@ function spazioGeometry(install, Lopen) {
     ONC33: { nLeaves:3, B: L/6 + 13,   Ltrack: (L/6+13)*6 - 76, nTracks:3, needCornice:true,  corniceSides:2 }
   };
   const g = map[t] || { nLeaves:3, B: L/3 + 13, Ltrack: (L/3+13)*3 - 38, nTracks:3, needCornice:true, corniceSides:2 };
+  // округление В вверх до 10 мм (как шпаргалка 2900/3 → 970)
+  const B = Math.max(600, Math.ceil((Number(g.B) || 0) / 10) * 10);
+  const Ltrack = Math.max(0, Math.round(Number(g.Ltrack) || (B * (g.nLeaves || 1))));
   return {
-    B: Math.ceil(g.B),
-    Ltrack: Math.max(0, Math.round(g.Ltrack)),
+    B,
+    Ltrack,
     nTracks: g.nTracks,
     nLeaves: g.nLeaves,
     needCornice: g.needCornice,
@@ -1860,70 +1892,54 @@ var SPAZIO_ALU_PRICE = window.SPAZIO_ALU_PRICE;
 // Возвращает { B, Ltrack, nTracks, nLeaves, needCornice, corniceSides, formula }
 function spazioAluGeometry(install, Lopen) {
   const L = Number(Lopen) || 0;
-  const t = (install || '').toUpperCase();
-  // упрощённые/основные варианты из бланка стр.2–3
+  const t = (install || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  // Шпаргалка SPAZIO ALU 22.12.2026:
+  //  B ≈ L / nLeaves  (округление вверх до 10 мм), Ltrack ≈ B × nLeaves
+  //  Треки 2 м / 3 м; карниз для ONW / ONC
+  const nFromType = () => {
+    if (/4$/.test(t)) return 4;
+    if (/3/.test(t) && !/23|33/.test(t.replace(/ONC|INC/,''))) return 3;
+    if (/33/.test(t)) return 3;
+    if (/23/.test(t)) return 3;
+    if (/2|11$/.test(t) && !/^ONW1$|^INW1$/.test(t)) return 2;
+    if (/11$/.test(t)) return 1; // ONW11 / INW11 — 1 створка на половинном проёме
+    return 1;
+  };
+  // Явная карта (приоритет) — согласована со шпаргалкой ONC3: B=L/3↑10, Ltrack=B×3
   const map = {
-    // однопутные
-    'ONW1':  { nLeaves:1, B: L + 40,  Ltrack: (L+40)*2 - 20, nTracks:1, needCornice:true,  corniceSides:1 },
-    'ONW11': { nLeaves:1, B: L/2 + 20, Ltrack: (L/2+20)*4 - 40, nTracks:1, needCornice:true,  corniceSides:1 },
-    'INW1':  { nLeaves:1, B: L + 40,  Ltrack: (L+40)*2 - 20, nTracks:1, needCornice:false, corniceSides:0 },
-    'INW11': { nLeaves:1, B: L/2 + 20, Ltrack: (L/2+20)*4 - 40, nTracks:1, needCornice:false, corniceSides:0 },
-    'INW1T': { nLeaves:1, B: L + 20,  Ltrack: (L+20)*2 - 20, nTracks:1, needCornice:false, corniceSides:0 },
-    // двухпутные
-    'INC11': { nLeaves:2, B: L/2 + 10, Ltrack: (L/2+10)*2 - 20, nTracks:2, needCornice:false, corniceSides:0 },
-    'INC21': { nLeaves:2, B: L/3 + 14, Ltrack: (L/3+14)*3 - 40, nTracks:2, needCornice:false, corniceSides:0 },
-    'INC22': { nLeaves:2, B: L/4 + 10, Ltrack: (L/4+10)*4 - 40, nTracks:2, needCornice:false, corniceSides:0 },
-    'ONC11': { nLeaves:2, B: L/2 + 10, Ltrack: (L/2+10)*2 - 20, nTracks:2, needCornice:true,  corniceSides:2 },
-    'ONC21': { nLeaves:2, B: L/3 + 14, Ltrack: (L/3+14)*3 - 40, nTracks:2, needCornice:true,  corniceSides:2 },
-    'ONC22': { nLeaves:2, B: L/4 + 10, Ltrack: (L/4+10)*4 - 40, nTracks:2, needCornice:true,  corniceSides:2 },
-    // трёхпутные
-    'INC3':  { nLeaves:3, B: L/3 + 14, Ltrack: (L/3+14)*3 - 40, nTracks:3, needCornice:false, corniceSides:0 },
-    'INC33': { nLeaves:3, B: L/6 + 14, Ltrack: (L/6+14)*6 - 80, nTracks:3, needCornice:false, corniceSides:0 },
-    'ONC3':  { nLeaves:3, B: L/3 + 14, Ltrack: (L/3+14)*3 - 40, nTracks:3, needCornice:true,  corniceSides:2 },
-    'ONC33': { nLeaves:3, B: L/6 + 14, Ltrack: (L/6+14)*6 - 80, nTracks:3, needCornice:true,  corniceSides:2 },
-    // четырёхпутные
-    'INC4':  { nLeaves:4, B: L/4 + 20, Ltrack: (L/4+20)*4 - 60, nTracks:4, needCornice:false, corniceSides:0 },
-    'ONC4':  { nLeaves:4, B: L/4 + 15, Ltrack: (L/4+15)*4 - 60, nTracks:4, needCornice:true,  corniceSides:2 },
-    // двухпутные INW
-    'INW2T': { nLeaves:2, B: L/2 + 20, Ltrack: (L/2+20)*2 - 40, nTracks:2, needCornice:false, corniceSides:0 },
-    'INW21': { nLeaves:2, B: L/3 + 27, Ltrack: (L/3+27)*5 - 80, nTracks:2, needCornice:false, corniceSides:0 },
-    'INW22': { nLeaves:2, B: L/2 + 20, Ltrack: (L/2+20)*2 - 40, nTracks:2, needCornice:false, corniceSides:0 }
+    ONW1:  { nLeaves:1, nTracks:1, needCornice:true,  corniceSides:1, bDiv:1, bAdd:40 },
+    ONW11: { nLeaves:1, nTracks:1, needCornice:true,  corniceSides:1, bDiv:2, bAdd:20 },
+    INW1:  { nLeaves:1, nTracks:1, needCornice:false, corniceSides:0, bDiv:1, bAdd:40 },
+    INW1T: { nLeaves:1, nTracks:1, needCornice:false, corniceSides:0, bDiv:1, bAdd:20 },
+    INW11: { nLeaves:1, nTracks:1, needCornice:false, corniceSides:0, bDiv:2, bAdd:20 },
+    INW2T: { nLeaves:2, nTracks:2, needCornice:false, corniceSides:0, bDiv:2, bAdd:20 },
+    INW21: { nLeaves:2, nTracks:2, needCornice:false, corniceSides:0, bDiv:3, bAdd:25 },
+    INW22: { nLeaves:2, nTracks:2, needCornice:false, corniceSides:0, bDiv:2, bAdd:20 },
+    INC11: { nLeaves:2, nTracks:2, needCornice:false, corniceSides:0, bDiv:2, bAdd:10 },
+    INC21: { nLeaves:2, nTracks:2, needCornice:false, corniceSides:0, bDiv:3, bAdd:14 },
+    INC22: { nLeaves:2, nTracks:2, needCornice:false, corniceSides:0, bDiv:4, bAdd:10 },
+    INC3:  { nLeaves:3, nTracks:3, needCornice:false, corniceSides:0, bDiv:3, bAdd:0 },
+    INC23: { nLeaves:3, nTracks:3, needCornice:false, corniceSides:0, bDiv:3, bAdd:14 },
+    INC33: { nLeaves:3, nTracks:3, needCornice:false, corniceSides:0, bDiv:6, bAdd:14 },
+    INC4:  { nLeaves:4, nTracks:4, needCornice:false, corniceSides:0, bDiv:4, bAdd:15 },
+    ONC11: { nLeaves:2, nTracks:2, needCornice:true,  corniceSides:2, bDiv:2, bAdd:10 },
+    ONC21: { nLeaves:2, nTracks:2, needCornice:true,  corniceSides:2, bDiv:3, bAdd:14 },
+    ONC22: { nLeaves:2, nTracks:2, needCornice:true,  corniceSides:2, bDiv:4, bAdd:10 },
+    ONC3:  { nLeaves:3, nTracks:3, needCornice:true,  corniceSides:2, bDiv:3, bAdd:0 },
+    ONC23: { nLeaves:3, nTracks:3, needCornice:true,  corniceSides:2, bDiv:3, bAdd:14 },
+    ONC33: { nLeaves:3, nTracks:3, needCornice:true,  corniceSides:2, bDiv:6, bAdd:14 },
+    ONC4:  { nLeaves:4, nTracks:4, needCornice:true,  corniceSides:2, bDiv:4, bAdd:15 }
   };
-  // нормализация коротких кодов
-  let key = t.replace(/\s/g,'');
-  if (!map[key]) {
-    // попытка убрать лишние символы
-    key = key.replace(/[^A-Z0-9]/g,'');
-  }
-  const g = map[key] || { nLeaves: 3, B: L/3 + 14, Ltrack: (L/3+14)*3 - 40, nTracks: 3, needCornice: true, corniceSides: 2 };
+  const g = map[t] || { nLeaves: nFromType(), nTracks: nFromType(), needCornice: /ONC|ONW/.test(t), corniceSides: /ONC/.test(t) ? 2 : (/ONW/.test(t) ? 1 : 0), bDiv: nFromType(), bAdd: 0 };
+  // B = ceil((L/bDiv + bAdd) / 10) * 10  — как в примере 2900/3 → 970
+  const rawB = L / Math.max(1, g.bDiv) + (g.bAdd || 0);
+  const B = Math.max(500, Math.ceil(rawB / 10) * 10);
+  // L трека ≈ B × nLeaves (шпаргалка); запас −20 мм на стыки не вычитаем при bAdd=0
+  const Ltrack = Math.max(0, Math.round(B * g.nLeaves - (g.bAdd ? 20 : 0)));
   return {
-    B: Math.ceil(g.B),
-    Ltrack: Math.max(0, Math.round(g.Ltrack)),
-    nTracks: g.nTracks,
-    nLeaves: g.nLeaves,
-    needCornice: g.needCornice,
-    corniceSides: g.corniceSides
+    B, Ltrack, nTracks: g.nTracks, nLeaves: g.nLeaves,
+    needCornice: !!g.needCornice, corniceSides: g.corniceSides || 0
   };
-}
-
-function spazioAluKit(mech, install) {
-  // mech: 'none' | 'closers' | 'synchro'
-  const t = (install || '').toUpperCase();
-  const multi = /ONC3|INC3|ONC4|INC4|ONC33|INC33/.test(t);
-  if (mech === 'synchro') {
-    if (multi) return { items: [{k:'SET5',q:1},{k:'SET2',q:1}], label: 'SET5 + SET2' };
-    return { items: [{k:'SET5',q:1},{k:'SET2',q:1}], label: 'SET5 + SET2' };
-  }
-  if (mech === 'closers') {
-    // пример ONC3: SET2 + SET1 + FIX
-    if (/ONC3|INC3|ONC4|INC4/.test(t)) return { items: [{k:'SET2',q:1},{k:'SET1',q:1},{k:'FIX',q:1}], label: 'SET2+SET1+FIX' };
-    if (/ONC|INC/.test(t)) return { items: [{k:'SET2',q:1},{k:'FIX',q:2}], label: 'SET2 + FIX×2' };
-    return { items: [{k:'SET2',q:1}], label: 'SET2' };
-  }
-  // без доводчиков
-  if (/ONC3|INC3/.test(t)) return { items: [{k:'SET1',q:2},{k:'FIX',q:1}], label: 'SET1×2 + FIX' };
-  if (/ONC|INC/.test(t)) return { items: [{k:'SET1',q:2},{k:'FIX',q:2}], label: 'SET1×2 + FIX×2' };
-  return { items: [{k:'SET1',q:1}], label: 'SET1' };
 }
 
 function calcSpazioAlu(row) {
@@ -1952,6 +1968,22 @@ function calcSpazioAlu(row) {
   const leafSum = Math.round(S * priceM2);
 
   const geo = spazioAluGeometry(install, wOpen);
+  // Допустимая ширина створки по механизму (бланк 22.12.2026)
+  // без доводчиков: 500–1200; с 2 доводчиками: 750–1200; синхро: 700–1200
+  const mechKey = String(mech || '').toLowerCase();
+  let bMin = 500, bMax = 1200;
+  if (/closer|довод|kit2|set2/.test(mechKey)) { bMin = 750; }
+  if (/synchro|синхро|set5|set4/.test(mechKey)) { bMin = 700; }
+  const B = geo.B;
+  const warnings = [];
+  if (B < bMin) warnings.push('В=' + B + ' < min ' + bMin + ' для механизма');
+  if (B > bMax) warnings.push('В=' + B + ' > max ' + bMax);
+  // Высота створки: для INW/INC/ONC = высота проёма (пол→потолок), clamp 1800–3000
+  let leafH = hOpen;
+  if (leafH && (leafH < 1800 || leafH > 3000)) {
+    warnings.push('H створки ' + leafH + ' вне 1800–3000');
+    leafH = Math.max(1800, Math.min(3000, leafH));
+  }
   // округление L трека вверх до 2 или 3 м сегментов
   const trackLenRaw = geo.Ltrack;
   // C04: при L>3000 закупаем несколько сегментов по 3000 (ceil), а не один 3000
@@ -1994,6 +2026,7 @@ function calcSpazioAlu(row) {
   return {
     S: Math.round(S * 1000) / 1000,
     B: geo.B,
+    leafH: leafH || hOpen,
     Ltrack: trackLenRaw,
     trackPcs,
     trackBuyM,
@@ -2001,7 +2034,9 @@ function calcSpazioAlu(row) {
     handleQty,
     corniceMp,
     leafSum, trackSum, kitSum, handleSum, corniceSum, total,
-    priceM2
+    priceM2,
+    warnings,
+    bMin, bMax
   };
 }
 
@@ -2128,6 +2163,26 @@ var BUILTIN_PRICE = window.BUILTIN_PRICE;
 
 const W = [400,450,500,550,600,650,700,750,800,850,900,950,1000,1100,1200];
 const H = [1900,1950,2000,2050,2100,2150,2200,2250,2300,2350,2400,2450,2500,2550,2600,2650,2700,2750,2800,2850,2900,2950,3000,3050,3100,3200,3350,3500];
+/** Высота короба-комплекта = линейка полотен (шаг 50 мм). Нестандарт −10 мм пока не учитываем. */
+function snapKomplektHeight(polH) {
+  const h = +polH || 0;
+  if (!h) return '';
+  const ladder = (typeof H !== 'undefined' && H.length) ? H : [1900,1950,2000,2050,2100,2150,2200,2250,2300,2350,2400,2450,2500,2550,2600,2650,2700,2750,2800,2850,2900,2950,3000];
+  if (ladder.indexOf(h) >= 0) return String(h);
+  // ближайшая ступень 50 мм на линейке полотен
+  let best = ladder[0], bestD = Math.abs(ladder[0] - h);
+  for (let i = 1; i < ladder.length; i++) {
+    const d = Math.abs(ladder[i] - h);
+    if (d < bestD) { best = ladder[i]; bestD = d; }
+  }
+  return String(best);
+}
+function isKomplektBoxType(bt) {
+  const t = String(bt || '').toUpperCase();
+  return /_KOMPLEKT$/.test(t) || t === 'ZERO' || t === 'ZERO_IN' || t === 'ZERO_TOP' || t === 'ZERO_TOP_IN'
+    || t === 'UNIO' || t === 'UNIO_IN' || t === 'NEO' || t === 'NEO_75' || t === 'COMPLANAR' || t === 'COMPLANAR_IN';
+}
+
 
 /** L45 (450 мм) только для коллекций из width45_allowed */
 function isWidth45Allowed(brand, coll) {
@@ -2736,29 +2791,140 @@ const OrderStore = {
         }
       }
       
-      // Полотно: смена высоты → высота короба-комплекта (и ZERO) того же комплекта/проёма
-      if (section === 'pol' && changes.h != null) {
+      // Полотно: смена высоты/ширины → высоты погонажа (короб-комплект, наличник, добор) + UNIO верхушка
+      if (section === 'pol' && (changes.h != null || changes.w != null)) {
         const polH = +item.h || 0;
+        const polW = +item.w || 0;
         const kit = String(item.kit || '').trim();
         const ono = item.openingNo;
-        (this.state.items.box || []).forEach(bx => {
-          const sameKit = kit && String(bx.kit || '').trim() === kit;
-          const sameOpen = ono != null && bx.openingNo != null && +bx.openingNo === +ono;
-          const isKomplekt = /_KOMPLEKT$/i.test(bx.bt) || String(bx.bt || '').startsWith('ZERO');
-          if (isKomplekt && (sameKit || sameOpen || (!kit && !bx.kit))) {
-            bx.bh = String(polH);
+        const linked = (x) => {
+          const sameKit = kit && String(x.kit || '').trim() === kit;
+          const sameOpen = ono != null && x.openingNo != null && +x.openingNo === +ono;
+          return sameKit || sameOpen || (!kit && !x.kit && !x.openingNo);
+        };
+        if (changes.h != null && polH) {
+          (this.state.items.box || []).forEach(bx => {
+            if (!linked(bx)) return;
+            const bt = String(bx.bt || '');
+            const isKomplekt = /_KOMPLEKT$/i.test(bt) || /^ZERO/i.test(bt);
+            if (isKomplekt) {
+              bx.bh = (typeof snapKomplektHeight === 'function') ? snapKomplektHeight(polH) : String(polH);
+            } else if (/_STOYKA$/i.test(bt) && !/UNIO/i.test(bt)) {
+              // стойки NEO/COMPLANAR: фиксированная 2170 (верхушки) — не трогаем при смене H
+            } else if (!/UNIO.*STOYKA/i.test(bt) && !/_STOYKA$/i.test(bt)) {
+              const kind = /NEO/i.test(bt) ? 'neo' : 'complanar';
+              const len = (typeof getPogonazhLengthForPol === 'function') ? getPogonazhLengthForPol(polH, kind) : null;
+              if (len) bx.bh = String(len);
+            }
+          });
+          (this.state.items.nal || []).forEach(nal => {
+            if (!linked(nal)) return;
+            if (nal._top) { nal.nh = '2250'; return; } // верхушка фиксирована
+            const nt = String(nal.nt || '').toLowerCase();
+            let kind = 'nal_evo';
+            if (nt.includes('aura')) kind = 'nal_aura';
+            else if (nt.includes('modo') || nt.includes('onda')) kind = 'nal_modo';
+            else if (nt.includes('poly')) kind = 'nal_poly';
+            const len = (typeof getPogonazhLengthForPol === 'function') ? getPogonazhLengthForPol(polH, kind) : null;
+            const alt = (typeof getNalHeight === 'function') ? getNalHeight(nal.nt, polH) : null;
+            if (len || alt) nal.nh = String(len || alt);
+          });
+          (this.state.items.dob || []).forEach(dob => {
+            if (!linked(dob)) return;
+            if (dob._top) { dob.dh = '2170'; return; }
+            const dt = String(dob.dt || '').toLowerCase();
+            const w = +dob.dw || 100;
+            const len = (typeof getDobHeight === 'function') ? getDobHeight(dt, w, polH) : null;
+            if (len) dob.dh = String(len);
+          });
+          // H > 2100 → автоверхушки наличник 2250 / добор 2170
+          if (polH > 2100) {
+            try {
+              const firstNal = (this.state.items.nal || []).find(linked);
+              const firstDob = (this.state.items.dob || []).find(linked);
+              ensureTopNalDob({
+                polH: polH,
+                kit: kit,
+                openingNo: ono,
+                fin: (firstNal && firstNal.nf) || (firstDob && firstDob.df) || item.fin || '',
+                col: (firstNal && firstNal.nc) || (firstDob && firstDob.dc) || item.col || '',
+                nt: (firstNal && firstNal.nt) || 'EVO',
+                dt: (firstDob && firstDob.dt) || 'complanar',
+                dw: (firstDob && firstDob.dw) || '100'
+              });
+            } catch (_eTop) {}
           }
-        });
+        }
+        if (changes.w != null && polW) {
+          // UNIO / UNIO IN стойка (верхушка) — привязка к ширине полотна
+          (this.state.items.box || []).forEach(bx => {
+            if (!linked(bx)) return;
+            if (/^UNIO(_IN)?_STOYKA$/i.test(String(bx.bt || ''))) {
+              const allowed = [600, 700, 800, 900];
+              let best = allowed[0];
+              for (const a of allowed) { if (a <= polW) best = a; }
+              if (polW > 900) best = 900;
+              bx.bh = String(best);
+            }
+          });
+        }
       }
-      // Короб: смена типа на комплект → подтянуть высоту с полотна
+      // Короб: смена типа на комплект → подтянуть высоту с полотна; UNIO стойка → ширина полотна
+      // + автодобавление стойки/верхушки для NEO/COMPLANAR/UNIO комплектов
       if (section === 'box' && changes.bt) {
-        const isKomplekt = /_KOMPLEKT$/i.test(item.bt) || String(item.bt || '').startsWith('ZERO');
-        if (isKomplekt) {
-          const kit = String(item.kit || '').trim();
-          const ono = item.openingNo;
-          const pols = this.state.items.pol || [];
-          const pol = pols.find(p => (kit && String(p.kit||'').trim()===kit) || (ono!=null && +p.openingNo===+ono)) || pols[0];
-          if (pol && pol.h) item.bh = String(pol.h);
+        const bt = String(item.bt || '');
+        const isKomplekt = /_KOMPLEKT$/i.test(bt) || /^ZERO/i.test(bt);
+        const kit = String(item.kit || '').trim();
+        const ono = item.openingNo;
+        const pols = this.state.items.pol || [];
+        const pol = pols.find(p => (kit && String(p.kit||'').trim()===kit) || (ono!=null && +p.openingNo===+ono)) || pols[0];
+        if (isKomplekt && pol && pol.h) item.bh = (typeof snapKomplektHeight === 'function') ? snapKomplektHeight(pol.h) : String(pol.h);
+        if (/^UNIO(_IN)?_STOYKA$/i.test(bt) && pol && pol.w) {
+          const allowed = [600, 700, 800, 900];
+          let best = allowed[0];
+          const polW = +pol.w || 0;
+          for (const a of allowed) { if (a <= polW) best = a; }
+          if (polW > 900) best = 900;
+          item.bh = String(best);
+        }
+        // Авто-стойка к комплекту (один раз на kit/opening)
+        if (isKomplekt && !/^ZERO/i.test(bt) && /^(NEO|COMPLANAR|UNIO)/i.test(bt)) {
+          const stoykaBt = String(bt).replace(/_KOMPLEKT$/i, '_STOYKA');
+          const same = (x) => {
+            const sk = kit && String(x.kit||'').trim()===kit;
+            const so = ono!=null && x.openingNo!=null && +x.openingNo===+ono;
+            return (sk || so || (!kit && !x.kit)) && String(x.bt||'').toUpperCase()===stoykaBt.toUpperCase();
+          };
+          const exists = (this.state.items.box||[]).some(same);
+          if (!exists) {
+            let bhS = '2170';
+            let qtyS = 1;
+            if (/^UNIO/i.test(bt) && pol) {
+              const allowed = [600,700,800,900];
+              const polW = +pol.w || 0;
+              let best = 600;
+              for (const a of allowed) { if (a <= polW) best = a; }
+              if (polW > 900) best = 900;
+              bhS = String(best);
+            } else {
+              const nPol = Math.max(1, pols.reduce((s,p)=>s+(+p.qty||1),0));
+              qtyS = Math.ceil(nPol / 2);
+            }
+            const fin = item.bf || (pol && pol.fin) || '';
+            const col = item.bc || (pol && pol.col) || '';
+            this.state.items.box.push({
+              id: this.genId(),
+              bt: stoykaBt,
+              bf: String(fin).toLowerCase(),
+              bc: col,
+              bh: bhS,
+              qty: qtyS,
+              twoLeaf: false,
+              kit: item.kit || '',
+              openingNo: item.openingNo,
+              manualBasePrice: 0
+            });
+          }
         }
       }
 
@@ -4766,79 +4932,126 @@ const POGONAZH_HEIGHT_MAP = [
 // === Проём → полотно (техкаталог PP Декабрь 2022: NEO / COMPLANAR / ZERO) ===
 // opening: [min, max] мм; leaf/box — номинал полотна и размер по коробу
 // Нестандарт шаг 50 мм: см. calcLeafFromOpening (интерполяция от ближайшей строки)
+// opening: [min, max] мм; leaf/box — номинал полотна и размер по коробу
+// Источники: техкаталог PP Дек.2022 (ZERO, COMPLANAR/PIANO, NEO) + экстраполяция шаг 50 мм
+// до maxH бренда. Нестандарт: calcLeafFromOpening сдвигает строку на ±50×n.
 const OPENING_SIZE_TABLES = {
   neo: {
     label: 'NEO + наличник MODO/ONDA/GRACIA',
     floorGap: [15, 20],
+    // box ≈ leaf+40 (типовой техкаталог NEO); opening ≈ leaf+50…+70
     height: [
       { leaf: 1900, box: 1940, opening: [1950, 1970] },
+      { leaf: 1950, box: 1990, opening: [2000, 2020] },
       { leaf: 2000, box: 2040, opening: [2050, 2070] },
+      { leaf: 2050, box: 2090, opening: [2100, 2120] },
       { leaf: 2100, box: 2140, opening: [2150, 2170] },
+      { leaf: 2150, box: 2190, opening: [2200, 2220] },
       { leaf: 2200, box: 2240, opening: [2250, 2270] },
+      { leaf: 2250, box: 2290, opening: [2300, 2320] },
       { leaf: 2300, box: 2340, opening: [2350, 2370] },
+      { leaf: 2350, box: 2390, opening: [2400, 2420] },
       { leaf: 2400, box: 2440, opening: [2450, 2470] },
-      // экстраполяция по шагу техкаталога (PDF → прайс до 3000)
+      { leaf: 2450, box: 2490, opening: [2500, 2520] },
       { leaf: 2500, box: 2540, opening: [2550, 2570] },
+      { leaf: 2550, box: 2590, opening: [2600, 2620] },
       { leaf: 2600, box: 2640, opening: [2650, 2670] },
+      { leaf: 2650, box: 2690, opening: [2700, 2720] },
       { leaf: 2700, box: 2740, opening: [2750, 2770] },
+      { leaf: 2750, box: 2790, opening: [2800, 2820] },
       { leaf: 2800, box: 2840, opening: [2850, 2870] },
+      { leaf: 2850, box: 2890, opening: [2900, 2920] },
       { leaf: 2900, box: 2940, opening: [2950, 2970] },
+      { leaf: 2950, box: 2990, opening: [3000, 3020] },
       { leaf: 3000, box: 3040, opening: [3050, 3070] }
     ],
     width: [
       { leaf: 550, box: 606, opening: [630, 670] },
       { leaf: 600, box: 656, opening: [680, 720] },
+      { leaf: 650, box: 706, opening: [730, 770] },
       { leaf: 700, box: 756, opening: [780, 820] },
+      { leaf: 750, box: 806, opening: [830, 870] },
       { leaf: 800, box: 856, opening: [880, 920] },
+      { leaf: 850, box: 906, opening: [930, 970] },
       { leaf: 900, box: 956, opening: [980, 1020] },
+      { leaf: 950, box: 1006, opening: [1030, 1070] },
       { leaf: 1000, box: 1056, opening: [1080, 1120] }
     ]
   },
   complanar: {
     label: 'COMPLANAR + EVO/AVENUE/AURA',
-    floorGap: [15, 20],
+    floorGap: [10, 20],
+    // Техкаталог PIANO/COMPLANAR: leaf→box ≈ +50; opening ≈ leaf+103…+123 (зазор пола ~15)
     height: [
-      { leaf: 1900, box: 1947, opening: [1960, 2000] },
-      { leaf: 2000, box: 2047, opening: [2060, 2100] },
-      { leaf: 2100, box: 2147, opening: [2160, 2200] },
-      { leaf: 2200, box: 2247, opening: [2260, 2300] },
-      { leaf: 2300, box: 2347, opening: [2360, 2400] },
-      { leaf: 2400, box: 2447, opening: [2460, 2500] },
-      { leaf: 2500, box: 2547, opening: [2560, 2600] },
-      { leaf: 2600, box: 2647, opening: [2660, 2700] },
-      { leaf: 2700, box: 2747, opening: [2760, 2800] },
-      { leaf: 2800, box: 2847, opening: [2860, 2900] },
-      { leaf: 2900, box: 2947, opening: [2960, 3000] },
-      { leaf: 3000, box: 3047, opening: [3060, 3100] }
+      { leaf: 1900, box: 1950, opening: [2000, 2025] },
+      { leaf: 1950, box: 2000, opening: [2050, 2075] },
+      { leaf: 2000, box: 2050, opening: [2100, 2125] },
+      { leaf: 2050, box: 2100, opening: [2150, 2175] },
+      { leaf: 2100, box: 2150, opening: [2200, 2225] },
+      { leaf: 2150, box: 2200, opening: [2250, 2275] },
+      { leaf: 2200, box: 2250, opening: [2300, 2325] },
+      { leaf: 2250, box: 2300, opening: [2350, 2375] },
+      { leaf: 2300, box: 2350, opening: [2400, 2425] },
+      { leaf: 2350, box: 2400, opening: [2450, 2475] },
+      { leaf: 2400, box: 2450, opening: [2500, 2525] },
+      { leaf: 2450, box: 2500, opening: [2550, 2575] },
+      { leaf: 2500, box: 2550, opening: [2600, 2625] },
+      { leaf: 2550, box: 2600, opening: [2650, 2675] },
+      { leaf: 2600, box: 2650, opening: [2700, 2725] },
+      { leaf: 2650, box: 2700, opening: [2750, 2775] },
+      { leaf: 2700, box: 2750, opening: [2800, 2825] },
+      { leaf: 2750, box: 2800, opening: [2850, 2875] },
+      { leaf: 2800, box: 2850, opening: [2900, 2925] },
+      { leaf: 2850, box: 2900, opening: [2950, 2975] },
+      { leaf: 2900, box: 2950, opening: [3000, 3025] },
+      { leaf: 2950, box: 3000, opening: [3050, 3075] },
+      { leaf: 3000, box: 3050, opening: [3100, 3125] },
+      { leaf: 3050, box: 3100, opening: [3150, 3175] },
+      { leaf: 3100, box: 3150, opening: [3200, 3225] },
+      { leaf: 3200, box: 3250, opening: [3300, 3325] },
+      { leaf: 3350, box: 3400, opening: [3450, 3475] },
+      { leaf: 3500, box: 3550, opening: [3600, 3625] }
     ],
     width: [
       { leaf: 550, box: 615, opening: [630, 670] },
-      { leaf: 600, box: 665, opening: [680, 740] },
-      { leaf: 650, box: 715, opening: [740, 790] },
-      { leaf: 700, box: 765, opening: [790, 840] },
-      { leaf: 750, box: 815, opening: [840, 890] },
-      { leaf: 800, box: 865, opening: [890, 940] },
-      { leaf: 850, box: 915, opening: [940, 990] },
-      { leaf: 900, box: 965, opening: [990, 1040] },
-      { leaf: 950, box: 1015, opening: [1040, 1090] },
-      { leaf: 1000, box: 1065, opening: [1090, 1140] }
+      { leaf: 600, box: 665, opening: [680, 720] },
+      { leaf: 650, box: 715, opening: [740, 780] },
+      { leaf: 700, box: 765, opening: [790, 830] },
+      { leaf: 750, box: 815, opening: [840, 880] },
+      { leaf: 800, box: 865, opening: [890, 930] },
+      { leaf: 850, box: 915, opening: [940, 980] },
+      { leaf: 900, box: 965, opening: [990, 1030] },
+      { leaf: 950, box: 1015, opening: [1040, 1080] },
+      { leaf: 1000, box: 1065, opening: [1090, 1130] }
     ]
   },
   zero: {
-    label: 'Скрытый короб ZERO',
+    label: 'ZERO / ZERO IN (с верхушкой, техкаталог)',
     floorGap: [15, 20],
+    // Техкаталог ZERO: leaf H1; box H3=leaf+58; opening H4 ≈ leaf+75…+115
     height: [
       { leaf: 1900, box: 1958, opening: [1975, 2015] },
+      { leaf: 1950, box: 2008, opening: [2025, 2065] },
       { leaf: 2000, box: 2058, opening: [2075, 2115] },
+      { leaf: 2050, box: 2108, opening: [2125, 2165] },
       { leaf: 2100, box: 2158, opening: [2175, 2215] },
+      { leaf: 2150, box: 2208, opening: [2225, 2265] },
       { leaf: 2200, box: 2258, opening: [2275, 2315] },
+      { leaf: 2250, box: 2308, opening: [2325, 2365] },
       { leaf: 2300, box: 2358, opening: [2375, 2415] },
+      { leaf: 2350, box: 2408, opening: [2425, 2465] },
       { leaf: 2400, box: 2458, opening: [2475, 2515] },
+      { leaf: 2450, box: 2508, opening: [2525, 2565] },
       { leaf: 2500, box: 2558, opening: [2575, 2615] },
+      { leaf: 2550, box: 2608, opening: [2625, 2665] },
       { leaf: 2600, box: 2658, opening: [2675, 2715] },
+      { leaf: 2650, box: 2708, opening: [2725, 2765] },
       { leaf: 2700, box: 2758, opening: [2775, 2815] },
+      { leaf: 2750, box: 2808, opening: [2825, 2865] },
       { leaf: 2800, box: 2858, opening: [2875, 2915] },
+      { leaf: 2850, box: 2908, opening: [2925, 2965] },
       { leaf: 2900, box: 2958, opening: [2975, 3015] },
+      { leaf: 2950, box: 3008, opening: [3025, 3065] },
       { leaf: 3000, box: 3058, opening: [3075, 3115] }
     ],
     width: [
@@ -4846,17 +5059,12 @@ const OPENING_SIZE_TABLES = {
       { leaf: 600, box: 675, opening: [700, 720] },
       { leaf: 700, box: 775, opening: [800, 820] },
       { leaf: 800, box: 875, opening: [900, 920] },
-      { leaf: 900, box: 975, opening: [1000, 1020] }
+      { leaf: 900, box: 975, opening: [1000, 1020] },
+      { leaf: 1000, box: 1075, opening: [1100, 1120] }
     ]
   }
 };
 
-/**
- * Подбор полотна/короба по размеру проёма.
- * @param {{ openingW:number, openingH:number, system:string }} p
- * @returns {{ ok:boolean, system:string, w?:number, h?:number, boxW?:number, boxH?:number,
- *            matchW?:string, matchH?:string, warnings:string[], message?:string }}
- */
 function calcLeafFromOpening(p) {
   const system = String(p.system || 'neo').toLowerCase();
   const table = OPENING_SIZE_TABLES[system];
@@ -4923,19 +5131,38 @@ function calcLeafFromOpening(p) {
   if (ph.how === 'nearest') warnings.push(`Высота проёма ${oH} не попала в стандартный диапазон`);
   if (pw.how === 'nearest') warnings.push(`Ширина проёма ${oW} не попала в стандартный диапазон`);
 
+  let leafW = pw.row.leaf;
+  let leafH = ph.row.leaf;
+  // лимиты бренда / коллекции
+  try {
+    const brand = (typeof OrderStore !== 'undefined' && OrderStore.state?.meta?.brand) || 'PP';
+    const maxH = (P && P.limits && P.limits.brand && P.limits.brand[brand] && P.limits.brand[brand].maxH) || (brand === 'OK' ? 2700 : 3500);
+    const maxW = (P && P.limits && P.limits.brand && P.limits.brand[brand] && P.limits.brand[brand].maxW) || (brand === 'OK' ? 950 : 1000);
+    if (leafH > maxH) { warnings.push('H полотна ' + leafH + ' > max ' + maxH + ' (' + brand + ') — урезано'); leafH = maxH; }
+    if (leafW > maxW) { warnings.push('W полотна ' + leafW + ' > max ' + maxW + ' (' + brand + ') — урезано'); leafW = maxW; }
+    // привязка к линейке 50 мм
+    if (typeof snapKomplektHeight === 'function') {
+      const snapped = +snapKomplektHeight(leafH);
+      if (snapped && snapped !== leafH) leafH = snapped;
+    }
+  } catch (_e) {}
+
+  const boxW = pw.row.box + (leafW - pw.row.leaf);
+  const boxH = ph.row.box + (leafH - ph.row.leaf);
+
   return {
     ok: true,
     system,
-    w: pw.row.leaf,
-    h: ph.row.leaf,
-    boxW: pw.row.box,
-    boxH: ph.row.box,
+    w: leafW,
+    h: leafH,
+    boxW: boxW,
+    boxH: boxH,
     matchW: pw.how,
     matchH: ph.how,
     floorGap: table.floorGap,
     label: table.label,
     warnings,
-    message: `Полотно ${pw.row.leaf}×${ph.row.leaf} мм (${table.label})`
+    message: `Полотно ${leafW}×${leafH} мм (${table.label})`
   };
 }
 
@@ -4975,6 +5202,42 @@ function applyOpeningSizesToKit(result, kitName) {
  * После создания комплекта заполняет Полотно/Короб/Наличник/Добор (АВТО)
  * с привязкой к размерам проёма/полотна и высотам погонажа.
  */
+
+/** Ширина добора по толщине стены (C1) и типу погонажа.
+ *  Источник: техкаталог COMPLANAR/PIANO, NEO (таблица доборов).
+ *  COMPLANAR var1: 125–177→100, 178–217→140, 218–267→190, 268–477→400
+ *  COMPLANAR IN / NEO: чуть иные пороги — см. dmin/lim.
+ */
+function getDobWidthFromWall(wallMm, system) {
+  const wall = +wallMm || 0;
+  if (!(wall > 0)) return '100';
+  const sys = String(system || 'complanar').toLowerCase();
+  // dmin — минимальная толщина стены для «нормального» добора
+  // lim — верхние границы диапазонов для 100 / 140 / 190 / 400
+  let dmin = 71;
+  let lim = [160, 200, 250, 460];
+  if (sys === 'neo' || sys === 'neo75') {
+    dmin = 85;
+    lim = [160, 200, 250, 460];
+  } else if (sys === 'piano') {
+    dmin = 87;
+    lim = [172, 212, 262, 472]; // каталог PIANO var1 ~125–177… но dmin по T
+  } else if (sys === 'pianoin' || sys === 'compin') {
+    dmin = 82;
+    lim = [167, 207, 257, 467];
+  } else if (sys === 'complanar' || sys === 'comp') {
+    // ближе к каталогу: 125–177→100, 178–217→140, 218–267→190, 268+→400
+    dmin = 100;
+    lim = [177, 217, 267, 477];
+  }
+  const widths = ['100', '140', '190', '400'];
+  if (wall < dmin) return '100';
+  const n = lim.findIndex(x => wall <= x);
+  if (n < 0) return '400';
+  return widths[n] || '100';
+}
+window.getDobWidthFromWall = getDobWidthFromWall;
+
 function seedKitCoreSections(kitName, result, opts) {
   if (!OrderStore) return;
   try { if (typeof OrderStore.saveHistory === 'function') OrderStore.saveHistory(); } catch (e) {}
@@ -4998,7 +5261,11 @@ function seedKitCoreSections(kitName, result, opts) {
   let needNal = true;
   let needDob = true;
   if (sys.startsWith('zero')) {
-    bt = sys.includes('in') ? 'ZERO_IN' : 'ZERO';
+    // zero/zeroin = С верхушкой; zerotop/zerotopin/zerof/zeroinf = БЕЗ верхушки (TOP)
+    if (sys === 'zerotop' || sys === 'zerof') bt = 'ZERO_TOP';
+    else if (sys === 'zerotopin' || sys === 'zeroinf') bt = 'ZERO_TOP_IN';
+    else if (sys === 'zeroin') bt = 'ZERO_IN';
+    else bt = 'ZERO';
     needNal = false;
     needDob = false;
   } else if (sys === 'neo') {
@@ -5013,13 +5280,9 @@ function seedKitCoreSections(kitName, result, opts) {
 
   let dw = '100';
   if (needDob && wall > 0) {
-    const dmin = (sys === 'neo') ? 85 : 71;
-    const lim = [160, 200, 250, 460];
-    const widths = ['100', '140', '190', '400'];
-    const n = lim.findIndex(x => wall <= x);
-    if (wall < dmin) dw = '100';
-    else if (n < 0) dw = '400';
-    else dw = widths[n] || '100';
+    dw = (typeof getDobWidthFromWall === 'function')
+      ? getDobWidthFromWall(wall, sys)
+      : '100';
   }
 
   let pols = (OrderStore.state.items.pol || []).filter(p => String(p.kit || '').trim() === kit);
@@ -5056,8 +5319,20 @@ function seedKitCoreSections(kitName, result, opts) {
     const isKomplekt = /_KOMPLEKT$/i.test(bt) || isZero;
     let bh;
     if (isZero || isKomplekt) {
-      // высота комплекта короба = высота полотна
-      bh = String(polH);
+      const btU = String(bt || '').toUpperCase();
+      const isZeroTopType = /ZERO_TOP/.test(btU); // ZERO TOP = без верхушки
+      if (isZeroTopType && result && result.boxH) {
+        // без верхушки: H2 = H3+b1+b2
+        bh = String(Math.round(+result.boxH / 5) * 5);
+      } else if (isZero && result && result.boxH && result.withTop) {
+        // с верхушкой: H3 из техкаталога
+        bh = String(result.boxH);
+      } else if (isZero && result && result.noTop && result.boxH) {
+        bh = String(Math.round(+result.boxH / 5) * 5);
+      } else {
+        // fallback: высота = H полотна (комплект)
+        bh = (typeof snapKomplektHeight === 'function') ? snapKomplektHeight(polH) : String(polH);
+      }
     } else {
       const kind = /NEO/i.test(bt) ? 'neo' : 'complanar';
       bh = String((typeof suggestBoxHeight === 'function' ? suggestBoxHeight(bt, polH) : null)
@@ -5068,6 +5343,37 @@ function seedKitCoreSections(kitName, result, opts) {
       bt, bf: isZero ? '' : finLow, bc: isZero ? (polCol || 'chrome') : polCol,
       bh, qty: 1, twoLeaf: false, manualBasePrice: 0
     }));
+    // NEO / NEO75 / COMPLANAR / COMPLANAR IN: + стойка 2170 (верхушки)
+    // qty стоек = ceil(число полотен / 2): 1пол→1, 2→1, 3→2, 4→2…
+    if (!isZero && /^(NEO|COMPLANAR)/i.test(bt) && /_KOMPLEKT$/i.test(bt)) {
+      const stoykaBt = String(bt).replace(/_KOMPLEKT$/i, '_STOYKA');
+      const nPol = Math.max(1, pols.reduce((s, p) => s + (+p.qty || 1), 0));
+      const stoykaQty = Math.ceil(nPol / 2);
+      const alreadyStoyka = (OrderStore.state.items.box || []).some(it =>
+        String(it.kit || '').trim() === kit && String(it.bt || '').toUpperCase() === stoykaBt.toUpperCase());
+      if (!alreadyStoyka) {
+        OrderStore.addItem('box', tag({
+          bt: stoykaBt, bf: finLow, bc: polCol,
+          bh: '2170', qty: stoykaQty, twoLeaf: false, manualBasePrice: 0
+        }));
+      }
+    }
+    // UNIO: комплект (H=полотно) + верхушка/стойка (привязка к ширине полотна)
+    if (!isZero && /^UNIO/i.test(bt) && /_KOMPLEKT$/i.test(bt)) {
+      const stoykaBt = String(bt).replace(/_KOMPLEKT$/i, '_STOYKA');
+      const allowed = [600, 700, 800, 900];
+      let best = 600;
+      for (const a of allowed) { if (a <= polW) best = a; }
+      if (polW > 900) best = 900;
+      const alreadyU = (OrderStore.state.items.box || []).some(it =>
+        String(it.kit || '').trim() === kit && String(it.bt || '').toUpperCase() === stoykaBt.toUpperCase());
+      if (!alreadyU) {
+        OrderStore.addItem('box', tag({
+          bt: stoykaBt, bf: finLow, bc: polCol,
+          bh: String(best), qty: 1, twoLeaf: false, manualBasePrice: 0
+        }));
+      }
+    }
   } else {
     (OrderStore.state.items.box || []).filter(it => String(it.kit || '').trim() === kit).forEach(it => {
       const isZero = String(it.bt || '').startsWith('ZERO');
@@ -5076,7 +5382,15 @@ function seedKitCoreSections(kitName, result, opts) {
       if (finOpt && !isZero) patch.bf = finLow;
       if (colOpt) patch.bc = isZero ? (polCol || 'chrome') : polCol;
       // синхронизация высоты комплекта с полотном
-      if (isKomplekt) patch.bh = String(polH);
+      if (isKomplekt) patch.bh = (typeof snapKomplektHeight === 'function') ? snapKomplektHeight(polH) : String(polH);
+      // UNIO стойка → ширина полотна
+      if (/^UNIO(_IN)?_STOYKA$/i.test(String(it.bt||''))) {
+        const allowed = [600, 700, 800, 900];
+        let best = 600;
+        for (const a of allowed) { if (a <= polW) best = a; }
+        if (polW > 900) best = 900;
+        patch.bh = String(best);
+      }
       if (Object.keys(patch).length) OrderStore.updateItem('box', it.id, patch, { skipRender: true });
     });
   }
@@ -5086,11 +5400,21 @@ function seedKitCoreSections(kitName, result, opts) {
     if (ntLow.includes('modo')) nalKind = 'nal_modo';
     const nh = String((typeof getPogonazhLengthForPol === 'function' ? getPogonazhLengthForPol(polH, nalKind) : null) || 2250);
     OrderStore.addItem('nal', tag({ nt, nf: finLow, nc: polCol, nh, nw: '', qty: 1, manualBasePrice: 0 }));
-  } else if (needNal && (finOpt || colOpt)) {
+  } else if (needNal) {
     (OrderStore.state.items.nal || []).filter(it => String(it.kit || '').trim() === kit).forEach(it => {
       const patch = {};
       if (finOpt) patch.nf = finLow;
       if (colOpt) patch.nc = polCol;
+      if (it._top) {
+        if (Object.keys(patch).length) OrderStore.updateItem('nal', it.id, patch, { skipRender: true });
+        return;
+      }
+      const ntLow = String(it.nt || nt || '').toLowerCase();
+      let nalKind = 'nal_evo';
+      if (ntLow.includes('modo') || ntLow.includes('onda')) nalKind = 'nal_modo';
+      else if (ntLow.includes('aura')) nalKind = 'nal_aura';
+      const nh = (typeof getPogonazhLengthForPol === 'function' ? getPogonazhLengthForPol(polH, nalKind) : null) || 2250;
+      patch.nh = String(nh);
       if (Object.keys(patch).length) OrderStore.updateItem('nal', it.id, patch, { skipRender: true });
     });
   }
@@ -5099,19 +5423,123 @@ function seedKitCoreSections(kitName, result, opts) {
       || (typeof getPogonazhLengthForPol === 'function' ? getPogonazhLengthForPol(polH, dt === 'neo' ? 'dob_neo' : 'dob_comp', { width: +dw }) : null)
       || 2170);
     OrderStore.addItem('dob', tag({ dt, df: finLow, dc: polCol, dw: String(dw), dh, qty: 1, manualBasePrice: 0 }));
-  } else if (needDob && (finOpt || colOpt)) {
+  } else if (needDob) {
     (OrderStore.state.items.dob || []).filter(it => String(it.kit || '').trim() === kit).forEach(it => {
       const patch = {};
       if (finOpt) patch.df = finLow;
       if (colOpt) patch.dc = polCol;
+      // не перезаписываем высоту верхушки (_top)
+      if (it._top) {
+        if (Object.keys(patch).length) OrderStore.updateItem('dob', it.id, patch, { skipRender: true });
+        return;
+      }
+      const dt0 = it.dt || dt;
+      const dw0 = it.dw || dw;
+      const dh = (typeof getDobHeight === 'function' ? getDobHeight(dt0, dw0, polH) : null) || 2170;
+      patch.dh = String(dh);
       if (Object.keys(patch).length) OrderStore.updateItem('dob', it.id, patch, { skipRender: true });
     });
+  }
+  // H полотна > 2100 → + наличник 2250 и добор 2170 (верхушки)
+  if (needNal || needDob) {
+    try {
+      ensureTopNalDob({
+        polH: polH, kit: kit, fin: finLow, col: polCol,
+        nt: nt, dt: dt, dw: dw, tag: tag
+      });
+    } catch (eTop) { try { console.warn('[ensureTopNalDob]', eTop); } catch (_e) {} }
   }
   try { OrderStore.recalcAll(); OrderStore.renderAll(); OrderStore.markDirty(); } catch (e) {}
   if (typeof revealCoreAutoSections === 'function') {
     try { revealCoreAutoSections({ expand: true }); } catch (e2) {}
   }
 }
+
+/** Верхушки наличника/добора при H полотна > 2100:
+ *  1) основной наличник/добор — по таблице погонажа (уже в seed/sync)
+ *  2) дополнительно: наличник 2250 + добор 2170 (аналог стойки-верхушки короба)
+ */
+function ensureTopNalDob(opts) {
+  opts = opts || {};
+  if (typeof OrderStore === 'undefined' || !OrderStore.state) return;
+  const polH = +opts.polH || 0;
+  if (!(polH > 2100)) return; // только выше 2100
+  const kit = String(opts.kit || '').trim();
+  const finLow = String(opts.fin || opts.nf || opts.df || 'laccato').toLowerCase();
+  const col = opts.col || opts.nc || opts.dc || '';
+  const nt = opts.nt || 'EVO';
+  const dt = opts.dt || 'complanar';
+  const dw = opts.dw != null && opts.dw !== '' ? String(opts.dw) : '100';
+  const openingNo = opts.openingNo;
+  const tag = typeof opts.tag === 'function' ? opts.tag : function(o) {
+    const x = Object.assign({}, o);
+    if (kit) x.kit = kit;
+    if (openingNo != null) x.openingNo = openingNo;
+    return x;
+  };
+  const sameScope = function(it) {
+    const sk = kit && String(it.kit || '').trim() === kit;
+    const so = openingNo != null && it.openingNo != null && +it.openingNo === +openingNo;
+    return sk || so || (!kit && !it.kit && (openingNo == null || it.openingNo == null));
+  };
+  // Наличник-верхушка 2250
+  const hasNalTop = (OrderStore.state.items.nal || []).some(function(it) {
+    return sameScope(it) && +it.nh === 2250 && (it._top === true || it._top === 1 || it._top === '1');
+  });
+  // если уже есть любой nal с nh=2250 в scope и нет «основного» другого — не дублируем слепо:
+  // добавляем только помеченный _top, если основной nh !== 2250
+  const mainNals = (OrderStore.state.items.nal || []).filter(sameScope);
+  const mainNalH = mainNals.length ? +mainNals[0].nh : 0;
+  if (!hasNalTop && mainNalH !== 2250) {
+    // нет топа 2250, а основной уже другой высоты — добавляем верхушку
+    const already2250 = mainNals.some(function(it){ return +it.nh === 2250; });
+    if (!already2250) {
+      OrderStore.addItem('nal', tag({
+        nt: nt, nf: finLow, nc: col, nh: '2250', nw: '', qty: 1,
+        manualBasePrice: 0, _top: true
+      }));
+    } else {
+      // пометить существующий 2250 как top
+      mainNals.forEach(function(it){ if (+it.nh === 2250) it._top = true; });
+    }
+  } else if (!hasNalTop && mainNalH === 2250 && mainNals.length === 1) {
+    // единственный наличник уже 2250 — это и таблица, и «верхушка»; второй не нужен
+  } else if (!hasNalTop && mainNalH > 2250) {
+    const already2250 = mainNals.some(function(it){ return +it.nh === 2250; });
+    if (!already2250) {
+      OrderStore.addItem('nal', tag({
+        nt: nt, nf: finLow, nc: col, nh: '2250', nw: '', qty: 1,
+        manualBasePrice: 0, _top: true
+      }));
+    }
+  }
+
+  // Добор-верхушка 2170
+  const hasDobTop = (OrderStore.state.items.dob || []).some(function(it) {
+    return sameScope(it) && +it.dh === 2170 && (it._top === true || it._top === 1);
+  });
+  const mainDobs = (OrderStore.state.items.dob || []).filter(sameScope);
+  const mainDobH = mainDobs.length ? +mainDobs[0].dh : 0;
+  if (!hasDobTop && mainDobH !== 2170) {
+    const already2170 = mainDobs.some(function(it){ return +it.dh === 2170; });
+    if (!already2170) {
+      OrderStore.addItem('dob', tag({
+        dt: dt, df: finLow, dc: col, dw: dw, dh: '2170', qty: 1,
+        manualBasePrice: 0, _top: true
+      }));
+    }
+  } else if (!hasDobTop && mainDobH > 2170) {
+    const already2170 = mainDobs.some(function(it){ return +it.dh === 2170; });
+    if (!already2170) {
+      OrderStore.addItem('dob', tag({
+        dt: dt, df: finLow, dc: col, dw: dw, dh: '2170', qty: 1,
+        manualBasePrice: 0, _top: true
+      }));
+    }
+  }
+}
+window.ensureTopNalDob = ensureTopNalDob;
+
 window.seedKitCoreSections = seedKitCoreSections;
 
 function getPogonazhLengthForPol(polH, kind, opts) {
@@ -5159,12 +5587,25 @@ function syncScenarioPogonazhHeights() {
   const polH = +pol.h || 0;
   if (!polH) return;
 
+  const polW = +pol.w || 0;
   (OrderStore.state.items.box || []).forEach(box => {
     if (!box._scenarioId) return;
     const bt = String(box.bt || '');
-    if (/^ZERO/i.test(bt)) {
-      const next = String(polH);
+    if (/^ZERO/i.test(bt) || /_KOMPLEKT$/i.test(bt)) {
+      const next = (typeof snapKomplektHeight === 'function') ? snapKomplektHeight(polH) : String(polH);
       if (String(box.bh) !== next) box.bh = next;
+      return;
+    }
+    if (/UNIO.*STOYKA/i.test(bt)) {
+      const allowed = [600,700,800,900];
+      let best = 600;
+      for (const a of allowed) { if (a <= polW) best = a; }
+      if (polW > 900) best = 900;
+      if (String(box.bh) !== String(best)) box.bh = String(best);
+      return;
+    }
+    if (/_STOYKA$/i.test(bt) && /^(NEO|COMPLANAR)/i.test(bt)) {
+      if (String(box.bh) !== '2170') box.bh = '2170';
       return;
     }
     const kind = /NEO/i.test(bt) ? 'neo' : 'complanar';
@@ -5174,6 +5615,7 @@ function syncScenarioPogonazhHeights() {
 
   (OrderStore.state.items.nal || []).forEach(nal => {
     if (!nal._scenarioId) return;
+    if (nal._top) { nal.nh = '2250'; return; }
     const nt = String(nal.nt || '').toLowerCase();
     let kind = 'nal_evo';
     if (nt.includes('aura')) kind = 'nal_aura';
@@ -5186,6 +5628,7 @@ function syncScenarioPogonazhHeights() {
 
   (OrderStore.state.items.dob || []).forEach(dob => {
     if (!dob._scenarioId) return;
+    if (dob._top) { dob.dh = '2170'; return; }
     const dt = String(dob.dt || '').toLowerCase();
     const w = +dob.dw || +dob.w || 100;
     const kind = dt.includes('neo') ? 'dob_neo' : 'dob_comp';
@@ -5299,23 +5742,28 @@ function getHardwareHeights(polH, nalType = 'evo', dobType = 'neo', dobWidth = '
 }
 function getBoxAllowedHeights(boxType) {
   const t = (boxType || '').toUpperCase();
+  // Стойки / верхушки — отдельные длины погонажа
   if (t === 'UNIO_STOYKA' || t === 'UNIO_IN_STOYKA') return [600, 700, 800, 900];
+  if (t.endsWith('_STOYKA') || t === 'PIANO' || t === 'TWICE') return [2170, 2400, 2700, 3000];
+  // ZERO TOP — особые пояса
   if (t === 'ZERO_TOP' || t === 'ZERO_TOP_IN') {
     return [2500, 2600, 2610, 2750, 2760, 2900, 2910, 3050, 3060, 3200, 3210, 3350, 3360, 3500];
   }
-  if (t === 'ZERO' || t === 'ZERO_IN') {
-    return [1900,1950,2000,2100, 2050,2150,2200,2250,2300, 2350,2400,2450, 2500,2550,2600,2650,2700,2750, 2800,2850,2900,2950];
+  // Комплекты (COMPLANAR / COMPLANAR IN / NEO / NEO75 / ZERO / ZERO IN / UNIO):
+  // та же линейка, что у полотен — шаг 50 мм
+  const leafLadder = (typeof H !== 'undefined' && H.length)
+    ? H.slice()
+    : [1900,1950,2000,2050,2100,2150,2200,2250,2300,2350,2400,2450,2500,2550,2600,2650,2700,2750,2800,2850,2900,2950,3000,3050,3100,3200,3350,3500];
+  if (t === 'ZERO' || t === 'ZERO_IN' || t.endsWith('_KOMPLEKT')
+      || t === 'NEO' || t === 'NEO_75' || t === 'COMPLANAR' || t === 'COMPLANAR_IN'
+      || t === 'UNIO' || t === 'UNIO_IN') {
+    if (t.includes('NEO') && !t.includes('COMPLANAR') && !t.endsWith('_KOMPLEKT') === false) {
+      // NEO_KOMPLEKT — полный leaf ladder; ограничение max для голого NEO не режем жёстко
+    }
+    return leafLadder;
   }
-  if (t.includes('NEO')) {
-    return [1900,1950,2000,2100, 2150,2200,2250,2300, 2350,2400,2450, 2500,2550,2600];
-  }
-  if (t.includes('COMPLANAR')) {
-    return [1900,1950,2000,2100, 2150,2200,2250,2300, 2350,2400,2450, 2500,2550,2600,2650,2700,2750, 2800,2850,2900,2950,3000,3050, 3100,3150,3200,3250,3300,3350,3400,3450,3500];
-  }
-  if (t.endsWith('_STOYKA') || t === 'PIANO' || t === 'TWICE') return [2170, 2400, 2700, 3000];
-  if (t === 'UNIO_KOMPLEKT' || t === 'UNIO_IN_KOMPLEKT') {
-    return [2000,2100,2170,2250,2300,2400,2500,2600,2700,2800,2900,3000,3100,3200,3300,3400,3500];
-  }
+  if (t.includes('NEO') && !t.includes('COMPLANAR')) return leafLadder.filter(h => h <= 2700);
+  if (t.includes('COMPLANAR') || t.includes('UNIO')) return leafLadder;
   return [2170, 2400, 2700, 3000];
 }
 /* v146.4.34: кэш справочников (сброс при смене прайса) */
@@ -5826,12 +6274,14 @@ function validateBox(box, brand, priceData) {
   const h = +bh || 0;
   if (t.startsWith('UNIO') && brand !== 'PP') errors.push({ field: 'bt', message: 'UNIO только PP', severity: 'error' });
   if ((t === 'ZERO_TOP' || t === 'ZERO_TOP_IN') && (h < 2500 || h > 3500)) errors.push({ field: 'bh', message: 'ZERO_TOP: высота 2500–3500', severity: 'error' });
-  // Стойки — только фиксированные длины
+  // Стойки — только фиксированные длины (короткое сообщение, без простыни чисел)
   if (/_STOYKA$/i.test(t) || t === 'PIANO' || t === 'TWICE') {
     const allowed = (typeof getBoxAllowedHeights === 'function') ? getBoxAllowedHeights(t) : [2170, 2400, 2700, 3000];
     if (h && !allowed.map(Number).includes(h)) {
-      errors.push({ field: 'bh', message: 'Стойка: только высоты ' + allowed.join('/'), suggestion: 'Выберите 2170/2400/2700/3000', severity: 'error' });
+      const short = allowed.slice(0, 6).join('/');
+      errors.push({ field: 'bh', message: 'Стойка: ' + short, suggestion: short, severity: 'error' });
     }
+    // пустая высота у стойки NEO/COMPLANAR — подставим 2170 при рендере, здесь не шумим
   }
   return errors;
 }
@@ -6579,48 +7029,15 @@ function syncAllSelectTitles(root) {
 App._syncSelectTitles = syncAllSelectTitles;
 function setupFieldTooltips() { document.querySelectorAll('td select, td input').forEach(el => { const updateTitle = () => { const val = el.value || el.placeholder || ''; if (val.length > 15) el.title = val; else el.removeAttribute('title'); }; el.addEventListener('input', updateTitle); el.addEventListener('change', updateTitle); el.addEventListener('focus', updateTitle); updateTitle(); }); }
 function enhanceLongSelects() {
-  // v146.7.2: почти все селекты — нативные (фиксируется выбор, читаемые значения).
-  // Кастомный dropdown только для очень длинных списков (>28) и не для критичных полей.
-  const LONG_LIST_THRESHOLD = 9999 /* native only: читаемость */;
-  const SKIP = new Set([
-    'bt','nt','dt','bf','nf','df','bh','nh','dh','nw','dw',
-    'coll','mod','fin','col','bc','nc','dc','open','w','h',
-    'kit','dtype','n','type','parentSys','polId','g','f','c',
-    'sys-type','sys-parent','alEdge','alColor','gt','gp','sd',
-    'thick','side','twoLeaf','nt','nw'
-  ]);
-  document.querySelectorAll('td select, .sec-b select').forEach(select => {
-    const field = select.getAttribute('data-field') || '';
-    if (SKIP.has(field)) return;
-    if (select.classList.contains('bt') || select.classList.contains('nt') || select.classList.contains('dt')) return;
-    if (select.classList.contains('kit-select') || select.classList.contains('sys-type') || select.classList.contains('sys-parent')) return;
-    // уже был кастомный — снять, вернуть нативный
-    if (select._enhanced) {
+  // Только нативный вид. НЕ клонировать select — иначе снимаются onchange и «первый клик не работает».
+  document.querySelectorAll('td select, .sec-b select, select.opt-select, .sz-grid select').forEach(function(select) {
+    try {
+      select.style.appearance = 'menulist';
+      select.style.webkitAppearance = 'menulist';
+      select.style.textOverflow = 'clip';
+      select.style.overflow = 'visible';
       select._enhanced = false;
-      try {
-        const clone = select.cloneNode(true);
-        select.parentNode.replaceChild(clone, select);
-      } catch (e) {}
-      return;
-    }
-    if (select.options.length > LONG_LIST_THRESHOLD && !select._enhanced) {
-      select._enhanced = true;
-      select.addEventListener('mousedown', function(e) {
-        // не блокируем нативный UI если список умеренный
-        if (this.options.length <= LONG_LIST_THRESHOLD) return;
-        e.preventDefault();
-        e.stopPropagation();
-        this.blur();
-        showCustomDropdown(this);
-      });
-      select.addEventListener('keydown', function(e) {
-        if (this.options.length <= LONG_LIST_THRESHOLD) return;
-        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
-          e.preventDefault();
-          showCustomDropdown(this);
-        }
-      });
-    }
+    } catch (e) {}
   });
 }
 function showCustomDropdown(select) {
@@ -7110,29 +7527,39 @@ function renderBaseRow({ tbody, item, idx, section, cellsHtml, errors, priceErr,
 function bindFieldHandlers(tr, section, itemId, { selectFields = [], inputFields = [], blurSaveFields = [] }) {
   selectFields.forEach(field => {
     const el = tr.querySelector(`[data-field="${field}"]`);
-    if (el) el.onchange = (e) => {
-      OrderStore.updateItemWithHistory(section, itemId, { [field]: e.target.value });
-      // v146.4.5: смена короба/коллекции → обновить зависимые списки воронки
-      if (section === 'box' && field === 'bt') {
-        OrderStore.renderSection('nal');
-        OrderStore.renderSection('dob');
-      }
-      if (section === 'pol' && (field === 'coll' || field === 'mod' || field === 'fin')) {
-        OrderStore.renderSection('box');
-        OrderStore.renderSection('nal');
-        OrderStore.renderSection('dob');
-        OrderStore.renderSection('dec');
-      }
-      if (section === 'dec' && (field === 'dtype' || field === 'n' || field === 'w' || field === 'col')) {
-        const it = OrderStore.state.items.dec.find(x => x.id === itemId);
-        if (it && !it._mkManual) {
-          const brand = OrderStore.state.meta.brand;
-          const pct = calcDecorMarkupPct({ ...it, [field]: e.target.value }, brand);
-          it.mk = pct;
-          OrderStore.recalcAll();
+    if (!el) return;
+    el.onchange = (e) => {
+      const val = e.target.value;
+      // update без немедленного render той же секции — иначе select «кликается дважды»
+      const apply = () => {
+        OrderStore.markDirty();
+        OrderStore.saveHistory();
+        OrderStore.updateItem(section, itemId, { [field]: val }, { skipRender: true, immediate: true });
+        // зависимые секции — после закрытия native dropdown
+        if (section === 'box' && field === 'bt') {
+          OrderStore.renderSection('box');
+          OrderStore.renderSection('nal');
+          OrderStore.renderSection('dob');
+        } else if (section === 'pol' && (field === 'coll' || field === 'mod' || field === 'fin' || field === 'h' || field === 'w')) {
+          OrderStore.renderSection('pol');
+          OrderStore.renderSection('box');
+          OrderStore.renderSection('nal');
+          OrderStore.renderSection('dob');
+          if (field === 'coll' || field === 'mod' || field === 'fin') OrderStore.renderSection('dec');
+        } else if (section === 'dec' && (field === 'dtype' || field === 'n' || field === 'w' || field === 'col')) {
+          const it = OrderStore.state.items.dec.find(x => x.id === itemId);
+          if (it && !it._mkManual) {
+            const brand = OrderStore.state.meta.brand;
+            const pct = calcDecorMarkupPct({ ...it, [field]: val }, brand);
+            it.mk = pct;
+          }
           OrderStore.renderSection('dec');
+        } else {
+          OrderStore.renderSection(section);
         }
-      }
+        try { if (OrderStore.updateNavCounts) OrderStore.updateNavCounts(); } catch(_e){}
+      };
+      setTimeout(apply, 30);
     };
   });
   inputFields.forEach(field => {
@@ -7258,14 +7685,44 @@ function renderPolSection() { const tbody = $('tbPol'); tbody.innerHTML = ''; co
 
 function renderPolNSSection() { const tbody = $('tbPolNS'); tbody.innerHTML = ''; OrderStore.state.items.polNS.forEach((item, idx) => { const cellsHtml = `<td><input data-field="n" value="${esc(item.n || '')}"></td><td><input data-field="w" value="${esc(item.w || '')}"></td><td><input data-field="h" value="${esc(item.h || '')}"></td><td><select class="al-edge" data-field="alEdge">${opt('', '—')}${AL_EDGE_TYPES.map(t => opt(t, AL_EDGE_NAMES[t])).join('')}</select></td><td><select class="al-color" data-field="alColor">${opt('', '—')}${ZERO_COLORS.map(c => opt(c, ZERO_COLOR_NAMES[c])).join('')}</select></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><input class="mkp" data-field="mk" type="number" value="${item.mk || 0}">%</td><td><input class="pr" data-field="p" type="number" value="${item.p || 0}"></td>`; renderBaseRow({ tbody, item, idx, section: 'polNS', cellsHtml, errors: [], priceErr: false, priceText: fmt(item._price || 0), sumText: fmt(item._sum || 0) }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'polNS', item.id, { inputFields: ['n', 'w', 'h', 'alEdge', 'alColor', 'qty', 'mk', 'p'], blurSaveFields: ['n', 'w', 'h', 'alEdge', 'alColor', 'qty', 'mk', 'p'] }); }); }
 
-function renderBoxSection() { const tbody = $('tbBox'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; const polFin = OrderStore.state.items.pol[0]?.fin || ''; OrderStore.state.items.box.forEach((item, idx) => { const isZero = ZERO_ONLY_KOMPLEKT.has(item.bt); const allowedFin = getPogonazhFinishes(polFin, 'box', brand, P); const initialHeights = getBoxAllowedHeights(item.bt || 'ZERO'); const errors = OrderStore.getItemErrors('box', item.id); const priceErr = (isNaN(item._price) || item._price === null) && item.bt && !manualPriceMode; const { priceText, sumText, priceTitle } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ', 'box'); const manualBaseHtml = renderManualBaseCell(item); // Цвет: нативный select как у «Покрытие» (ZERO → металлы; иначе цвета покрытия короба/полотна)
+function renderBoxSection() { const tbody = $('tbBox'); tbody.innerHTML = ''; const brand = OrderStore.state.meta.brand; const pols = OrderStore.state.items.pol || []; const polFin = pols[0]?.fin || ''; OrderStore.state.items.box.forEach((item, idx) => {
+  const _btU = String(item.bt || '').toUpperCase();
+  const isKomplekt = /_KOMPLEKT$/.test(_btU) || /^ZERO/.test(_btU);
+  // привязка комплекта/ZERO к высоте полотна (kit / openingNo / первое полотно)
+  if (isKomplekt) {
+    const kit = String(item.kit || '').trim();
+    const ono = item.openingNo;
+    const pol = pols.find(p => (kit && String(p.kit||'').trim()===kit) || (ono!=null && +p.openingNo===+ono)) || pols[0];
+    if (pol && pol.h) item.bh = (typeof snapKomplektHeight === 'function') ? snapKomplektHeight(pol.h) : String(pol.h);
+  }
+  // Стойка NEO/COMPLANAR без высоты → 2170
+  if (/_STOYKA$/.test(_btU) && !/^UNIO/.test(_btU) && !item.bh) item.bh = '2170';
+  if (/^UNIO(_IN)?_STOYKA$/.test(_btU) && !item.bh) item.bh = '600';
+  const isZero = ZERO_ONLY_KOMPLEKT.has(item.bt);
+  const allowedFin = getPogonazhFinishes(polFin, 'box', brand, P);
+  let initialHeights = getBoxAllowedHeights(item.bt || 'ZERO').map(String);
+  // гарантировать наличие текущей высоты в списке (нестандарт H полотна, напр. 2340)
+  if (item.bh != null && item.bh !== '' && !initialHeights.includes(String(item.bh))) {
+    initialHeights = [String(item.bh)].concat(initialHeights);
+  }
+  const errors = OrderStore.getItemErrors('box', item.id);
+  const priceErr = (isNaN(item._price) || item._price === null) && item.bt && !manualPriceMode;
+  const { priceText, sumText, priceTitle } = formatPriceDisplay(item, priceErr, '⚠ НЕТ ЦЕНЫ', 'box');
+  const manualBaseHtml = renderManualBaseCell(item);
   const _bcNorm = isZero ? normalizeZeroColorKey(item.bc || '') : (item.bc || '');
   const colorCell = isZero
     ? `<td><select class="bc" data-field="bc" title="Цвет обязателен для ZERO">${opt('', '— выберите цвет —')}${ZERO_COLORS.map(c => `<option value="${esc(c)}"${c === _bcNorm ? ' selected' : ''}>${esc(ZERO_COLOR_NAMES[c] || c)}</option>`).join('')}</select></td>`
-    : `<td><select class="bc" data-field="bc">${buildColorOptions(item.bf || polFin || '', item.bc || '')}</select></td>`; const _collForBox = getPrimaryColl();
+    : `<td><select class="bc" data-field="bc">${buildColorOptions(item.bf || polFin || '', item.bc || '')}</select></td>`;
+  const _collForBox = getPrimaryColl();
   const _allowedBoxes = getAllowedBoxes(brand, _collForBox);
   const _boxList = (item.bt && !_allowedBoxes.includes(item.bt)) ? [item.bt, ..._allowedBoxes] : _allowedBoxes;
-  const cellsHtml = `<td><select class="bt" data-field="bt" title="${_collForBox ? 'короба для '+_collForBox : 'все короба бренда'}">${opt('', '—')}${selBox(_boxList, item.bt)}</select></td><td><select class="bf" data-field="bf" ${isZero ? 'disabled style="background:#f5f5f5"' : ''}>${opt('', '—')}${sel(allowedFin, isZero ? '' : item.bf)}</select></td>${colorCell}<td><select class="bh" data-field="bh">${opt('', '—')}${sel(initialHeights.map(String), item.bh)}</select></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><label class="two-leaf"><input type="checkbox" class="two-leaf-chk" data-field="twoLeaf" ${item.twoLeaf ? 'checked' : ''}></label></td><td class="mk cell-mk">${item._mkText || '—'}</td>`; const tr = renderBaseRow({ tbody, item, idx, section: 'box', cellsHtml, errors, priceErr, priceText, sumText, priceTitle, deleteLabel: 'Удалить короб', manualBaseInput: manualBaseHtml }); bindFieldHandlers(tr, 'box', item.id, { selectFields: ['bt', 'bf', 'bh', 'bc'], inputFields: ['qty', 'manualBasePrice'], blurSaveFields: ['qty', 'manualBasePrice'] }); const twoLeafEl = tr.querySelector('[data-field="twoLeaf"]'); if (twoLeafEl) twoLeafEl.onchange = (e) => OrderStore.updateItemWithHistory('box', item.id, { twoLeaf: e.target.checked }); attachColorDropdownsInRow(tr, brand, item); }); }
+  const cellsHtml = `<td><select class="bt" data-field="bt" title="${_collForBox ? 'короба для '+_collForBox : 'все короба бренда'}">${opt('', '—')}${selBox(_boxList, item.bt)}</select></td><td><select class="bf" data-field="bf" ${isZero ? 'disabled style="background:#f5f5f5"' : ''}>${opt('', '—')}${sel(allowedFin, isZero ? '' : item.bf)}</select></td>${colorCell}<td><select class="bh" data-field="bh">${opt('', '—')}${sel(initialHeights, item.bh != null ? String(item.bh) : '')}</select></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><label class="two-leaf"><input type="checkbox" class="two-leaf-chk" data-field="twoLeaf" ${item.twoLeaf ? 'checked' : ''}></label></td><td class="mk cell-mk">${item._mkText || '—'}</td>`;
+  const tr = renderBaseRow({ tbody, item, idx, section: 'box', cellsHtml, errors, priceErr, priceText, sumText, priceTitle, deleteLabel: 'Удалить короб', manualBaseInput: manualBaseHtml });
+  bindFieldHandlers(tr, 'box', item.id, { selectFields: ['bt', 'bf', 'bh', 'bc'], inputFields: ['qty', 'manualBasePrice'], blurSaveFields: ['qty', 'manualBasePrice'] });
+  const twoLeafEl = tr.querySelector('[data-field="twoLeaf"]');
+  if (twoLeafEl) twoLeafEl.onchange = (e) => OrderStore.updateItemWithHistory('box', item.id, { twoLeaf: e.target.checked });
+  attachColorDropdownsInRow(tr, brand, item);
+}); }
 
 function renderBoxNSSection() { const tbody = $('tbBoxNS'); tbody.innerHTML = ''; OrderStore.state.items.boxNS.forEach((item, idx) => { const cellsHtml = `<td><input data-field="n" value="${esc(item.n || '')}"></td><td><input data-field="h" value="${esc(item.h || '')}"></td><td><input data-field="c" value="${esc(item.c || '')}"></td><td><input class="qty" data-field="qty" type="number" min="1" value="${item.qty || 1}"></td><td><input class="mkp" data-field="mk" type="number" value="${item.mk || 0}">%</td><td><input class="pr" data-field="p" type="number" value="${item.p || 0}"></td>`; renderBaseRow({ tbody, item, idx, section: 'boxNS', cellsHtml, errors: [], priceErr: false, priceText: fmt(item._price || 0), sumText: fmt(item._sum || 0) }); const tr = tbody.lastElementChild; bindFieldHandlers(tr, 'boxNS', item.id, { inputFields: ['n', 'h', 'c', 'qty', 'mk', 'p'], blurSaveFields: ['n', 'h', 'c', 'qty', 'mk', 'p'] }); }); }
 
@@ -7342,15 +7799,15 @@ function renderSpazioSection() {
     tr1.dataset.id = id;
     tr1.innerHTML = `<td class="sz-num" rowspan="2">${idx+1}</td>
       <td>
-        <div class="sz-grid" style="grid-template-columns:repeat(auto-fill,minmax(118px,1fr))">
+        <div class="sz-grid" style="grid-template-columns:repeat(4,minmax(110px,1fr));gap:8px 12px">
           <label><span>Модель</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{model:this.value})">${models.map(m=>`<option value="${m}" ${item.model===m?'selected':''}>${m}</option>`).join('')}</select></label>
           <label><span>Покрытие</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{finish:this.value})">${finishes.map(f=>`<option value="${f}" ${item.finish===f?'selected':''}>${f}</option>`).join('')}</select></label>
           <label><span>Цвет</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{color:this.value})">${(colors.length?colors:['—']).map(c=>`<option value="${c}" ${item.color===c?'selected':''}>${c}</option>`).join('')}</select></label>
-          <label style="grid-column:span 2"><span>Остекление</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{glass:this.value})">${glasses.map(g=>`<option value="${g}" ${item.glass===g?'selected':''}>${g}</option>`).join('')}</select></label>
+          <label><span>Остекление</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{glass:this.value})">${glasses.map(g=>`<option value="${g}" ${item.glass===g?'selected':''}>${g}</option>`).join('')}</select></label>
           <label><span>Ш.проёма мм</span><input type="number" value="${item.wOpen||''}" onchange="OrderStore.updateItemWithHistory('spazio','${id}',{wOpen:+this.value})"></label>
           <label><span>В.проёма мм</span><input type="number" value="${item.hOpen||''}" onchange="OrderStore.updateItemWithHistory('spazio','${id}',{hOpen:+this.value})"></label>
           <label><span>Тип уст.</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{install:this.value})">${installs.map(i=>`<option value="${i}" ${item.install===i?'selected':''}>${i}</option>`).join('')}</select></label>
-          <label style="grid-column:span 2"><span>Фурнитура</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{hw:this.value})">${hws.map(([v,l])=>`<option value="${v}" ${item.hw===v?'selected':''}>${l}</option>`).join('')}</select></label>
+          <label><span>Фурнитура</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{hw:this.value})">${hws.map(([v,l])=>`<option value="${v}" ${item.hw===v?'selected':''}>${l}</option>`).join('')}</select></label>
           <label><span>Напр.</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{dir:this.value})">
             <option value="R" ${item.dir==='R'?'selected':''}>R</option>
             <option value="L" ${item.dir==='L'?'selected':''}>L</option>
@@ -7402,14 +7859,14 @@ function renderSpazioAluSection() {
     tr1.dataset.id = id;
     tr1.innerHTML = `<td class="sz-num" rowspan="2">${idx+1}</td>
       <td>
-        <div class="sz-grid" style="grid-template-columns:repeat(auto-fill,minmax(118px,1fr))">
+        <div class="sz-grid" style="grid-template-columns:repeat(4,minmax(110px,1fr));gap:8px 12px">
           <label><span>Модель</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{model:this.value})">${models.map(m=>`<option value="${m}" ${item.model===m?'selected':''}>${m}</option>`).join('')}</select></label>
           <label><span>Покрытие</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{finish:this.value})">${finishes.map(f=>`<option value="${f}" ${item.finish===f?'selected':''}>${f}</option>`).join('')}</select></label>
-          <label style="grid-column:span 2"><span>Остекление</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{glass:this.value})">${glasses.map(g=>`<option value="${g}" ${item.glass===g?'selected':''}>${g}</option>`).join('')}</select></label>
+          <label><span>Остекление</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{glass:this.value})">${glasses.map(g=>`<option value="${g}" ${item.glass===g?'selected':''}>${g}</option>`).join('')}</select></label>
           <label><span>Ш.проёма мм</span><input type="number" value="${item.wOpen||''}" onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{wOpen:+this.value})"></label>
           <label><span>В.проёма мм</span><input type="number" value="${item.hOpen||''}" onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{hOpen:+this.value})"></label>
           <label><span>Тип уст.</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{install:this.value})">${installs.map(i=>`<option value="${i}" ${item.install===i?'selected':''}>${i}</option>`).join('')}</select></label>
-          <label style="grid-column:span 2"><span>Вариант мех.</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{mech:this.value})">${mechs.map(([v,l])=>`<option value="${v}" ${item.mech===v?'selected':''}>${l}</option>`).join('')}</select></label>
+          <label><span>Вариант мех.</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{mech:this.value})">${mechs.map(([v,l])=>`<option value="${v}" ${item.mech===v?'selected':''}>${l}</option>`).join('')}</select></label>
           <label><span>Напр.</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{dir:this.value})">
             <option value="R" ${item.dir==='R'?'selected':''}>R</option>
             <option value="L" ${item.dir==='L'?'selected':''}>L</option>
@@ -7424,11 +7881,13 @@ function renderSpazioAluSection() {
         <div class="sz-metrics">
           <span>S <b>${r.S}</b> м²</span>
           <span>В пол. <b>${r.B}</b> мм</span>
+          <span>H пол. <b>${r.leafH||item.hOpen||'—'}</b> мм</span>
           <span>L трека <b>${r.Ltrack}</b></span>
-          <span>Трек <b>${r.trackPcs}×${Math.round(r.trackBuyM/r.trackPcs*10)/10}м</b></span>
+          <span>Трек <b>${r.trackPcs}×${Math.round(r.trackBuyM/Math.max(1,r.trackPcs)*10)/10}м</b></span>
           <span>SET/FIX <b>${r.kitLabel}</b></span>
           <span>Ручки <b>${r.handleQty}</b></span>
           <span>Карниз <b>${r.corniceMp||'—'}</b> м.п.</span>
+          ${(r.warnings&&r.warnings.length)?('<span style="color:#b45309">⚠ '+r.warnings.join('; ')+'</span>'):''}
         </div>
         <div class="sz-prices">
           <span>Полотна: <b class="cell-price">${fmtRub(r.leafSum)}</b></span>
@@ -7829,7 +8288,7 @@ function renderOptSection() {
     item._price = calcPrice;
     item._sum = sum;
     tr.innerHTML = '<td class="row-num">'+(idx+1)+'</td>' +
-      '<td><select class="opt-select" data-field="optId" style="min-width:280px">'+buildOptDropdown(brand, polH)+'</select></td>' +
+      '<td><select class="opt-select" data-field="optId" style="min-width:280px;appearance:menulist;-webkit-appearance:menulist">'+buildOptDropdown(brand, polH, item.optId||'')+'</select></td>' +
       '<td class="opt-type">'+(optType === 'pct' ? optValue : '—')+'</td>' +
       '<td class="opt-fixed">'+(optType === 'fixed' ? optValue : '—')+'</td>' +
       '<td><input class="qty" data-field="qty" type="number" min="1" value="'+(item.qty||1)+'" title="'+(opt && opt.packRange ? 'Число упаковок' : 'Количество')+'"></td>' +
@@ -7858,7 +8317,9 @@ function renderOptSection() {
       try { const o = selEl.options[selEl.selectedIndex]; if (o) selEl.title = o.text || ''; } catch(e){}
       selEl.onchange = (e) => {
         try { const o = e.target.options[e.target.selectedIndex]; e.target.title = o ? o.text : ''; } catch(err){}
-        OrderStore.updateItemWithHistory('opt', item.id, { optId: e.target.value });
+        const v = e.target.value;
+        // defer: нативный select фиксирует выбор с первого клика
+        setTimeout(function(){ OrderStore.updateItemWithHistory('opt', item.id, { optId: v }); }, 0);
       };
     }
     const qtyEl = tr.querySelector('[data-field="qty"]');
@@ -8443,31 +8904,48 @@ function renderMDSection() {
       };
     }
     // cascade coll -> mod/fin/col
+    // Нативные селекты МД — отложенный update, чтобы 1-й клик фиксировал значение
+    function mdApply(patch, reRender) {
+      setTimeout(function() {
+        OrderStore.markDirty();
+        OrderStore.saveHistory();
+        OrderStore.updateItem('md', item.id, patch, { skipRender: true, immediate: true });
+        if (reRender) OrderStore.renderSection('md');
+        else {
+          try {
+            var it = (OrderStore.state.items.md || []).find(function(x){ return x.id === item.id; });
+            if (it) {
+              var priceCell = tr.querySelector('.cell-price');
+              var sumCell = tr.querySelector('.cell-sum');
+              if (priceCell) priceCell.textContent = (typeof fmt === 'function' ? fmt(it._price||0) : (it._price||0));
+              if (sumCell) sumCell.textContent = (typeof fmt === 'function' ? fmt(it._sum||0) : (it._sum||0));
+            }
+          } catch(_e){}
+        }
+      }, 30);
+    }
     var collSel = tr.querySelector('select[data-field="coll"]');
     if (collSel) {
       collSel.onchange = function(e) {
-        var v = e.target.value || '';
-        OrderStore.updateItemWithHistory('md', item.id, { coll: v, mod: '', fin: '', col: '' });
-        OrderStore.renderSection('md');
+        mdApply({ coll: e.target.value || '', mod: '', fin: '', col: '' }, true);
       };
     }
     var modSel = tr.querySelector('select[data-field="mod"]');
     if (modSel) {
       modSel.onchange = function(e) {
-        OrderStore.updateItemWithHistory('md', item.id, { mod: e.target.value || '' });
+        mdApply({ mod: e.target.value || '' }, false);
       };
     }
     var finSel = tr.querySelector('select[data-field="fin"]');
     if (finSel) {
       finSel.onchange = function(e) {
-        OrderStore.updateItemWithHistory('md', item.id, { fin: e.target.value || '', col: '' });
-        OrderStore.renderSection('md');
+        mdApply({ fin: e.target.value || '', col: '' }, true);
       };
     }
     var colSel = tr.querySelector('select[data-field="col"]');
     if (colSel) {
       colSel.onchange = function(e) {
-        OrderStore.updateItemWithHistory('md', item.id, { col: e.target.value || '' });
+        mdApply({ col: e.target.value || '' }, false);
       };
     }
     var qtyEl = tr.querySelector('[data-field="qty"]');
@@ -10004,18 +10482,47 @@ function applyCalcScenario(id) {
     if (sec === 'pol') return; // уже обработано
     if (sec === 'box') {
       let bt = it.bt || 'COMPLANAR_STOYKA';
-      // голые типы из старых сценариев → стойка
+      // голые типы из старых сценариев → комплект
       const BARE = { COMPLANAR: 'COMPLANAR_KOMPLEKT', COMPLANAR_IN: 'COMPLANAR_IN_KOMPLEKT', NEO: 'NEO_KOMPLEKT', NEO_75: 'NEO_75_KOMPLEKT', UNIO: 'UNIO_KOMPLEKT', UNIO_IN: 'UNIO_IN_KOMPLEKT' };
       if (BARE[String(bt).toUpperCase()]) bt = BARE[String(bt).toUpperCase()];
       const isZero = String(bt).startsWith('ZERO');
+      const isKomplekt = /_KOMPLEKT$/i.test(bt) || isZero;
       let bh;
-      if (isZero) bh = String(polH);
-      else if (/UNIO.*STOYKA/i.test(bt)) bh = '600'; // UNIO_STOYKA: 600/700/800/900
-      else bh = String(getPogonazhLengthForPol(polH, /NEO/i.test(bt) ? 'neo' : 'complanar') || 2170);
+      if (isZero || isKomplekt) bh = (typeof snapKomplektHeight === 'function') ? snapKomplektHeight(polH) : String(polH);
+      else if (/UNIO.*STOYKA/i.test(bt)) {
+        const allowed = [600, 700, 800, 900];
+        let best = 600;
+        for (const a of allowed) { if (a <= polW) best = a; }
+        if (polW > 900) best = 900;
+        bh = String(best);
+      } else if (/_STOYKA$/i.test(bt) && /^(NEO|COMPLANAR)/i.test(bt)) {
+        bh = '2170';
+      } else bh = String(getPogonazhLengthForPol(polH, /NEO/i.test(bt) ? 'neo' : 'complanar') || 2170);
       OrderStore.addItem('box', tag({
         bt, bf: isZero ? '' : finLow, bc: isZero ? (polCol || 'chrome') : polCol,
         bh, qty: 1, twoLeaf: false, manualBasePrice: 0
       }));
+      // Авто: к комплекту NEO/COMPLANAR добавить стойку 2170
+      if (!isZero && isKomplekt && /^(NEO|COMPLANAR)/i.test(bt)) {
+        const stoykaBt = String(bt).replace(/_KOMPLEKT$/i, '_STOYKA');
+        const nPol = Math.max(1, (OrderStore.state.items.pol || []).reduce((s, p) => s + (+p.qty || 1), 0));
+        OrderStore.addItem('box', tag({
+          bt: stoykaBt, bf: finLow, bc: polCol,
+          bh: '2170', qty: Math.ceil(nPol / 2), twoLeaf: false, manualBasePrice: 0
+        }));
+      }
+      // Авто UNIO: к комплекту добавить верхушку (стойку) по ширине полотна
+      if (!isZero && isKomplekt && /^UNIO/i.test(bt)) {
+        const stoykaBt = String(bt).replace(/_KOMPLEKT$/i, '_STOYKA');
+        const allowed = [600, 700, 800, 900];
+        let best = 600;
+        for (const a of allowed) { if (a <= polW) best = a; }
+        if (polW > 900) best = 900;
+        OrderStore.addItem('box', tag({
+          bt: stoykaBt, bf: finLow, bc: polCol,
+          bh: String(best), qty: 1, twoLeaf: false, manualBasePrice: 0
+        }));
+      }
       return;
     }
     if (sec === 'nal') {
@@ -10024,6 +10531,9 @@ function applyCalcScenario(id) {
       if (String(nt).toUpperCase() === 'COMPLANAR') nt = 'EVO';
       const nh = String(getPogonazhLengthForPol(polH, 'nal_evo') || 2250);
       OrderStore.addItem('nal', tag({ nt, nf: finLow, nc: polCol, nh, nw: '', qty: 1, manualBasePrice: 0 }));
+      if (polH > 2100 && +nh !== 2250) {
+        OrderStore.addItem('nal', tag({ nt, nf: finLow, nc: polCol, nh: '2250', nw: '', qty: 1, manualBasePrice: 0, _top: true }));
+      }
       return;
     }
     if (sec === 'dob') {
@@ -10031,6 +10541,9 @@ function applyCalcScenario(id) {
       const dw = it.dw || '100';
       const dh = String(getDobHeight(dt, dw, polH) || 2170);
       OrderStore.addItem('dob', tag({ dt, df: finLow, dc: polCol, dw, dh, qty: 1, manualBasePrice: 0 }));
+      if (polH > 2100 && +dh !== 2170) {
+        OrderStore.addItem('dob', tag({ dt, df: finLow, dc: polCol, dw, dh: '2170', qty: 1, manualBasePrice: 0, _top: true }));
+      }
       return;
     }
     if (sec === 'hw') {
@@ -10655,18 +11168,21 @@ comp:['COMPLANAR (EVO, AVENUE, AURA)',90,140,60,100,65,47,71],
 compin:['COMPLANAR IN',100,145,70,90,70,50,0],
 piano:['COMPLANAR + PIANO',170,190,100,120,64,47,87],
 pianoin:['COMPLANAR IN + PIANO',177,197,103,123,72,50,82],
-zero:['ZERO TOP',100,120,75,115,75,58,0],
-zeroin:['ZERO IN TOP',100,120,75,115,75,58,0],
+zero:['ZERO (с верхушкой)',100,120,75,115,75,58,0],
+zeroin:['ZERO IN (с верхушкой)',100,120,75,115,75,58,0],
+zerotop:['ZERO TOP (без верхушки)',100,120,0,0,75,0,0],
+zerotopin:['ZERO TOP IN (без верхушки)',100,120,0,0,75,0,0],
 zerof:['ZERO без верхней перемычки',100,120,0,0,75,0,0],
 zeroinf:['ZERO IN без верхней перемычки',100,120,0,0,75,0,0]};
-const BOX={neo:['NEO_'],comp:['COMPLANAR_STOYKA','COMPLANAR_KOMPLEKT'],compin:['COMPLANAR_IN_'],piano:['PIANO'],pianoin:['PIANO'],zero:['ZERO'],zeroin:['ZERO_IN'],zerof:['ZERO'],zeroinf:['ZERO_IN']};
+// zero/zeroin = С верхушкой (техкаталог); zerotop/zerotopin/zerof/zeroinf = БЕЗ верхушки (бланк H=H3-5-a)
+const BOX={neo:['NEO_'],comp:['COMPLANAR_STOYKA','COMPLANAR_KOMPLEKT'],compin:['COMPLANAR_IN_'],piano:['PIANO'],pianoin:['PIANO'],zero:['ZERO'],zeroin:['ZERO_IN'],zerotop:['ZERO_TOP'],zerotopin:['ZERO_TOP_IN'],zerof:['ZERO_TOP'],zeroinf:['ZERO_TOP_IN']};
 const brand=()=>OrderStore.state.meta.brand==='OK'?'OK':'PP';
 const colls=()=>P.brand_collections?.[brand()]||Object.keys(P.allowed_boxes[brand()]);
 function rules(coll){const b=brand(), hl=P.limits.h_limits_by_coll?.[b]?.[coll]||{}; return {brand:b,hl,maxH:hl.maxH||(b==='OK'?2700:3500),w:P.limits.w_limits_by_coll?.[b]?.[coll]||{}};}
 function types(coll){const b=brand(), list=P.allowed_boxes?.[b]?.[coll]||[];
   return Object.keys(T).filter(k=>{ if(b==='OK'&&k.startsWith('piano')) return false; if(!list.length) return true;
     const has=x=>list.some(a=>x.endsWith('_')?a.startsWith(x):a===x); return BOX[k].some(has)&&(k!=='pianoin'||has('COMPLANAR_IN_'))&&(k!=='piano'||has('COMPLANAR_KOMPLEKT'));});}
-const tName=k=>brand()==='OK'&&(k==='zero'||k==='zeroin')?T[k][0].replace(' TOP',''):T[k][0];
+const tName=k=>(T[k]&&T[k][0])||k;
 function calc(o){
   o.coll=o.coll||colls()[0];
   if(!types(o.coll).includes(o.type)) return {ok:false,msg:'⚠ Тип погонажа недоступен для '+o.coll};
@@ -10675,20 +11191,65 @@ function calc(o){
   if(o.W>1100) return {ok:false,msg:'⚠ Проём шире 1100 мм: необходим расчет двухстворчатой двери'};
   const fit=(list,v,lo,hi,std)=>{const c=list.filter(x=>x+lo<=v&&v<=x+hi); return c.filter(x=>std.includes(x)).pop()||c.pop()||list.filter(x=>x+lo<=v).pop();};
   const r=rules(o.coll), noW=(r.w.noW||[]);
-  const zTop=o.type==='zero'||o.type==='zeroin', gap=zTop||noTop, a=o.a??20, b1=o.b1||0, b2=o.b2||0, H0=zTop?o.H-(a-20):o.H;
-  if(gap&&(a<5||a>20)) warn.push('зазор a вне диапазона 5–20 мм');
-  const w=fit(W.filter(x=>!noW.includes(x)&&x<=(P.limits.brand?.[r.brand]?.maxW||1200)),o.W,wl,wh,[550,600,700,800,900]); let h,boxH;
-  if(noTop){ h=Math.round((o.H-5-o.a)/5)*5; boxH=Math.ceil((o.H+o.b1+o.b2)/5)*5; }
-  else { h=fit([...H].sort((x,y)=>x-y),H0,hl,hh,[1900,2000,2100,2200,2300,2400]); boxH=h+bh+(zTop?b1+b2:0); }
-  if(!w||!h||h<1900&&!noTop) return {ok:false,msg:'Проём меньше минимального для этого типа погонажа'};
-  if(h>r.maxH) return {ok:false,msg:'⚠ Нужно полотно высотой '+h+' мм, а для '+o.coll+' максимум '+r.maxH+' мм'};
-  if(r.brand==='OK'&&h>=2450&&r.hl.h245plusModels) warn.push('от 2450 только модели '+r.hl.h245plusModels.join(', '));
-  const wMax=w+(o.type==='comp'&&w===550?135:wh);
-  if(o.W>wMax) warn.push('по ширине зазор больше допуска (до '+wMax+' мм)');
-  if(!noTop&&H0>h+hh) warn.push('по высоте зазор больше допуска (до '+(h+hh)+' мм)');
-  let dob='';
-  if(dmin&&o.T){ const lim={85:[160,200,250,460],71:[160,200,250,460],87:[172,212,262,472],82:[167,207,257,467]}[dmin], n=lim.findIndex(x=>o.T<=x); dob='; добор: '+(o.T<dmin?'не по таблице (тонкая стена)':n<0?'вне таблицы':['100','140','190','400'][n]+' мм'); }
-  return {ok:true,w,h,system:o.type,_openingW:o.W,_openingH:o.H,msg:tName(o.type)+': полотно '+w+'×'+h+', короб '+(w+bw)+'×'+boxH+(gap?' (a='+a+', b1='+b1+', b2='+b2+')':'')+dob+(warn.length?'. ⚠ '+warn.join('; '):'')};
+  // ВАЖНО (номенклатура PP):
+  //   ZERO / ZERO IN          = С верхушкой → таблица техкаталога
+  //   ZERO TOP / ZERO TOP IN  = БЕЗ верхушки → бланк H=H3−5−a, H2=H3+b1+b2
+  const withTop = o.type==='zero' || o.type==='zeroin'; // с верхушкой
+  const isZeroTop = o.type==='zerotop' || o.type==='zerotopin' || o.type==='zerof' || o.type==='zeroinf' || noTop;
+  const noTopEff = isZeroTop; // без верхней перемычки
+  const gap = withTop || noTopEff;
+  const a = (o.a != null && o.a !== '') ? +o.a : (noTopEff ? 10 : 20);
+  const b1 = +o.b1 || 0;
+  const b2 = +o.b2 || 0;
+  const H0 = o.H;
+  if (gap && (a < 5 || a > 20)) warn.push('зазор a вне диапазона 5–20 мм');
+  const w = fit(W.filter(x => !noW.includes(x) && x <= (P.limits.brand?.[r.brand]?.maxW || 1200)), o.W, wl, wh, [550,600,700,800,900]);
+  let h, boxH;
+  if (noTopEff) {
+    // ZERO TOP / без верхушки — бланк «скрытый короб без верха»:
+    //   H  = H3 − 5 − a   → округление до 5 мм
+    //   H2 = H3 + b1 + b2 → округление до 5 мм
+    const rawH = o.H - 5 - a;
+    h = Math.max(1800, Math.round(rawH / 5) * 5);
+    boxH = Math.max(h, Math.round((o.H + b1 + b2) / 5) * 5);
+  } else if (withTop) {
+    // ZERO / ZERO IN — С верхушкой: таблица техкаталога (OPENING_SIZE_TABLES.zero)
+    const effH = o.H - (a - 20);
+    if (typeof calcLeafFromOpening === 'function') {
+      const r0 = calcLeafFromOpening({ openingW: o.W, openingH: effH, system: 'zero' });
+      if (r0 && r0.ok) {
+        h = r0.h;
+        boxH = r0.boxH; // короб из таблицы (H3), без лишних b1/b2
+      }
+    }
+    if (!h) {
+      h = fit([...H].sort((x,y)=>x-y), effH, hl, hh, [1900,1950,2000,2050,2100,2150,2200,2250,2300,2350,2400,2450,2500]);
+      boxH = (h || 0) + bh; // bh=58 из T для zero
+    }
+  } else {
+    h = fit([...H].sort((x,y)=>x-y), H0, hl, hh, [1900,1950,2000,2050,2100,2150,2200,2250,2300,2350,2400,2450,2500]);
+    boxH = h + bh;
+  }
+  if (!w || !h || (h < 1900 && !noTopEff)) return { ok:false, msg:'Проём меньше минимального для этого типа погонажа' };
+  if (h > r.maxH) return { ok:false, msg:'⚠ Нужно полотно высотой '+h+' мм, а для '+o.coll+' максимум '+r.maxH+' мм' };
+  if (r.brand==='OK' && h>=2450 && r.hl.h245plusModels) warn.push('от 2450 только модели '+r.hl.h245plusModels.join(', '));
+  const wMax = w + (o.type==='comp' && w===550 ? 135 : wh);
+  if (o.W > wMax) warn.push('по ширине зазор больше допуска (до '+wMax+' мм)');
+  if (!noTopEff && !withTop && H0 > h + hh) warn.push('по высоте зазор больше допуска (до '+(h+hh)+' мм)');
+  let dob = '';
+  if (dmin && o.T) {
+    const dw0 = (typeof getDobWidthFromWall === 'function') ? getDobWidthFromWall(o.T, o.type) : '100';
+    dob = '; добор: ' + (o.T < dmin ? 'не по таблице (тонкая стена)' : dw0 + ' мм');
+  }
+  let gapTxt = '';
+  if (noTopEff) gapTxt = ' (без верхушки: a='+a+', b1='+b1+', b2='+b2+'; H=H3−5−a, H2=H3+b1+b2)';
+  else if (withTop) gapTxt = ' (с верхушкой, техкаталог, a='+a+')';
+  return {
+    ok: true, w, h, boxH, system: o.type,
+    _openingW: o.W, _openingH: o.H, a, b1, b2,
+    noTop: !!noTopEff, withTop: !!withTop, zTop: !!withTop,
+    msg: tName(o.type)+': полотно '+w+'×'+h+', короб '+(w+bw)+'×'+boxH + gapTxt + dob + (warn.length ? '. ⚠ '+warn.join('; ') : '')
+  };
 }
 window.calcOpening=calc;
 const modal=document.getElementById('kitOpeningModal'), g=id=>document.getElementById(id);
@@ -10711,7 +11272,19 @@ modal.innerHTML='<div class="modal-card" style="background:var(--card);border:1p
 +'<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn" id="opNo">Отмена</button><button type="button" class="btn" id="opSkip">Без проёма</button><button type="button" class="btn on" id="opOk">Создать и подставить</button></div></div>';
 // значения зазоров по умолчанию: с перемычкой — по каталогу, без перемычки — по бланку заказа
 let gapMode='';
-const setGaps=()=>{const t=g('opType').value, m=!t.startsWith('zero')?'':t.endsWith('f')?'free':'top'; g('opExtra').style.display=m?'':'none'; if(m&&m!==gapMode){[g('opA').value,g('opB1').value,g('opB2').value]=m==='free'?[10,30,50]:[20,0,0];} gapMode=m;};
+const setGaps=()=>{
+  const t=g('opType').value||'';
+  // free = без верхушки (TOP / f); top = с верхушкой (zero/zeroin) — тоже нужен зазор a
+  const m = !t.startsWith('zero') ? ''
+    : (t==='zerotop'||t==='zerotopin'||t.endsWith('f')) ? 'free'
+    : 'top';
+  g('opExtra').style.display = m ? '' : 'none';
+  if (m && m !== gapMode) {
+    if (m === 'free') { g('opA').value=10; g('opB1').value=30; g('opB2').value=50; }
+    else { g('opA').value=20; g('opB1').value=0; g('opB2').value=0; }
+  }
+  gapMode = m;
+};
 const read=()=>calc({coll:g('opColl').value,type:g('opType').value,W:+g('opW').value,H:+g('opH').value,T:+g('opT').value,a:+g('opA').value,b1:+g('opB1').value,b2:+g('opB2').value});
 const fillTypes=()=>{const cur=g('opType').value, l=types(g('opColl').value); g('opType').replaceChildren(...l.map(k=>new Option(tName(k),k))); if(l.includes(cur)) g('opType').value=cur;};
 const fillFinishes=()=>{
@@ -13918,15 +14491,37 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
             });
             // bt — код из BOXES; для КОМПЛЕКТ высота = высота полотна
             var isKomplekt = /_KOMPLEKT$/i.test(btCode) || /ZERO/i.test(btCode);
-            var boxBh = isKomplekt ? String(h) : String(boxH);
+            var boxBh = isKomplekt ? ((typeof snapKomplektHeight === 'function') ? snapKomplektHeight(h) : String(h)) : String(boxH);
             OrderStore.addItem('box', {
               bt: btCode, bf: pogFin, bc: col, bh: boxBh, qty: 1, kit: '', openingNo: i, twoLeaf: false
             });
+            // NEO/COMPLANAR комплект → + стойка 2170; UNIO комплект → + верхушка по ширине
+            if (isKomplekt && !/ZERO/i.test(btCode) && /^(NEO|COMPLANAR|UNIO)/i.test(btCode)) {
+              var stBt = String(btCode).replace(/_KOMPLEKT$/i, '_STOYKA');
+              var stBh = '2170', stQty = 1;
+              if (/^UNIO/i.test(btCode)) {
+                var alw = [600,700,800,900], best=600;
+                for (var ai=0;ai<alw.length;ai++){ if(alw[ai]<=w) best=alw[ai]; }
+                if (w>900) best=900;
+                stBh = String(best);
+              } else {
+                stQty = Math.ceil(qty / 2) || 1;
+              }
+              OrderStore.addItem('box', {
+                bt: stBt, bf: pogFin, bc: col, bh: stBh, qty: stQty, kit: '', openingNo: i, twoLeaf: false
+              });
+            }
             if(nalType !== 'none' && !/ZERO/i.test(btCode)){
               // nt — код из NAL_TYPES (EVO, MODO…); nf/nc/nh/nw
               OrderStore.addItem('nal', {
                 nt: nalType, nf: pogFin, nc: col, nh: String(nalH), nw: '', qty: 1, kit: '', openingNo: i
               });
+              // H полотна > 2100 → + наличник-верхушка 2250
+              if (h > 2100 && +nalH !== 2250) {
+                OrderStore.addItem('nal', {
+                  nt: nalType, nf: pogFin, nc: col, nh: '2250', nw: '', qty: 1, kit: '', openingNo: i, _top: true
+                });
+              }
             }
             // Добор: по толщине стены (как seedKitCoreSections) или только тип без ширины
             var otEl = document.querySelector('.bc-ot[data-i="'+i+'"]');
@@ -13937,15 +14532,7 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
               // если тип короба NEO — добор neo по умолчанию
               if(/NEO/i.test(btCode)) dt = 'neo';
               var dw = '';
-              if(wall > 0){
-                var dmin = (dt === 'neo') ? 85 : 71;
-                var lim = [160, 200, 250, 460];
-                var widths = ['100', '140', '190', '400'];
-                var n = lim.findIndex(function(x){ return wall <= x; });
-                if(wall < dmin) dw = '100';
-                else if(n < 0) dw = '400';
-                else dw = widths[n] || '100';
-              }
+              if(wall > 0){ dw = (typeof getDobWidthFromWall==='function') ? getDobWidthFromWall(wall, sys||btCode||'comp') : '100'; }
               // без проёма / без толщины — тип есть, ширину пользователь выберет в таблице
               var dobH = 2170;
               if(typeof getHardwareHeights==='function'){
@@ -13957,6 +14544,12 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
               OrderStore.addItem('dob', {
                 dt: dt, df: pogFin, dc: col, dw: dw ? String(dw) : '', dh: String(dobH), qty: 1, kit: '', openingNo: i
               });
+              // H полотна > 2100 → + добор-верхушка 2170
+              if (h > 2100 && +dobH !== 2170) {
+                OrderStore.addItem('dob', {
+                  dt: dt, df: pogFin, dc: col, dw: dw ? String(dw) : '', dh: '2170', qty: 1, kit: '', openingNo: i, _top: true
+                });
+              }
             }
             try {
               if(!OrderStore.state.meta.openings) OrderStore.state.meta.openings = {};
