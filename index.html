@@ -926,11 +926,130 @@ body.manual-mode .price-date-btn{background:#fff}
 <body>
 
 <script>
-/* ========== App namespace (v146.4.34) ========== */
+/* ========== App namespace + architecture layer (v146.7.0) ==========
+   Неломающий слой поверх существующего кода:
+   - Utils.safeRun: изоляция ошибок на критических путях
+   - Events: подписка без monkey-patch цепочек
+   - Migrate: identity для schema 146, точка расширения при bump
+   - Sections: реестр ключей секций (контракт для будущих плагинов)
+   Поведение UI, формулы и данные прайса не меняются.
+*/
 window.App = window.App || {};
-App.version = '146.6.0';
-App.schemaVersion = 146;
+App.version = '146.7.0';
+App.schemaVersion = 146; /* schema state не менялся — только каркас */
 App.priceMeta = { source: 'builtin', version: null, loadedAt: null, external: false, fileName: null };
+App._arch = '146.7.0-layer';
+
+/* --- Utils --- */
+App.Utils = App.Utils || {};
+App.Utils.safeRun = function(name, fn, fallback) {
+  try { return fn(); }
+  catch (e) {
+    try { console.error('[App.safeRun]', name, e); } catch (_e) {}
+    try {
+      if (App.Events && typeof App.Events.emit === 'function') {
+        App.Events.emit('error', { name: name, error: e });
+      }
+    } catch (_e2) {}
+    return (typeof fallback === 'function') ? fallback(e) : fallback;
+  }
+};
+App.Utils.clone = function(o) {
+  try { return JSON.parse(JSON.stringify(o)); } catch (e) { return o; }
+};
+
+/* --- Events (простая шина) --- */
+App.Events = (function() {
+  var listeners = {};
+  return {
+    on: function(evt, fn) {
+      if (!evt || typeof fn !== 'function') return function(){};
+      if (!listeners[evt]) listeners[evt] = [];
+      listeners[evt].push(fn);
+      return function off() {
+        var arr = listeners[evt];
+        if (!arr) return;
+        var i = arr.indexOf(fn);
+        if (i >= 0) arr.splice(i, 1);
+      };
+    },
+    off: function(evt, fn) {
+      var arr = listeners[evt];
+      if (!arr) return;
+      if (!fn) { listeners[evt] = []; return; }
+      var i = arr.indexOf(fn);
+      if (i >= 0) arr.splice(i, 1);
+    },
+    emit: function(evt, payload) {
+      var arr = listeners[evt];
+      if (!arr || !arr.length) return;
+      arr.slice().forEach(function(fn) {
+        try { fn(payload); } catch (e) { console.error('[App.Events]', evt, e); }
+      });
+    },
+    once: function(evt, fn) {
+      var off = App.Events.on(evt, function(p) { off(); fn(p); });
+      return off;
+    }
+  };
+})();
+
+/* --- Migrate: при schemaVersion < CURRENT применяет цепочку; сейчас identity --- */
+App.Migrate = {
+  CURRENT: 146,
+  steps: {
+    /* пример будущего шага:
+    147: function(data){ data.meta = data.meta || {}; data.meta.newField = data.meta.newField || ''; return data; }
+    */
+  },
+  run: function(data) {
+    if (!data || typeof data !== 'object') return data;
+    var v = data.schemaVersion != null ? +data.schemaVersion : 0;
+    if (!isFinite(v)) v = 0;
+    var steps = App.Migrate.steps;
+    var keys = Object.keys(steps).map(Number).filter(function(n){ return n > v; }).sort(function(a,b){ return a-b; });
+    keys.forEach(function(n) {
+      try { data = steps[n](data) || data; data.schemaVersion = n; }
+      catch (e) { console.warn('[App.Migrate] step', n, e); }
+    });
+    if (data.schemaVersion == null || +data.schemaVersion < App.Migrate.CURRENT) {
+      data.schemaVersion = App.Migrate.CURRENT;
+    }
+    return data;
+  }
+};
+
+/* --- Sections registry (ключи совпадают с OrderStore.state.items) --- */
+App.Sections = {
+  keys: ['pol','polNS','box','boxNS','nal','nalNS','dob','dobNS','hw','handles','sys','pan','dec','opt','img','md','spazio','spazioAlu','partComp'],
+  core: ['pol','box','nal','dob'],
+  indiv: ['polNS','boxNS','nalNS','dobNS'],
+  has: function(key) { return this.keys.indexOf(key) >= 0; },
+  ensureItemsShape: function(items) {
+    items = items || {};
+    this.keys.forEach(function(k) {
+      if (!Array.isArray(items[k])) items[k] = [];
+    });
+    return items;
+  }
+};
+
+/* --- API facade (заполняется после объявления OrderStore / P) --- */
+App.api = {
+  getStore: function() { return (typeof OrderStore !== 'undefined') ? OrderStore : App.OrderStore || null; },
+  getPrice: function() { return (typeof P !== 'undefined' && P) ? P : (window.BUILTIN_PRICE || null); },
+  serialize: function() {
+    var s = App.api.getStore();
+    return s && s.serialize ? s.serialize() : null;
+  },
+  restore: function(data) {
+    var s = App.api.getStore();
+    if (!s || !s.restore) return;
+    data = App.Migrate.run(App.Utils.clone(data));
+    return s.restore(data);
+  }
+};
+
 // aliases заполняются после объявления OrderStore / Tour
 document.addEventListener('DOMContentLoaded', function(){
   try {
@@ -948,6 +1067,7 @@ document.addEventListener('DOMContentLoaded', function(){
         probe: typeof probePriceHealth === 'function' ? probePriceHealth : null
       };
     }
+    try { App.Events.emit('boot', { version: App.version, schema: App.schemaVersion }); } catch (e) {}
   } catch (e) {}
 });
 </script>
@@ -956,7 +1076,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <div class="topbar">
   <button type="button" class="mob-nav-btn" id="mobNavBtn" data-tour-id="mob-nav" aria-label="Меню разделов" title="Разделы">☰</button>
-  <span class="logo">Бланк заказа 2026 · v146.6.0 <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
+  <span class="logo">Бланк заказа 2026 · v146.7.0 <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
   <a id="brandSiteLink" class="brand-site-link" href="#" target="_blank" rel="noopener" title="Выберите бренд — появится сайт" style="display:inline-flex;opacity:0.55">сайт бренда</a>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
@@ -2528,7 +2648,7 @@ const OrderStore = {
       external: !!externalPriceLoaded
     };
     return {
-      version: (typeof App !== 'undefined' && App.version) ? App.version : '146.6.0',
+      version: (typeof App !== 'undefined' && App.version) ? App.version : '146.7.0',
       schemaVersion: (typeof App !== 'undefined' && App.schemaVersion) ? App.schemaVersion : 146,
       meta: { ...this.state.meta },
       items: JSON.parse(JSON.stringify(this.state.items)),
@@ -2984,6 +3104,82 @@ const OrderStore = {
   },
   getItemErrors(section, id) { return this.validate()[section].filter(e => e.id === id); }
 };
+
+/* ========== App architecture bridge (v146.7.0) — non-breaking ==========
+   - subscribe/emit на OrderStore через App.Events
+   - migrate при restore (identity для schema 146)
+   - ensureItemsShape для полноты ключей секций
+   Существующие вызовы addItem/updateItem/recalcAll/renderAll не меняются.
+*/
+(function bridgeOrderStoreArch(){
+  if (typeof OrderStore === 'undefined') return;
+  try {
+    // Публичная подписка
+    if (typeof OrderStore.subscribe !== 'function') {
+      OrderStore.subscribe = function(evt, fn) {
+        return (App.Events && App.Events.on) ? App.Events.on('store:' + evt, fn) : function(){};
+      };
+    }
+    // Обернуть restore: migrate + shape items, затем оригинал
+    if (OrderStore.restore && !OrderStore.restore._archBridged) {
+      var _origRestore = OrderStore.restore.bind(OrderStore);
+      OrderStore.restore = function(data) {
+        try {
+          if (data && typeof App !== 'undefined' && App.Migrate) {
+            data = App.Migrate.run(typeof App.Utils !== 'undefined' && App.Utils.clone ? App.Utils.clone(data) : JSON.parse(JSON.stringify(data)));
+          }
+          if (data && data.items && typeof App !== 'undefined' && App.Sections && App.Sections.ensureItemsShape) {
+            data.items = App.Sections.ensureItemsShape(data.items);
+          }
+        } catch (e) { console.warn('[arch] restore migrate', e); }
+        var r = _origRestore(data);
+        try { if (App.Events) App.Events.emit('store:restore', { ok: true }); } catch (e2) {}
+        return r;
+      };
+      OrderStore.restore._archBridged = true;
+    }
+    // serialize: гарантируем schemaVersion и version из App
+    if (OrderStore.serialize && !OrderStore.serialize._archBridged) {
+      var _origSer = OrderStore.serialize.bind(OrderStore);
+      OrderStore.serialize = function() {
+        var data = _origSer();
+        try {
+          if (data && typeof App !== 'undefined') {
+            if (App.version) data.version = App.version;
+            if (App.schemaVersion != null) data.schemaVersion = App.schemaVersion;
+            if (data.items && App.Sections && App.Sections.ensureItemsShape) {
+              data.items = App.Sections.ensureItemsShape(data.items);
+            }
+          }
+        } catch (e) {}
+        return data;
+      };
+      OrderStore.serialize._archBridged = true;
+    }
+    // Лёгкие emit после ключевых операций (без изменения логики)
+    function wrapEmit(method, evt) {
+      if (!OrderStore[method] || OrderStore[method]._archEmit) return;
+      var orig = OrderStore[method].bind(OrderStore);
+      OrderStore[method] = function() {
+        var result = orig.apply(null, arguments);
+        try { if (App.Events) App.Events.emit('store:' + evt, { method: method, args: arguments }); } catch (e) {}
+        return result;
+      };
+      OrderStore[method]._archEmit = true;
+    }
+    // Не оборачиваем recalcAll/renderAll здесь — они уже обёрнуты ниже по файлу
+    wrapEmit('addItem', 'change');
+    wrapEmit('removeItem', 'change');
+    wrapEmit('duplicateItem', 'change');
+    wrapEmit('markDirty', 'dirty');
+
+    if (typeof App !== 'undefined') {
+      App.store = App.OrderStore = OrderStore;
+    }
+  } catch (e) {
+    console.warn('[arch] bridgeOrderStoreArch', e);
+  }
+})();
 
 // ============================================================
 // РАСЧЁТЫ С РУЧНОЙ БАЗОВОЙ ЦЕНОЙ (ИСПРАВЛЕНИЕ 1)
@@ -6740,14 +6936,26 @@ function updateScrollHints() {
 // Вызывать после рендера и при resize
 const origRenderAll = OrderStore.renderAll;
 OrderStore.renderAll = function() {
-  origRenderAll.call(this);
+  try {
+    origRenderAll.call(this);
+  } catch (e) {
+    console.error('[OrderStore.renderAll]', e);
+    try { if (typeof App !== 'undefined' && App.Events) App.Events.emit('error', { name: 'renderAll', error: e }); } catch (_e) {}
+  }
   setTimeout(updateScrollHints, 50);
   try { addKitAndManualHeaders(); refreshKitFilterUI(); } catch (e) {}
+  try { if (typeof App !== 'undefined' && App.Events) App.Events.emit('store:render', {}); } catch (e) {}
 };
 const origRecalcAll = OrderStore.recalcAll;
 OrderStore.recalcAll = function() {
-  origRecalcAll.call(this);
+  try {
+    origRecalcAll.call(this);
+  } catch (e) {
+    console.error('[OrderStore.recalcAll]', e);
+    try { if (typeof App !== 'undefined' && App.Events) App.Events.emit('error', { name: 'recalcAll', error: e }); } catch (_e) {}
+  }
   try { renderNavKitsList(); } catch (e) {}
+  try { if (typeof App !== 'undefined' && App.Events) App.Events.emit('store:recalc', {}); } catch (e) {}
 };
 window.addEventListener('resize', updateScrollHints);
 setTimeout(updateScrollHints, 500);
@@ -12006,7 +12214,7 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
 </script>
 
 <script>
-/* v146.4.34: короткий smoke при старте (console + незаметный статус) */
+/* v146.7.0: smoke + architecture self-check (console + незаметный статус) */
 (function bootSmoke(){
   function run(){
     const issues = [];
@@ -12024,6 +12232,15 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
       else {
         const data = OrderStore.serialize();
         if (!data || data.schemaVersion == null) issues.push('serialize.schemaVersion');
+        // arch: migrate identity + sections shape
+        if (typeof App !== 'undefined' && App.Migrate) {
+          const m = App.Migrate.run(JSON.parse(JSON.stringify(data)));
+          if (!m || m.schemaVersion == null) issues.push('Migrate.run');
+        } else issues.push('App.Migrate');
+        if (typeof App === 'undefined' || !App.Events || typeof App.Events.on !== 'function') issues.push('App.Events');
+        if (typeof App === 'undefined' || !App.Utils || typeof App.Utils.safeRun !== 'function') issues.push('App.Utils.safeRun');
+        if (typeof App === 'undefined' || !App.Sections || !App.Sections.keys || App.Sections.keys.length < 10) issues.push('App.Sections');
+        if (typeof OrderStore.subscribe !== 'function') issues.push('OrderStore.subscribe');
       }
     } catch (e) {
       issues.push('exception:' + (e && e.message ? e.message : e));
@@ -12031,7 +12248,7 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
     if (issues.length) {
       console.warn('[smoke] проблемы старта:', issues.join(', '));
     } else {
-      console.info('[smoke] OK · price', (window.BUILTIN_PRICE && window.BUILTIN_PRICE.version) || '—', '· scenarios', (window.CALC_SCENARIOS||[]).length, '· schema', (OrderStore.serialize().schemaVersion));
+      console.info('[smoke] OK · price', (window.BUILTIN_PRICE && window.BUILTIN_PRICE.version) || '—', '· scenarios', (window.CALC_SCENARIOS||[]).length, '· schema', (OrderStore.serialize().schemaVersion), '· app', (typeof App !== 'undefined' && App.version) || '—');
     }
     try {
       let el = document.getElementById('bootSmokeStatus');
@@ -12045,7 +12262,7 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
       }
       if (el) {
         el.textContent = issues.length ? ('⚠ smoke: ' + issues[0]) : '✓';
-        el.title = issues.length ? ('Smoke: ' + issues.join(', ')) : 'Старт: прайс, сценарии, serialize — OK';
+        el.title = issues.length ? ('Smoke: ' + issues.join(', ')) : 'Старт: прайс, сценарии, serialize, App.arch — OK';
         el.style.color = issues.length ? 'var(--err)' : 'var(--green)';
       }
     } catch (e) {}
