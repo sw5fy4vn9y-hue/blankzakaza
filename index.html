@@ -1076,7 +1076,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 <div class="topbar">
   <button type="button" class="mob-nav-btn" id="mobNavBtn" data-tour-id="mob-nav" aria-label="Меню разделов" title="Разделы">☰</button>
-  <span class="logo">Бланк заказа 2026 · v146.7.0 <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
+  <span class="logo">Бланк заказа 2026 · v146.7.1-audit <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
   <a id="brandSiteLink" class="brand-site-link" href="#" target="_blank" rel="noopener" title="Выберите бренд — появится сайт" style="display:inline-flex;opacity:0.55">сайт бренда</a>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
@@ -1681,7 +1681,7 @@ function calcSpazio(row) {
   priceM2 = Math.round(priceM2 * (1 + gMul));
 
   const S = (wOpen / 1000) * (hOpen / 1000);
-  const leafSum = Math.round(S * priceM2);
+  let leafSum = Math.round(S * priceM2);
 
   const geo = spazioGeometry(install, wOpen);
   const trackSeg = roundTrackSegMdf(geo.Ltrack);
@@ -1816,8 +1816,13 @@ function calcSpazioAlu(row) {
   const dir = row.dir || 'R';
 
   const fi = P.finishIdx[finish] != null ? P.finishIdx[finish] : 1;
-  const leafPrices = P.leaf[model] || P.leaf.DUE;
-  let priceM2 = leafPrices[fi] || 30000;
+  const leafPrices = P.leaf[model] || P.leaf.DUE || [];
+  let priceM2 = (leafPrices[fi] != null && leafPrices[fi] !== '') ? Number(leafPrices[fi]) : null;
+  if (priceM2 == null || !isFinite(priceM2)) {
+    // C02: не подставлять фиктивные 30000 — нет цены в прайсе
+    priceM2 = 0;
+    try { console.warn('SPAZIO ALU: нет цены для', model, finish); } catch (e) {}
+  }
   const gMul = P.glassMul[glass] != null ? P.glassMul[glass] : 0;
   priceM2 = Math.round(priceM2 * (1 + gMul));
 
@@ -1827,8 +1832,16 @@ function calcSpazioAlu(row) {
   const geo = spazioAluGeometry(install, wOpen);
   // округление L трека вверх до 2 или 3 м сегментов
   const trackLenRaw = geo.Ltrack;
-  const trackSeg = trackLenRaw <= 2000 ? 2000 : 3000;
-  const trackPcs = geo.nTracks; // каждый путь — свой трек
+  // C04: при L>3000 закупаем несколько сегментов по 3000 (ceil), а не один 3000
+  let trackSeg, trackPcs;
+  if (trackLenRaw <= 2000) {
+    trackSeg = 2000;
+    trackPcs = geo.nTracks;
+  } else {
+    trackSeg = 3000;
+    const segsPerPath = Math.max(1, Math.ceil(trackLenRaw / 3000));
+    trackPcs = geo.nTracks * segsPerPath;
+  }
   // в примере: В×n ≈ 2.91 → 3 м, ×3 трека = 9 м.п.
   const trackMp = Math.ceil(trackLenRaw / 1000 * 100) / 100; // м с сотыми
   // фактическая закупка: nTracks × округлённая длина сегмента
@@ -2555,20 +2568,20 @@ const OrderStore = {
   snap(o) { return JSON.stringify(o, (k, v) => k[0] === '_' ? undefined : v); },
   commit() { const cur = this.history[this.historyIndex]; if (cur && this.snap(cur) === this.snap(this.state)) return; this.history = this.history.slice(0, this.historyIndex + 1); this.history.push(JSON.parse(JSON.stringify(this.state))); if (this.history.length > this.MAX_HISTORY + 1) this.history.shift(); this.historyIndex = this.history.length - 1; this.updateUndoRedoButtons(); },
   saveHistory() { this.commit(); queueMicrotask(() => this.commit()); },
-  apply(i) { this.historyIndex = i; this.state = JSON.parse(JSON.stringify(this.history[i])); const m = this.state.meta; Object.entries({ordNum:'orderNum',ordCust:'customer',ordDate:'date',ordDisc:'discount',ordStatus:'status',note:'note',seller:'seller',sellerPhone:'sellerPhone',sellerManager:'sellerManager',buyer:'buyer',buyerPhone:'buyerPhone',buyerAddress:'buyerAddress'}).forEach(([id,k]) => { if ($(id)) $(id).value = m[k] ?? ''; }); this.recalcAll(); this.renderAll(); this.updateUndoRedoButtons(); },
+  apply(i) { this.historyIndex = i; this.state = JSON.parse(JSON.stringify(this.history[i])); const m = this.state.meta; Object.entries({ordNum:'orderNum',ordCust:'customer',ordDate:'date',ordDisc:'discount',ordStatus:'status',note:'note',seller:'seller',sellerPhone:'sellerPhone',sellerManager:'sellerManager',buyer:'buyer',buyerPhone:'buyerPhone',buyerAddress:'buyerAddress'}).forEach(([id,k]) => { if ($(id)) $(id).value = m[k] ?? ''; }); if ($('brand') && m.brand) { $('brand').value = m.brand; } this.recalcAll(); this.renderAll(); this.updateUndoRedoButtons(); this.markDirty(); },
   undo() { this.commit(); if (this.historyIndex > 0) this.apply(this.historyIndex - 1); },
   redo() { this.commit(); if (this.historyIndex < this.history.length - 1) this.apply(this.historyIndex + 1); },
   updateUndoRedoButtons() { const u=$('btnUndo'),r=$('btnRedo'); if(u)u.disabled=this.historyIndex<=0; if(r)r.disabled=this.historyIndex>=this.history.length-1; },
   addItem(section, data) {
     if (data && typeof data === "object") data = applyKitToNewItem(Object.assign({}, data));
  this.markDirty(); this.saveHistory(); if (!this.state.items[section]) this.state.items[section] = []; const item = { id: this.genId(), ...data }; this.state.items[section].push(item); this.recalcAll(); this.renderSection(section); this.updateNavCounts(); this.updateSectionEmptyState(section); return item; },
-  removeItem(section, id) { this.markDirty(); this.saveHistory(); if (!this.state.items[section]) this.state.items[section] = []; this.state.items[section] = this.state.items[section].filter(i => i.id !== id); this.recalcAll(); this.renderSection(section); this.updateNavCounts(); this.updateSectionEmptyState(section); },
+  removeItem(section, id) { if (!this.state.items[section]) return; const before = this.state.items[section].length; const next = this.state.items[section].filter(i => i.id !== id); if (next.length === before) return; this.markDirty(); this.saveHistory(); this.state.items[section] = next; this.recalcAll(); this.renderSection(section); this.updateNavCounts(); this.updateSectionEmptyState(section); },
   duplicateItem(section, id) {
-    this.markDirty(); this.saveHistory();
     if (!this.state.items[section]) return null;
     const list = this.state.items[section];
     const idx = list.findIndex(i => i.id === id);
     if (idx < 0) return null;
+    this.markDirty(); this.saveHistory();
     const src = list[idx];
     const raw = JSON.parse(JSON.stringify(src, (k, v) => (k === 'id' || (typeof k === 'string' && k.charAt(0) === '_')) ? undefined : v));
     if (raw.fromScenario) delete raw.fromScenario;
@@ -2640,7 +2653,7 @@ const OrderStore = {
     }
   },
   updateItemWithHistory(section, id, changes) { this.markDirty(); this.saveHistory(); this.updateItem(section, id, changes); },
-  clear() { this.markDirty(); this.saveHistory(); this.state.items = { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], handles: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [] }; this.recalcAll(); this.renderAll(); this.updateNavCounts(); },
+  clear() { this.markDirty(); this.saveHistory(); this.state.items = { pol: [], polNS: [], box: [], boxNS: [], nal: [], nalNS: [], dob: [], dobNS: [], hw: [], handles: [], sys: [], pan: [], dec: [], opt: [], img: [], md: [], spazio: [], spazioAlu: [], partComp: [] }; if (this.state.meta) { this.state.meta.kits = []; this.state.meta.kitOpenings = {}; this.state.meta.openings = {}; } this.recalcAll(); this.renderAll(); this.updateNavCounts(); try { if (typeof refreshKitFilterUI === 'function') refreshKitFilterUI(); } catch (e) {} },
   serialize() {
     var pm = (typeof App !== 'undefined' && App.priceMeta) ? App.priceMeta : {
       source: externalPriceLoaded ? 'external' : 'builtin',
@@ -2692,7 +2705,9 @@ const OrderStore = {
       hw: data.items?.hw || [], handles: data.items?.handles || [],
       sys: data.items?.sys || [], pan: data.items?.pan || [],
       dec: data.items?.dec || [], opt: data.items?.opt || [],
-      img: data.items?.img || [], md: data.items?.md || []
+      img: data.items?.img || [], md: data.items?.md || [],
+      spazio: data.items?.spazio || [], spazioAlu: data.items?.spazioAlu || [],
+      partComp: data.items?.partComp || []
     };
     $('brand').value = this.state.meta.brand || 'PP';
     $('ordNum').value = this.state.meta.orderNum || '';
@@ -2781,7 +2796,7 @@ const OrderStore = {
     document.querySelectorAll('.nav-count').forEach(el => { const key = el.dataset.count; const count = counts[key] || 0; el.textContent = count; el.classList.toggle('has-items', count > 0); });
   },
   updateSectionEmptyState(section) {
-    const sectionMap = { pol: 'sec1', polNS: 'sec1a', box: 'sec2', boxNS: 'sec2a', nal: 'sec3', nalNS: 'sec3a', dob: 'sec4', dobNS: 'sec4a', hw: 'sec5', handles: 'sec5b', dec: 'sec6', sys: 'sec7', md: 'sec1b', pan: 'sec8', opt: 'sec10', img: 'sec11' };
+    const sectionMap = { pol: 'sec1', polNS: 'sec1a', box: 'sec2', boxNS: 'sec2a', nal: 'sec3', nalNS: 'sec3a', dob: 'sec4', dobNS: 'sec4a', hw: 'sec5', handles: 'sec5b', dec: 'sec6', sys: 'sec7', md: 'sec1b', pan: 'sec8', opt: 'sec10', img: 'sec11', spazio: 'sec12', spazioAlu: 'sec13', partComp: 'sec14' };
     if (section === 'sys') {
       const items = this.state.items.sys || [];
       let main = 0, comp = 0;
@@ -2902,7 +2917,11 @@ const OrderStore = {
         return r.total;
       }
       if (section === 'partComp') {
-        return Number(item.p)||0;
+        // C05: погонные — цена × (len/1000) × qty снаружи; здесь цена за единицу с учётом длины
+        const unit = Number(item.p) || 0;
+        const len = Number(item.len) || 0;
+        if (len > 0) return unit * (len / 1000);
+        return unit;
       }
       // РУЧНОЙ РЕЖИМ: manualBasePrice = база; %/опции (размер, четверть, RAL, высота погонажа…) — автоматически
       if (manualPriceMode && +item.manualBasePrice > 0) {
@@ -3819,6 +3838,7 @@ function calcLeafFromOpening(p) {
 /** Применить расчёт проёма к полотнам активного (или указанного) комплекта + синхрон погонажа */
 function applyOpeningSizesToKit(result, kitName) {
   if (!result || !result.ok || !OrderStore) return;
+  try { if (typeof OrderStore.saveHistory === 'function') OrderStore.saveHistory(); } catch (e) {}
   const kit = (kitName || (typeof getActiveKitName === 'function' ? getActiveKitName() : '') || '').trim();
   const pols = (OrderStore.state.items.pol || []).filter(p => !kit || String(p.kit || '').trim() === kit);
   const targets = pols;
@@ -3853,6 +3873,7 @@ function applyOpeningSizesToKit(result, kitName) {
  */
 function seedKitCoreSections(kitName, result, opts) {
   if (!OrderStore) return;
+  try { if (typeof OrderStore.saveHistory === 'function') OrderStore.saveHistory(); } catch (e) {}
   opts = opts || {};
   const kit = String(kitName || '').trim();
   if (!kit) return;
@@ -6157,15 +6178,15 @@ function renderSpazioSection() {
     tr1.innerHTML = `<td class="sz-num" rowspan="2">${idx+1}</td>
       <td>
         <div class="sz-grid" style="grid-template-columns:repeat(auto-fill,minmax(118px,1fr))">
-          <label><span>Модель</span><select onchange="OrderStore.updateItem('spazio','${id}',{model:this.value})">${models.map(m=>`<option value="${m}" ${item.model===m?'selected':''}>${m}</option>`).join('')}</select></label>
-          <label><span>Покрытие</span><select onchange="OrderStore.updateItem('spazio','${id}',{finish:this.value})">${finishes.map(f=>`<option value="${f}" ${item.finish===f?'selected':''}>${f}</option>`).join('')}</select></label>
-          <label><span>Цвет</span><select onchange="OrderStore.updateItem('spazio','${id}',{color:this.value})">${(colors.length?colors:['—']).map(c=>`<option value="${c}" ${item.color===c?'selected':''}>${c}</option>`).join('')}</select></label>
-          <label style="grid-column:span 2"><span>Остекление</span><select onchange="OrderStore.updateItem('spazio','${id}',{glass:this.value})">${glasses.map(g=>`<option value="${g}" ${item.glass===g?'selected':''}>${g}</option>`).join('')}</select></label>
-          <label><span>Ш.проёма мм</span><input type="number" value="${item.wOpen||''}" onchange="OrderStore.updateItem('spazio','${id}',{wOpen:+this.value})"></label>
-          <label><span>В.проёма мм</span><input type="number" value="${item.hOpen||''}" onchange="OrderStore.updateItem('spazio','${id}',{hOpen:+this.value})"></label>
-          <label><span>Тип уст.</span><select onchange="OrderStore.updateItem('spazio','${id}',{install:this.value})">${installs.map(i=>`<option value="${i}" ${item.install===i?'selected':''}>${i}</option>`).join('')}</select></label>
-          <label style="grid-column:span 2"><span>Фурнитура</span><select onchange="OrderStore.updateItem('spazio','${id}',{hw:this.value})">${hws.map(([v,l])=>`<option value="${v}" ${item.hw===v?'selected':''}>${l}</option>`).join('')}</select></label>
-          <label><span>Напр.</span><select onchange="OrderStore.updateItem('spazio','${id}',{dir:this.value})">
+          <label><span>Модель</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{model:this.value})">${models.map(m=>`<option value="${m}" ${item.model===m?'selected':''}>${m}</option>`).join('')}</select></label>
+          <label><span>Покрытие</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{finish:this.value})">${finishes.map(f=>`<option value="${f}" ${item.finish===f?'selected':''}>${f}</option>`).join('')}</select></label>
+          <label><span>Цвет</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{color:this.value})">${(colors.length?colors:['—']).map(c=>`<option value="${c}" ${item.color===c?'selected':''}>${c}</option>`).join('')}</select></label>
+          <label style="grid-column:span 2"><span>Остекление</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{glass:this.value})">${glasses.map(g=>`<option value="${g}" ${item.glass===g?'selected':''}>${g}</option>`).join('')}</select></label>
+          <label><span>Ш.проёма мм</span><input type="number" value="${item.wOpen||''}" onchange="OrderStore.updateItemWithHistory('spazio','${id}',{wOpen:+this.value})"></label>
+          <label><span>В.проёма мм</span><input type="number" value="${item.hOpen||''}" onchange="OrderStore.updateItemWithHistory('spazio','${id}',{hOpen:+this.value})"></label>
+          <label><span>Тип уст.</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{install:this.value})">${installs.map(i=>`<option value="${i}" ${item.install===i?'selected':''}>${i}</option>`).join('')}</select></label>
+          <label style="grid-column:span 2"><span>Фурнитура</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{hw:this.value})">${hws.map(([v,l])=>`<option value="${v}" ${item.hw===v?'selected':''}>${l}</option>`).join('')}</select></label>
+          <label><span>Напр.</span><select onchange="OrderStore.updateItemWithHistory('spazio','${id}',{dir:this.value})">
             <option value="R" ${item.dir==='R'?'selected':''}>R</option>
             <option value="L" ${item.dir==='L'?'selected':''}>L</option>
             <option value="S" ${item.dir==='S'?'selected':''}>Симм.</option></select></label>
@@ -6217,14 +6238,14 @@ function renderSpazioAluSection() {
     tr1.innerHTML = `<td class="sz-num" rowspan="2">${idx+1}</td>
       <td>
         <div class="sz-grid" style="grid-template-columns:repeat(auto-fill,minmax(118px,1fr))">
-          <label><span>Модель</span><select onchange="OrderStore.updateItem('spazioAlu','${id}',{model:this.value})">${models.map(m=>`<option value="${m}" ${item.model===m?'selected':''}>${m}</option>`).join('')}</select></label>
-          <label><span>Покрытие</span><select onchange="OrderStore.updateItem('spazioAlu','${id}',{finish:this.value})">${finishes.map(f=>`<option value="${f}" ${item.finish===f?'selected':''}>${f}</option>`).join('')}</select></label>
-          <label style="grid-column:span 2"><span>Остекление</span><select onchange="OrderStore.updateItem('spazioAlu','${id}',{glass:this.value})">${glasses.map(g=>`<option value="${g}" ${item.glass===g?'selected':''}>${g}</option>`).join('')}</select></label>
-          <label><span>Ш.проёма мм</span><input type="number" value="${item.wOpen||''}" onchange="OrderStore.updateItem('spazioAlu','${id}',{wOpen:+this.value})"></label>
-          <label><span>В.проёма мм</span><input type="number" value="${item.hOpen||''}" onchange="OrderStore.updateItem('spazioAlu','${id}',{hOpen:+this.value})"></label>
-          <label><span>Тип уст.</span><select onchange="OrderStore.updateItem('spazioAlu','${id}',{install:this.value})">${installs.map(i=>`<option value="${i}" ${item.install===i?'selected':''}>${i}</option>`).join('')}</select></label>
-          <label style="grid-column:span 2"><span>Вариант мех.</span><select onchange="OrderStore.updateItem('spazioAlu','${id}',{mech:this.value})">${mechs.map(([v,l])=>`<option value="${v}" ${item.mech===v?'selected':''}>${l}</option>`).join('')}</select></label>
-          <label><span>Напр.</span><select onchange="OrderStore.updateItem('spazioAlu','${id}',{dir:this.value})">
+          <label><span>Модель</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{model:this.value})">${models.map(m=>`<option value="${m}" ${item.model===m?'selected':''}>${m}</option>`).join('')}</select></label>
+          <label><span>Покрытие</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{finish:this.value})">${finishes.map(f=>`<option value="${f}" ${item.finish===f?'selected':''}>${f}</option>`).join('')}</select></label>
+          <label style="grid-column:span 2"><span>Остекление</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{glass:this.value})">${glasses.map(g=>`<option value="${g}" ${item.glass===g?'selected':''}>${g}</option>`).join('')}</select></label>
+          <label><span>Ш.проёма мм</span><input type="number" value="${item.wOpen||''}" onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{wOpen:+this.value})"></label>
+          <label><span>В.проёма мм</span><input type="number" value="${item.hOpen||''}" onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{hOpen:+this.value})"></label>
+          <label><span>Тип уст.</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{install:this.value})">${installs.map(i=>`<option value="${i}" ${item.install===i?'selected':''}>${i}</option>`).join('')}</select></label>
+          <label style="grid-column:span 2"><span>Вариант мех.</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{mech:this.value})">${mechs.map(([v,l])=>`<option value="${v}" ${item.mech===v?'selected':''}>${l}</option>`).join('')}</select></label>
+          <label><span>Напр.</span><select onchange="OrderStore.updateItemWithHistory('spazioAlu','${id}',{dir:this.value})">
             <option value="R" ${item.dir==='R'?'selected':''}>R</option>
             <option value="L" ${item.dir==='L'?'selected':''}>L</option>
             <option value="S" ${item.dir==='S'?'selected':''}>Симм.</option></select></label>
@@ -6280,18 +6301,18 @@ function renderPartCompSection() {
     }).join('');
     const tr = document.createElement('tr');
     tr.innerHTML = `<td>${idx+1}</td>
-      <td><select onchange="(function(v){ const cat=getPartCompCatalog(v); const c0=cat[0]||{}; OrderStore.updateItem('partComp','${item.id}',{partType:v, kind:c0.kind||'track', n:c0.n||'', p:c0.p||0}); })(this.value)">
+      <td><select onchange="(function(v){ const cat=getPartCompCatalog(v); const c0=cat[0]||{}; OrderStore.updateItemWithHistory('partComp','${item.id}',{partType:v, kind:c0.kind||'track', n:c0.n||'', p:c0.p||0}); })(this.value)">
         <option value="spazio" ${partType==='spazio'?'selected':''}>SPAZIO (эмаль/шпон)</option>
         <option value="spazioAlu" ${partType==='spazioAlu'?'selected':''}>SPAZIO ALU</option>
       </select></td>
-      <td><select onchange="(function(sel){ const opt=sel.options[sel.selectedIndex]; OrderStore.updateItem('partComp','${item.id}',{kind:opt.dataset.kind, n:opt.textContent.split(' — ')[0], p:+opt.dataset.p}); })(this)">
+      <td><select onchange="(function(sel){ const opt=sel.options[sel.selectedIndex]; OrderStore.updateItemWithHistory('partComp','${item.id}',{kind:opt.dataset.kind, n:opt.textContent.split(' — ')[0], p:+opt.dataset.p}); })(this)">
         <option value="">— выберите —</option>${catOpts}
       </select></td>
-      <td><input value="${item.n||''}" onchange="OrderStore.updateItem('partComp','${item.id}',{n:this.value})" style="width:140px"></td>
-      <td><input type="number" value="${item.len||''}" onchange="OrderStore.updateItem('partComp','${item.id}',{len:+this.value})" style="width:70px" placeholder="мм"></td>
-      <td><input value="${item.finish||''}" onchange="OrderStore.updateItem('partComp','${item.id}',{finish:this.value})" style="width:80px"></td>
-      <td><input type="number" value="${item.qty||1}" min="1" onchange="OrderStore.updateItem('partComp','${item.id}',{qty:+this.value})" style="width:50px"></td>
-      <td><input type="number" value="${item.p||0}" onchange="OrderStore.updateItem('partComp','${item.id}',{p:+this.value})" style="width:70px"></td>
+      <td><input value="${item.n||''}" onchange="OrderStore.updateItemWithHistory('partComp','${item.id}',{n:this.value})" style="width:140px"></td>
+      <td><input type="number" value="${item.len||''}" onchange="OrderStore.updateItemWithHistory('partComp','${item.id}',{len:+this.value})" style="width:70px" placeholder="мм"></td>
+      <td><input value="${item.finish||''}" onchange="OrderStore.updateItemWithHistory('partComp','${item.id}',{finish:this.value})" style="width:80px"></td>
+      <td><input type="number" value="${item.qty||1}" min="1" onchange="OrderStore.updateItemWithHistory('partComp','${item.id}',{qty:+this.value})" style="width:50px"></td>
+      <td><input type="number" value="${item.p||0}" onchange="OrderStore.updateItemWithHistory('partComp','${item.id}',{p:+this.value})" style="width:70px"></td>
       <td class="cell-sum">${fmtRub(sum)}</td>
       <td><button class="btn danger sm" onclick="OrderStore.removeItem('partComp','${item.id}')">×</button></td>`;
     tbody.appendChild(tr);
@@ -12937,6 +12958,31 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
   #scenarioModeModal .modal-card [style*="grid-template-columns"]{grid-template-columns:1fr!important}
 }
 </style>
+
+<script>
+/* note → meta + markDirty */
+(function(){
+  function bindNote(){
+    var el = document.getElementById('note');
+    if(!el || el.dataset.boundNote) return;
+    el.dataset.boundNote = '1';
+    el.addEventListener('input', function(){
+      if(typeof OrderStore === 'undefined') return;
+      if(!OrderStore.state.meta) OrderStore.state.meta = {};
+      OrderStore.state.meta.note = el.value;
+      if(typeof OrderStore.markDirty === 'function') OrderStore.markDirty();
+    });
+    el.addEventListener('change', function(){
+      if(typeof OrderStore === 'undefined') return;
+      if(!OrderStore.state.meta) OrderStore.state.meta = {};
+      OrderStore.state.meta.note = el.value;
+      if(typeof OrderStore.markDirty === 'function') OrderStore.markDirty();
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindNote);
+  else bindNote();
+})();
+</script>
 </body>
 
 <script>
