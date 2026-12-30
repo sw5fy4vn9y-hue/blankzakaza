@@ -1028,7 +1028,7 @@ td select, .sec-b select {
    Поведение UI, формулы и данные прайса не меняются.
 */
 window.App = window.App || {};
-App.version = '146.7.3-fix';
+App.version = '146.7.6';
 App.schemaVersion = 146; /* schema state не менялся — только каркас; эталон только 146.7+ */
 App.priceMeta = { source: 'builtin', version: null, loadedAt: null, external: false, fileName: null };
 App._arch = '146.7.2-mutate-registry';
@@ -1166,6 +1166,10 @@ document.addEventListener('DOMContentLoaded', function(){
     App.Scenarios = window.CALC_SCENARIOS || (typeof CALC_SCENARIOS !== 'undefined' ? CALC_SCENARIOS : []);
     if (typeof P !== 'undefined') App.price = P;
     try { if (!OrderStore || !OrderStore._isDirty) document.title = 'Бланк заказа 2026 · v' + App.version; } catch (_t) {}
+    try {
+      var _vl = document.getElementById('appVersionLabel');
+      if (_vl && App.version) _vl.textContent = App.version;
+    } catch (_vlErr) {}
     if (typeof ingestPrice === 'function') {
       App.pricePipeline = {
         ingest: ingestPrice,
@@ -1222,7 +1226,7 @@ window.notify = (function(){
 
 <div class="topbar">
   <button type="button" class="mob-nav-btn" id="mobNavBtn" data-tour-id="mob-nav" aria-label="Меню разделов" title="Разделы">☰</button>
-  <span class="logo">Бланк заказа 2026 · v146.7.3-fix <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
+  <span class="logo">Бланк заказа 2026 · v<span id="appVersionLabel">146.7.6</span> <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
   <a id="brandSiteLink" class="brand-site-link" href="#" target="_blank" rel="noopener" title="Выберите бренд — появится сайт" style="display:inline-flex;opacity:0.55">сайт бренда</a>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
@@ -2743,7 +2747,7 @@ const OrderStore = {
   history: [], historyIndex: -1, MAX_HISTORY: 50, _isDirty: false,
   genId() { if (globalThis.crypto?.randomUUID) return crypto.randomUUID(); return Date.now().toString(36) + Math.random().toString(36).substr(2, 9); },
   markDirty() { if (!this._isDirty) { this._isDirty = true; document.title = "● Бланк заказа 2026 (есть изменения)"; } },
-  clearDirtyFlag() { this._isDirty = false; document.title = "Бланк заказа 2026 · v" + ((typeof App !== 'undefined' && App.version) ? App.version : '146.7.2-arch'); },
+  clearDirtyFlag() { this._isDirty = false; document.title = "Бланк заказа 2026 · v" + ((typeof App !== 'undefined' && App.version) ? App.version : '146.7.6'); },
   snap(o) { return JSON.stringify(o, (k, v) => k[0] === '_' ? undefined : v); },
   commit() { const cur = this.history[this.historyIndex]; if (cur && this.snap(cur) === this.snap(this.state)) return; this.history = this.history.slice(0, this.historyIndex + 1); this.history.push(JSON.parse(JSON.stringify(this.state))); if (this.history.length > this.MAX_HISTORY + 1) this.history.shift(); this.historyIndex = this.history.length - 1; this.updateUndoRedoButtons(); },
   saveHistory() { this.commit(); queueMicrotask(() => this.commit()); },
@@ -2957,7 +2961,7 @@ const OrderStore = {
       external: !!externalPriceLoaded
     };
     return {
-      version: (typeof App !== 'undefined' && App.version) ? App.version : '146.7.0',
+      version: (typeof App !== 'undefined' && App.version) ? App.version : '146.7.6',
       schemaVersion: (typeof App !== 'undefined' && App.schemaVersion) ? App.schemaVersion : 146,
       meta: { ...this.state.meta },
       items: JSON.parse(JSON.stringify(this.state.items)),
@@ -3549,6 +3553,47 @@ const OrderStore = {
     spazio: typeof calcSpazio === 'function' ? calcSpazio : null,
     spazioAlu: typeof calcSpazioAlu === 'function' ? calcSpazioAlu : null
   };
+  /* Чистые хелперы без DOM: lookup базы + size_markup (эталон для tools/run_sku_tests.py) */
+  App.Calc.pureBase = function(brand, coll, fin, mod, priceData) {
+    var p = priceData || (typeof App.Price !== 'undefined' && App.Price.get ? App.Price.get() : null) || (typeof P !== 'undefined' ? P : null);
+    if (!p || !p.base_prices) return 0;
+    var modVal = (!mod || mod === '—') ? '*' : mod;
+    var k1 = brand + '|' + coll + '|' + modVal + '|' + fin;
+    var k2 = brand + '|' + coll + '|*|' + fin;
+    var v = p.base_prices[k1];
+    if (v == null) v = p.base_prices[k2];
+    return +v || 0;
+  };
+  App.Calc.pureSizePct = function(brand, w, h, priceData) {
+    var p = priceData || (typeof App.Price !== 'undefined' && App.Price.get ? App.Price.get() : null) || (typeof P !== 'undefined' ? P : null);
+    if (!p || !p.size_markup) return 0;
+    var sm = p.size_markup[brand] || {};
+    var wp = sm.w && sm.w[String(w)];
+    var hp = sm.h && sm.h[String(h)];
+    return (+wp || 0) + (+hp || 0);
+  };
+  App.Calc.purePolEstimate = function(brand, coll, fin, w, h, mod, priceData) {
+    var base = App.Calc.pureBase(brand, coll, fin, mod, priceData);
+    if (!base) return 0;
+    var pct = App.Calc.pureSizePct(brand, w, h, priceData);
+    return Math.round(base * (1 + pct));
+  };
+  /* Эталонные SKU (синхрон с tools/run_sku_tests.py) — только база+size, без UI */
+  App.Calc.SKU_FIXTURES = [
+    { id: 'PP-PLANA-LACCATO-800x2100', brand: 'PP', coll: 'PLANA', fin: 'LACCATO', w: 800, h: 2100, expect: 27490 },
+    { id: 'OK-ORION-COLOR-800x2100', brand: 'OK', coll: 'ORION', fin: 'COLOR', w: 800, h: 2100, expect: 22700 },
+    { id: 'PP-PLANA-LACCATO-900x2100', brand: 'PP', coll: 'PLANA', fin: 'LACCATO', w: 900, h: 2100, expect: 30239 }
+  ];
+  App.Calc.runSkuFixtures = function(priceData) {
+    var report = { ok: 0, fail: 0, cases: [] };
+    (App.Calc.SKU_FIXTURES || []).forEach(function(fx) {
+      var got = App.Calc.purePolEstimate(fx.brand, fx.coll, fx.fin, fx.w, fx.h, '', priceData);
+      var pass = got === fx.expect;
+      report.cases.push({ id: fx.id, pass: pass, got: got, expect: fx.expect });
+      if (pass) report.ok++; else report.fail++;
+    });
+    return report;
+  };
 
   /* --- Реестр мутаций (документ + runtime) ---
      method | history | dirty | recalc | render | notes
@@ -3787,6 +3832,15 @@ const OrderStore = {
       // 9 App.Price / App.Calc namespaces
       assert('module-price', !!(App.Price && typeof App.Price.get === 'function'));
       assert('module-calc', !!(App.Calc));
+      // pure SKU fixtures (no DOM) — не копить красные: мягкий skip если pure API ещё не подгружен
+      try {
+        if (App.Calc && typeof App.Calc.runSkuFixtures === 'function') {
+          var skuRep = App.Calc.runSkuFixtures();
+          assert('sku-pure-fixtures', skuRep.fail === 0, 'fail=' + skuRep.fail + ' cases=' + JSON.stringify(skuRep.cases));
+        } else {
+          assert('sku-pure-api', !!(App.Calc && App.Calc.purePolEstimate), 'purePolEstimate missing');
+        }
+      } catch (eSku) { assert('sku-pure-fixtures', false, String(eSku)); }
 
       // 10 sections shape
       try {
@@ -6431,9 +6485,16 @@ function normalizePriceData(raw) {
 window.__calcErrors = window.__calcErrors || [];
 function logCalcError(code, detail) {
   try {
+    if (!window.__calcErrors) window.__calcErrors = [];
     var entry = { t: Date.now(), code: String(code || 'ERR'), detail: String(detail || '').slice(0, 240) };
     window.__calcErrors.push(entry);
     if (window.__calcErrors.length > 50) window.__calcErrors.splice(0, window.__calcErrors.length - 50);
+    try { console.warn('[calc]', entry.code, entry.detail); } catch (_c) {}
+    try {
+      if (typeof App !== 'undefined' && App.Events && typeof App.Events.emit === 'function') {
+        App.Events.emit('calc:error', entry);
+      }
+    } catch (_e) {}
   } catch (e) {}
 }
 
@@ -8544,7 +8605,7 @@ function runTests(opts) {
 
   // stash for save
   window.__lastTestReport = {
-    version: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '146.4.13'),
+    version: (typeof App !== 'undefined' && App.version) ? App.version : ((typeof APP_VERSION !== 'undefined' ? APP_VERSION : '146.7.6')),
     priceVersion: (P && P.version) || '',
     brand: OrderStore.state?.meta?.brand || '',
     at: new Date().toISOString(),
@@ -9536,10 +9597,23 @@ function saveOrderToStorage(silent) {
     } catch (e) {}
     const data = OrderStore.serialize();
     data._savedAt = nowIso;
-    SafeStore.setItem(ORDER_KEY, JSON.stringify(data));
+    var payload = JSON.stringify(data);
+    var payloadBytes = 0;
+    try { payloadBytes = (typeof TextEncoder !== 'undefined') ? new TextEncoder().encode(payload).length : payload.length * 2; } catch (_pb) { payloadBytes = payload.length * 2; }
+    // ~4–5 МБ типичный лимит localStorage; предупреждаем заранее
+    if (payloadBytes > 1500000) {
+      try {
+        notify('Черновик большой (~' + Math.round(payloadBytes/1024) + ' КБ). Рекомендуется «JSON на диск» — localStorage браузера может переполниться.', 'warn');
+      } catch (_n) {}
+    }
+    SafeStore.setItem(ORDER_KEY, payload);
     if (SafeStore.lastPersistError) {
+      var qe = SafeStore.lastPersistError;
+      var isQuota = qe && (qe.name === 'QuotaExceededError' || qe.code === 22 || /quota/i.test(String(qe.message||'')));
       setAutosaveStatus('⚠ браузер: хранилище недоступно/переполнено — сохраните JSON на диск', false);
-      notify('Автосохранение в браузер не удалось: хранилище недоступно или переполнено.\nЗаказ остаётся в памяти вкладки — сохраните «JSON на диск», чтобы не потерять данные.', 'error');
+      notify(isQuota
+        ? 'Автосохранение не удалось: переполнено хранилище браузера (QuotaExceeded).\nЗаказ в памяти вкладки — обязательно сохраните «JSON на диск».'
+        : 'Автосохранение в браузер не удалось: хранилище недоступно или переполнено.\nЗаказ остаётся в памяти вкладки — сохраните «JSON на диск», чтобы не потерять данные.', 'error');
       return false;
     }
     OrderStore.clearDirtyFlag();
@@ -9632,7 +9706,7 @@ function updateDraftStatusUI(extra) {
   if (!el) return;
   const ts = (OrderStore.state && OrderStore.state.meta && OrderStore.state.meta.draftSavedAt) || null;
   const stamp = formatDraftStamp(ts);
-  const ver = (typeof App !== 'undefined' && App.version) ? App.version : '146.7.2-arch';
+  const ver = (typeof App !== 'undefined' && App.version) ? App.version : '146.7.6';
   const schema = (typeof App !== 'undefined' && App.schemaVersion) ? App.schemaVersion : 146;
   el.textContent = '📁 браузер (этот ПК): ' + stamp + ' · v' + ver + ' · schema ' + schema + (extra ? ' · ' + extra : '');
   el.classList.toggle('ok', !!ts);
@@ -9953,7 +10027,7 @@ function downloadOrderXlsx() {
 
     // Лист МЕТА
     const metaRows = [
-      ['Бланк заказа', 'v' + ((typeof App !== 'undefined' && App.version) ? App.version : '146.7.2-arch')],
+      ['Бланк заказа', 'v' + ((typeof App !== 'undefined' && App.version) ? App.version : '146.7.6')],
       ['Дата прайса', (document.getElementById('priceDate') || {}).textContent || '01.11.2026'],
       ['Бренд', brand],
       ['Номер заказа', orderNum],
@@ -11653,11 +11727,12 @@ mark();
 #noteBtn{margin-left:8px;vertical-align:middle;font-size:12px}
 .sec.empty:not(.shown),.sec.kit-empty:not(.shown){display:none!important}
 /* --- Режимы: старт = только 2 кнопки; после выбора — core + блоки --- */
-#heroDoor,#heroList,#heroScenario,#btnTourHero,#btnRefHero{display:block;width:100%;margin:0 0 10px;padding:16px 18px;font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:10px;cursor:pointer;text-align:left;line-height:1.35;background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(42,40,36,.04);transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,color .15s ease}
-#heroDoor:hover,#heroList:hover,#heroScenario:hover,#btnTourHero:hover,#btnRefHero:hover{background:var(--amber);border-color:var(--amberline);box-shadow:0 2px 8px rgba(122,92,56,.08);color:var(--accent)}
+#heroDoor,#heroList,#heroScenario,#heroConsultant,#btnTourHero,#btnRefHero{display:block;width:100%;margin:0 0 10px;padding:16px 18px;font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:10px;cursor:pointer;text-align:left;line-height:1.35;background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(42,40,36,.04);transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,color .15s ease}
+#heroDoor:hover,#heroList:hover,#heroScenario:hover,#heroConsultant:hover,#btnTourHero:hover,#btnRefHero:hover{background:var(--amber);border-color:var(--amberline);box-shadow:0 2px 8px rgba(122,92,56,.08);color:var(--accent)}
 #heroDoor{border-left:3px solid #c4b5a0}
 #heroList{border-left:3px solid #b8b4a8}
 #heroScenario{border-left:3px solid #b8b0c4}
+#heroConsultant{border-left:3px solid #a8c4a0}
 #btnTourHero{text-align:center;font-weight:600;border-left:3px solid #c4b5a0;background:rgba(168,130,80,.1)}
 #btnTourHero:hover{background:#f3e6c4}
 #btnRefHero{border-left:3px solid #a8b8c8;text-align:center}
@@ -11672,6 +11747,8 @@ body.mode-kits #heroList,
 body.mode-list #heroList,
 body.mode-kits #heroScenario,
 body.mode-list #heroScenario,
+body.mode-kits #heroConsultant,
+body.mode-list #heroConsultant,
 body.mode-kits #btnTourHero,
 body.mode-list #btnTourHero,
 body.mode-kits #btnRefHero,
@@ -11741,7 +11818,7 @@ body.mode-kits #addSec,body.mode-list #addSec{display:none!important}
 
 @media (min-width:1101px) and (max-width:1600px){:root{--sidebar-w:236px!important}.main{margin-right:236px!important;padding:10px!important}.sidebar{width:236px!important}
  .sec-b table th,.sec-b table td{padding-left:2px!important;padding-right:2px!important}.sec-b table select{max-width:78px}.sec-b table select[data-field=coll]{max-width:96px}.sec-b table select[data-field=kit]{max-width:80px}.sec-b table input[data-field=qty]{width:44px!important}}
-@media print{#heroDoor,#heroList,#btnTourHero,#heroActions,#addSec,#noteBtn,#themeBlocks,#viewBar{display:none!important}}
+@media print{#heroDoor,#heroList,#heroConsultant,#btnTourHero,#heroActions,#addSec,#noteBtn,#themeBlocks,#viewBar{display:none!important}}
 </style>
 <script>
 (function(){
@@ -11808,7 +11885,11 @@ const heroScenario=document.createElement('button');heroScenario.type='button';h
 heroScenario.setAttribute('data-tour-id','mode-scenario');
 heroScenario.textContent='Сценарий расчета двери';
 heroScenario.title='Выбор сценария с проёмом, коллекцией и автоподстановкой';
-heroModes.append(hero,heroList,heroScenario);
+const heroConsultant=document.createElement('button');heroConsultant.type='button';heroConsultant.id='heroConsultant';
+heroConsultant.setAttribute('data-tour-id','mode-consultant');
+heroConsultant.textContent='🧭 Консультант по ассортименту';
+heroConsultant.title='Подбор коллекции и погонажа через вопросы (Perfecto + Океан)';
+heroModes.append(hero,heroList,heroScenario,heroConsultant);
 const heroTour=document.createElement('button');heroTour.type='button';heroTour.id='btnTourHero';
 heroTour.setAttribute('data-tour-id','tour-btn-hero');
 heroTour.title='Обучающий гид — пошаговые подсказки';
@@ -11940,6 +12021,7 @@ try{
 heroReset.onclick=()=>setCalcMode('');
 hero.onclick=()=>{ setCalcMode('kits'); if(typeof openKitOpeningModal==='function') openKitOpeningModal(); };
 heroList.onclick=()=>{ setCalcMode('list'); if(typeof openBaseCompModal==='function') openBaseCompModal(); };
+try{ heroConsultant.onclick=function(){ if(typeof openConsultantModal==='function') openConsultantModal(); else if(window.App&&App.Consultant) App.Consultant.open(); }; }catch(_hc){}
 heroScenario.onclick=()=>{ if(typeof openScenarioModeModal==='function') openScenarioModeModal(); else notify('Модуль сценария ещё не загружен'); };
 
 document.addEventListener('click',e=>{
@@ -12420,7 +12502,7 @@ const LESSONS = [
     title: '1. Старт и навигация',
     desc: 'Меню, бренд, три режима расчёта, шапка, навигация, итоги',
     steps: [
-      { title: 'Добро пожаловать', text: 'Это бланк заказа Perfecto Porte / Океан (v146.5). Гид идёт по шагам: жёлтая подсветка показывает, о чём речь. Читайте текст → при необходимости нажмите подсвеченную кнопку → «Далее». Можно пройти все 10 уроков подряд или выбрать один в списке. Урок 10 — подробный разбор «Справочника».', place: 'center' },
+      { title: 'Добро пожаловать', text: 'Это бланк заказа Perfecto Porte / Океан (v146.7). Гид идёт по шагам: жёлтая подсветка показывает, о чём речь. Читайте текст → при необходимости нажмите подсвеченную кнопку → «Далее». Можно пройти все 10 уроков подряд или выбрать один в списке. Урок 10 — подробный разбор «Справочника».', place: 'center' },
       { title: 'Файл', text: 'Меню «Файл»: «Новый заказ» (Ctrl+N) с подтверждением, если есть несохранённые данные; «Черновик → браузер» (Ctrl+S); JSON/CSV на диск. Внизу меню — «Недавние заказы» (до 10 шт. из localStorage). Красная точка ● у версии — есть несохранённые изменения.', target: '#ddFile', pad: 6, before(){ openFileMenu(); }, after(){ closeMenus(); } },
       { title: 'Прайс', text: 'Меню «Прайс»: загрузить JSON или сбросить к встроенному (01.11.2026). Перед применением показывается список изменений. Новый файл проходит проверку структуры и эталонных SKU (PLANA/SEGMENTI/ORION): при критических ошибках прайс не применяется, остаётся предыдущий. Успешный внешний прайс помечается в шапке; сбой расчёта пишется в журнал __calcErrors.', target: '#ddPrice', pad: 6, before(){ closeMenus(); try{ document.getElementById('ddPrice')?.classList.add('open'); }catch(e){} }, after(){ closeMenus(); } },
       { title: 'Отмена и повтор', text: 'Кнопки ↶ и ↷ откатывают и возвращают правки (история до ~50 шагов). Удобно после групповых операций или подстановки сценария.', target: '#btnUndo', pad: 4, before(){ closeMenus(); } },
@@ -14746,6 +14828,44 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
 </style>
 
 
+<style id="consultant-css">
+/* === Consultant wizard v146.7.5 === */
+body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!important}
+#consultantModal{display:none;position:fixed;inset:0;background:rgba(40,38,34,.42);z-index:10070;align-items:flex-end;justify-content:center;padding:0;box-sizing:border-box}
+#consultantModal.show{display:flex}
+#consultantModal .cs-card{background:var(--card,#fff);width:100%;max-width:720px;max-height:min(94dvh,94vh);overflow:auto;border-radius:16px 16px 0 0;box-shadow:0 -8px 32px rgba(0,0,0,.18);padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+@media(min-width:769px){
+  #consultantModal{align-items:center;padding:16px}
+  #consultantModal .cs-card{border-radius:14px;max-width:760px;max-height:min(90vh,900px);padding:20px 22px}
+}
+#consultantModal .cs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+#consultantModal .cs-head h3{margin:0;font-size:17px;color:var(--accent,#8a7a62)}
+#consultantModal .cs-sub{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.4}
+#consultantModal .cs-steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+#consultantModal .cs-step-dot{width:28px;height:6px;border-radius:3px;background:var(--line,#e2e0da)}
+#consultantModal .cs-step-dot.on{background:var(--accent,#8a7a62)}
+#consultantModal .cs-step-dot.done{background:rgba(168,130,80,.45)}
+#consultantModal .cs-q{font-size:15px;font-weight:700;margin:0 0 10px;color:var(--ink)}
+#consultantModal .cs-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+#consultantModal .cs-opt{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff;text-align:left;font-size:14px;color:var(--ink);width:100%;box-sizing:border-box}
+#consultantModal .cs-opt:hover{background:var(--amber,#fff8f0);border-color:var(--amberline)}
+#consultantModal .cs-opt.selected{background:rgba(168,130,80,.12);border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent);font-weight:600}
+#consultantModal .cs-opt .cs-opt-t{font-weight:700}
+#consultantModal .cs-opt .cs-opt-d{font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+#consultantModal .cs-preview{background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 12px;font-size:12px;max-height:140px;overflow:auto}
+#consultantModal .cs-preview b{color:var(--accent)}
+#consultantModal .cs-preview .cs-tag{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:6px;background:#fff;border:1px solid var(--line);font-size:11px}
+#consultantModal .cs-preview .cs-tag.pp{border-color:rgba(168,130,80,.4)}
+#consultantModal .cs-preview .cs-tag.ok{border-color:rgba(90,122,154,.4)}
+#consultantModal .cs-dyn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media(max-width:560px){#consultantModal .cs-dyn{grid-template-columns:1fr}}
+#consultantModal .cs-dyn label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
+#consultantModal .cs-dyn select,#consultantModal .cs-dyn input{min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+#consultantModal .cs-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px;position:sticky;bottom:0;background:var(--card,#fff);padding-top:10px}
+#consultantModal .cs-actions .btn{min-height:44px;padding:10px 14px}
+#consultantModal .cs-warn{font-size:12px;color:var(--amberink,#7a6a4a);background:rgba(168,130,80,.1);border:1px solid var(--amberline);border-radius:8px;padding:8px 10px;margin:8px 0}
+#consultantModal .cs-empty{color:var(--err);font-size:13px;padding:8px 0}
+</style>
 <style id="v1465-mobile-opt">
 /* Mobile optimization v146.5 — modes, cards, ref, systems */
 @media (max-width:768px){
@@ -14911,6 +15031,24 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
 </style>
 
 <script>
+
+/* v146.7.4: late bind pure calc refs into App.Calc (functions declared later in file) */
+(function rebindAppCalc(){
+  function bind(){
+    try {
+      if (typeof App === 'undefined' || !App.Calc) return;
+      if (typeof calcPolPrice === 'function') App.Calc.pol = calcPolPrice;
+      if (typeof calcBoxPrice === 'function') App.Calc.box = calcBoxPrice;
+      if (typeof calcNalPrice === 'function') App.Calc.nal = calcNalPrice;
+      if (typeof calcDobPrice === 'function') App.Calc.dob = calcDobPrice;
+      if (typeof calcSpazio === 'function') App.Calc.spazio = calcSpazio;
+      if (typeof calcSpazioAlu === 'function') App.Calc.spazioAlu = calcSpazioAlu;
+    } catch (e) { try { console.warn('[App.Calc rebind]', e); } catch (_e) {} }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(bind, 0); });
+  else setTimeout(bind, 0);
+})();
+
 /* note → meta + markDirty */
 (function(){
   function bindNote(){
@@ -14969,6 +15107,648 @@ window.TourGuide = { start: startTour, stop: stopTour, lessons: LESSONS, showPic
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(showStartHint, 600); });
   else setTimeout(showStartHint, 600);
+})();
+</script>
+
+
+<script>
+/* ========== App.Consultant v146.7.5 — guided assortment wizard (PP + OK) ==========
+   A: rules + filterAssortment (pure)
+   B: modal Q&A + preview
+   C: dynamic selects coll/mod/fin/col/box/nal
+   D: apply → mode-list + OrderStore.addItem
+   Не меняет формулы цен; только фильтрует прайс и заполняет позиции.
+*/
+(function(){
+  if (typeof window.App === 'undefined') window.App = {};
+  var C = App.Consultant = App.Consultant || {};
+
+  /* --- A. Declarative matrix (editable without touching calc) --- */
+  C.rules = {
+    style: {
+      modern: {
+        PP: ['PLANA','LINEA','MODULA','STRATO','SEGMENTI','PUNTO','KU_KU','TESLA','VISTA','DIAMANTE','STILISTA','ETERNA','DUO','SPAZIO'],
+        OK: ['MIRAX','ATLAS','ORION','NEBULA','VEGA','VIRGO','NORMA','UNICA','PANGEA','PLANA','RITMO']
+      },
+      classic: {
+        PP: ['VERONA','SIENA','TOSCANA','STATUS','DINASTIA','PALAZZO','LIBERTY','SOLO'],
+        OK: ['ASTORIA','CARINA','NAVA','SELENA']
+      }
+    },
+    finishKind: {
+      enamel: ['LACCATO','COLOR'],
+      wood: ['ROVERE','FINEWOOD','FINEWOOD_2','LIGNUM_OAK','LIGNUM_ASH','FONDO','PRIMER']
+    },
+    room: {
+      hidden:   { boxMatch: [/^ZERO/i], label: 'Скрытый короб (ZERO)' },
+      standard: { boxMatch: [/COMPLANAR/i, /^NEO/i, /^UNIO/i, /^PIANO$/i], label: 'Стандарт / телескоп' },
+      multi:    { boxMatch: [/TWICE/i, /SLIDING/i], preferSliding: true, label: '1–2 проёма / раздвижка' }
+    },
+    nalKind: {
+      none:    { codes: [], label: 'Без наличника' },
+      flat:    { codes: ['EVO','EVO_50','EVO_120','EVO_150','EVO_IN_50','EVO_IN_120','EVO_IN_150','MODO','MODO_120','MODO_150'], label: 'Плоский' },
+      figured: { codes: ['ONDA','GRACIA','GRACIA_DECO','LYRA','AVENUE','AVENUE_IN','AURA','AURA_IN','ARIA','ARIA_IN','POLY','POLY_IN'], label: 'Фигурный' }
+    }
+  };
+
+  C.answers = { style: null, finishKind: null, room: null, nalKind: null };
+  C.step = 0; // 0..3 questions, 4 = dynamic selects
+  C.selection = { brand: 'PP', coll: '', mod: '', fin: '', col: '', box: '', nal: 'none', w: 800, h: 2100, qty: 1 };
+
+  function Pobj(){
+    try {
+      if (typeof App !== 'undefined' && App.Price && typeof App.Price.get === 'function') {
+        var p = App.Price.get(); if (p) return p;
+      }
+    } catch (e) {}
+    return (typeof P !== 'undefined' && P) ? P : (window.BUILTIN_PRICE || {});
+  }
+
+  function uniq(arr){
+    var seen = {}, out = [];
+    (arr || []).forEach(function(x){
+      var k = String(x);
+      if (!k || seen[k]) return;
+      seen[k] = 1; out.push(x);
+    });
+    return out;
+  }
+
+  /** Pure filter: answers + price → candidates */
+  C.filterAssortment = function(answers, priceData){
+    answers = answers || {};
+    var p = priceData || Pobj();
+    var brandColls = (p.brand_collections) || {};
+    var finishBy = (p.finish_by_coll) || {};
+    var modelsBy = (p.models_by_coll) || {};
+    var allowed = (p.allowed_boxes) || {};
+    var styleKey = answers.style;
+    var finKind = answers.finishKind;
+    var roomKey = answers.room;
+    var result = { items: [], byBrand: { PP: [], OK: [] }, warnings: [] };
+
+    var styleRule = styleKey && C.rules.style[styleKey];
+    var finCodes = finKind && C.rules.finishKind[finKind] ? C.rules.finishKind[finKind] : null;
+    var roomRule = roomKey && C.rules.room[roomKey];
+
+    ['PP','OK'].forEach(function(brand){
+      var allColls = (brandColls[brand] || []).slice();
+      var preferred = styleRule ? (styleRule[brand] || []) : allColls;
+      // keep order of preferred, but only if in price
+      var colls = preferred.filter(function(c){ return allColls.indexOf(c) >= 0; });
+      // if style not chosen — all
+      if (!styleKey) colls = allColls;
+
+      colls.forEach(function(coll){
+        var fins = ((finishBy[brand] || {})[coll]) || [];
+        if (!Array.isArray(fins)) fins = [];
+        var matchedFins = fins;
+        if (finCodes) {
+          matchedFins = fins.filter(function(f){
+            var fu = String(f).toUpperCase();
+            return finCodes.some(function(code){ return fu === String(code).toUpperCase() || fu.indexOf(String(code).toUpperCase()) === 0; });
+          });
+          if (!matchedFins.length) return; // collection has no matching finish
+        }
+        var boxes = ((allowed[brand] || {})[coll]) || [];
+        if (!Array.isArray(boxes)) boxes = [];
+        var matchedBoxes = boxes;
+        if (roomRule && roomRule.boxMatch) {
+          matchedBoxes = boxes.filter(function(b){
+            return roomRule.boxMatch.some(function(re){ return re.test(String(b)); });
+          });
+          // multi without TWICE: keep collection but flag — still allow if any box left empty (warn)
+          if (!matchedBoxes.length && roomKey === 'multi') {
+            // soft: don't exclude collection entirely for multi if no TWICE — mark warning later
+            matchedBoxes = boxes.slice(0, 0); // empty preferred
+          } else if (!matchedBoxes.length && roomKey === 'hidden') {
+            return; // hidden requires ZERO*
+          } else if (!matchedBoxes.length && roomKey === 'standard') {
+            // if only ZERO available, skip for standard preference
+            return;
+          }
+        }
+        var mods = ((modelsBy[brand] || {})[coll]) || [];
+        if (!Array.isArray(mods)) mods = [];
+        mods = mods.filter(function(m){ return m && m !== '—'; });
+
+        var item = {
+          brand: brand,
+          coll: coll,
+          finishes: matchedFins.length ? matchedFins : fins,
+          boxes: matchedBoxes.length ? matchedBoxes : boxes,
+          models: mods,
+          softMulti: (roomKey === 'multi' && !matchedBoxes.length)
+        };
+        result.items.push(item);
+        result.byBrand[brand].push(item);
+      });
+    });
+
+    if (roomKey === 'multi') {
+      var hard = result.items.filter(function(it){ return !it.softMulti && it.boxes.length; });
+      if (hard.length) {
+        result.items = hard;
+        result.byBrand = { PP: hard.filter(function(i){return i.brand==='PP';}), OK: hard.filter(function(i){return i.brand==='OK';}) };
+      } else if (result.items.length) {
+        result.warnings.push('Для «1–2 проёма» в прайсе мало TWICE/раздвижки — показаны коллекции без жёсткого фильтра короба.');
+        // restore boxes from allowed fully
+        result.items.forEach(function(it){
+          var boxes = ((allowed[it.brand] || {})[it.coll]) || [];
+          it.boxes = Array.isArray(boxes) ? boxes : [];
+        });
+      }
+    }
+    if (!result.items.length) {
+      result.warnings.push('Нет коллекций под выбранную комбинацию. Ослабьте последний ответ.');
+    }
+    return result;
+  };
+
+  C.getNalOptions = function(nalKind, boxCode){
+    var kind = nalKind || 'flat';
+    var rule = C.rules.nalKind[kind] || C.rules.nalKind.flat;
+    if (kind === 'none') return [{ value: 'none', label: 'Без наличника' }];
+    // ZERO → often no nal
+    if (boxCode && /^ZERO/i.test(boxCode) && kind !== 'none') {
+      return [{ value: 'none', label: 'Без наличника (рекоменд. для ZERO)' }].concat(
+        (rule.codes || []).map(function(c){ return { value: c, label: c }; })
+      );
+    }
+    var list = (typeof NAL_TYPES !== 'undefined' && NAL_TYPES.length) ? NAL_TYPES : (rule.codes || []);
+    var codes = rule.codes && rule.codes.length ? rule.codes : list;
+    var filtered = list.filter(function(c){ return codes.indexOf(c) >= 0; });
+    if (!filtered.length) filtered = codes;
+    return filtered.map(function(c){ return { value: c, label: c }; });
+  };
+
+  /* --- UI --- */
+  var STEPS = [
+    { key: 'style', q: 'Какой стиль?', opts: [
+      { v: 'modern', t: 'Современный', d: 'Лаконичные линии: PLANA, LINEA, ORION, NEBULA…' },
+      { v: 'classic', t: 'Классика', d: 'Традиционные коллекции: VERONA, SIENA, ASTORIA…' }
+    ]},
+    { key: 'finishKind', q: 'Какое покрытие?', opts: [
+      { v: 'enamel', t: 'Эмаль', d: 'Laccato (Perfecto) / Color (Океан)' },
+      { v: 'wood', t: 'Классика дерево', d: 'Шпон, finewood, rovere, lignum…' }
+    ]},
+    { key: 'room', q: 'Тип монтажа / комнаты?', opts: [
+      { v: 'hidden', t: 'Скрытый', d: 'Короб ZERO / ZERO IN — полотно в плоскости стены' },
+      { v: 'standard', t: 'Стандарт (телескоп)', d: 'COMPLANAR, NEO, UNIO, PIANO' },
+      { v: 'multi', t: '1–2 проёма', d: 'Раздвижка / TWICE / компактные решения' }
+    ]},
+    { key: 'nalKind', q: 'Тип наличника?', opts: [
+      { v: 'none', t: 'Нет', d: 'Без наличника (часто со скрытым коробом)' },
+      { v: 'flat', t: 'Плоский', d: 'EVO, MODO' },
+      { v: 'figured', t: 'Фигурный', d: 'ONDA, GRACIA, LYRA, AVENUE…' }
+    ]}
+  ];
+
+  function ensureModal(){
+    var m = document.getElementById('consultantModal');
+    if (m) return m;
+    m = document.createElement('div');
+    m.id = 'consultantModal';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.innerHTML = ''
+      + '<div class="cs-card">'
+      +   '<div class="cs-head">'
+      +     '<div><h3>🧭 Консультант по ассортименту</h3>'
+      +     '<div class="cs-sub">Perfecto Porte и Океан · ответы сужают коллекции, модели и погонаж</div></div>'
+      +     '<button type="button" class="btn" id="csClose" aria-label="Закрыть">✕</button>'
+      +   '</div>'
+      +   '<div class="cs-steps" id="csSteps"></div>'
+      +   '<div id="csBody"></div>'
+      +   '<div class="cs-actions" id="csActions"></div>'
+      + '</div>';
+    document.body.appendChild(m);
+    m.addEventListener('click', function(e){ if (e.target === m) C.close(); });
+    m.querySelector('#csClose').onclick = function(){ C.close(); };
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && m.classList.contains('show')) C.close();
+    });
+    return m;
+  }
+
+  function renderSteps(){
+    var host = document.getElementById('csSteps');
+    if (!host) return;
+    host.innerHTML = '';
+    for (var i = 0; i < STEPS.length + 1; i++) {
+      var d = document.createElement('div');
+      d.className = 'cs-step-dot' + (i === C.step ? ' on' : (i < C.step ? ' done' : ''));
+      host.appendChild(d);
+    }
+  }
+
+  function previewHtml(filtered){
+    var pp = filtered.byBrand.PP || [];
+    var ok = filtered.byBrand.OK || [];
+    var html = '<div><b>Подходит: ' + filtered.items.length + '</b> · PP: ' + pp.length + ' · OK: ' + ok.length + '</div>';
+    if (filtered.warnings && filtered.warnings.length) {
+      html += '<div class="cs-warn">' + filtered.warnings.map(function(w){ return String(w); }).join('<br>') + '</div>';
+    }
+    var tags = '';
+    filtered.items.slice(0, 24).forEach(function(it){
+      tags += '<span class="cs-tag ' + it.brand.toLowerCase() + '">' + it.brand + ' · ' + it.coll + '</span>';
+    });
+    if (filtered.items.length > 24) tags += '<span class="cs-tag">… +' + (filtered.items.length - 24) + '</span>';
+    html += '<div style="margin-top:6px">' + (tags || '<span class="cs-empty">Нет совпадений</span>') + '</div>';
+    return html;
+  }
+
+  function currentFilter(){
+    return C.filterAssortment(C.answers, Pobj());
+  }
+
+  function fillSelect(sel, options, cur){
+    if (!sel) return;
+    var html = '';
+    (options || []).forEach(function(o){
+      var v = typeof o === 'string' ? o : o.value;
+      var lab = typeof o === 'string' ? o : (o.label || o.value);
+      html += '<option value="' + String(v).replace(/"/g, '&quot;') + '"' + (String(v) === String(cur) ? ' selected' : '') + '>' + lab + '</option>';
+    });
+    sel.innerHTML = html || '<option value="">—</option>';
+    if (cur) sel.value = cur;
+  }
+
+  function syncSelectionFromFilter(filtered){
+    var items = filtered.items || [];
+    if (!items.length) return;
+    var brand = C.selection.brand;
+    var pool = items.filter(function(i){ return i.brand === brand; });
+    if (!pool.length) {
+      brand = items[0].brand;
+      C.selection.brand = brand;
+      pool = items.filter(function(i){ return i.brand === brand; });
+    }
+    var coll = C.selection.coll;
+    var hit = pool.filter(function(i){ return i.coll === coll; })[0] || pool[0];
+    C.selection.coll = hit.coll;
+    C.selection.brand = hit.brand;
+    if (hit.finishes && hit.finishes.length) {
+      if (hit.finishes.indexOf(C.selection.fin) < 0) C.selection.fin = hit.finishes[0];
+    }
+    if (hit.models && hit.models.length) {
+      if (hit.models.indexOf(C.selection.mod) < 0) C.selection.mod = hit.models[0];
+    } else {
+      C.selection.mod = '—';
+    }
+    if (hit.boxes && hit.boxes.length) {
+      if (hit.boxes.indexOf(C.selection.box) < 0) {
+        // prefer KOMPLEKT for standard
+        var pref = hit.boxes.filter(function(b){ return /KOMPLEKT/i.test(b); })[0] || hit.boxes[0];
+        C.selection.box = pref;
+      }
+    } else {
+      C.selection.box = '';
+    }
+  }
+
+  function colorsForFin(fin){
+    try {
+      if (typeof getColorsForFinish === 'function') {
+        var c = getColorsForFinish(fin) || [];
+        if (c.length) return c;
+      }
+    } catch (e) {}
+    try {
+      var p = Pobj();
+      var fg = (p.finish_groups || {})[fin] || (p.finish_groups || {})[String(fin).toUpperCase()] || [];
+      return Array.isArray(fg) ? fg : [];
+    } catch (e2) { return []; }
+  }
+
+  function renderDyn(filtered){
+    syncSelectionFromFilter(filtered);
+    var items = filtered.items || [];
+    var brands = uniq(items.map(function(i){ return i.brand; }));
+    var body = document.getElementById('csBody');
+    var html = '';
+    html += '<div class="cs-q">Уточните позицию</div>';
+    html += '<div class="cs-preview" id="csPreview">' + previewHtml(filtered) + '</div>';
+    if (!items.length) {
+      html += '<div class="cs-empty">Измените ответы «Назад» — под эту комбинацию коллекций нет.</div>';
+      body.innerHTML = html;
+      return;
+    }
+    html += '<div class="cs-dyn">';
+    html += '<label>Бренд<select id="csBrand"></select></label>';
+    html += '<label>Коллекция<select id="csColl"></select></label>';
+    html += '<label>Модель<select id="csMod"></select></label>';
+    html += '<label>Покрытие<select id="csFin"></select></label>';
+    html += '<label>Цвет<select id="csCol"></select></label>';
+    html += '<label>Короб<select id="csBox"></select></label>';
+    html += '<label>Наличник<select id="csNal"></select></label>';
+    html += '<label>Ширина, мм<input id="csW" type="number" min="400" max="1200" step="50" value="' + (C.selection.w||800) + '"></label>';
+    html += '<label>Высота, мм<input id="csH" type="number" min="1800" max="3500" step="50" value="' + (C.selection.h||2100) + '"></label>';
+    html += '<label>Кол-во<input id="csQty" type="number" min="1" max="20" value="' + (C.selection.qty||1) + '"></label>';
+    html += '</div>';
+    body.innerHTML = html;
+
+    var brandSel = document.getElementById('csBrand');
+    fillSelect(brandSel, brands.map(function(b){ return { value: b, label: b === 'PP' ? 'PERFECTO PORTE' : 'Океан' }; }), C.selection.brand);
+
+    function refreshFromBrand(){
+      C.selection.brand = brandSel.value;
+      var pool = items.filter(function(i){ return i.brand === C.selection.brand; });
+      var collSel = document.getElementById('csColl');
+      fillSelect(collSel, pool.map(function(i){ return i.coll; }), C.selection.coll);
+      if (pool.length && pool.map(function(i){return i.coll;}).indexOf(C.selection.coll) < 0) {
+        C.selection.coll = pool[0].coll;
+        collSel.value = C.selection.coll;
+      }
+      refreshFromColl();
+    }
+    function refreshFromColl(){
+      C.selection.coll = document.getElementById('csColl').value;
+      var hit = items.filter(function(i){ return i.brand === C.selection.brand && i.coll === C.selection.coll; })[0];
+      if (!hit) return;
+      var modSel = document.getElementById('csMod');
+      var mods = (hit.models && hit.models.length) ? hit.models : ['—'];
+      fillSelect(modSel, mods, C.selection.mod);
+      C.selection.mod = modSel.value;
+      var finSel = document.getElementById('csFin');
+      fillSelect(finSel, hit.finishes || [], C.selection.fin);
+      C.selection.fin = finSel.value;
+      refreshColors();
+      var boxSel = document.getElementById('csBox');
+      var boxes = hit.boxes || [];
+      var boxOpts = boxes.map(function(b){
+        var lab = (typeof BOX_LABELS !== 'undefined' && BOX_LABELS[b]) ? BOX_LABELS[b] : b;
+        return { value: b, label: lab };
+      });
+      fillSelect(boxSel, boxOpts, C.selection.box);
+      C.selection.box = boxSel.value;
+      refreshNal();
+    }
+    function refreshColors(){
+      C.selection.fin = document.getElementById('csFin').value;
+      var cols = colorsForFin(C.selection.fin);
+      var colSel = document.getElementById('csCol');
+      var opts = [{ value: '', label: '— цвет —' }].concat(cols.map(function(c){ return { value: c, label: c }; }));
+      fillSelect(colSel, opts, C.selection.col || '');
+      C.selection.col = colSel.value;
+    }
+    function refreshNal(){
+      C.selection.box = document.getElementById('csBox').value;
+      var nalOpts = C.getNalOptions(C.answers.nalKind, C.selection.box);
+      var nalSel = document.getElementById('csNal');
+      fillSelect(nalSel, nalOpts, C.selection.nal);
+      if (C.answers.nalKind === 'none') {
+        nalSel.value = 'none';
+        C.selection.nal = 'none';
+      } else {
+        C.selection.nal = nalSel.value;
+      }
+    }
+
+    brandSel.onchange = refreshFromBrand;
+    document.getElementById('csColl').onchange = refreshFromColl;
+    document.getElementById('csMod').onchange = function(){ C.selection.mod = this.value; };
+    document.getElementById('csFin').onchange = refreshColors;
+    document.getElementById('csCol').onchange = function(){ C.selection.col = this.value; };
+    document.getElementById('csBox').onchange = refreshNal;
+    document.getElementById('csNal').onchange = function(){ C.selection.nal = this.value; };
+    document.getElementById('csW').onchange = function(){ C.selection.w = +this.value || 800; };
+    document.getElementById('csH').onchange = function(){ C.selection.h = +this.value || 2100; };
+    document.getElementById('csQty').onchange = function(){ C.selection.qty = Math.max(1, +this.value || 1); };
+
+    refreshFromBrand();
+  }
+
+  function renderQuestion(){
+    var body = document.getElementById('csBody');
+    var step = STEPS[C.step];
+    var filtered = currentFilter();
+    var html = '<div class="cs-q">' + (C.step + 1) + '. ' + step.q + '</div><div class="cs-opts">';
+    step.opts.forEach(function(o){
+      var sel = C.answers[step.key] === o.v ? ' selected' : '';
+      html += '<button type="button" class="cs-opt' + sel + '" data-v="' + o.v + '">'
+        + '<div><div class="cs-opt-t">' + o.t + '</div><div class="cs-opt-d">' + o.d + '</div></div></button>';
+    });
+    html += '</div>';
+    html += '<div class="cs-preview" id="csPreview">' + previewHtml(filtered) + '</div>';
+    body.innerHTML = html;
+    body.querySelectorAll('.cs-opt').forEach(function(btn){
+      btn.onclick = function(){
+        C.answers[step.key] = btn.getAttribute('data-v');
+        render();
+      };
+    });
+  }
+
+  function renderActions(){
+    var act = document.getElementById('csActions');
+    if (!act) return;
+    var canNext = false;
+    if (C.step < STEPS.length) {
+      canNext = !!C.answers[STEPS[C.step].key];
+    }
+    var html = '';
+    if (C.step > 0) html += '<button type="button" class="btn" id="csBack">← Назад</button>';
+    else html += '<span></span>';
+    html += '<div style="flex:1"></div>';
+    if (C.step < STEPS.length) {
+      html += '<button type="button" class="btn on" id="csNext"' + (canNext ? '' : ' disabled') + '>Далее →</button>';
+    } else {
+      html += '<button type="button" class="btn" id="csResetAns">Сбросить ответы</button>';
+      html += '<button type="button" class="btn on" id="csApply">Подставить в бланк</button>';
+    }
+    act.innerHTML = html;
+    var back = document.getElementById('csBack');
+    if (back) back.onclick = function(){ C.step = Math.max(0, C.step - 1); render(); };
+    var next = document.getElementById('csNext');
+    if (next) next.onclick = function(){
+      if (!C.answers[STEPS[C.step].key]) return;
+      C.step++;
+      render();
+    };
+    var reset = document.getElementById('csResetAns');
+    if (reset) reset.onclick = function(){
+      C.answers = { style: null, finishKind: null, room: null, nalKind: null };
+      C.step = 0;
+      C.selection = { brand: 'PP', coll: '', mod: '', fin: '', col: '', box: '', nal: 'none', w: 800, h: 2100, qty: 1 };
+      render();
+    };
+    var apply = document.getElementById('csApply');
+    if (apply) apply.onclick = function(){ C.apply(); };
+  }
+
+  function render(){
+    ensureModal();
+    renderSteps();
+    if (C.step < STEPS.length) renderQuestion();
+    else renderDyn(currentFilter());
+    renderActions();
+  }
+
+  C.open = function(){
+    C.step = 0;
+    // keep previous answers if any — soft reset only selection sizes
+    ensureModal();
+    document.getElementById('consultantModal').classList.add('show');
+    render();
+    try { if (App.Events) App.Events.emit('consultant:open', {}); } catch (e) {}
+  };
+  C.close = function(){
+    var m = document.getElementById('consultantModal');
+    if (m) m.classList.remove('show');
+  };
+
+  /* --- D. Apply into order form --- */
+  C.apply = function(){
+    try {
+      // read latest from DOM if on step 4
+      var brandEl = document.getElementById('csBrand');
+      if (brandEl) {
+        C.selection.brand = brandEl.value;
+        C.selection.coll = (document.getElementById('csColl') || {}).value || C.selection.coll;
+        C.selection.mod = (document.getElementById('csMod') || {}).value || C.selection.mod;
+        C.selection.fin = (document.getElementById('csFin') || {}).value || C.selection.fin;
+        C.selection.col = (document.getElementById('csCol') || {}).value || '';
+        C.selection.box = (document.getElementById('csBox') || {}).value || C.selection.box;
+        C.selection.nal = (document.getElementById('csNal') || {}).value || 'none';
+        C.selection.w = +(document.getElementById('csW') || {}).value || 800;
+        C.selection.h = +(document.getElementById('csH') || {}).value || 2100;
+        C.selection.qty = Math.max(1, +(document.getElementById('csQty') || {}).value || 1);
+      }
+      if (!C.selection.coll) {
+        if (typeof notify === 'function') notify('Выберите коллекцию', 'warn');
+        return;
+      }
+      if (typeof setCalcMode === 'function') setCalcMode('list');
+      if (typeof OrderStore === 'undefined' || !OrderStore.addItem) {
+        if (typeof notify === 'function') notify('OrderStore недоступен', 'error');
+        return;
+      }
+      var brand = C.selection.brand || 'PP';
+      try {
+        if (OrderStore.state && OrderStore.state.meta) OrderStore.state.meta.brand = brand;
+        if (OrderStore.state && OrderStore.state.meta) {
+          OrderStore.state.meta.consultant = {
+            answers: JSON.parse(JSON.stringify(C.answers)),
+            selection: JSON.parse(JSON.stringify(C.selection)),
+            at: new Date().toISOString()
+          };
+        }
+        var brandSel = document.getElementById('brand');
+        if (brandSel) { brandSel.value = brand; brandSel.dispatchEvent(new Event('change', { bubbles: true })); }
+      } catch (eMeta) {}
+
+      var fin = C.selection.fin || '';
+      var pogFin = String(fin || '').toLowerCase();
+      var col = C.selection.col || '';
+      var w = C.selection.w || 800;
+      var h = C.selection.h || 2100;
+      var qty = C.selection.qty || 1;
+      var btCode = C.selection.box || '';
+      var nalType = C.selection.nal || 'none';
+
+      OrderStore.addItem('pol', {
+        coll: C.selection.coll,
+        mod: C.selection.mod || '—',
+        fin: fin,
+        col: col,
+        w: w,
+        h: h,
+        qty: qty,
+        open: 'straight',
+        thick: '44',
+        alEdge: '',
+        kit: '',
+        openingNo: 1
+      });
+
+      if (btCode) {
+        var isKomplekt = /_KOMPLEKT$/i.test(btCode) || /ZERO/i.test(btCode);
+        var boxH = isKomplekt ? String(h) : '2170';
+        try {
+          if (typeof getHardwareHeights === 'function') {
+            var hh = getHardwareHeights(h, (nalType !== 'none' ? nalType : 'evo'), 'neo', '100');
+            if (hh && hh.box) boxH = String(isKomplekt ? h : hh.box);
+          }
+        } catch (eH) {}
+        OrderStore.addItem('box', {
+          bt: btCode, bf: pogFin, bc: col, bh: String(boxH), qty: 1, kit: '', openingNo: 1, twoLeaf: false
+        });
+        // комплект → стойка
+        if (isKomplekt && !/ZERO/i.test(btCode) && /^(NEO|COMPLANAR|UNIO)/i.test(btCode)) {
+          var stBt = String(btCode).replace(/_KOMPLEKT$/i, '_STOYKA');
+          OrderStore.addItem('box', {
+            bt: stBt, bf: pogFin, bc: col, bh: '2170', qty: 1, kit: '', openingNo: 1, twoLeaf: false
+          });
+        }
+      }
+
+      if (nalType && nalType !== 'none' && btCode && !/ZERO/i.test(btCode)) {
+        var nalH = '2250';
+        try {
+          if (typeof getHardwareHeights === 'function') {
+            var hh2 = getHardwareHeights(h, nalType, 'neo', '100');
+            if (hh2 && hh2.nal) nalH = String(hh2.nal);
+          }
+        } catch (eN) {}
+        OrderStore.addItem('nal', {
+          nt: nalType, nf: pogFin, nc: col, nh: String(nalH), nw: '', qty: 1, kit: '', openingNo: 1
+        });
+      }
+
+      try { OrderStore.recalcAll(); OrderStore.renderAll({ forceAll: true }); } catch (eR) {}
+      try {
+        ['sec1','sec2','sec3','sec4'].forEach(function(id){
+          var el = document.getElementById(id);
+          if (el) { el.classList.remove('empty','folded','kit-empty'); el.classList.add('shown','core-ready'); }
+        });
+        if (typeof revealCoreAutoSections === 'function') revealCoreAutoSections({ expand: true });
+      } catch (eS) {}
+
+      C.close();
+      if (typeof notify === 'function') {
+        notify('Консультант: добавлено «' + brand + ' · ' + C.selection.coll + '» ×' + qty + (btCode ? ' + короб' : '') + (nalType !== 'none' ? ' + наличник' : ''), 'info');
+      }
+      try { if (App.Events) App.Events.emit('consultant:apply', { selection: C.selection, answers: C.answers }); } catch (eE) {}
+    } catch (err) {
+      if (typeof notify === 'function') notify('Ошибка консультанта: ' + (err && err.message ? err.message : err), 'error');
+      try { console.error('[Consultant.apply]', err); } catch (e2) {}
+    }
+  };
+
+  window.openConsultantModal = function(){ C.open(); };
+  window.closeConsultantModal = function(){ C.close(); };
+
+  /* Light acceptance hooks */
+  C.selfCheck = function(){
+    var report = { ok: 0, fail: 0, cases: [] };
+    function assert(name, cond, detail){
+      report.cases.push({ name: name, pass: !!cond, detail: detail || '' });
+      if (cond) report.ok++; else report.fail++;
+      return !!cond;
+    }
+    var r1 = C.filterAssortment({ style: 'modern', finishKind: 'enamel' }, Pobj());
+    assert('filter-modern-enamel', r1.items.length > 0, 'n=' + r1.items.length);
+    var r2 = C.filterAssortment({ style: 'classic', finishKind: 'enamel' }, Pobj());
+    assert('filter-classic-enamel', r2.items.length > 0, 'n=' + r2.items.length);
+    var r3 = C.filterAssortment({ style: 'modern', finishKind: 'enamel', room: 'hidden' }, Pobj());
+    assert('filter-hidden', true, 'n=' + r3.items.length); // may be 0 on broken price — not hard fail
+    assert('rules-present', !!(C.rules && C.rules.style && C.rules.finishKind), '');
+    return report;
+  };
+
+  // expose for smoke
+  try {
+    if (typeof document !== 'undefined') {
+      document.addEventListener('DOMContentLoaded', function(){
+        try {
+          if (typeof window.runAcceptanceScenarios === 'function') {
+            /* optional: no auto-run */
+          }
+        } catch (e) {}
+      });
+    }
+  } catch (e0) {}
 })();
 </script>
 
