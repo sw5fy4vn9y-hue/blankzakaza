@@ -39,7 +39,7 @@ window.XLSX = (function(){
     wb.SheetNames.push(n);
     wb.Sheets[n]=ws;
   }
-  function writeFile(wb, filename){
+  function buildBlob(wb, filename){
     var parts=[
       '<?xml version="1.0"?>',
       '<?mso-application progid="Excel.Sheet"?>',
@@ -54,17 +54,22 @@ window.XLSX = (function(){
     var fname=String(filename||'export.xls').replace(/\.xlsx$/i,'.xls');
     if(!/\.xls$/i.test(fname)) fname+='.xls';
     var blob=new Blob(['\ufeff'+parts.join('')],{type:'application/vnd.ms-excel;charset=utf-8'});
+    return { blob: blob, filename: fname };
+  }
+  function writeFile(wb, filename){
+    var r=buildBlob(wb, filename);
     var a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download=fname;
+    a.href=URL.createObjectURL(r.blob);
+    a.download=r.filename;
     document.body.appendChild(a);
     a.click();
     setTimeout(function(){ try{ URL.revokeObjectURL(a.href); a.remove(); }catch(e){} }, 1500);
   }
   return {
-    version: 'light-1.0',
+    version: 'light-1.1',
     utils: { book_new: book_new, aoa_to_sheet: aoa_to_sheet, book_append_sheet: book_append_sheet },
-    writeFile: writeFile
+    writeFile: writeFile,
+    writeBlob: buildBlob
   };
 })();
 </script>
@@ -1028,7 +1033,7 @@ td select, .sec-b select {
    Поведение UI, формулы и данные прайса не меняются.
 */
 window.App = window.App || {};
-App.version = '146.7.10';
+App.version = '146.7.11';
 App.schemaVersion = 146; /* schema state не менялся — только каркас; эталон только 146.7+ */
 App.priceMeta = { source: 'builtin', version: null, loadedAt: null, external: false, fileName: null };
 App._arch = '146.7.2-mutate-registry';
@@ -1226,7 +1231,7 @@ window.notify = (function(){
 
 <div class="topbar">
   <button type="button" class="mob-nav-btn" id="mobNavBtn" data-tour-id="mob-nav" aria-label="Меню разделов" title="Разделы">☰</button>
-  <span class="logo">Бланк заказа 2026 · v<span id="appVersionLabel">146.7.10</span> <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
+  <span class="logo">Бланк заказа 2026 · v<span id="appVersionLabel">146.7.11</span> <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
   <a id="brandSiteLink" class="brand-site-link" href="#" target="_blank" rel="noopener" title="Выберите бренд — появится сайт" style="display:inline-flex;opacity:0.55">сайт бренда</a>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
@@ -1242,6 +1247,7 @@ window.notify = (function(){
         <button class="btn" id="btnLoad" title="Загрузить из браузера на этом компьютере">↩ Черновик ← браузер (этот ПК)</button>
         <button class="btn" id="btnJSON" data-tour-id="export-json" title="Скачать файл на диск / в «Загрузки»">⬇ JSON на диск</button>
         <button class="btn" id="btnCSV" data-tour-id="export-csv" title="Скачать CSV на диск">⬇ CSV на диск</button>
+        <button class="btn" id="btnShareMenu" onclick="openShareModal();try{document.getElementById('ddFile').classList.remove('open')}catch(e){}" title="Отправить файлы">↗ Поделиться (JSON / XLS / КП)</button>
         <button class="btn" id="btnExportPriceXlsx" disabled title="Временно отключено">📊 Шаблон прайса XLS (временно недоступно)</button>
         <div style="border-top:1px solid var(--line);margin:6px 0;padding-top:6px">
           <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;padding:2px 8px 4px">Недавние заказы</div>
@@ -1269,6 +1275,7 @@ window.notify = (function(){
     </label>
     <button class="btn" id="btnTour" type="button" title="Обучающий гид" data-tour-id="tour-btn">🎓 Обучение</button>
     <button class="btn" id="btnPrint" data-tour-id="print" onclick="showPrintMode()">🖨 Печать / XLS</button>
+    <button class="btn" id="btnShare" data-tour-id="share" onclick="openShareModal()" title="Отправить JSON / XLS / КП">↗ Поделиться</button>
   </div>
   <div class="topbar-group">
     <div class="dropdown" id="ddDev">
@@ -9098,6 +9105,14 @@ $('manualPrice').onchange = (e) => {
     <button onclick="downloadKPWord()" style="display:block;width:100%;margin:10px 0;padding:15px;font-size:14px;border:2px solid #1a5f9e;background:#fff;border-radius:6px;cursor:pointer">
       📘 <b>КП — скачать Word</b><br><small style="color:#666">Файл .doc для Microsoft Word / LibreOffice</small>
     </button>
+    <div style="margin:16px 0 8px;padding-top:12px;border-top:1px solid #e2e0da;text-align:left">
+      <div style="font-size:12px;font-weight:700;color:#8a7a62;margin-bottom:6px">↗ ОТПРАВИТЬ / ПОДЕЛИТЬСЯ</div>
+      <div style="font-size:11px;color:#8a8680;margin-bottom:8px;line-height:1.4">На телефоне — WhatsApp, Telegram, Почта… На ПК — скачивание или письмо.</div>
+      <button type="button" onclick="shareOrderArtifact('json')" style="display:block;width:100%;margin:6px 0;padding:12px;font-size:13px;border:1px solid #c9c3b0;background:#faf8f3;border-radius:8px;cursor:pointer;text-align:left">📎 Черновик JSON</button>
+      <button type="button" onclick="shareOrderArtifact('xls')" style="display:block;width:100%;margin:6px 0;padding:12px;font-size:13px;border:1px solid #c9c3b0;background:#faf8f3;border-radius:8px;cursor:pointer;text-align:left">📊 Бланк XLS</button>
+      <button type="button" onclick="shareOrderArtifact('kp-doc')" style="display:block;width:100%;margin:6px 0;padding:12px;font-size:13px;border:1px solid #c9c3b0;background:#faf8f3;border-radius:8px;cursor:pointer;text-align:left">📘 КП Word (.doc)</button>
+      <button type="button" onclick="shareOrderArtifact('kp-html')" style="display:block;width:100%;margin:6px 0;padding:12px;font-size:13px;border:1px solid #c9c3b0;background:#faf8f3;border-radius:8px;cursor:pointer;text-align:left">📋 КП HTML (→ PDF через печать)</button>
+    </div>
     <button onclick="document.getElementById('printModeModal').style.display='none'" style="display:block;width:100%;margin:10px 0;padding:10px;font-size:12px;border:1px solid #ccc;background:#f5f5f5;border-radius:6px;cursor:pointer">Отмена</button>
   </div>
 </div>
@@ -10067,6 +10082,19 @@ function downloadOrderXlsx() {
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(allRows), 'ВСЕ_ПОЗИЦИИ');
 
     const fname = 'Бланк_заказа_' + String(orderNum).replace(/[^\w\-]+/g, '_') + '.xls';
+    window.__buildOrderXlsBlob = function(){
+      try {
+        if (XLSX.writeBlob) {
+          var r = XLSX.writeBlob(wb, fname);
+          return { blob: r.blob, filename: r.filename, title: 'Бланк XLS', text: 'Бланк заказа (Excel)' };
+        }
+      } catch (eB) {}
+      return null;
+    };
+    if (window.__shareXlsOnlyBlob) {
+      window.__shareXlsOnlyBlob = false;
+      return window.__buildOrderXlsBlob();
+    }
     XLSX.writeFile(wb, fname);
   } catch (e) {
     console.error(e);
@@ -15124,6 +15152,158 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
   else bindNote();
 })();
 </script>
+
+<!-- Share modal + Web Share -->
+<div id="shareModal" style="display:none;position:fixed;inset:0;background:rgba(40,38,34,.45);z-index:10050;align-items:flex-end;justify-content:center;padding:0;box-sizing:border-box">
+  <div style="background:#fff;width:100%;max-width:480px;max-height:min(92dvh,92vh);overflow:auto;border-radius:16px 16px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box;box-shadow:0 -8px 32px rgba(0,0,0,.18)">
+    <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px">
+      <div>
+        <div style="font-size:17px;font-weight:700;color:#8a7a62">↗ Поделиться заказом</div>
+        <div style="font-size:12px;color:#8a8680;margin-top:4px;line-height:1.4">JSON, XLS или КП — в мессенджер, почту или «Файлы»</div>
+      </div>
+      <button type="button" class="btn" onclick="closeShareModal()">✕</button>
+    </div>
+    <div id="shareCanHint" style="font-size:12px;padding:8px 10px;border-radius:8px;margin:8px 0 12px;line-height:1.4;background:#f3f6f0;border:1px solid #d8e0d4;color:#6b7366"></div>
+    <button type="button" class="btn" style="width:100%;text-align:left;margin:6px 0;padding:12px;min-height:48px" onclick="shareOrderArtifact('json')">📎 Черновик заказа (JSON)</button>
+    <button type="button" class="btn" style="width:100%;text-align:left;margin:6px 0;padding:12px;min-height:48px" onclick="shareOrderArtifact('xls')">📊 Бланк заказа (XLS)</button>
+    <button type="button" class="btn" style="width:100%;text-align:left;margin:6px 0;padding:12px;min-height:48px" onclick="shareOrderArtifact('kp-doc')">📘 КП (Word .doc)</button>
+    <button type="button" class="btn" style="width:100%;text-align:left;margin:6px 0;padding:12px;min-height:48px" onclick="shareOrderArtifact('kp-html')">📋 КП (HTML → PDF через печать)</button>
+    <button type="button" class="btn" style="width:100%;margin-top:10px;min-height:44px" onclick="shareOrderArtifact('mailto')">✉️ Письмо (текст, файл вручную)</button>
+    <div style="font-size:11px;color:#8a8680;margin-top:12px;line-height:1.45">На iPhone/Android файл уходит в системное «Поделиться». PDF: КП HTML или Печать→КП → «Сохранить как PDF», затем share из «Файлов».</div>
+  </div>
+</div>
+<style>
+@media(min-width:769px){#shareModal{align-items:center;padding:16px}#shareModal>div{border-radius:14px}}
+@media(max-width:768px){
+  .mob-share-btn{display:inline-flex!important;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:8px 10px;font-size:16px;font-weight:700;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
+}
+@media(min-width:769px){.mob-share-btn{display:none!important}}
+</style>
+<script>
+(function(){
+  function orderLabel(){
+    try{
+      var m=(OrderStore.state&&OrderStore.state.meta)||{};
+      var n=m.orderNum||m.ordNum||m.number||'черновик';
+      var b=m.brand==='OK'?'Океан':(m.brand==='PP'?'PP':'');
+      return (b?b+' · ':'')+n;
+    }catch(e){return 'заказ';}
+  }
+  function safeName(s){return String(s||'draft').replace(/[^\w\-а-яА-ЯёЁ]+/g,'_').slice(0,48)||'draft';}
+  function dl(blob,name){
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){try{URL.revokeObjectURL(a.href);a.remove();}catch(e){}},2000);
+  }
+  function canShareFiles(){
+    try{
+      if(!navigator.share)return false;
+      if(!navigator.canShare)return /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+      return navigator.canShare({files:[new File(['x'],'t.txt',{type:'text/plain'})]});
+    }catch(e){return false;}
+  }
+  function buildJSON(){
+    if(typeof confirmExportIfErrors==='function'&&!confirmExportIfErrors('JSON'))return null;
+    try{if(OrderStore.flushRecalc)OrderStore.flushRecalc();}catch(e){}
+    var data=OrderStore.serialize();
+    var name='order_'+safeName((data.meta&&(data.meta.orderNum||data.meta.number))||'draft')+'.json';
+    return{blob:new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),filename:name,title:'Черновик JSON',text:'Черновик заказа: '+orderLabel()};
+  }
+  function buildXLS(){
+    if(typeof confirmExportIfErrors==='function'&&!confirmExportIfErrors('XLS'))return null;
+    try{
+      window.__shareXlsOnlyBlob=true;
+      var r=downloadOrderXlsx();
+      if(r&&r.blob)return Object.assign({title:'Бланк XLS',text:'Бланк заказа XLS: '+orderLabel()},r);
+      if(typeof window.__buildOrderXlsBlob==='function'){
+        var b=window.__buildOrderXlsBlob();
+        if(b)return Object.assign({title:'Бланк XLS',text:'Бланк заказа XLS: '+orderLabel()},b);
+      }
+    }catch(e){console.warn(e);}
+    finally{window.__shareXlsOnlyBlob=false;}
+    return null;
+  }
+  function buildKPDoc(){
+    try{
+      OrderStore.recalcAll();
+      var bodyHtml=generateKPHTML();
+      var meta=OrderStore.state.meta||{};
+      var orderNum=safeName(meta.orderNum||'draft');
+      var brand=meta.brand==='OK'?'OKEAN':'PP';
+      var filename='KP_'+brand+'_'+orderNum+'.doc';
+      var doc='<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>КП '+orderNum+'</title><style>body{font-family:Times New Roman,serif;font-size:11pt;margin:15mm}table{border-collapse:collapse;width:100%}@page{size:A4;margin:15mm}</style></head><body>'+bodyHtml+'</body></html>';
+      return{blob:new Blob(['\ufeff'+doc],{type:'application/msword'}),filename:filename,title:'КП Word',text:'КП: '+orderLabel()};
+    }catch(e){notify('Ошибка КП: '+(e&&e.message?e.message:e),'error');return null;}
+  }
+  function buildKPHtml(){
+    try{
+      OrderStore.recalcAll();
+      var bodyHtml=generateKPHTML();
+      var orderNum=safeName((OrderStore.state.meta||{}).orderNum||'draft');
+      var html='<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>КП '+orderNum+'</title><style>body{font-family:system-ui,sans-serif;margin:16px}table{border-collapse:collapse;width:100%}@media print{body{margin:12mm}}</style></head><body>'+bodyHtml+'</body></html>';
+      return{blob:new Blob([html],{type:'text/html'}),filename:'KP_'+orderNum+'.html',title:'КП HTML',text:'КП (HTML): '+orderLabel()};
+    }catch(e){notify('Ошибка КП HTML: '+(e&&e.message?e.message:e),'error');return null;}
+  }
+  window.openShareModal=function(){
+    var m=document.getElementById('shareModal');if(!m)return;
+    var h=document.getElementById('shareCanHint');
+    if(h){
+      if(canShareFiles()){h.textContent='Можно отправить файл в WhatsApp, Telegram, Почту и другие приложения.';h.style.background='#f3f6f0';}
+      else if(navigator.share){h.textContent='«Поделиться» есть; если файл не уйдёт — он скачается, отправьте из «Файлов».';h.style.background='#fff8f0';}
+      else{h.textContent='Файл скачается. Дальше: «Поделиться» из «Файлов» / вложение в письмо.';h.style.background='#f7f5f0';}
+    }
+    m.style.display='flex';
+  };
+  window.closeShareModal=function(){var m=document.getElementById('shareModal');if(m)m.style.display='none';};
+  document.addEventListener('click',function(e){var m=document.getElementById('shareModal');if(m&&e.target===m)closeShareModal();});
+  window.shareOrderArtifact=async function(kind){
+    try{
+      if(kind==='mailto'){
+        var m=(OrderStore.state&&OrderStore.state.meta)||{};
+        var sub=encodeURIComponent('Заказ '+orderLabel());
+        var body=encodeURIComponent('Заказ: '+orderLabel()+'\nБренд: '+(m.brand||'—')+'\nПокупатель: '+(m.buyer||'')+'\n\nПриложите JSON / XLS / КП из бланка заказа.\n');
+        location.href='mailto:?subject='+sub+'&body='+body;return;
+      }
+      var art=null;
+      if(kind==='json')art=buildJSON();
+      else if(kind==='xls')art=buildXLS();
+      else if(kind==='kp-doc')art=buildKPDoc();
+      else if(kind==='kp-html')art=buildKPHtml();
+      if(!art||!art.blob){
+        if(kind==='xls'){notify('Соберите XLS через «Печать / XLS» или повторите «Поделиться».','warn');}
+        return;
+      }
+      var file=new File([art.blob],art.filename,{type:art.blob.type||'application/octet-stream'});
+      if(navigator.share&&canShareFiles()){
+        try{
+          await navigator.share({files:[file],title:art.title||art.filename,text:art.text||''});
+          closeShareModal();
+          try{document.getElementById('printModeModal').style.display='none';}catch(e){}
+          return;
+        }catch(err){if(err&&err.name==='AbortError')return;}
+      }else if(navigator.share){
+        try{await navigator.share({title:art.title,text:(art.text||'')+'\nФайл: '+art.filename});}catch(e2){}
+      }
+      dl(art.blob,art.filename);
+      notify('«'+art.filename+'» сохранён. На телефоне: Файлы → Поделиться.','info');
+      closeShareModal();
+    }catch(e){notify('Не удалось поделиться: '+(e&&e.message?e.message:e),'error');}
+  };
+  document.addEventListener('DOMContentLoaded',function(){
+    try{
+      if(document.getElementById('mobShareBtn'))return;
+      var nav=document.getElementById('mobNavBtn');
+      if(!nav)return;
+      var b=document.createElement('button');
+      b.type='button';b.id='mobShareBtn';b.className='mob-share-btn';b.textContent='↗';b.title='Поделиться';
+      b.onclick=function(){openShareModal();};
+      nav.parentNode.insertBefore(b,nav.nextSibling);
+    }catch(e){}
+  });
+})();
+</script>
+
 </body>
 
 <script>
