@@ -1028,7 +1028,7 @@ td select, .sec-b select {
    Поведение UI, формулы и данные прайса не меняются.
 */
 window.App = window.App || {};
-App.version = '146.7.6';
+App.version = '146.7.10';
 App.schemaVersion = 146; /* schema state не менялся — только каркас; эталон только 146.7+ */
 App.priceMeta = { source: 'builtin', version: null, loadedAt: null, external: false, fileName: null };
 App._arch = '146.7.2-mutate-registry';
@@ -1226,7 +1226,7 @@ window.notify = (function(){
 
 <div class="topbar">
   <button type="button" class="mob-nav-btn" id="mobNavBtn" data-tour-id="mob-nav" aria-label="Меню разделов" title="Разделы">☰</button>
-  <span class="logo">Бланк заказа 2026 · v<span id="appVersionLabel">146.7.6</span> <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
+  <span class="logo">Бланк заказа 2026 · v<span id="appVersionLabel">146.7.10</span> <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
   <a id="brandSiteLink" class="brand-site-link" href="#" target="_blank" rel="noopener" title="Выберите бренд — появится сайт" style="display:inline-flex;opacity:0.55">сайт бренда</a>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
@@ -12502,7 +12502,7 @@ const LESSONS = [
     title: '1. Старт и навигация',
     desc: 'Меню, бренд, три режима расчёта, шапка, навигация, итоги',
     steps: [
-      { title: 'Добро пожаловать', text: 'Это бланк заказа Perfecto Porte / Океан (v146.7). Гид идёт по шагам: жёлтая подсветка показывает, о чём речь. Читайте текст → при необходимости нажмите подсвеченную кнопку → «Далее». Можно пройти все 10 уроков подряд или выбрать один в списке. Урок 10 — подробный разбор «Справочника».', place: 'center' },
+      { title: 'Добро пожаловать', text: 'Это бланк заказа Perfecto Porte / Океан (v146.7). Гид идёт по шагам: жёлтая подсветка показывает, о чём речь. Читайте текст → при необходимости нажмите подсвеченную кнопку → «Далее». Можно пройти все уроки подряд или выбрать один в списке. Сразу после старта — урок «Консультант», затем «Комплектами». Есть подробный «Справочник».', place: 'center' },
       { title: 'Файл', text: 'Меню «Файл»: «Новый заказ» (Ctrl+N) с подтверждением, если есть несохранённые данные; «Черновик → браузер» (Ctrl+S); JSON/CSV на диск. Внизу меню — «Недавние заказы» (до 10 шт. из localStorage). Красная точка ● у версии — есть несохранённые изменения.', target: '#ddFile', pad: 6, before(){ openFileMenu(); }, after(){ closeMenus(); } },
       { title: 'Прайс', text: 'Меню «Прайс»: загрузить JSON или сбросить к встроенному (01.11.2026). Перед применением показывается список изменений. Новый файл проходит проверку структуры и эталонных SKU (PLANA/SEGMENTI/ORION): при критических ошибках прайс не применяется, остаётся предыдущий. Успешный внешний прайс помечается в шапке; сбой расчёта пишется в журнал __calcErrors.', target: '#ddPrice', pad: 6, before(){ closeMenus(); try{ document.getElementById('ddPrice')?.classList.add('open'); }catch(e){} }, after(){ closeMenus(); } },
       { title: 'Отмена и повтор', text: 'Кнопки ↶ и ↷ откатывают и возвращают правки (история до ~50 шагов). Удобно после групповых операций или подстановки сценария.', target: '#btnUndo', pad: 4, before(){ closeMenus(); } },
@@ -12511,16 +12511,33 @@ const LESSONS = [
       { title: 'Обучение и Справка', text: '«🎓 Обучение» — этот пошаговый гид с подсветкой. Рядом на старте и в верхней панели — «📚 Справка»: справочник правил (размеры, системы, цвета) без цен. Обучение учит «как жать», Справка — «какие правила фабрики».', target: '#btnTourHero, #btnRefHero, #btnTour, #btnRefTop', pad: 6, before(){ ensureMode(''); try{ tagHero(); }catch(e){} } },
       { title: 'Бренд', text: 'Сначала выберите бренд PERFECTO PORTE или Океан. От бренда зависят коллекции, покрытия, цены, список сценариев расчёта и часть правил наценок.', target: sel('meta-brand'), pad: 4, before(){ ensureMode(''); } },
       { title: 'Реквизиты заказа', text: 'Номер, заказчик, дата, скидка 0–50% и статус попадают в КП, имена файлов и шапку бланка. Скидка применяется к подытогу в блоке «Итоги».', target: sel('meta-grid'), pad: 8 },
-      { title: 'Три способа начать расчёт', text: '«Расчет Комплектами» — дверь в проём с автоподбором. «Расчет по списку» — сразу открывает окно «Базовый состав»: 1–5 проёмов, размеры, коллекция; позиции попадают в список с номером проёма. «Сценарий расчета двери» — мастер формулы; вариант 2 применяет сценарий к выбранному № проёма. Подробнее — уроки 2 и «Расчет списком».', target: sel('mode-buttons'), pad: 8, before(){ ensureMode(''); tagHero(); } },
-      { title: 'Кнопка «Сценарий расчета двери»', text: 'Открывает окно-мастер: ширина/высота проёма (или «Без проёма»), коллекция, модель, покрытие, цвет и сценарий из каталога. Дальше — «Сформировать комплект» или «Расчет списком». Подробный разбор — в отдельном уроке 3 «Сценарий расчета двери».', target: sel('mode-scenario'), pad: 8, before(){ ensureMode(''); tagHero(); } },
+      { title: 'Способы начать расчёт', text: '«🧭 Консультант» — стиль, покрытие, монтаж (ZERO/NEO/компланар/откатная/Twice), коллекции PP|OK со ссылками на сайт, затем комплекты или список. «Расчет Комплектами» — дверь в проём. «Расчет по списку» — базовый состав. «Сценарий» — мастер формулы. Подробно — урок 2 «Консультант».', target: sel('mode-buttons'), pad: 8, before(){ ensureMode(''); tagHero(); } },
+      { title: 'Кнопка «Сценарий расчета двери»', text: 'Открывает окно-мастер: ширина/высота проёма (или «Без проёма»), коллекция, модель, покрытие, цвет и сценарий из каталога. Дальше — «Сформировать комплект» или «Расчет списком». Подробный разбор — в уроке «Сценарий расчета двери».', target: sel('mode-scenario'), pad: 8, before(){ ensureMode(''); tagHero(); } },
       { title: 'Левая навигация', text: 'Слева — разделы со счётчиками заполненных строк. Клик прокручивает к секции; группы можно сворачивать. На телефоне меню открывается кнопкой ☰.', target: sel('nav'), pad: 4 },
       { title: 'Итоги справа', text: 'Справа суммы по разделам, подытог, скидка и ИТОГО. В режиме комплектов выше — список комплектов с суммами; фильтр по имени комплекта влияет на то, что видно в таблицах.', target: sel('totals'), pad: 6 },
-      { title: 'Карточка сценария справа', text: 'Блок «📐 Сценарий расчета двери» в сайдбаре — тот же каталог формул, но без мастера проёма. Полный разбор отличий от кнопки на старте — в уроке 3.', target: sel('scenario'), pad: 6, place: 'sidebar' }
+      { title: 'Карточка сценария справа', text: 'Блок «📐 Сценарий расчета двери» в сайдбаре — тот же каталог формул, но без мастера проёма. Полный разбор отличий от кнопки на старте — в уроке «Сценарий».', target: sel('scenario'), pad: 6, place: 'sidebar' }
+    ]
+  },
+  {
+    id: 'consultant',
+    title: '2. Консультант по ассортименту',
+    desc: 'Стиль → покрытие → монтаж → наличник → превью PP|OK со ссылками и hover → размеры → комплекты или список',
+    steps: [
+      { title: 'Зачем нужен Консультант', text: 'Консультант — мастер подбора без знания всего прайса. Четыре ответа сужают ассортимент, превью сразу показывает коллекции Perfecto Porte и Океан в двух колонках. У коллекций — ссылки на сайт бренда (или «скоро на сайте»). В конце — «Расчет комплектами» или «Расчет списком»: позиции попадают в бланк, цены считаются как обычно.', place: 'center', before(){ try{ ensureMode(''); }catch(e){} } },
+      { title: 'Где открыть', text: 'На стартовом экране кнопка «🧭 Консультант по ассортименту». Сайты брендов: perfectoporte.ru и okeandveri.ru — также в шапке после выбора бренда («сайт бренда»).', target: '#heroConsultant, [data-tour-id="mode-consultant"]', pad: 8, before(){ ensureMode(''); try{ tagHero(); }catch(e){} } },
+      { title: 'Шаг 1. Стиль двери', text: 'Классика / Современный стиль / Перегородка — списки коллекций по таблице фабрик (Dinastia… / Plana… / Spazio). Превью внизу: две колонки PP и Океан, у каждой «сайт ↗».', place: 'center', before(){ try{ if(typeof openConsultantModal==='function') openConsultantModal(); }catch(e){} }, waitFor: function(){ var m=document.getElementById('consultantModal'); return m && m.classList.contains('show'); } },
+      { title: 'Шаг 2. Покрытие', text: 'Эмаль (Laccato / Color) или Шпон (finewood, rovere, lignum…). Список «Подходит» сужается: смотрите обе колонки брендов, у Океан коллекции не должны «пропадать» за краем — прокрутите превью при необходимости.', place: 'center', before(){ try{ if(window.App&&App.Consultant){ App.Consultant.step=1; App.Consultant.answers.style=App.Consultant.answers.style||'modern'; App.Consultant.open(); } }catch(e){} } },
+      { title: 'Шаг 3. Тип монтажа', text: '• Скрытый — ZERO / ZERO IN / ZERO TOP: полотно и стена в одной плоскости; возможен реверс; возможен короб без верхушки.\n• Распашной (телескоп) — NEO (PP/OK), NEO 75 (OK).\n• Распашной (компланар) — Complanar / Complanar IN, UNIO / UNIO IN, PIANO; наличник и полотно в одной плоскости; возможен реверс.\n• Откатная дверь — все откатные системы PP/OK.\n• Гардероб (Twice) — PP.', place: 'center', before(){ try{ if(window.App&&App.Consultant){ App.Consultant.step=2; App.Consultant.answers.style=App.Consultant.answers.style||'modern'; App.Consultant.answers.finishKind=App.Consultant.answers.finishKind||'enamel'; App.Consultant.open(); } }catch(e){} } },
+      { title: 'Шаг 4. Наличник', text: 'Нет / Плоский (EVO, MODO) / Фигурный (ONDA, GRACIA…). Для скрытого короба ZERO часто выбирают «Нет».', place: 'center', before(){ try{ if(window.App&&App.Consultant){ App.Consultant.step=3; App.Consultant.answers.style=App.Consultant.answers.style||'modern'; App.Consultant.answers.finishKind=App.Consultant.answers.finishKind||'enamel'; App.Consultant.answers.room=App.Consultant.answers.room||'complanar'; App.Consultant.open(); } }catch(e){} } },
+      { title: 'Ссылки и мини-превью коллекции', text: 'Наведите курсор на тег коллекции — появится карточка: название, бренд, кнопка «Открыть коллекцию ↗». Сайт может запретить встраивание страницы (пустое окно в карточке) — тогда откройте ссылку в новом окне. «Скоро на сайте» — страницы коллекции ещё нет на сайте бренда.', place: 'center', before(){ try{ if(window.App&&App.Consultant){ App.Consultant.step=0; App.Consultant.answers={style:'modern',finishKind:null,room:null,nalKind:null}; App.Consultant.open(); } }catch(e){} } },
+      { title: 'Уточнение позиции и размеры', text: 'Бренд, коллекция (группа в списке), модель, покрытие, цвет, короб, наличник. У «Коллекция» — «↗ на сайт». Размеры: полотна или проёма (ширина/высота/толщина стены → автоподбор полотна).', place: 'center', before(){ try{ if(window.App&&App.Consultant){ App.Consultant.step=4; App.Consultant.answers.style=App.Consultant.answers.style||'modern'; App.Consultant.answers.finishKind=App.Consultant.answers.finishKind||'enamel'; App.Consultant.answers.room=App.Consultant.answers.room||'complanar'; App.Consultant.answers.nalKind=App.Consultant.answers.nalKind||'flat'; App.Consultant.open(); } }catch(e){} } },
+      { title: 'Комплектами или списком', text: '«📦 Расчет комплектами» или «📋 Расчет списком» — подставляют полотно/короб/наличник и включают режим. Дальше правьте строки в бланке и сохраняйте черновик.', place: 'center', before(){ try{ if(window.App&&App.Consultant){ App.Consultant.step=4; App.Consultant.open(); } }catch(e){} } },
+      { title: 'Готово по Консультанту', text: 'Старт → Консультант → 4 ответа → превью PP|OK и сайты → размеры → комплекты или список. Снова: «🎓 Обучение» → урок 2.', place: 'center', after(){ try{ if(typeof closeConsultantModal==='function') closeConsultantModal(); }catch(e){} } }
     ]
   },
   {
     id: 'kits',
-    title: '2. Режим «Комплектами»',
+    title: '3. Режим «Комплектами»',
     desc: 'Проём → авто-полотно → фильтр комплектов',
     steps: [
       { title: 'Режим комплектов', text: 'Нажмите «Расчет Комплектами: + добавить дверь». Откроется окно нового комплекта: имя (Кухня, Спальня…), размеры проёма и система короба. Каждая дверь живёт как отдельный комплект с общей суммой.', target: sel('mode-kits'), pad: 8, before(){ ensureMode(''); tagHero(); }, advanceOn: 'click' },
@@ -12528,12 +12545,12 @@ const LESSONS = [
       { title: 'Создать и подставить', text: '«Создать и подставить» рассчитает размеры полотна и погонажа и заполнит базовый состав (полотно, короб, наличник, добор). «Без проёма» — только имя комплекта, размеры задаёте вручную.', target: sel('kit-modal-apply'), pad: 6, place: 'modal-side', advanceOn: 'click' },
       { title: 'Список комплектов', text: 'В правой панели — комплекты с суммами после скидки. Клик по имени фильтрует таблицы: видны только позиции этого комплекта. «Все» сбрасывает фильтр. Строки без тега комплекта в сумму комплекта не входят.', target: sel('kits-list'), pad: 6, before(){ try{ closeKitOpeningModal && closeKitOpeningModal(); }catch(e){} ensureMode('kits'); ensureDemoCore(); } },
       { title: 'Активный комплект', text: 'Метка «Сейчас редактируется комплект» и жёлтая подсветка селектов «Комплект» появляются только в режиме комплектов. Новые строки и подстановка сценария привязываются к активному комплекту.', target: sel('view-bar'), pad: 6, before(){ ensureMode('kits'); tagHero(); } },
-      { title: 'Новый комплект и копирование', text: '«+ Комплект» — новый пустой комплект. «⧉ Копировать» — дублирует все строки активного комплекта в новый с уникальным именем (удобно для похожих проёмов). Старт «с проёмом + формулой» — «Сценарий расчета двери» (урок 3).', target: sel('kits-new'), pad: 4 }
+      { title: 'Новый комплект и копирование', text: '«+ Комплект» — новый пустой комплект. «⧉ Копировать» — дублирует все строки активного комплекта в новый с уникальным именем (удобно для похожих проёмов). Старт «с проёмом + формулой» — «Сценарий расчета двери» (урок 5).', target: sel('kits-new'), pad: 4 }
     ]
   },
   {
     id: 'list',
-    title: '3. Режим «Расчет списком»',
+    title: '4. Режим «Расчет списком»',
     desc: 'Базовый состав, номера проёмов, сценарий на список',
     steps: [
       { title: 'Зачем «Расчет по списку»', text: 'Режим списка — построчный набор без фильтра комплектов. Удобен, когда несколько проёмов в одном заказе и не нужно делить на «Кухня/Спальня». Итоги идут по разделам. Кнопка «Расчет по списку» сразу открывает мастер «Базовый состав».', target: sel('mode-buttons'), pad: 8, before(){ ensureMode(''); tagHero(); } },
@@ -12548,7 +12565,7 @@ const LESSONS = [
   },
   {
     id: 'scenario',
-    title: '4. Сценарий расчета двери',
+    title: '5. Сценарий расчета двери',
     desc: 'Кнопка на старте, блок справа, комплекты и список',
     steps: [
       { title: 'Зачем сценарий', text: 'Сценарий — готовая формула комплекта из прайса: полотно с нужным открыванием и наценкой + короб/наличник/добор + петли, замок, системы (sliding, cascade, hide, twice…), иногда МД или фрамуга. Один каталог CALC_SCENARIOS (около 17 формул для PP и OK). Два входа: кнопка на старте (мастер «с нуля») и карточка справа (рабочий инструмент внутри заказа).', place: 'center' },
@@ -12565,7 +12582,7 @@ const LESSONS = [
   },
   {
     id: 'pol',
-    title: '5. Дверное полотно (АВТО)',
+    title: '6. Дверное полотно (АВТО)',
     desc: 'Колонки таблицы, наценки, комплект',
     steps: [
       { title: 'Раздел «Полотно»', text: 'Базовый блок «Полотно — АВТО» — основа заказа. Цена берётся из прайса по связке бренд → коллекция → модель → покрытие → цвет → размер. Ниже — пример строки комплекта «Кухня».', target: sel('sec-pol'), pad: 8, before(){ ensureMode('kits'); ensureDemoCore(); expandSec('sec1'); } },
@@ -12580,33 +12597,33 @@ const LESSONS = [
   },
   {
     id: 'pogon',
-    title: '6. Погонаж: короб, наличник, добор',
+    title: '7. Погонаж: короб, наличник, добор',
     desc: 'Базовый состав и групповые операции',
     steps: [
       { title: 'Короб — АВТО', text: 'Строка короба: тип (COMPLANAR, NEO, ZERO, UNIO, PIANO, TWICE…), покрытие, цвет, высота. Высота синхронизируется с полотном; для ZERO — металлические цвета и без наличника. Сценарии complanar/zero сами подставляют нужный тип. Типы коробов и покрытия без цен — в Справочнике, раздел «5. Погонаж».', target: sel('sec-box'), pad: 8, before(){ ensureMode('kits'); ensureDemoCore(); expandSec('sec2'); } },
       { title: 'Наличник — АВТО', text: 'Типы EVO, MODO, ONDA и варианты IN. Для скрытого короба ZERO наличник обычно не создаётся. Длины часто приходят из расчёта проёма или из «Подставить позиции» сценария.', target: sel('sec-nal'), pad: 8, before(){ expandSec('sec3'); } },
       { title: 'Добор — АВТО', text: 'Тип neo/complanar, ширина 100–400 мм, высота. Толщина стены в окне проёма рекомендует ширину добора. При смене высоты полотна сценарийные строки погонажа могут пересчитать длину автоматически.', target: sel('sec-dob'), pad: 8, before(){ expandSec('sec4'); } },
       { title: 'Групповые операции', text: 'Блок «Групповые»: выберите коллекцию, модель, покрытие, цвет, тип погонажа или сторону R/L и нажмите «Применить» — значение проставится во все подходящие строки сразу. Удобно для одинаковых дверей в списке.', target: sel('groupops'), pad: 8, before(){ openGroupops(); ensureDemoCore(); } },
-      { title: 'Сценарий и погонаж', text: 'В карточке сценария справа «✦ Подставить позиции» создаёт или обновляет короб, наличник и добор по формуле без дублей (строки с тем же _scenarioId обновляются). Сначала лучше иметь полотно с нужными размерами. Подробнее — урок 3.', target: sel('scenario'), pad: 6, before(){ openScenarioBody(); } }
+      { title: 'Сценарий и погонаж', text: 'В карточке сценария справа «✦ Подставить позиции» создаёт или обновляет короб, наличник и добор по формуле без дублей (строки с тем же _scenarioId обновляются). Сначала лучше иметь полотно с нужными размерами. Подробнее — урок 5 «Сценарий».', target: sel('scenario'), pad: 6, before(){ openScenarioBody(); } }
     ]
   },
   {
     id: 'hw',
-    title: '7. Фурнитура, системы (4.1–4.2), панели',
+    title: '8. Фурнитура, системы (4.1–4.2), панели',
     desc: 'Разделы заказа после базового состава',
     steps: [
-      { title: 'Фурнитура', text: 'Раздел «Фурнитура»: замки TINO/TESLA, цилиндры, петли, ригель, автопорог. Цвет фурнитуры влияет на цену. Сценарий может сам добавить петли H (qty по высоте) и замок — см. урок 3.', target: sel('sec-hw'), pad: 8, before(){ ensureMode('list'); ensureDemoCore(); expandSec('sec5'); } },
+      { title: 'Фурнитура', text: 'Раздел «Фурнитура»: замки TINO/TESLA, цилиндры, петли, ригель, автопорог. Цвет фурнитуры влияет на цену. Сценарий может сам добавить петли H (qty по высоте) и замок — см. урок 5 «Сценарий».', target: sel('sec-hw'), pad: 8, before(){ ensureMode('list'); ensureDemoCore(); expandSec('sec5'); } },
       { title: 'Ручки', text: 'Отдельный раздел «Ручки» — модели ручек и накладки WC/цилиндр. Не путать с цветами фурнитуры: это другая номенклатура и другие строки прайса.', target: sel('sec-handles'), pad: 8, before(){ expandSec('sec5b'); } },
-      { title: '4.1 Системы', text: 'Блок «4. СИСТЕМЫ» содержит два подраздела. 4.1 — сами системы открывания: Раздвижная 50 кг, Раздвижная 80–120 кг, Каскад, Hide 34/22, Twice 180/90. Укажите тип и привяжите полотно. Для каскада нужно 3 полотна; цена cascade уже включает sliding — отдельно sliding_50 не дублируйте. В сценарии для sliding/hide/twice появляются доп. поля (длина трека, тип hide). Полная матрица «какая система доступна модели» — в Справочнике, раздел «7. Системы и врезки» (урок 10).', target: sel('sec-sys'), pad: 8, before(){ expandSec('sec7'); try{ const b=document.getElementById('tb-sys'); if(b&&!b.classList.contains('open')){ const btn=b.querySelector('.theme-btn'); if(btn) btn.click(); } }catch(e){} } },
+      { title: '4.1 Системы', text: 'Блок «4. СИСТЕМЫ» содержит два подраздела. 4.1 — сами системы открывания: Раздвижная 50 кг, Раздвижная 80–120 кг, Каскад, Hide 34/22, Twice 180/90. Укажите тип и привяжите полотно. Для каскада нужно 3 полотна; цена cascade уже включает sliding — отдельно sliding_50 не дублируйте. В сценарии для sliding/hide/twice появляются доп. поля (длина трека, тип hide). Полная матрица «какая система доступна модели» — в Справочнике, раздел «7. Системы и врезки» (урок 11 «Справочник»).', target: sel('sec-sys'), pad: 8, before(){ expandSec('sec7'); try{ const b=document.getElementById('tb-sys'); if(b&&!b.classList.contains('open')){ const btn=b.querySelector('.theme-btn'); if(btn) btn.click(); } }catch(e){} } },
       { title: '4.2 Комплектующие', text: 'Подраздел 4.2 «Комплектующие» — в том же блоке «4. СИСТЕМЫ». Сначала выберите систему (из уже добавленных в 4.1 или из полного списка), затем комплектующее: список зависит от системы. Для раздвижной 50 — трек 2/3/4 м, доводчик до 40 кг, карниз; для 80–120 — трек и доводчик 80–120; для Twice — набор фурнитуры Twice; для Hide — доводчики. Кнопка «+ Добавить комплектующее».', target: sel('sec-sys-comp'), pad: 8, before(){ expandSec('sec7b'); try{ const b=document.getElementById('tb-sys'); if(b&&!b.classList.contains('open')){ const btn=b.querySelector('.theme-btn'); if(btn) btn.click(); } }catch(e){} } },
       { title: 'Панели', text: 'Цена за м² × площадь (ориентир мин. ~0,5 м²), +20% при высоте больше 2750. Сначала выберите покрытие — появятся цвета. Накладка МД считается отдельно (−15%).', target: sel('sec-pan'), pad: 8, before(){ expandSec('sec8'); } },
       { title: 'Опции', text: 'Раздел «6. Опции»: процент от полотна или фиксированная сумма. Фрамуга считается по своим коэффициентам PP/OK; сценарий «Фрамуга» добавляет позицию с нужной логикой.', target: sel('sec-opt'), pad: 8, before(){ expandSec('sec10'); } },
-      { title: 'Сценарий рядом', text: 'Карточка «Сценарий» справа остаётся под рукой в любом режиме: после набора полотна можно подставить формулу и проверить комплект. Полный разбор двух входов — урок 3.', target: sel('scenario'), pad: 6, place: 'sidebar', before(){ openScenarioBody(); } }
+      { title: 'Сценарий рядом', text: 'Карточка «Сценарий» справа остаётся под рукой в любом режиме: после набора полотна можно подставить формулу и проверить комплект. Полный разбор двух входов — урок 5 «Сценарий».', target: sel('scenario'), pad: 6, place: 'sidebar', before(){ openScenarioBody(); } }
     ]
   },
   {
     id: 'part',
-    title: '8. Перегородки SPAZIO',
+    title: '9. Перегородки SPAZIO',
     desc: 'SPAZIO эмаль/шпон, SPAZIO ALU, комплектующие',
     steps: [
       { title: 'Блок «Перегородки»', text: 'В навигации группа «5. Перегородки» — между Системами и Опциями. Три раздела: SPAZIO (эмаль/шпон на МДФ), SPAZIO ALU (алюминиевый профиль) и отдельные комплектующие (трек, SET, карниз…).', target: sel('sec-spazio'), pad: 8, before(){ ensureMode('list'); expandSec('sec12'); } },
@@ -12619,7 +12636,7 @@ const LESSONS = [
   },
   {
     id: 'save',
-    title: '9. Сохранение и КП',
+    title: '10. Сохранение и КП',
     desc: 'Черновик, JSON/CSV, печать, изображения',
     steps: [
       { title: 'Черновик на этом компьютере', text: '«Черновик → браузер» пишет заказ в localStorage этого браузера на данном ПК (с schemaVersion). Автосохранение — через пару секунд после правок. На другой компьютер черновик сам не перенесётся — используйте JSON. Устаревший черновик загрузится с предупреждением в консоли, без поломки бланка.', target: sel('export-draft'), pad: 6, place: 'dropdown', before(){ ensureMode('list'); openFileMenu(); } },
@@ -12628,14 +12645,14 @@ const LESSONS = [
       { title: 'Изображения для КП', text: 'Раздел «Изображения для КП»: файлы с диска или URL. Можно указать раздел КП (шапка и др.). Первое подходящее фото часто попадает в шапку коммерческого предложения.', target: sel('sec-img'), pad: 8, before(){ closeMenus(); openThemeFor('sec11'); expandSec('sec11'); } },
       { title: 'Печать и КП', text: '«Печать / XLS» — бланк заказа или КП для клиента: продавец/покупатель, позиции (в т.ч. по комплектам), скидка, итог, картинки. DOCX — кнопка «Сохранить КП DOCX» в блоке «Создание КП».', target: sel('print'), pad: 4, before(){ closeMenus(); } },
       { title: 'Горячие клавиши и защита данных', text: 'Ctrl+N — новый заказ (с подтверждением). Ctrl+S — сохранить черновик + запись в «Недавние». Ctrl+P — печать/КП. Красная точка ● у версии — есть несохранённые изменения. Undo/Redo — до ~50 шагов. На мобильном итог — нижняя полоска «Итого».', place: 'center' },
-      { title: 'Готово!', text: 'Пройдены навигация, комплекты, отдельный урок по сценарию (мастер и карточка справа), полотно, погонаж, фурнитура, SPAZIO, сохранение и КП. Снова открыть гид — «🎓 Обучение». Удачных заказов!', place: 'center' }
+      { title: 'Готово!', text: 'Пройдены навигация, консультант, комплекты, урок по сценарию (мастер и карточка справа), полотно, погонаж, фурнитура, SPAZIO, сохранение и КП. Снова открыть гид — «🎓 Обучение». Удачных заказов!', place: 'center' }
     ]
   }
 
   ,
   {
     id: 'refbook',
-    title: '10. Справочник',
+    title: '11. Справочник',
     desc: '12 разделов: размеры, наценки, опции, системы, фурнитура, цвета, порошковая, ассортимент — пошагово с подсветкой',
     steps: [
       { title: 'Зачем нужен справочник', text: 'Справочник — это «шпаргалка» по правилам фабрики: какие размеры без наценки, какие системы доступны модели, какие стёкла, цвета эмали, типы погонажа. Цены в справочнике намеренно не показываются: они берутся из прайса при расчёте заказа. Данные живые — после загрузки нового прайса таблицы обновляются.', place: 'center' },
@@ -14852,7 +14869,7 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
 #consultantModal .cs-opt.selected{background:rgba(168,130,80,.12);border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent);font-weight:600}
 #consultantModal .cs-opt .cs-opt-t{font-weight:700}
 #consultantModal .cs-opt .cs-opt-d{font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
-#consultantModal .cs-preview{background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 12px;font-size:12px;max-height:140px;overflow:auto}
+#consultantModal .cs-preview{background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 12px;font-size:12px;max-height:min(42vh,320px);overflow:auto}
 #consultantModal .cs-preview b{color:var(--accent)}
 #consultantModal .cs-preview .cs-tag{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:6px;background:#fff;border:1px solid var(--line);font-size:11px}
 #consultantModal .cs-preview .cs-tag.pp{border-color:rgba(168,130,80,.4)}
@@ -14865,6 +14882,41 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
 #consultantModal .cs-actions .btn{min-height:44px;padding:10px 14px}
 #consultantModal .cs-warn{font-size:12px;color:var(--amberink,#7a6a4a);background:rgba(168,130,80,.1);border:1px solid var(--amberline);border-radius:8px;padding:8px 10px;margin:8px 0}
 #consultantModal .cs-empty{color:var(--err);font-size:13px;padding:8px 0}
+#consultantModal .cs-brand-group{margin:8px 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+#consultantModal .cs-brand-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px}
+#consultantModal .cs-brand-name{font-weight:800;color:var(--accent)}
+#consultantModal .cs-brand-site{font-size:11px;color:var(--info,#5a7a9a);text-decoration:none;border:1px solid var(--line);padding:2px 8px;border-radius:6px;background:#faf8f3}
+#consultantModal .cs-brand-site:hover{background:var(--amber);border-color:var(--amberline)}
+#consultantModal .cs-brand-tags{display:flex;flex-wrap:wrap;gap:4px}
+#consultantModal .cs-tag-a{color:inherit;text-decoration:none;font-weight:600}
+#consultantModal .cs-tag-a:hover{text-decoration:underline;color:var(--accent)}
+#consultantModal .cs-ext{font-size:10px;opacity:.75}
+#consultantModal .cs-soon-note{font-size:10px;font-weight:600;color:var(--muted);margin-left:4px;text-transform:none}
+#consultantModal .cs-coll-host{float:right;font-weight:600;text-transform:none;letter-spacing:0}
+#consultantModal .cs-coll-btn{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:6px;border:1px solid var(--amberline);background:rgba(168,130,80,.1);color:var(--accent);font-size:11px;text-decoration:none;cursor:pointer}
+#consultantModal .cs-coll-btn:hover{background:var(--amber)}
+#consultantModal .cs-coll-btn.cs-soon{border-style:dashed;color:var(--muted);background:#f7f5f0;cursor:default}
+
+#consultantModal .cs-preview-brands{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+@media(max-width:560px){#consultantModal .cs-preview-brands{grid-template-columns:1fr}}
+#consultantModal .cs-brand-group{margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-height:52px}
+#consultantModal .cs-brand-tags{display:flex;flex-wrap:wrap;gap:4px;max-height:none}
+#consultantModal .cs-tag{font-size:11px;padding:3px 8px}
+#consultantModal .cs-hover-card{
+  display:none;position:fixed;z-index:10080;width:min(320px,90vw);max-height:min(360px,70vh);
+  background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.18);
+  padding:12px;font-size:12px;overflow:auto;pointer-events:auto
+}
+#consultantModal .cs-hover-card.show{display:block}
+#consultantModal .cs-hover-card h4{margin:0 0 6px;font-size:14px;color:var(--accent)}
+#consultantModal .cs-hover-card .cs-hover-meta{color:var(--muted);margin-bottom:8px;line-height:1.4}
+#consultantModal .cs-hover-card .cs-hover-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#consultantModal .cs-hover-card iframe{
+  width:100%;height:160px;border:1px solid var(--line);border-radius:8px;background:#f7f5f0;margin-top:6px
+}
+#consultantModal .cs-hover-note{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.35}
+
+
 </style>
 <style id="v1465-mobile-opt">
 /* Mobile optimization v146.5 — modes, cards, ref, systems */
@@ -15093,7 +15145,8 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
       '<div style="font-size:15px;font-weight:700;margin-bottom:12px;color:#6a5e4e">Перед началом</div>' +
       '<ol style="margin:0 0 18px 18px;padding:0;font-size:14px;line-height:1.55;color:#3a3834">' +
       '<li style="margin-bottom:8px"><b>Выберите бренд</b> (PERFECTO PORTE или Океан)</li>' +
-      '<li><b>Выберите режим расчёта:</b> комплектами или списком</li>' +
+      '<li style="margin-bottom:8px"><b>Выберите режим расчёта:</b> комплектами или списком</li>' +
+      '<li><b>Нужна помощь с подбором двери?</b> Выберите в начале: «Консультант по ассортименту»</li>' +
       '</ol>' +
       '<button type="button" id="startHintOk" style="width:100%;padding:12px;border:none;border-radius:8px;background:#8a7a62;color:#fff;font-size:14px;font-weight:600;cursor:pointer">Понятно</button>' +
       '</div>';
@@ -15112,7 +15165,7 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
 
 
 <script>
-/* ========== App.Consultant v146.7.5 — guided assortment wizard (PP + OK) ==========
+/* ========== App.Consultant v146.7.8 — guided assortment wizard (PP + OK) ==========
    A: rules + filterAssortment (pure)
    B: modal Q&A + preview
    C: dynamic selects coll/mod/fin/col/box/nal
@@ -15126,23 +15179,50 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
   /* --- A. Declarative matrix (editable without touching calc) --- */
   C.rules = {
     style: {
-      modern: {
-        PP: ['PLANA','LINEA','MODULA','STRATO','SEGMENTI','PUNTO','KU_KU','TESLA','VISTA','DIAMANTE','STILISTA','ETERNA','DUO','SPAZIO'],
-        OK: ['MIRAX','ATLAS','ORION','NEBULA','VEGA','VIRGO','NORMA','UNICA','PANGEA','PLANA','RITMO']
-      },
       classic: {
-        PP: ['VERONA','SIENA','TOSCANA','STATUS','DINASTIA','PALAZZO','LIBERTY','SOLO'],
-        OK: ['ASTORIA','CARINA','NAVA','SELENA']
+        PP: ['DINASTIA','VERONA','SIENA','ETERNA','LIBERTY','TOSCANA','SOLO','STATUS'],
+        OK: ['UNICA','CARINA','ASTORIA','SELENA','PANGEA','NAVA']
+      },
+      modern: {
+        PP: ['PLANA','MODULA','VISTA','LINEA','STRATO','DUO','TESLA','SEGMENTI','KU_KU','DIAMANTE','STILISTA'],
+        OK: ['NEBULA','MIRAX','ORION','NORMA','ATLAS','VEGA','VIRGO','RITMO','PLANA']
+      },
+      partition: {
+        PP: ['SPAZIO'],
+        OK: ['SPAZIO']
       }
     },
     finishKind: {
       enamel: ['LACCATO','COLOR'],
-      wood: ['ROVERE','FINEWOOD','FINEWOOD_2','LIGNUM_OAK','LIGNUM_ASH','FONDO','PRIMER']
+      wood: ['ROVERE','FINEWOOD','FINEWOOD_2','LIGNUM','LIGNUM_OAK','LIGNUM_ASH','FONDO','PRIMER','SHPON','ASHWORK','ECOSHPON','HPL','ШПОН']
     },
     room: {
-      hidden:   { boxMatch: [/^ZERO/i], label: 'Скрытый короб (ZERO)' },
-      standard: { boxMatch: [/COMPLANAR/i, /^NEO/i, /^UNIO/i, /^PIANO$/i], label: 'Стандарт / телескоп' },
-      multi:    { boxMatch: [/TWICE/i, /SLIDING/i], preferSliding: true, label: '1–2 проёма / раздвижка' }
+      hidden:    {
+        boxMatch: [/^ZERO/i],
+        label: 'Скрытый',
+        note: 'Полотно и стена в одной плоскости · ZERO / ZERO IN / ZERO TOP. Возможен реверс (обрат. открывание). Возможен короб без верхушки'
+      },
+      telescope: {
+        boxMatch: [/^NEO(_|$)/i, /^NEO_75/i, /NEO75/i],
+        label: 'Распашной (телескоп)',
+        note: 'NEO (PP/OK), NEO 75 (OK) — телескопический погонаж'
+      },
+      complanar: {
+        boxMatch: [/COMPLANAR/i, /^UNIO/i, /^PIANO$/i],
+        label: 'Распашной (компланар)',
+        note: 'Complanar / Complanar IN (PP/OK), UNIO / UNIO IN (PP), PIANO (PP). Наличник и полотно в одной плоскости. Возможен реверс (обрат. открывание)'
+      },
+      sliding:   {
+        boxMatch: [/SLIDING/i, /CASCADE/i, /HIDE/i, /TELESCOPICO/i, /CASCAD/i, /TELESCOPIC/i],
+        softAny: true,
+        label: 'Откатная дверь',
+        note: 'Все откатные системы (PP/OK): Telescopico / Cascad / Hide и др.'
+      },
+      wardrobe:  {
+        boxMatch: [/TWICE/i],
+        label: 'Гардероб (Twice)',
+        note: 'Система TWICE (PP)'
+      }
     },
     nalKind: {
       none:    { codes: [], label: 'Без наличника' },
@@ -15152,8 +15232,11 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
   };
 
   C.answers = { style: null, finishKind: null, room: null, nalKind: null };
-  C.step = 0; // 0..3 questions, 4 = dynamic selects
-  C.selection = { brand: 'PP', coll: '', mod: '', fin: '', col: '', box: '', nal: 'none', w: 800, h: 2100, qty: 1 };
+  C.step = 0;
+  C.selection = {
+    brand: 'PP', coll: '', mod: '', fin: '', col: '', box: '', nal: 'none',
+    sizeMode: 'leaf', w: 800, h: 2100, ow: 900, oh: 2100, ot: 100, qty: 1
+  };
 
   function Pobj(){
     try {
@@ -15174,7 +15257,131 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
     return out;
   }
 
-  /** Pure filter: answers + price → candidates */
+  /* Ссылки на страницы коллекций (perfectoporte.ru / okeandveri.ru). null = ещё нет на сайте */
+  C.SITE = {
+    PP: 'https://perfectoporte.ru',
+    OK: 'https://okeandveri.ru'
+  };
+  /* slug: path after /product/  — проверены по сайтам; остальные null → «скоро на сайте» */
+  C.COLLECTION_PAGES = {
+    PP: {
+      PLANA: 'plana', MODULA: 'modula', VISTA: 'vista', LINEA: 'linea', STRATO: 'strato',
+      DUO: 'duo', TESLA: 'tesla', SEGMENTI: 'segmenti', KU_KU: 'ku-ku', DIAMANTE: 'diamante',
+      STILISTA: 'stilista', DINASTIA: 'dinastia', VERONA: 'verona', SIENA: 'siena',
+      ETERNA: 'eterna', LIBERTY: 'liberty', TOSCANA: 'toscana', SOLO: 'solo', STATUS: 'status',
+      PUNTO: 'punto', PALAZZO: 'palazzo', SPAZIO: null
+    },
+    OK: {
+      NEBULA: 'nebula', MIRAX: 'mirax', ORION: 'orion', NORMA: 'norma', ATLAS: 'atlas',
+      VEGA: 'vega', VIRGO: 'virgo', RITMO: 'ritmo', PLANA: 'plana',
+      UNICA: 'unica', CARINA: 'carina', ASTORIA: 'astoria', SELENA: 'selena',
+      PANGEA: 'pangea', NAVA: 'nava', SPAZIO: null
+    }
+  };
+
+  C.getCollectionUrl = function(brand, coll){
+    brand = String(brand || '').toUpperCase();
+    coll = String(coll || '').toUpperCase().replace(/\s+/g, '_');
+    if (coll === 'KU-KU') coll = 'KU_KU';
+    var map = (C.COLLECTION_PAGES[brand] || {});
+    if (!(coll in map)) {
+      // unknown: try slugify as fallback candidate but mark as unknown
+      return { url: null, soon: true, brandUrl: C.SITE[brand] || '' };
+    }
+    var slug = map[coll];
+    if (!slug) return { url: null, soon: true, brandUrl: C.SITE[brand] || '' };
+    var base = C.SITE[brand] || '';
+    return { url: base + '/product/' + slug + '/', soon: false, brandUrl: base };
+  };
+
+  C.collectionLinkHtml = function(brand, coll, opts){
+    opts = opts || {};
+    var info = C.getCollectionUrl(brand, coll);
+    var label = opts.label != null ? opts.label : coll;
+    var cls = opts.cls || 'cs-coll-link';
+    if (info.url) {
+      return '<a class="' + cls + '" href="' + info.url + '" target="_blank" rel="noopener noreferrer" title="Открыть коллекцию на сайте" onclick="event.stopPropagation()">' +
+        label + ' <span class="cs-ext" aria-hidden="true">↗</span></a>';
+    }
+    return '<span class="' + cls + ' cs-coll-soon" title="Страница коллекции скоро на сайте">' + label +
+      ' <span class="cs-soon-note">скоро на сайте</span></span>';
+  };
+
+  function roomSystemKey(roomKey, boxCode){
+    var bt = String(boxCode || '');
+    if (/ZERO/i.test(bt) || roomKey === 'hidden') return 'zero';
+    if (/COMPLANAR_IN/i.test(bt)) return 'compin';
+    if (/COMPLANAR/i.test(bt) || roomKey === 'complanar') return 'comp';
+    if (/NEO/i.test(bt) || roomKey === 'telescope') return 'neo';
+    if (/UNIO/i.test(bt)) return 'neo';
+    return 'comp';
+  }
+
+
+  C._hoverTimer = null;
+  C.hideHoverCard = function(){
+    var card = document.getElementById('csHoverCard');
+    if (card) card.classList.remove('show');
+  };
+  C.showHoverCard = function(anchor, brand, coll, url, soon){
+    var modal = document.getElementById('consultantModal');
+    if (!modal) return;
+    var card = document.getElementById('csHoverCard');
+    if (!card) {
+      card = document.createElement('div');
+      card.id = 'csHoverCard';
+      card.className = 'cs-hover-card';
+      card.setAttribute('role', 'dialog');
+      modal.appendChild(card);
+      card.addEventListener('mouseenter', function(){ if (C._hoverTimer) { clearTimeout(C._hoverTimer); C._hoverTimer = null; } });
+      card.addEventListener('mouseleave', function(){ C.hideHoverCard(); });
+    }
+    var brandName = brand === 'PP' ? 'PERFECTO PORTE' : 'Океан';
+    var site = (C.SITE && C.SITE[brand]) || '';
+    var html = '<h4>' + coll + '</h4>';
+    html += '<div class="cs-hover-meta">' + brandName + (soon ? ' · страница коллекции скоро на сайте' : '') + '</div>';
+    if (url) {
+      // iframe часто блокируется X-Frame-Options — пробуем, плюс явная ссылка
+      html += '<iframe src="' + url + '" title="Превью ' + coll + '" loading="lazy" referrerpolicy="no-referrer"></iframe>';
+      html += '<div class="cs-hover-note">Если превью пустое — сайт запрещает встраивание. Откройте страницу кнопкой ниже (новое окно).</div>';
+    } else {
+      html += '<div class="cs-hover-note">Страницы этой коллекции ещё нет на сайте бренда (скоро). Можно открыть каталог бренда.</div>';
+    }
+    html += '<div class="cs-hover-actions">';
+    if (url) html += '<a class="btn on" href="' + url + '" target="_blank" rel="noopener noreferrer">Открыть коллекцию ↗</a>';
+    if (site) html += '<a class="btn" href="' + site + '" target="_blank" rel="noopener noreferrer">Сайт бренда</a>';
+    html += '</div>';
+    card.innerHTML = html;
+    var r = anchor.getBoundingClientRect();
+    var top = r.bottom + 8;
+    var left = Math.min(r.left, window.innerWidth - 340);
+    if (left < 8) left = 8;
+    if (top + 200 > window.innerHeight) top = Math.max(8, r.top - 220);
+    card.style.top = top + 'px';
+    card.style.left = left + 'px';
+    card.classList.add('show');
+  };
+  C.bindCollectionHover = function(root){
+    root = root || document.getElementById('csBody') || document.getElementById('consultantModal');
+    if (!root) return;
+    root.querySelectorAll('.cs-tag-hoverable').forEach(function(el){
+      if (el.dataset.hoverBound) return;
+      el.dataset.hoverBound = '1';
+      el.addEventListener('mouseenter', function(){
+        if (C._hoverTimer) clearTimeout(C._hoverTimer);
+        var brand = el.getAttribute('data-brand');
+        var coll = el.getAttribute('data-coll');
+        var url = el.getAttribute('data-url') || '';
+        var soon = el.getAttribute('data-soon') === '1';
+        C._hoverTimer = setTimeout(function(){ C.showHoverCard(el, brand, coll, url, soon); }, 280);
+      });
+      el.addEventListener('mouseleave', function(){
+        if (C._hoverTimer) clearTimeout(C._hoverTimer);
+        C._hoverTimer = setTimeout(function(){ C.hideHoverCard(); }, 200);
+      });
+    });
+  };
+
   C.filterAssortment = function(answers, priceData){
     answers = answers || {};
     var p = priceData || Pobj();
@@ -15186,7 +15393,6 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
     var finKind = answers.finishKind;
     var roomKey = answers.room;
     var result = { items: [], byBrand: { PP: [], OK: [] }, warnings: [] };
-
     var styleRule = styleKey && C.rules.style[styleKey];
     var finCodes = finKind && C.rules.finishKind[finKind] ? C.rules.finishKind[finKind] : null;
     var roomRule = roomKey && C.rules.room[roomKey];
@@ -15194,11 +15400,13 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
     ['PP','OK'].forEach(function(brand){
       var allColls = (brandColls[brand] || []).slice();
       var preferred = styleRule ? (styleRule[brand] || []) : allColls;
-      // keep order of preferred, but only if in price
       var colls = preferred.filter(function(c){ return allColls.indexOf(c) >= 0; });
-      // if style not chosen — all
       if (!styleKey) colls = allColls;
-
+      if (styleKey === 'partition') {
+        allColls.forEach(function(c){
+          if (/SPAZIO/i.test(c) && colls.indexOf(c) < 0) colls.push(c);
+        });
+      }
       colls.forEach(function(coll){
         var fins = ((finishBy[brand] || {})[coll]) || [];
         if (!Array.isArray(fins)) fins = [];
@@ -15206,9 +15414,23 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
         if (finCodes) {
           matchedFins = fins.filter(function(f){
             var fu = String(f).toUpperCase();
-            return finCodes.some(function(code){ return fu === String(code).toUpperCase() || fu.indexOf(String(code).toUpperCase()) === 0; });
+            return finCodes.some(function(code){
+              var c = String(code).toUpperCase();
+              return fu === c || fu.indexOf(c) === 0 || fu.indexOf(c) >= 0;
+            });
           });
-          if (!matchedFins.length) return; // collection has no matching finish
+          // для шпона — доп. эвристика по названию покрытия
+          if (!matchedFins.length && finKind === 'wood') {
+            matchedFins = fins.filter(function(f){
+              return /FINEWOOD|ROVERE|LIGNUM|FONDO|PRIMER|SHPON|ШПОН|ASH|OAK|VENEER|HPL|ECO/i.test(String(f));
+            });
+          }
+          if (!matchedFins.length && finKind === 'enamel') {
+            matchedFins = fins.filter(function(f){
+              return /LACCATO|COLOR|ЭМАЛ|ENAMEL|RAL|NCS/i.test(String(f));
+            });
+          }
+          if (!matchedFins.length) return;
         }
         var boxes = ((allowed[brand] || {})[coll]) || [];
         if (!Array.isArray(boxes)) boxes = [];
@@ -15217,42 +15439,41 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
           matchedBoxes = boxes.filter(function(b){
             return roomRule.boxMatch.some(function(re){ return re.test(String(b)); });
           });
-          // multi without TWICE: keep collection but flag — still allow if any box left empty (warn)
-          if (!matchedBoxes.length && roomKey === 'multi') {
-            // soft: don't exclude collection entirely for multi if no TWICE — mark warning later
-            matchedBoxes = boxes.slice(0, 0); // empty preferred
+          if (!matchedBoxes.length && (roomKey === 'sliding' || roomKey === 'wardrobe')) {
+            matchedBoxes = boxes.slice(0, 0);
           } else if (!matchedBoxes.length && roomKey === 'hidden') {
-            return; // hidden requires ZERO*
-          } else if (!matchedBoxes.length && roomKey === 'standard') {
-            // if only ZERO available, skip for standard preference
+            return;
+          } else if (!matchedBoxes.length && (roomKey === 'telescope' || roomKey === 'complanar')) {
             return;
           }
         }
         var mods = ((modelsBy[brand] || {})[coll]) || [];
         if (!Array.isArray(mods)) mods = [];
         mods = mods.filter(function(m){ return m && m !== '—'; });
-
         var item = {
-          brand: brand,
-          coll: coll,
+          brand: brand, coll: coll,
           finishes: matchedFins.length ? matchedFins : fins,
           boxes: matchedBoxes.length ? matchedBoxes : boxes,
           models: mods,
-          softMulti: (roomKey === 'multi' && !matchedBoxes.length)
+          softRoom: (roomKey === 'sliding' || roomKey === 'wardrobe') && !matchedBoxes.length
         };
         result.items.push(item);
         result.byBrand[brand].push(item);
       });
     });
 
-    if (roomKey === 'multi') {
-      var hard = result.items.filter(function(it){ return !it.softMulti && it.boxes.length; });
+    if (roomKey === 'sliding' || roomKey === 'wardrobe') {
+      var hard = result.items.filter(function(it){ return !it.softRoom && it.boxes.length; });
       if (hard.length) {
         result.items = hard;
-        result.byBrand = { PP: hard.filter(function(i){return i.brand==='PP';}), OK: hard.filter(function(i){return i.brand==='OK';}) };
+        result.byBrand = {
+          PP: hard.filter(function(i){ return i.brand === 'PP'; }),
+          OK: hard.filter(function(i){ return i.brand === 'OK'; })
+        };
       } else if (result.items.length) {
-        result.warnings.push('Для «1–2 проёма» в прайсе мало TWICE/раздвижки — показаны коллекции без жёсткого фильтра короба.');
-        // restore boxes from allowed fully
+        result.warnings.push(roomKey === 'sliding'
+          ? 'Для «Откатная» в прайсе мало коробов SLIDING/CASCADE/HIDE — показаны коллекции без жёсткого фильтра.'
+          : 'Для «Гардероб (Twice)» в прайсе мало TWICE — показаны коллекции без жёсткого фильтра короба.');
         result.items.forEach(function(it){
           var boxes = ((allowed[it.brand] || {})[it.coll]) || [];
           it.boxes = Array.isArray(boxes) ? boxes : [];
@@ -15269,7 +15490,6 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
     var kind = nalKind || 'flat';
     var rule = C.rules.nalKind[kind] || C.rules.nalKind.flat;
     if (kind === 'none') return [{ value: 'none', label: 'Без наличника' }];
-    // ZERO → often no nal
     if (boxCode && /^ZERO/i.test(boxCode) && kind !== 'none') {
       return [{ value: 'none', label: 'Без наличника (рекоменд. для ZERO)' }].concat(
         (rule.codes || []).map(function(c){ return { value: c, label: c }; })
@@ -15282,20 +15502,22 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
     return filtered.map(function(c){ return { value: c, label: c }; });
   };
 
-  /* --- UI --- */
   var STEPS = [
-    { key: 'style', q: 'Какой стиль?', opts: [
-      { v: 'modern', t: 'Современный', d: 'Лаконичные линии: PLANA, LINEA, ORION, NEBULA…' },
-      { v: 'classic', t: 'Классика', d: 'Традиционные коллекции: VERONA, SIENA, ASTORIA…' }
+    { key: 'style', q: 'Какой стиль двери?', opts: [
+      { v: 'classic', t: 'Классика', d: 'PP: Dinastia, Verona, Siena, Eterna, Liberty, Toscana, Solo, Status · OK: Unica, Carina, Astoria, Selena, Pangea, Nava' },
+      { v: 'modern', t: 'Современный стиль', d: 'PP: Plana, Modula, Vista, Linea, Strato, Duo, Tesla, Segmenti, Ku-Ku, Diamante, Stilista · OK: Nebula, Mirax, Orion, Norma, Atlas, Vega, Virgo, Ritmo, OK Plana' },
+      { v: 'partition', t: 'Перегородка', d: 'Spazio / Spazio ALU — перегородки и зонирование' }
     ]},
-    { key: 'finishKind', q: 'Какое покрытие?', opts: [
+    { key: 'finishKind', q: 'Тип покрытия?', opts: [
       { v: 'enamel', t: 'Эмаль', d: 'Laccato (Perfecto) / Color (Океан)' },
-      { v: 'wood', t: 'Классика дерево', d: 'Шпон, finewood, rovere, lignum…' }
+      { v: 'wood', t: 'Шпон', d: 'Шпон, finewood, rovere, lignum…' }
     ]},
-    { key: 'room', q: 'Тип монтажа / комнаты?', opts: [
-      { v: 'hidden', t: 'Скрытый', d: 'Короб ZERO / ZERO IN — полотно в плоскости стены' },
-      { v: 'standard', t: 'Стандарт (телескоп)', d: 'COMPLANAR, NEO, UNIO, PIANO' },
-      { v: 'multi', t: '1–2 проёма', d: 'Раздвижка / TWICE / компактные решения' }
+    { key: 'room', q: 'Тип монтажа?', opts: [
+      { v: 'hidden', t: 'Скрытый', d: 'ZERO / ZERO IN / ZERO TOP · полотно и стена в одной плоскости. Возможен реверс (обрат. открывание). Возможен короб без верхушки' },
+      { v: 'telescope', t: 'Распашной (телескоп)', d: 'NEO (PP/OK), NEO 75 (OK) — телескопический погонаж' },
+      { v: 'complanar', t: 'Распашной (компланар)', d: 'Complanar / Complanar IN (PP/OK), UNIO / UNIO IN (PP), PIANO (PP). Наличник и полотно в одной плоскости. Возможен реверс (обрат. открывание)' },
+      { v: 'sliding', t: 'Откатная дверь', d: 'Все откатные системы (PP/OK): Telescopico / Cascad / Hide и др.' },
+      { v: 'wardrobe', t: 'Гардероб (Twice)', d: 'Система TWICE (PP)' }
     ]},
     { key: 'nalKind', q: 'Тип наличника?', opts: [
       { v: 'none', t: 'Нет', d: 'Без наличника (часто со скрытым коробом)' },
@@ -15349,12 +15571,30 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
     if (filtered.warnings && filtered.warnings.length) {
       html += '<div class="cs-warn">' + filtered.warnings.map(function(w){ return String(w); }).join('<br>') + '</div>';
     }
-    var tags = '';
-    filtered.items.slice(0, 24).forEach(function(it){
-      tags += '<span class="cs-tag ' + it.brand.toLowerCase() + '">' + it.brand + ' · ' + it.coll + '</span>';
-    });
-    if (filtered.items.length > 24) tags += '<span class="cs-tag">… +' + (filtered.items.length - 24) + '</span>';
-    html += '<div style="margin-top:6px">' + (tags || '<span class="cs-empty">Нет совпадений</span>') + '</div>';
+    function brandBlock(brand, list){
+      var site = (C.SITE && C.SITE[brand]) || (brand === 'PP' ? 'https://perfectoporte.ru' : 'https://okeandveri.ru');
+      var h = '<div class="cs-brand-group" data-brand="' + brand + '"><div class="cs-brand-head">' +
+        '<span class="cs-brand-name">' + (brand === 'PP' ? 'PERFECTO PORTE' : 'Океан') + '</span> ' +
+        '<a class="cs-brand-site" href="' + site + '" target="_blank" rel="noopener noreferrer" title="Сайт бренда">сайт ↗</a>' +
+        '<span style="margin-left:auto;font-size:11px;color:var(--muted)">' + (list && list.length ? list.length : 0) + '</span>' +
+        '</div><div class="cs-brand-tags">';
+      if (!list || !list.length) {
+        h += '<span class="cs-empty" style="padding:4px 0">Нет коллекций под фильтр</span>';
+      } else {
+        list.forEach(function(it){
+          var info = C.getCollectionUrl(brand, it.coll);
+          var urlAttr = info.url ? (' data-url="' + info.url.replace(/"/g,'&quot;') + '"') : ' data-url=""';
+          var soon = info.soon ? ' data-soon="1"' : '';
+          h += '<span class="cs-tag ' + brand.toLowerCase() + ' cs-tag-hoverable" data-brand="' + brand + '" data-coll="' +
+            String(it.coll).replace(/"/g,'&quot;') + '"' + urlAttr + soon + '>' +
+            C.collectionLinkHtml(brand, it.coll, { label: it.coll, cls: 'cs-tag-a' }) + '</span>';
+        });
+      }
+      h += '</div></div>';
+      return h;
+    }
+    html += '<div class="cs-preview-brands">' + brandBlock('PP', pp) + brandBlock('OK', ok) + '</div>';
+    if (!pp.length && !ok.length) html += '<span class="cs-empty">Нет совпадений</span>';
     return html;
   }
 
@@ -15434,16 +15674,31 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
       body.innerHTML = html;
       return;
     }
+    var sizeMode = C.selection.sizeMode || 'leaf';
     html += '<div class="cs-dyn">';
     html += '<label>Бренд<select id="csBrand"></select></label>';
-    html += '<label>Коллекция<select id="csColl"></select></label>';
+    html += '<label>Коллекция<span id="csCollLinkHost" class="cs-coll-host"></span><select id="csColl"></select></label>';
     html += '<label>Модель<select id="csMod"></select></label>';
     html += '<label>Покрытие<select id="csFin"></select></label>';
     html += '<label>Цвет<select id="csCol"></select></label>';
     html += '<label>Короб<select id="csBox"></select></label>';
     html += '<label>Наличник<select id="csNal"></select></label>';
-    html += '<label>Ширина, мм<input id="csW" type="number" min="400" max="1200" step="50" value="' + (C.selection.w||800) + '"></label>';
-    html += '<label>Высота, мм<input id="csH" type="number" min="1800" max="3500" step="50" value="' + (C.selection.h||2100) + '"></label>';
+    html += '</div>';
+    html += '<div style="margin:12px 0 8px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase">Размеры</div>';
+    html += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">';
+    html += '<label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:' + (sizeMode==='leaf'?'rgba(168,130,80,.12)':'#fff') + '"><input type="radio" name="csSizeMode" id="csSizeLeaf" value="leaf"' + (sizeMode==='leaf'?' checked':'') + '> Размеры полотна</label>';
+    html += '<label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:' + (sizeMode==='opening'?'rgba(168,130,80,.12)':'#fff') + '"><input type="radio" name="csSizeMode" id="csSizeOpen" value="opening"' + (sizeMode==='opening'?' checked':'') + '> Размеры проёма</label>';
+    html += '</div>';
+    html += '<div class="cs-dyn" id="csSizeFields">';
+    if (sizeMode === 'opening') {
+      html += '<label>Проём: ширина, мм<input id="csOW" type="number" min="400" max="3000" step="10" value="' + (C.selection.ow||900) + '"></label>';
+      html += '<label>Проём: высота, мм<input id="csOH" type="number" min="1500" max="3500" step="10" value="' + (C.selection.oh||2100) + '"></label>';
+      html += '<label>Толщ. стены, мм<input id="csOT" type="number" min="50" max="500" step="10" value="' + (C.selection.ot||100) + '"></label>';
+      html += '<label style="grid-column:1/-1;font-size:12px;font-weight:500;color:var(--muted);text-transform:none">Полотно подберётся автоматически из проёма.</label>';
+    } else {
+      html += '<label>Ширина полотна, мм<input id="csW" type="number" min="400" max="1200" step="50" value="' + (C.selection.w||800) + '"></label>';
+      html += '<label>Высота полотна, мм<input id="csH" type="number" min="1800" max="3500" step="50" value="' + (C.selection.h||2100) + '"></label>';
+    }
     html += '<label>Кол-во<input id="csQty" type="number" min="1" max="20" value="' + (C.selection.qty||1) + '"></label>';
     html += '</div>';
     body.innerHTML = html;
@@ -15455,15 +15710,40 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
       C.selection.brand = brandSel.value;
       var pool = items.filter(function(i){ return i.brand === C.selection.brand; });
       var collSel = document.getElementById('csColl');
-      fillSelect(collSel, pool.map(function(i){ return i.coll; }), C.selection.coll);
-      if (pool.length && pool.map(function(i){return i.coll;}).indexOf(C.selection.coll) < 0) {
-        C.selection.coll = pool[0].coll;
-        collSel.value = C.selection.coll;
+      // optgroup by brand (one brand active, but label shows brand for clarity)
+      var brandLabel = C.selection.brand === 'PP' ? 'PERFECTO PORTE' : 'Океан';
+      var opts = pool.map(function(i){ return i.coll; });
+      if (collSel) {
+        var cur = C.selection.coll;
+        var html = '<optgroup label="' + brandLabel + '">';
+        opts.forEach(function(c){
+          html += '<option value="' + String(c).replace(/"/g,'&quot;') + '"' + (c === cur ? ' selected' : '') + '>' + c + '</option>';
+        });
+        html += '</optgroup>';
+        collSel.innerHTML = html || '<option value="">—</option>';
+        if (pool.length && opts.indexOf(C.selection.coll) < 0) {
+          C.selection.coll = pool[0].coll;
+          collSel.value = C.selection.coll;
+        } else if (cur) collSel.value = cur;
       }
       refreshFromColl();
     }
+    function updateCollLink(){
+      var host = document.getElementById('csCollLinkHost');
+      if (!host) return;
+      var brand = C.selection.brand;
+      var coll = C.selection.coll;
+      if (!coll) { host.innerHTML = ''; return; }
+      var info = C.getCollectionUrl(brand, coll);
+      if (info.url) {
+        host.innerHTML = '<a class="cs-coll-btn" href="' + info.url + '" target="_blank" rel="noopener noreferrer" title="Открыть «' + coll + '» на сайте">↗ на сайт</a>';
+      } else {
+        host.innerHTML = '<span class="cs-coll-btn cs-soon" title="Страница коллекции скоро появится на сайте бренда">скоро на сайте</span>';
+      }
+    }
     function refreshFromColl(){
       C.selection.coll = document.getElementById('csColl').value;
+      updateCollLink();
       var hit = items.filter(function(i){ return i.brand === C.selection.brand && i.coll === C.selection.coll; })[0];
       if (!hit) return;
       var modSel = document.getElementById('csMod');
@@ -15512,11 +15792,34 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
     document.getElementById('csCol').onchange = function(){ C.selection.col = this.value; };
     document.getElementById('csBox').onchange = refreshNal;
     document.getElementById('csNal').onchange = function(){ C.selection.nal = this.value; };
-    document.getElementById('csW').onchange = function(){ C.selection.w = +this.value || 800; };
-    document.getElementById('csH').onchange = function(){ C.selection.h = +this.value || 2100; };
-    document.getElementById('csQty').onchange = function(){ C.selection.qty = Math.max(1, +this.value || 1); };
+
+    var leafR = document.getElementById('csSizeLeaf');
+    var openR = document.getElementById('csSizeOpen');
+    function onSizeMode(){
+      C.selection.sizeMode = (openR && openR.checked) ? 'opening' : 'leaf';
+      renderDyn(filtered);
+    }
+    if (leafR) leafR.onchange = onSizeMode;
+    if (openR) openR.onchange = onSizeMode;
+
+    if (sizeMode === 'opening') {
+      var ow = document.getElementById('csOW');
+      var oh = document.getElementById('csOH');
+      var ot = document.getElementById('csOT');
+      if (ow) ow.onchange = function(){ C.selection.ow = +this.value || 900; };
+      if (oh) oh.onchange = function(){ C.selection.oh = +this.value || 2100; };
+      if (ot) ot.onchange = function(){ C.selection.ot = +this.value || 100; };
+    } else {
+      var wEl = document.getElementById('csW');
+      var hEl = document.getElementById('csH');
+      if (wEl) wEl.onchange = function(){ C.selection.w = +this.value || 800; };
+      if (hEl) hEl.onchange = function(){ C.selection.h = +this.value || 2100; };
+    }
+    var qtyEl = document.getElementById('csQty');
+    if (qtyEl) qtyEl.onchange = function(){ C.selection.qty = Math.max(1, +this.value || 1); };
 
     refreshFromBrand();
+    try { C.bindCollectionHover(body); } catch (eH) {}
   }
 
   function renderQuestion(){
@@ -15538,6 +15841,7 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
         render();
       };
     });
+    try { C.bindCollectionHover(body); } catch (eH) {}
   }
 
   function renderActions(){
@@ -15555,7 +15859,8 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
       html += '<button type="button" class="btn on" id="csNext"' + (canNext ? '' : ' disabled') + '>Далее →</button>';
     } else {
       html += '<button type="button" class="btn" id="csResetAns">Сбросить ответы</button>';
-      html += '<button type="button" class="btn on" id="csApply">Подставить в бланк</button>';
+      html += '<button type="button" class="btn on" id="csApplyKits">📦 Расчет комплектами</button>';
+      html += '<button type="button" class="btn on" id="csApplyList">📋 Расчет списком</button>';
     }
     act.innerHTML = html;
     var back = document.getElementById('csBack');
@@ -15570,11 +15875,13 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
     if (reset) reset.onclick = function(){
       C.answers = { style: null, finishKind: null, room: null, nalKind: null };
       C.step = 0;
-      C.selection = { brand: 'PP', coll: '', mod: '', fin: '', col: '', box: '', nal: 'none', w: 800, h: 2100, qty: 1 };
+      C.selection = { brand: 'PP', coll: '', mod: '', fin: '', col: '', box: '', nal: 'none', sizeMode: 'leaf', w: 800, h: 2100, ow: 900, oh: 2100, ot: 100, qty: 1 };
       render();
     };
-    var apply = document.getElementById('csApply');
-    if (apply) apply.onclick = function(){ C.apply(); };
+    var applyKits = document.getElementById('csApplyKits');
+    if (applyKits) applyKits.onclick = function(){ C.apply('kits'); };
+    var applyList = document.getElementById('csApplyList');
+    if (applyList) applyList.onclick = function(){ C.apply('list'); };
   }
 
   function render(){
@@ -15599,38 +15906,69 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
   };
 
   /* --- D. Apply into order form --- */
-  C.apply = function(){
+  C.readSelectionFromDom = function(){
+    var brandEl = document.getElementById('csBrand');
+    if (!brandEl) return;
+    C.selection.brand = brandEl.value;
+    C.selection.coll = (document.getElementById('csColl') || {}).value || C.selection.coll;
+    C.selection.mod = (document.getElementById('csMod') || {}).value || C.selection.mod;
+    C.selection.fin = (document.getElementById('csFin') || {}).value || C.selection.fin;
+    C.selection.col = (document.getElementById('csCol') || {}).value || '';
+    C.selection.box = (document.getElementById('csBox') || {}).value || C.selection.box;
+    C.selection.nal = (document.getElementById('csNal') || {}).value || 'none';
+    var openR = document.getElementById('csSizeOpen');
+    C.selection.sizeMode = (openR && openR.checked) ? 'opening' : 'leaf';
+    if (C.selection.sizeMode === 'opening') {
+      C.selection.ow = +(document.getElementById('csOW') || {}).value || C.selection.ow || 900;
+      C.selection.oh = +(document.getElementById('csOH') || {}).value || C.selection.oh || 2100;
+      C.selection.ot = +(document.getElementById('csOT') || {}).value || C.selection.ot || 100;
+    } else {
+      C.selection.w = +(document.getElementById('csW') || {}).value || C.selection.w || 800;
+      C.selection.h = +(document.getElementById('csH') || {}).value || C.selection.h || 2100;
+    }
+    C.selection.qty = Math.max(1, +(document.getElementById('csQty') || {}).value || 1);
+  };
+
+  C.resolveLeafSize = function(){
+    var w = C.selection.w || 800;
+    var h = C.selection.h || 2100;
+    var boxH = h + 70;
+    if (C.selection.sizeMode === 'opening') {
+      var ow = C.selection.ow || 900;
+      var oh = C.selection.oh || 2100;
+      var sys = roomSystemKey(C.answers.room, C.selection.box);
+      if (typeof calcLeafFromOpening === 'function') {
+        try {
+          var r = calcLeafFromOpening({ openingW: ow, openingH: oh, system: sys });
+          if (r && r.ok) { w = r.w; h = r.h; boxH = r.boxH || (h + 70); }
+          else { w = Math.max(400, ow - 100); h = Math.max(1900, oh - 60); boxH = h + 70; }
+        } catch (eCalc) { w = Math.max(400, ow - 100); h = Math.max(1900, oh - 60); boxH = h + 70; }
+      } else { w = Math.max(400, ow - 100); h = Math.max(1900, oh - 60); boxH = h + 70; }
+    }
+    return { w: w, h: h, boxH: boxH };
+  };
+
+  C.apply = function(mode){
     try {
-      // read latest from DOM if on step 4
-      var brandEl = document.getElementById('csBrand');
-      if (brandEl) {
-        C.selection.brand = brandEl.value;
-        C.selection.coll = (document.getElementById('csColl') || {}).value || C.selection.coll;
-        C.selection.mod = (document.getElementById('csMod') || {}).value || C.selection.mod;
-        C.selection.fin = (document.getElementById('csFin') || {}).value || C.selection.fin;
-        C.selection.col = (document.getElementById('csCol') || {}).value || '';
-        C.selection.box = (document.getElementById('csBox') || {}).value || C.selection.box;
-        C.selection.nal = (document.getElementById('csNal') || {}).value || 'none';
-        C.selection.w = +(document.getElementById('csW') || {}).value || 800;
-        C.selection.h = +(document.getElementById('csH') || {}).value || 2100;
-        C.selection.qty = Math.max(1, +(document.getElementById('csQty') || {}).value || 1);
-      }
+      C.readSelectionFromDom();
       if (!C.selection.coll) {
         if (typeof notify === 'function') notify('Выберите коллекцию', 'warn');
         return;
       }
-      if (typeof setCalcMode === 'function') setCalcMode('list');
+      mode = mode === 'kits' ? 'kits' : 'list';
+      if (typeof setCalcMode === 'function') setCalcMode(mode);
       if (typeof OrderStore === 'undefined' || !OrderStore.addItem) {
         if (typeof notify === 'function') notify('OrderStore недоступен', 'error');
         return;
       }
       var brand = C.selection.brand || 'PP';
       try {
-        if (OrderStore.state && OrderStore.state.meta) OrderStore.state.meta.brand = brand;
         if (OrderStore.state && OrderStore.state.meta) {
+          OrderStore.state.meta.brand = brand;
           OrderStore.state.meta.consultant = {
             answers: JSON.parse(JSON.stringify(C.answers)),
             selection: JSON.parse(JSON.stringify(C.selection)),
+            applyMode: mode,
             at: new Date().toISOString()
           };
         }
@@ -15641,44 +15979,43 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
       var fin = C.selection.fin || '';
       var pogFin = String(fin || '').toLowerCase();
       var col = C.selection.col || '';
-      var w = C.selection.w || 800;
-      var h = C.selection.h || 2100;
+      var sizes = C.resolveLeafSize();
+      var w = sizes.w, h = sizes.h, boxH = sizes.boxH;
       var qty = C.selection.qty || 1;
       var btCode = C.selection.box || '';
       var nalType = C.selection.nal || 'none';
+      var kitName = mode === 'kits' ? ('К-' + (C.selection.coll || 'дверь')) : '';
+      try {
+        if (mode === 'kits') {
+          var ak = document.getElementById('activeKit');
+          if (ak && ak.value) kitName = ak.value;
+        }
+      } catch (eKit) {}
 
       OrderStore.addItem('pol', {
-        coll: C.selection.coll,
-        mod: C.selection.mod || '—',
-        fin: fin,
-        col: col,
-        w: w,
-        h: h,
-        qty: qty,
-        open: 'straight',
-        thick: '44',
-        alEdge: '',
-        kit: '',
-        openingNo: 1
+        coll: C.selection.coll, mod: C.selection.mod || '—', fin: fin, col: col,
+        w: w, h: h, qty: qty, open: 'straight', thick: '44', alEdge: '',
+        kit: mode === 'kits' ? kitName : '', openingNo: 1
       });
 
       if (btCode) {
         var isKomplekt = /_KOMPLEKT$/i.test(btCode) || /ZERO/i.test(btCode);
-        var boxH = isKomplekt ? String(h) : '2170';
+        var bh = isKomplekt ? String(h) : String(boxH || 2170);
         try {
           if (typeof getHardwareHeights === 'function') {
             var hh = getHardwareHeights(h, (nalType !== 'none' ? nalType : 'evo'), 'neo', '100');
-            if (hh && hh.box) boxH = String(isKomplekt ? h : hh.box);
+            if (hh && hh.box) bh = String(isKomplekt ? h : hh.box);
           }
         } catch (eH) {}
         OrderStore.addItem('box', {
-          bt: btCode, bf: pogFin, bc: col, bh: String(boxH), qty: 1, kit: '', openingNo: 1, twoLeaf: false
+          bt: btCode, bf: pogFin, bc: col, bh: String(bh), qty: 1,
+          kit: mode === 'kits' ? kitName : '', openingNo: 1, twoLeaf: false
         });
-        // комплект → стойка
         if (isKomplekt && !/ZERO/i.test(btCode) && /^(NEO|COMPLANAR|UNIO)/i.test(btCode)) {
           var stBt = String(btCode).replace(/_KOMPLEKT$/i, '_STOYKA');
           OrderStore.addItem('box', {
-            bt: stBt, bf: pogFin, bc: col, bh: '2170', qty: 1, kit: '', openingNo: 1, twoLeaf: false
+            bt: stBt, bf: pogFin, bc: col, bh: '2170', qty: 1,
+            kit: mode === 'kits' ? kitName : '', openingNo: 1, twoLeaf: false
           });
         }
       }
@@ -15692,9 +16029,20 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
           }
         } catch (eN) {}
         OrderStore.addItem('nal', {
-          nt: nalType, nf: pogFin, nc: col, nh: String(nalH), nw: '', qty: 1, kit: '', openingNo: 1
+          nt: nalType, nf: pogFin, nc: col, nh: String(nalH), nw: '', qty: 1,
+          kit: mode === 'kits' ? kitName : '', openingNo: 1
         });
       }
+
+      try {
+        if (C.selection.sizeMode === 'opening' && OrderStore.state && OrderStore.state.meta) {
+          if (!OrderStore.state.meta.openings) OrderStore.state.meta.openings = {};
+          OrderStore.state.meta.openings[1] = {
+            ow: C.selection.ow || 0, oh: C.selection.oh || 0, ot: C.selection.ot || 0,
+            w: w, h: h, boxH: boxH
+          };
+        }
+      } catch (eOp) {}
 
       try { OrderStore.recalcAll(); OrderStore.renderAll({ forceAll: true }); } catch (eR) {}
       try {
@@ -15707,9 +16055,9 @@ body.mode-kits #heroConsultant,body.mode-list #heroConsultant{display:none!impor
 
       C.close();
       if (typeof notify === 'function') {
-        notify('Консультант: добавлено «' + brand + ' · ' + C.selection.coll + '» ×' + qty + (btCode ? ' + короб' : '') + (nalType !== 'none' ? ' + наличник' : ''), 'info');
+        notify('Консультант → расчёт ' + (mode === 'kits' ? 'комплектами' : 'списком') + ': «' + brand + ' · ' + C.selection.coll + '» ×' + qty, 'info');
       }
-      try { if (App.Events) App.Events.emit('consultant:apply', { selection: C.selection, answers: C.answers }); } catch (eE) {}
+      try { if (App.Events) App.Events.emit('consultant:apply', { selection: C.selection, answers: C.answers, mode: mode }); } catch (eE) {}
     } catch (err) {
       if (typeof notify === 'function') notify('Ошибка консультанта: ' + (err && err.message ? err.message : err), 'error');
       try { console.error('[Consultant.apply]', err); } catch (e2) {}
