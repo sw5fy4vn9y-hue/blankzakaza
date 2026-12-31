@@ -796,6 +796,249 @@ input.has-color-btn { padding-right: 30px !important; }
 .spazio-table .sz-del, .spazio-alu-table .sz-del { width: 36px; text-align: center; }
 .spazio-help b { color: #3a5a7a; }
 .spazio-alu-help b { color: #6b5a2a; }
+
+/* === SPAZIO / SPAZIO ALU explicit mobile card layout v146.7.12 === */
+@media (max-width: 768px) {
+  #sec12 .sec-b,
+  #sec13 .sec-b {
+    overflow-x: visible !important;
+    padding: 8px !important;
+  }
+  #sec12 .sec-b::after,
+  #sec13 .sec-b::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .spazio-table,
+  .spazio-alu-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    border: 0 !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+  .spazio-table thead,
+  .spazio-alu-table thead {
+    display: none !important;
+  }
+  .spazio-table tbody,
+  .spazio-alu-table tbody {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .sec-b .spazio-table tbody tr.sz-row1,
+  .sec-b .spazio-alu-table tbody tr.sz-row1 {
+    display: block !important;
+    position: relative;
+    width: 100% !important;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 44px 14px 10px !important;
+    background: var(--card, #fff) !important;
+    border: 1px solid var(--line) !important;
+    border-bottom: none !important;
+    border-radius: 14px 14px 0 0 !important;
+    box-shadow: 0 1px 4px rgba(47,45,40,.04) !important;
+  }
+  .sec-b .spazio-table tbody tr.sz-row2,
+  .sec-b .spazio-alu-table tbody tr.sz-row2 {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    margin: 0 0 14px !important;
+    padding: 10px 14px 14px !important;
+    background: #f3f6f9 !important;
+    border: 1px solid var(--line) !important;
+    border-top: 1px dashed rgba(201,195,176,.85) !important;
+    border-radius: 0 0 14px 14px !important;
+    box-shadow: 0 4px 14px rgba(47,45,40,.06) !important;
+    font-size: 13px !important;
+    color: #3a4a5a !important;
+  }
+  .sec-b .spazio-alu-table tbody tr.sz-row2 {
+    background: #f8f6f0 !important;
+  }
+
+  .sec-b .spazio-table td,
+  .sec-b .spazio-alu-table td {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-bottom: none !important;
+    background: transparent !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    white-space: normal !important;
+    min-width: 0 !important;
+  }
+  .sec-b .spazio-table td::before,
+  .sec-b .spazio-alu-table td::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  .sec-b .spazio-table td.sz-num,
+  .sec-b .spazio-alu-table td.sz-num {
+    position: absolute !important;
+    top: 12px !important;
+    left: 14px !important;
+    width: auto !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--accent, #8a7a62) !important;
+    line-height: 1.2;
+  }
+  .sec-b .spazio-table td.sz-num::before,
+  .sec-b .spazio-alu-table td.sz-num::before {
+    content: '№ ' !important;
+    display: inline !important;
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-right: 2px;
+  }
+
+  .sec-b .spazio-table td.sz-del,
+  .sec-b .spazio-alu-table td.sz-del {
+    position: absolute !important;
+    top: 8px !important;
+    right: 10px !important;
+    width: auto !important;
+    text-align: right !important;
+  }
+  .sec-b .spazio-table td.sz-del .btn,
+  .sec-b .spazio-alu-table td.sz-del .btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    font-size: 18px !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--line) !important;
+    background: #fff !important;
+    color: var(--err, #a85a54) !important;
+    padding: 0 !important;
+  }
+
+  .spazio-table .sz-grid,
+  .spazio-alu-table .sz-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+  }
+  .spazio-table .sz-grid > label,
+  .spazio-alu-table .sz-grid > label {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: var(--muted) !important;
+    text-transform: none !important;
+    min-width: 0 !important;
+  }
+  .spazio-table .sz-grid > label > span,
+  .spazio-alu-table .sz-grid > label > span {
+    white-space: normal !important;
+  }
+  .spazio-table .sz-grid select,
+  .spazio-table .sz-grid input,
+  .spazio-alu-table .sz-grid select,
+  .spazio-alu-table .sz-grid input {
+    width: 100% !important;
+    min-height: 44px !important;
+    font-size: 16px !important;
+    padding: 8px 10px !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  .spazio-table .sz-metrics,
+  .spazio-alu-table .sz-metrics {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    align-items: stretch !important;
+    font-size: 13px !important;
+  }
+  .spazio-table .sz-metrics > span,
+  .spazio-alu-table .sz-metrics > span {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 2px 0 !important;
+    border-bottom: 1px dashed rgba(201,195,176,.55);
+  }
+  .spazio-table .sz-metrics > span:last-child,
+  .spazio-alu-table .sz-metrics > span:last-child {
+    border-bottom: none;
+  }
+  .spazio-table .sz-metrics b,
+  .spazio-alu-table .sz-metrics b {
+    color: #243447 !important;
+    font-weight: 700 !important;
+    text-align: right;
+  }
+
+  .spazio-table .sz-prices,
+  .spazio-alu-table .sz-prices {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    margin-top: 10px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid var(--line) !important;
+    align-items: stretch !important;
+  }
+  .spazio-table .sz-prices > span,
+  .spazio-alu-table .sz-prices > span {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    font-size: 13px !important;
+  }
+  .spazio-table .sz-prices .cell-price,
+  .spazio-alu-table .sz-prices .cell-price {
+    font-weight: 700 !important;
+    text-align: right;
+  }
+  .spazio-table .sz-prices .cell-sum,
+  .spazio-alu-table .sz-prices .cell-sum {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    color: var(--accent, #8a7a62) !important;
+    margin-top: 4px !important;
+    padding-top: 8px !important;
+    border-top: 1px dashed var(--line);
+  }
+  .spazio-table tr.sz-row2 .cell-sum,
+  .spazio-alu-table tr.sz-row2 .cell-sum {
+    font-size: 16px !important;
+  }
+
+  .spazio-help,
+  .spazio-alu-help {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    padding: 10px 12px !important;
+  }
+}
+@media (max-width: 768px) and (min-width: 420px) {
+  .spazio-table .sz-grid,
+  .spazio-alu-table .sz-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
 /* collapsible side-nav groups — по умолчанию свёрнуты, клик по заголовку раскрывает */
 .side-nav .nav-group { margin: 2px 0; }
 .side-nav .nav-group-label {
@@ -1033,7 +1276,7 @@ td select, .sec-b select {
    Поведение UI, формулы и данные прайса не меняются.
 */
 window.App = window.App || {};
-App.version = '146.7.11';
+App.version = '146.7.12';
 App.schemaVersion = 146; /* schema state не менялся — только каркас; эталон только 146.7+ */
 App.priceMeta = { source: 'builtin', version: null, loadedAt: null, external: false, fileName: null };
 App._arch = '146.7.2-mutate-registry';
@@ -1231,7 +1474,7 @@ window.notify = (function(){
 
 <div class="topbar">
   <button type="button" class="mob-nav-btn" id="mobNavBtn" data-tour-id="mob-nav" aria-label="Меню разделов" title="Разделы">☰</button>
-  <span class="logo">Бланк заказа 2026 · v<span id="appVersionLabel">146.7.11</span> <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
+  <span class="logo">Бланк заказа 2026 · v<span id="appVersionLabel">146.7.12</span> <span id="dirtyDot" style="display:none;color:#c0392b;font-size:18px;vertical-align:middle;margin-left:4px" title="Есть несохранённые изменения">●</span></span>
   <a id="brandSiteLink" class="brand-site-link" href="#" target="_blank" rel="noopener" title="Выберите бренд — появится сайт" style="display:inline-flex;opacity:0.55">сайт бренда</a>
   <span class="price-date">прайс <span id="priceDate">01.11.2026</span><span id="priceSource"></span></span>
   <div class="topbar-group">
@@ -12131,6 +12374,7 @@ setTimeout(placeLayout, 500);
 (function(){
   function stampCardLabels(){
     document.querySelectorAll('.sec-b table').forEach(table=>{
+      if (table.classList.contains('spazio-table') || table.classList.contains('spazio-alu-table')) return;
       const heads = [...table.querySelectorAll('thead th')].map(th=>{
         let t = (th.textContent || '').replace(/\s+/g,' ').trim();
         if(/^Цена/.test(t)) t = 'Цена';
